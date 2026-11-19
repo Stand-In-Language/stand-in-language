@@ -318,8 +318,21 @@ parseSingleExpr = choice $ try <$> [ parseString
                                    , parseList
                                    , parseChurch
                                    , parseVariable
+                                   , parseAnnotatedExpr
                                    , parens (scn *> parseLongExpr <* scn)
                                    ]
+
+-- |Parse an inline refinement annotation, e.g. @(f x : Num 255)@. Like a
+-- @let v : Num 255 = f x@ binding, it becomes a 'CheckF' on the expression,
+-- so it is checked statically and evaluates to the expression itself.
+parseAnnotatedExpr :: TelomareParser ParsedSurfaceTerm
+parseAnnotatedExpr = do
+  (x, (expr, typeExpr)) <- captureSourceSpan . parens $ do
+    expr <- scn *> parseLongExpr <* scn
+    _ <- symbol ":" <* scn
+    typeExpr <- (parseLongExpr <* scn) <?> "type expression after ':'"
+    pure (expr, typeExpr)
+  pure $ x :< embedH (CheckF RefinementAbort typeExpr expr)
 
 -- |Parse application of functions.
 parseApplied :: TelomareParser ParsedSurfaceTerm

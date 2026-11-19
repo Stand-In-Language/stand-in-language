@@ -125,6 +125,18 @@ refinementTests = testGroup "Refinement annotations, guards and list assignments
       assertStaticCheckError
         "let x : (\\v -> not v) = 1 in x"
         "check failed on 1"
+  , testCase "an inline expression refinement that holds yields the expression" $
+      assertEvalEquals
+        "(succByte 1 : Num 255)"
+        "2"
+  , testCase "an inline expression refinement that fails is rejected statically" $
+      assertStaticCheckError
+        "left (2 : Bool)"
+        "check failed on 2"
+  , testCase "an inline refinement may annotate a compound expression" $
+      assertEvalEquals
+        "(if 1 then 0 else 1 : Bool)"
+        "0"
   , testCase "a lambda parameter refinement that fails is rejected statically" $
       assertStaticCheckError
         "(\\(x : \\v -> not v) -> x) 1"
