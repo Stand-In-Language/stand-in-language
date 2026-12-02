@@ -44,10 +44,10 @@
 --     this kind: a package capturing a package of its own shape is a
 --     regular tree (sized recursion chains build exactly these).
 --
--- A function position nothing ever flows into (the program's unknown
--- input) is tolerated without constraints, mirroring the runtime contract
--- that input is data: applying data sticks at runtime, and stuckness is a
--- value until demanded.
+-- A function position nothing ever flows into is tolerated without
+-- constraints. Data in function position is rejected ('EALAppliedData')
+-- wherever it is written, even in a branch no run takes: certification is
+-- strict, so a certified program never gets stuck applying data.
 --
 -- Adaptations to Telomare:
 --
@@ -1374,9 +1374,9 @@ instantiateTemplate newBase t = do
 -- are the finite DeferMap namespace plus the built-ins — so every round
 -- that changes anything dispatches at least one new (site, tag) pair and
 -- the loop terminates by construction. A function position that never
--- resolves (nothing flows there but the program's unknown input) is
--- tolerated without constraints — input is data by the runtime contract,
--- and applying data sticks only when demanded.
+-- resolves (nothing flows there: a parameter no application supplies)
+-- is tolerated without constraints. Data in function position is
+-- rejected ('EALAppliedData'), whether or not any run reaches it.
 resolveApplies :: EALM ()
 resolveApplies = do
   changed <- dispatchRound
@@ -1394,14 +1394,13 @@ resolveApplies = do
       -- captures can hold may run here
       CapT i ->
         dispatchNew k site =<< codeInfosOfCaptures (apLoc site) i
-      -- applying data sticks immediately at runtime, and stuckness is a
-      -- value until demanded — bounded work, so nothing for the
-      -- certificate to reject. (Shape errors are the language checker's
-      -- job.) Note this is more tolerant than a flow analyzer's must-fail
-      -- rule: with unification a data binding can shadow code that flow
-      -- would have kept as a separate union member, so data-here must not
-      -- be read as data-only.
-      DataT -> pure False
+      -- applying data would get stuck at runtime: rejected by type, so
+      -- also in branches no run takes. Program input is data by the
+      -- runtime contract, so main may not apply it either.
+      DataT -> do
+        let Sigma _ envT = apEnv site
+        envShape <- deepShowTau 4 envT
+        throwError $ EALAppliedData (apLoc site) envShape
       -- applying a value that never exists yields a value that never
       -- exists (the runtime propagates the aborted value)
       AbortedT -> do
@@ -2058,7 +2057,8 @@ walkTop applyToInput what term = do
 -- @(input, captures)@ (the compiled convention: a body's argument is
 -- @Left Env@, its captures @Right Env@), bare code applies to the input
 -- alone, and anything else — data, or a shape nothing constrains — has
--- no derivable body to cover (applying data sticks, boundedly).
+-- no derivable body to cover (and no apply site: a data main is the
+-- compile gate's to reject, 'certifyMain').
 virtualMainApply :: Sigma -> EALM ()
 virtualMainApply (Sigma _ tRes) = walkTau tRes >>= \case
   PairT (Sigma _ tCode) sCap -> walkTau tCode >>= \case
@@ -2441,9 +2441,9 @@ refinementCheckL o anno tc c = case deferLift (compiled2Term3 template) of
     template = refinementCheckB o ZeroB ZeroB
 
 -- | The compile gate: certify a whole program, additionally requiring
--- that main is an appliable function. Certification itself tolerates a
--- hereditarily-data program (applying data sticks at runtime, which is
--- bounded work), but a main that can never consume input is a mistake
+-- that main is an appliable function. Certification itself accepts a
+-- hereditarily-data program (nothing in it is applied), but a main that
+-- can never consume input is a mistake
 -- worth naming at compile time, as the type checker used to.
 certifyMain :: Term3 -> Either EALError EALResult
 certifyMain = certifyMainWithin defaultVariableBudget
@@ -2452,7 +2452,7 @@ certifyMain = certifyMainWithin defaultVariableBudget
 certifyMainWithin :: VariableBudget -> Term3 -> Either EALError EALResult
 certifyMainWithin budget t = do
   let lr = inferEALWithLiftingWithin budget t
-  r <- first (gaveUpBeneath lr) (ealLiftedMain lr)
+  r <- first (rootCauseBeneath lr) (ealLiftedMain lr)
   if allDataShape (ealMainShape r)
     then Left $ EALTypeMismatch
            (GeneratedLoc "EAL certification" Nothing)
@@ -2462,12 +2462,15 @@ certifyMainWithin budget t = do
 -- | Why main failed, for a user. A main that fails because a body it
 -- depends on gave up is refused with that give-up, not with the body's
 -- hash: a larger budget may change the verdict, and the give-up says so,
--- and how to raise it ('withinBudget'). Bodies reference only hashes of
--- subterms, so following dependency failures down ends.
-gaveUpBeneath :: EALLiftedResult -> EALError -> EALError
-gaveUpBeneath lr err = case rootOf err of
-  gaveUp@(EALSolverGaveUp _) -> gaveUp
-  _otherRoot                 -> err
+-- and how to raise it ('withinBudget'). A body that applies data is
+-- refused with where it does, a fact about that body wherever it is
+-- used. Bodies reference only hashes of subterms, so following
+-- dependency failures down ends.
+rootCauseBeneath :: EALLiftedResult -> EALError -> EALError
+rootCauseBeneath lr err = case rootOf err of
+  gaveUp@(EALSolverGaveUp _)   -> gaveUp
+  applied@(EALAppliedData _ _) -> applied
+  _otherRoot                   -> err
   where
     rootOf (EALDependencyFailed d)
       | Just (Left e) <- Map.lookup d (ealGuidance lr) = rootOf e

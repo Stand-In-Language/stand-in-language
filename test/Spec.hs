@@ -214,14 +214,17 @@ unitTests parse = do
     unitTestCertifies "main = succByte 0"
     unitTestCertifies "main = or 0"
     -- the theta-shaped term is a value (the self-application sits
-    -- unapplied under a lambda), so certification accepts it
-    unitTestCertifies "main = (\\x y -> y (\\z -> x x y z)) (\\x y -> y (\\z -> x x y z))"
+    -- unapplied under a lambda), so certification accepts it. It is
+    -- returned under one more lambda: as main itself it would apply main's
+    -- input, which is data
+    unitTestCertifies "main = \\i -> (\\x y -> y (\\z -> x x y z)) (\\x y -> y (\\z -> x x y z))"
     unitTestCertifies "main = (\\f -> f 0) (\\g -> (g,0))"
     unitTestCertifies "main : (\\x -> if x then \"fail\" else 0) = 0"
     unitTestCertifies "main = {id,\\r l -> r (left l),id} 2"
     -- this one the old checker rejected as a recursive type, but run
-    -- against data input it terminates (f is data, so `f x y` sticks):
-    -- certification's acceptance is the honest verdict
+    -- against data input it terminates: f is applied only inside the
+    -- closure main returns, which nothing applies, so certification's
+    -- acceptance is the honest verdict
     unitTestCertifies "main = (\\f x -> f (\\v -> x x v) (\\x -> f (\\v -> x x v)))"
     -- applying the identity-shaped defer to itself terminates, but the
     -- one identity instance is then applied to code (itself) and to data
@@ -243,8 +246,12 @@ unitTests parse = do
     unitTestRejected "main = \\f -> (\\x -> f (x x)) (\\x -> f (x x))"
     unitTestRejected "main = (\\f -> (\\x -> x x) (\\x -> f (x x)))"
     unitTestRejectedTerm "infinite pair recursion" inf_pairs
-    -- certification tolerates a hereditarily-data program (applying data
-    -- sticks, boundedly), so the gate's extra main-shape check catches it
+    -- applying data is rejected, strictly: also in a branch no run takes
+    unitTestRejected "main = \\i -> (3 4, 0)"
+    unitTestRejected "main = \\i -> (if 0 then 3 4 else 5, 0)"
+    unitTestRejected "main = \\i -> (i 0, 0)"
+    -- certification accepts a hereditarily-data program (nothing in it is
+    -- applied), so the gate's extra main-shape check catches it
     it "the compile gate rejects a data main" $ case parse "main = 0" of
       Left e -> expectationFailure $ "failed to parse: " <> show e
       Right g -> case certifyMain g of

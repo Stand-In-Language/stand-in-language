@@ -128,15 +128,17 @@ main = do
         r <- expectMain . defer 1 $ p env (lft env)
         deferBang r 1 @?= 1
     , testCase "church-two style double application" $ do
-        -- \e -> e.L (e.L e.R), applications in Telomare SetEnv form
-        r <- expectMain . defer 1 . setEnv $
+        -- \e -> e.L (e.L e.R), applications in Telomare SetEnv form; main
+        -- returns it unapplied, since main's own input is data and may
+        -- not be applied
+        r <- expectMain . defer 1 . defer 2 . setEnv $
           p (lft env) (setEnv (p (lft env) (rgt env)))
-        deferBang r 1 @?= 0
+        deferBang r 2 @?= 0
         ealMaxLevel r @?= 1
     , testCase "duplicated closure applied at both sites" $ do
-        r <- expectMain . defer 1 $
+        r <- expectMain . defer 1 . defer 2 $
           p (setEnv (p (lft env) z)) (setEnv (p (lft env) z))
-        deferBang r 1 @?= 0
+        deferBang r 2 @?= 0
         ealMaxLevel r @?= 1
     , testCase "gate branches count multiplicatively" $ do
         r <- expectMain . defer 1 $ gateSwitch env env z
@@ -169,14 +171,17 @@ main = do
               | "self-application" `isPrefixOf` msg -> pure ()
             other -> assertFailure $
               "expected self-application rejection, got " <> show other
-    , testCase "applying data certifies (it sticks, lazily)" $ do
-        -- applying data sticks immediately at runtime, and stuckness is a
-        -- value until demanded: bounded work, nothing for the certificate
-        -- to reject (shape errors are the language checker's job, and
-        -- sized recursion machinery leaves data in dead applied
-        -- positions). A pair in function position is still rejected.
-        r <- expectMain $ setEnv z
-        ealMaxLevel r @?= 0
+    , testCase "applying data is rejected" $
+        -- strict: applying data would get stuck, so certification
+        -- rejects it by type, whether or not a run would reach it
+        expectMainFail isAppliedData "applied-data rejection" (setEnv z)
+    , testCase "applying data in an untaken branch is rejected" $
+        -- a gate on zero takes the left branch, so the right never runs
+        -- (inside a lifted body: the compile gate reports the root cause,
+        -- not the failed body's hash)
+        case certifyMain . defer 1 $ gateSwitch z (setEnv (p z z)) z of
+          Left e | isAppliedData e -> pure ()
+          other -> assertFailure $ "expected applied-data rejection, got " <> show other
     , testCase "duplicated program input needs a box" $ do
         r <- expectMain $ p env env
         ealTopLevelBang r @?= 1
@@ -388,3 +393,7 @@ main = do
         -- unifies, so there is no derivation to run away.
         unitTestEAL "main = (if 0 then (\\x -> x) else $1) succByte 0"
     ]
+
+isAppliedData :: EALError -> Bool
+isAppliedData (EALAppliedData _ _) = True
+isAppliedData _                    = False

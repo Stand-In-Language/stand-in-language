@@ -494,10 +494,11 @@ decoration exists under these readings":
   the invariant the pointer/fresh-label net needs is the unwritten correctness
   argument (§7, §11).
 
-**[decision] Applying data is tolerated** (stuckness is a value until demanded,
-matching the call-by-need reference evaluator and the IC runtime's stuck-value
-discipline).
-- Serves: C4 (consistency with the runtime's discipline).
+**[decision] Applying data is rejected**, by type, wherever it is written: a branch
+no run takes is checked too. Strict certification means a certified program never
+gets stuck applying data; no existing program relied on the earlier tolerance
+(stuckness as a value until demanded).
+- Serves: C2 (a certified program neither diverges nor gets stuck).
 
 **[decision] The certificate includes a *virtual application of main* to symbolic
 data input**, because divergence hiding under main's outermost lambda is invisible to

@@ -35,12 +35,17 @@ renderBlame (Blame loc why) = why <> case renderLocTagCompact loc of
   Just place -> " (at " <> place <> ")"
   Nothing    -> ""
 
--- | Why EAL certification rejected a program. Certification's only claim
--- is termination within an elementary bound, so every rejection reads as
--- "this program's work could not be bounded", never as a shape complaint
--- about ordinary data.
+-- | Why EAL certification rejected a program. Certification claims
+-- termination within an elementary bound, and that no application can
+-- get stuck on data in function position ('EALAppliedData'): a rejection
+-- reads as "this program's work could not be bounded" or "this program
+-- applies data", never as a shape complaint about ordinary data otherwise.
 data EALError
   = EALTypeMismatch LocTag String
+  -- | Data reaches the function position of an application (at the
+  -- location), applied to a value of the described shape. Checked by type,
+  -- so it holds for every application, including ones no run reaches.
+  | EALAppliedData LocTag String
   -- | A bang class is required to be boxed (first blame) and forced to be
   -- unboxed (second blame). This is the interesting error for affine-repair
   -- transformations: it names the duplication and the site that forbids
@@ -65,6 +70,11 @@ renderEALError = \case
     "certification failed: " <> msg <> case renderLocTagCompact loc of
       Just place -> " (at " <> place <> ")"
       Nothing    -> ""
+  EALAppliedData loc arg ->
+    "certification failed: data is applied as a function, to " <> arg
+      <> case renderLocTagCompact loc of
+           Just place -> " (at " <> place <> ")"
+           Nothing    -> ""
   EALBoxConflict need forbid ->
     "certification failed: a duplicated value cannot be boxed:\n"
       <> "  boxing required: " <> renderBlame need <> "\n"
