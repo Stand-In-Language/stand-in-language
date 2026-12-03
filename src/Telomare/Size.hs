@@ -396,7 +396,7 @@ data CheckAnalysis = CheckAnalysis
 -- superpositions that keep each path apart ('exactSuperStepM'; sized chains
 -- make it finite), recording every run of a refinement check that may
 -- fail. Nothing when that would take more than the budget of evaluation
--- steps.
+-- work: the steps, and the nodes they walk deciding gates ('exactSuperStepM').
 --
 -- Running every check with every value that can reach it, the run sees
 -- where each check fails: a check's abort carries a message that is Zero
@@ -423,7 +423,7 @@ analyzeChecks budget input zeros prog =
   evalStep :: UnsizedExprF UnsizedExpr
     -> ReaderT InputPath (ExceptT () (State.State (Int, Map AbortOrigin [CheckFire]))) UnsizedExpr
   evalStep = basicStepM (stuckStepM (record (abortStepM (indexedInputStepM zeros
-    (exactSuperStepM evalStep unknown)))))
+    (exactSuperStepM charge evalStep unknown)))))
   -- every step that is not plain data or code movement is counted
   record handleOther x = do
     (n, fs) <- State.get
@@ -439,6 +439,13 @@ analyzeChecks budget input zeros prog =
       -- only propagates, and one of them for all lets outcomes merge
       AbortFW _ -> pure firedAbort'
       _         -> handleOther x
+  -- what a step walks deciding a gate counts with the steps: on a run
+  -- whose values are deep superpositions, that walk is most of the work
+  charge k = do
+    (n, fs) <- State.get
+    let n' = n + k
+    when (n' >= budget) $ throwError ()
+    n' `seq` State.put (n', fs)
   unknown _ = pure (indexedEE AnyF)
   firedAbort' = AbortB unknownOrigin ZeroB
 
@@ -705,8 +712,9 @@ inputPath = \case
   n | odd n     -> LeftB (inputPath ((n - 1) `div` 2))
     | otherwise -> RightB (inputPath ((n - 2) `div` 2))
 
--- |How many abstract evaluation steps deciding a program's checks may take
--- before the compiler gives up and keeps them all where they are.
+-- |How much abstract evaluation work ('analyzeChecks') deciding a program's
+-- checks may take before the compiler gives up and keeps them all where they
+-- are.
 checkDecisionBudget :: Int
 checkDecisionBudget = 100000000
 

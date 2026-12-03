@@ -336,10 +336,14 @@ withLiteral isZero n (InputPath zs ps)
 -- 'indexedSuperStepM'. Branches merge only when equal ('mergeExact'), which
 -- costs size, so this is for the analyses that need the precision rather
 -- than for sizing.
+--
+-- @charge@ is told the work a step does beyond being a step: the nodes it
+-- walks deciding a gate ('dataDecisionDepth'), which can be thousands, so
+-- a caller with a budget counts that too.
 {-# INLINABLE exactSuperStepM #-}
 exactSuperStepM :: forall a f m. (Base a ~ f, Traversable f, Eq1 f, BasicBase f, StuckBase f, SuperBase f, AbortBase f, IndexedInputBase f, Recursive a, Corecursive a, MonadReader InputPath m)
-  => (f a -> m a) -> (f a -> m a) -> f a -> m a
-exactSuperStepM step handleOther x = f x where
+  => (Int -> m ()) -> (f a -> m a) -> (f a -> m a) -> f a -> m a
+exactSuperStepM charge step handleOther x = f x where
   pbStep bf = step . embedS . bf
   -- run each side under what it knows, unless the path already decides
   branch n onZero onPair = do
@@ -359,9 +363,12 @@ exactSuperStepM step handleOther x = f x where
     StuckFW (LeftSF (SuperEE (EitherPF n a b))) -> branch n (pbStep LeftSF a) (pbStep LeftSF b)
     StuckFW (RightSF (SuperEE (EitherPF n a b))) -> branch n (pbStep RightSF a) (pbStep RightSF b)
     StuckFW (SetEnvSF (SuperEE (EitherPF n a b))) -> branch n (pbStep SetEnvSF a) (pbStep SetEnvSF b)
-    FillFunction GateB s@(SuperEE (EitherPF n a b)) -> asks (`dataDecisionDepth` s) >>= \case
-      Just depth | depth > deepDecision -> pure . superEE $ EitherPF Nothing doLeft doRight
-      _ -> branch n (step $ FillFunction GateB a) (step $ FillFunction GateB b)
+    FillFunction GateB s@(SuperEE (EitherPF n a b)) -> do
+      (depth, walked) <- asks (`dataDecisionDepth` s)
+      charge walked
+      case depth of
+        Just d | d > deepDecision -> pure . superEE $ EitherPF Nothing doLeft doRight
+        _ -> branch n (step $ FillFunction GateB a) (step $ FillFunction GateB b)
     FillFunction (SuperEE (EitherPF n sca scb)) e ->
       branch n (pbStep SetEnvSF . BasicEE $ PairSF sca e) (pbStep SetEnvSF . BasicEE $ PairSF scb e)
     -- stuck values
@@ -381,21 +388,26 @@ deepDecision = 8
 -- many input positions, as an equality test with a literal makes;
 -- following each of its outcomes apart would run what follows once per
 -- position the test read.
+--
+-- Also how many nodes the walk visited, at most 4096.
 dataDecisionDepth :: (Base g ~ f, BasicBase f, SuperBase f, Recursive g, Corecursive g)
-                  => InputPath -> g -> Maybe Int
-dataDecisionDepth path = fmap fst . go (4096 :: Int) where
+                  => InputPath -> g -> (Maybe Int, Int)
+dataDecisionDepth path v0 = (depth, walkBudget - max 0 left) where
+  walkBudget = 4096 :: Int
+  (depth, left) = go walkBudget v0
   go budget v
-    | budget <= 0 = Nothing
+    | budget <= 0 = (Nothing, 0)
     | otherwise = case v of
         SuperEE (EitherPF (Just m) l r) | Just pick <- pathDecides path m ->
           go (budget - 1) (if pick then l else r)
-        SuperEE (EitherPF _ l r) -> do
-          (dl, budget') <- go (budget - 1) l
-          (dr, budget'') <- go budget' r
-          pure (1 + max dl dr, budget'')
-        ZeroB     -> Just (0, budget - 1)
-        PairB _ _ -> Just (0, budget - 1)
-        _         -> Nothing
+        SuperEE (EitherPF _ l r) -> case go (budget - 1) l of
+          (Just dl, budget') -> case go budget' r of
+            (Just dr, budget'') -> (Just (1 + max dl dr), budget'')
+            failed              -> failed
+          failed -> failed
+        ZeroB     -> (Just 0, budget - 1)
+        PairB _ _ -> (Just 0, budget - 1)
+        _         -> (Nothing, budget - 1)
 
 -- |@EitherPF n a b@, kept as small as exactness allows. What @n@ decides
 -- of the branches' own superpositions is taken, and the choice is pushed
