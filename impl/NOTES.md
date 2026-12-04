@@ -115,6 +115,28 @@ Machine:
 - T.time(p, n) = n + (steps(p, n) + grow(p, n)): forms + input cells +
   answer cells. T.run's own time is forms only (= S.work on the floor).
 
+## One-core findings (lab, before the 04:37 cut)
+
+- First touch of a 4 KB page costs ~10 us in this sandbox (pf/pf.c): fresh
+  memory is dear, reuse is cheap. Allocation count matters less than peak.
+- lab tools: own.sh FILE.c (peek/take per segment); pf/prof.c (SIGPROF
+  sampler linked into emitted C: `clang -O2 -g -fno-pie -no-pie x.c
+  pf/prof.c -lpthread -lm`); pf/rss (peak RSS, faults); counters patched
+  into the runtime by awk (see pf/benchx_cnt.c) give calls per iteration.
+- THE cost: in v0 `sem` and in lab X1/X2 `exec` the CODE argument is
+  OWNED (own.sh: take=12 peek=0). Every match on a shared code node is
+  span_fade (bump every field) + term_drop: 14 span_fade, 20 term_drop,
+  19 rfc_bump per loop iteration, ~250 ns. Data misses are not the cost
+  (same time on a 100-cell input). Atomics are only ~20% of it.
+- Why owned: the top call `exec(compile(p), d, ..)` has no later use of
+  the code, so exec becomes its owner. Fix to try: keep a later reader
+  (`done(exec(c, d), c)`), check with own.sh that exec peeks.
+- Early exit works (lab X2: Whl/Opt/TwW, no counters, no rebuilt nodes):
+  down 22 100000: 223 ms -> 11 ms; add 22 100000: 383 -> 27 ms.
+- `bend -o` builds faster code than plain `clang -O2` on the emitted C
+  (up 22: 432 vs 999 ms): always time the bend-built binary.
+- bench.bend prints `ms EVAL show SHOW`; jobs up/down/add/map/dup/dbl/pong.
+
 ## Next
 
 Phase 2: fast evaluator. Keep `sem` as the meaning; add
