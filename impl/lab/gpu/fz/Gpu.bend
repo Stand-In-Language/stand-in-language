@@ -22,7 +22,7 @@ type Job is Data:
 
 # The jobs' answers, in order, from the GPU; [] when it cannot.
 def Gpu.run(jobs: List<&2, Job>) -> IO(List<&2, S.D>):
-  import "../../../gpu.c"
+  import "./gpu.c"
 
 # on the cores: T.pexec, with the code and plan read after it (so that
 # T.pexec, and T.exec under it, only borrow them: see impl/NOTES.md)
@@ -200,7 +200,7 @@ def wrap(x: S.D, side: Bool) -> S.D:
       S.Pair{S.Atom{}, x}
 
 # The program, run as T.pexec runs it; trees of forks go to `fork`.
-def drive(+f: T.Code, +m: T.Plan, +d: S.D, c: Bool) -> IO(S.D):
+def drive(+f: T.Code, +m: T.Plan, +d: S.D, +c: Bool) -> IO(S.D):
   match f m:
     case T.Seq{p, q} T.PWalk2{a, b}:
       do IO<S.D>:
@@ -255,4 +255,6 @@ def drive(+f: T.Code, +m: T.Plan, +d: S.D, c: Bool) -> IO(S.D):
     case T.Swp{p, q} T.PFork{a, b}:
       fork(T.Swp{p, q}, T.PFork{a, b}, d, c)
     case f m:
-      IO.pure(S.D, cpu(f, m, d, c))
+      do IO<S.D>:
+        IO.print_err("catch-all")
+        offload(True{}, JLeaf{Job{f, d, c}}, f, m, d, c)

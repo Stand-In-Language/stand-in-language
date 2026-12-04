@@ -10,8 +10,14 @@ sed -e 's|^import \.\./Spec\.bend as S$|import ../../../../Spec.bend as S|' \
     ../../../Main.bend > Main.bend
 sed -e 's|^import \.\./Spec\.bend as S$|import ../../../../Spec.bend as S|' \
     -e 's|^import \./Telomare\.bend as T$|import ../../../Telomare.bend as T|' \
-    -e 's|import "\./gpu\.c"|import "../../../gpu.c"|' \
+    -e 's|import "\./gpu\.c"|import "./gpu.c"|' \
     -e 's|U32.is_le(256, n)|U32.is_le(1, n)|' \
     ../../../Gpu.bend > Gpu.bend
+# and what drive would keep on the cores goes to the GPU too, as one job
+sed -i '$s/^      IO.pure(S.D, cpu(f, m, d, c))$/      offload(True{}, JLeaf{Job{f, d, c}}, f, m, d, c)/' Gpu.bend
+grep -q 'offload(True{}, JLeaf' Gpu.bend
 grep -q 'U32.is_le(1, n)' Gpu.bend
+# constructor ids are named by import path: from here, Spec is ../../../../
+sed -e 's/CID____Spec_/CID_____________Spec_/g' -e 's/CID_Telomare_/CID__________Telomare_/g' \
+    ../../../gpu.c > gpu.c
 bend Main.bend -o telomare-all
