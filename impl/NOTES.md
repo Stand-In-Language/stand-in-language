@@ -8,7 +8,8 @@ Resume file. Read this first after a cut. Keep it current.
 - [x] PROOF.bend — `bend PROOF.bend --verdict` prints ALL PROOFS CHECK (all nine laws, v0)
 - [x] one core fast: compile + exec in Telomare.bend, proved in Fast.bend (verdict OK)
 - [x] every core: pexec + plan in Telomare.bend, proved (Fast.bend pexec_ok, many_sem); verdict OK
-- [x] GPU: T.gpu = pgo!(..), proved (gpu_sem); no OpenCL route (MEASURED.md s5); CUDA route documented (GPU.md), never run on a GPU
+- [x] GPU: T.gpu = pgo!(..), proved (gpu_sem); CUDA route documented (GPU.md), never run on a GPU
+- [~] command gpu mode: OpenCL route (Gpu.bend + gpu.c) built, runs on the RX 580; see "The OpenCL route"
 - [x] language front end (Lang.bend), command (Main.bend), impl/build.sh -> impl/bin/telomare, impl/bin/bench
 - [x] impl/GUIDE.md, impl/MEASURED.md, impl/GPU.md, impl/NEEDS.md written
 
@@ -253,6 +254,41 @@ everything: verdict green, build fine, numbers as claimed.)
   *, ;, numbers, lists) printed in Telomare text, run through the command
   on one/many/gpu, compared with S.mean; every shown answer read back.
   Seeds 1-5: 3594 runs, 0 failures (after the show fix).
+
+## The OpenCL route (second implementer) — IN PROGRESS
+
+The command's `gpu` mode now reaches this machine's card (RX 580) and
+would reach an NVIDIA card the same way: OpenCL, loaded with dlopen at
+run time (no link flag, no header: impl/gpu.c declares what it uses).
+T.gpu (the law's) is unchanged: T.pgo!, pure Bend, proved.
+
+- impl/Gpu.bend: G.drive(code, plan, d, c) runs as T.pexec, and where
+  T.pexec would fork it collects the whole tree of forks below (collect,
+  mirroring pexec), flattens its leaves into jobs (T.Code, datum, cond)
+  and calls the effect Gpu.run(jobs) -> IO(answers | []). [] = no GPU,
+  or a lane ran out of room: then the tree runs on the cores (cpu =
+  T.pexec). Trees under 256 leaves stay on the cores (G.wide).
+- impl/gpu.c (~780 lines C, the only foreign code): OpenCL kernel = an
+  interpreter of T.exec over T.Code, one lane per job, per-lane arenas
+  (interleaved), Cheney GC per lane, explicit stack, fuel-limited
+  launches resumed until done; pack + emit kernels compact answers; host
+  hash-conses code, shares input data, builds answer terms with
+  rfc sharing. LOCAL_CODE variant copies code+paths to local memory when
+  they fit (used for all bench programs). Memory: L and R each up to a
+  quarter of the card (<= 2^28 cells), K cells a half per lane in
+  [1024, 65536], else bail. TELOMARE_GPU_VERBOSE=1 prints phase times.
+  RUSTICL_ENABLE=radeonsi is set (rusticl needs it on this card).
+- Ownership guard: drive's catch-all goes through `cpu` (a def) so
+  T.exec/T.pexec stay borrowing. Check after any change:
+  `bend Main.bend -o lab/gpu/own/main.c; bash lab/own.sh lab/gpu/own/main.c`
+  -> Telomare_exec peek=18 take=2, Telomare_pexec peek=34 take=6.
+- impl/Main.bend: answer is IO; chip 3 (gpu) -> G.drive. bench: `cl` chip.
+- Measured (ms, whole run, bench): spin 12 16 cl 696 / many 1801;
+  spin 14 12 202/435; spin 16 10 (65536 jobs) 372/531; spin 12 12
+  296/120; map 12 12 300/55 (4.1M answer cells: building them 132 ms,
+  readback 40 ms); init ~100 ms per process (first ever ~230: compile).
+- TODO: fuzz the GPU path with offload forced (lab copy with wide=1),
+  docs (MEASURED s3/s5, GPU.md, GUIDE s2/s9, NEEDS), final gate.
 
 ## Next
 
