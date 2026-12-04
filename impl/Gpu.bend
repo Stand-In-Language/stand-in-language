@@ -230,18 +230,57 @@ def work(t: JT, n: U32) -> U32:
     case JLit{d}:
       n
 
-def both(a: Bool, b: Bool) -> Bool:
-  match a:
+# The size of a datum (as a tree), added to n, counted only up to lim.
+def sz(stop: Bool, d: S.D, n: U32, lim: U32) -> U32:
+  match stop:
     case True{}:
-      b
+      n
+    case False{}:
+      match d:
+        case S.Atom{}:
+          n
+        case S.Pair{a, b}:
+          +m = sz(U32.is_le(lim, n), a, (n + 1 : U32), lim)
+          sz(U32.is_le(lim, m), b, m, lim)
+
+# the size of the jobs' inputs, as trees, up to lim
+def insize(t: JT, n: U32, lim: U32) -> U32:
+  match t:
+    case JLeaf{Job{c, d, k}}:
+      sz(False{}, d, n, lim)
+    case JPair{a, b}:
+      insize(a, insize(b, n, lim), lim)
+    case JLit{d}:
+      n
+
+# A tree goes to the GPU when it has 2048 leaves or more (fewer lanes than
+# that do not keep the GPU busy), work worth 2^28 forms or more (the GPU
+# costs some 100 ms to start), and inputs of fewer pairs than a 64th of the
+# work: answers come back at some 30 ns a pair, and answers tend to be as
+# big as inputs (impl/MEASURED.md, section 5).
+def light(+w: U32, +t: JT) -> Bool:
+  U32.is_le(insize(t, 0, (w / 64 : U32)), (w / 64 : U32))
+
+def wide3(ok: Bool, +w: U32, +t: JT) -> Bool:
+  match ok:
+    case True{}:
+      light(w, t)
     case False{}:
       False{}
 
-# A tree stays on the cores unless it has 256 leaves or more, and work
-# worth 2^28 forms or more: the GPU costs some 100 ms to start, and pays for
-# itself only on wide, heavy work (impl/MEASURED.md, section 5).
+def wide2(+w: U32, +t: JT) -> Bool:
+  wide3(U32.is_le(268435456, w), w, t)
+
+def wide1(ok: Bool, +t: JT) -> Bool:
+  match ok:
+    case True{}:
+      wide2(work(t, 0), t)
+    case False{}:
+      False{}
+
 def wide(+t: JT) -> Bool:
-  both(U32.is_le(256, width(t, 0)), U32.is_le(268435456, work(t, 0)))
+  wide1(U32.is_le(2048, width(t, 0)), t)
+
 def offload(w: Bool, +t: JT, +f: T.Code, +m: T.Plan, +d: S.D, +c: Bool) -> IO(S.D):
   match w:
     case False{}:

@@ -11,7 +11,7 @@ sed -e 's|^import \.\./Spec\.bend as S$|import ../../../../Spec.bend as S|' \
 sed -e 's|^import \.\./Spec\.bend as S$|import ../../../../Spec.bend as S|' \
     -e 's|^import \./Telomare\.bend as T$|import ../../../Telomare.bend as T|' \
     -e 's|import "\./gpu\.c"|import "./gpu.c"|' \
-    -e 's|^  both(U32.is_le(256, width(t, 0)), U32.is_le(268435456, work(t, 0)))$|  True{}|' \
+    -e 's|^  wide1(U32.is_le(2048, width(t, 0)), t)$|  True{}|' \
     -e 's|^def drive(+f: T.Code, +m: T.Plan, +d: S.D, c: Bool)|def drive(+f: T.Code, +m: T.Plan, +d: S.D, +c: Bool)|' \
     ../../../Gpu.bend > Gpu.bend
 # and what drive would keep on the cores goes to the GPU too, as one job
