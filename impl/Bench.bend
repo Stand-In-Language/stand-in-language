@@ -76,6 +76,14 @@ def dupt(+k: Nat, +w: S.F) -> S.F:
     case 1n+p:
       S.Both{dupt(p, w), dupt(p, w)}
 
+# a full tree of depth k whose leaves are each their own (chain(m), atom)
+def fullc(+k: Nat, +m: Nat) -> S.D:
+  match k:
+    case 0n:
+      S.Pair{chain(m, S.Atom{}), S.Atom{}}
+    case 1n+p:
+      S.Pair{fullc(p, m), fullc(p, m)}
+
 type Job is Data:
   Job{+f: S.F, +d: S.D}
 
@@ -93,6 +101,10 @@ def job(name: String, +k: Nat, +m: Nat) -> Job:
       Job{dupt(k, tw(m, addstep())), S.Pair{chain(1000n, S.Atom{}), S.Atom{}}}
     case "pong":
       Job{tw(k, S.If{S.Left{}, S.Both{S.Then{S.Left{}, S.Left{}}, S.Both{S.Right{}, S.Drop{}}}, S.Both{S.Right{}, S.Left{}}}), S.Pair{chain(m, S.Atom{}), S.Atom{}}}
+    case "tree":
+      Job{mapt(k, tw(20n, addstep())), fullc(k, m)}
+    case "lazy":
+      Job{mapt(k, tw(m, addstep())), full(k, S.Atom{})}
     case "dbl":
       Job{tw(k, S.Both{S.Same{}, S.Same{}}), S.Atom{}}
     case _:
@@ -146,8 +158,34 @@ def pick(chip: String, j: Job) -> IO(Unit):
     case c:
       timed(c, j)
 
+def jobs(r: Nat, +name: String, +k: Nat, +m: Nat) -> List<&2, Job>:
+  match r:
+    case 0n:
+      []
+    case 1n+p:
+      job(name, k, m) <> jobs(p, name, k, m)
+
+def run_all(+chip: String, js: List<&2, Job>, acc: U32) -> U32:
+  match js:
+    case Nil{}:
+      acc
+    case Con{Job{f, d}, r}:
+      run_all(chip, r, (acc + lspine(exec(chip, T.of(f), d), 0) : U32))
+
+# the same job many times over, each on its own data: for jobs too
+# short for a clock that counts milliseconds
+def many_times(+chip: String, js: List<&2, Job>) -> IO(Unit):
+  do IO<Unit>:
+    t0 : Nat <- IO.now()
+    +s : U32 = run_all(chip, js, 0)
+    IO.print_err("sum " ++ U32.show(s))
+    t1 : Nat <- IO.now()
+    IO.print("total ms " ++ Nat.show(Nat.sub(t1, t0)))
+
 def go(args: List<String>) -> IO(Unit):
   match args:
+    case self <> chip <> name <> k <> m <> reps <> rest:
+      many_times(chip, jobs(nat(reps), name, nat(k), nat(m)))
     case self <> chip <> name <> k <> m <> rest:
       pick(chip, job(name, nat(k), nat(m)))
     case _:

@@ -109,19 +109,19 @@ def cut(s: String) -> Cut:
     case SCon{c, t}:
       cut_put(c, cut(t))
 
-def eval(chip: U32, +p: T.Program, +d: S.D) -> S.D:
+def eval(chip: U32, +co: T.Code, +pl: T.Plan, +d: S.D) -> S.D:
   match chip:
     case 2:
-      T.many(p, d)
+      T.pgo2(co, pl, d)
     case 3:
-      T.gpu(p, d)
+      T.pgo2!(co, pl, d)
     case _:
-      T.one(p, d)
+      T.go(co, d)
 
-def answer(cfg: Cfg, +p: T.Program, +d: S.D) -> S.D:
+def answer(cfg: Cfg, +co: T.Code, +pl: T.Plan, +d: S.D) -> S.D:
   match cfg:
     case Cfg{chip, text, path}:
-      eval(chip, p, d)
+      eval(chip, co, pl, d)
 
 def out(cfg: Cfg, +d: S.D) -> String:
   match cfg:
@@ -159,7 +159,7 @@ type Ph is Data:
 # pend: the pieces of the line being gathered, last first; buf: text read
 # and not yet looked at
 def loop(n: Nat, ph: Ph, io: File & Result<&1, &1, U32 & String, String>,
-  +pend: List<&2, String>, buf: String, +cfg: Cfg, +p: T.Program) -> IO(Unit):
+  +pend: List<&2, String>, buf: String, +cfg: Cfg, +co: T.Code, +pl: T.Plan) -> IO(Unit):
   match n ph:
     case 0n ph:
       fin(io)
@@ -172,27 +172,27 @@ def loop(n: Nat, ph: Ph, io: File & Result<&1, &1, U32 & String, String>,
     case 1n+z PAns{S.Pair{show, st}}:
       do IO<Unit>:
         IO.print(out(cfg, show))
-        loop(z, PCut{st, cut(buf)}, io, pend, "", cfg, p)
+        loop(z, PCut{st, cut(buf)}, io, pend, "", cfg, co, pl)
     case 1n+z PCut{st, Cut{+head, rest, 1}}:
       do IO<Unit>:
         +line : String = L.cat_rev(pend, head)
         +x : L.Line = input(cfg, line)
         warn(x, line)
-        loop(z, PAns{answer(cfg, p, S.Pair{line_d(x), st})}, io, [], rest, cfg, p)
+        loop(z, PAns{answer(cfg, co, pl, S.Pair{line_d(x), st})}, io, [], rest, cfg, co, pl)
     case 1n+z PCut{st, Cut{head, rest, k}}:
       match io:
         case (f, r):
           do IO<Unit>:
             r2 : File & Result<&1, &1, U32 & String, String> <- File.read(f, 65536)
-            loop(z, PGot{st}, r2, head <> pend, "", cfg, p)
+            loop(z, PGot{st}, r2, head <> pend, "", cfg, co, pl)
     case 1n+z PGot{st}:
       match io:
         case (f, Done{SCon{c, t}}):
-          loop(z, PCut{st, cut(SCon{c, t})}, idle(f), pend, "", cfg, p)
+          loop(z, PCut{st, cut(SCon{c, t})}, idle(f), pend, "", cfg, co, pl)
         case (f, Done{SNil{}}):
-          loop(z, PEnd{st, L.cat_rev(pend, "")}, idle(f), [], "", cfg, p)
+          loop(z, PEnd{st, L.cat_rev(pend, "")}, idle(f), [], "", cfg, co, pl)
         case (f, Fail{e}):
-          loop(z, PEnd{st, L.cat_rev(pend, "")}, idle(f), [], "", cfg, p)
+          loop(z, PEnd{st, L.cat_rev(pend, "")}, idle(f), [], "", cfg, co, pl)
     case 1n+z PEnd{st, SNil{}}:
       fin(io)
     case 1n+z PEnd{st, SCon{c, t}}:
@@ -200,12 +200,18 @@ def loop(n: Nat, ph: Ph, io: File & Result<&1, &1, U32 & String, String>,
         +line : String = SCon{c, t}
         +x : L.Line = input(cfg, line)
         warn(x, line)
-        loop(z, PAns{answer(cfg, p, S.Pair{line_d(x), st})}, io, [], "", cfg, p)
+        loop(z, PAns{answer(cfg, co, pl, S.Pair{line_d(x), st})}, io, [], "", cfg, co, pl)
 
-def begin(+cfg: Cfg, +p: T.Program) -> IO(Unit):
+# The program is compiled once (T.compile) and its forks planned once
+# (T.plan); each call of the session then runs T.go, T.pgo2 or T.pgo2!.
+# T.one(p, d) is T.go(T.code(T.compile(p)), d) by definition, and T.many
+# and T.gpu are T.pgo of the same code: the session is LAWS.bend's.
+def begin(+cfg: Cfg, p: T.Program) -> IO(Unit):
+  +co : T.Code = T.code(T.compile(p))
+  +pl : T.Plan = T.plan(co)
   do IO<Unit>:
     f : File <- IO.try(File, File.open("/dev/stdin", "r"))
-    loop(fuel(), PAns{answer(cfg, p, S.Atom{})}, idle(f), [], "", cfg, p)
+    loop(fuel(), PAns{answer(cfg, co, pl, S.Atom{})}, idle(f), [], "", cfg, co, pl)
 
 def report(errs: List<&2, String>) -> IO(Unit):
   match errs:

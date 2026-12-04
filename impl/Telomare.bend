@@ -627,10 +627,21 @@ def mk_if(t: Shape, b: Shape) -> Shape:
     case HAny{c}:
       HAny{Tst{c, code(b)}}
 
+# Twice of a walk: the walk is not written out twice (a tower of Twice
+# would write it 2^k times); it is run twice.
+def twice_get(p: Path) -> Shape:
+  match p:
+    case PEnd{}:
+      HGet{PEnd{}}
+    case PL{r}:
+      HAny{Rep{Get{PL{r}}}}
+    case PR{r}:
+      HAny{Rep{Get{PR{r}}}}
+
 def mk_twice(a: Shape) -> Shape:
   match a:
-    case HGet{+p}:
-      HGet{cat(p, p)}
+    case HGet{p}:
+      twice_get(p)
     case HNil{}:
       HNil{}
     case HOn{+p, +x}:

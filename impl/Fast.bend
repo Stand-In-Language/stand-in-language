@@ -457,7 +457,13 @@ law mk_twice_ok:
 def mk_twice_ok(a, d, c):
   match a:
     case T.HGet{p}:
-      get_cat(p, p, d)
+      match p:
+        case T.PEnd{}:
+          {==}
+        case T.PL{r}:
+          {==}
+        case T.PR{r}:
+          {==}
     case T.HNil{}:
       {==}
     case T.HOn{p, x}:
