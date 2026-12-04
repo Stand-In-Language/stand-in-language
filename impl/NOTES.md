@@ -205,6 +205,14 @@ Machine:
   overflow native Nat; left-nested Left/Right chains compile in
   quadratic time; `many` is slower on work that only looks heavy.
 
+## Milestone 6 (early exit for any test)
+
+- Twice over If{t, step, Same} (or If{t, Same, step}) now exits early for
+  ANY test t, not only walks: shapes HWhenG/HUnlsG, nodes TwGW/TwGU,
+  if_code; proofs if_code_ok, wheng_step, unlsg_step. Verdict OK.
+  lab/t5.tel: 2^40 rounds with a million to do: 0.22 s.
+- lab/Telomare.m5.bend, lab/Fast.m5.bend: the files before this step.
+
 ## Next
 
 Everything README asks for is delivered. If time is left: tighter

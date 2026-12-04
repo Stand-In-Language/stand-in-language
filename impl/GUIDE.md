@@ -201,9 +201,13 @@ section 9).
 Every chip gives the same answers. On time:
 
 - A loop written `if(t, change, same) ^ k` (or `if(t, same, change) ^ k`)
-  whose test `t` is a row of `left`/`right` (or `same`) stops at the first
-  test that fails. Its cost is the rounds really run, not 2^k. With any
-  other test all 2^k rounds are run.
+  stops at the first test that fails, whatever the test
+  is. Its cost is the rounds really run, not 2^k: a loop of 2^40 rounds
+  that has a million to do takes the time of a million. A test that is
+  a row of `left`/`right` (or `same`) is the cheapest: it only looks.
+  The doubling must be of the `if` itself: `(if(t, change, same) more) ^ k`
+  runs all 2^k rounds, and `* n` with n not a power of two may make up
+  to n tests.
 - A pair whose halves read different halves of the input,
   `(left f, right g)`, takes the input apart and gives each half its own
   part: nothing is shared. This is the cheapest pair, and the only kind
