@@ -240,6 +240,20 @@ everything: verdict green, build fine, numbers as claimed.)
   (its answer IS 2^(2^20) cells as a tree: legit).
 - Old files: lab/m7/old/. Lab mirror (Spec, LAWS, PROOF, impl/*) in lab/m7.
 
+## After milestone 7: the command checked (second implementer)
+
+- FIXED Lang.show: a pair inside `(.., 0)` wrappers printed its closing
+  text in the wrong order: ((1,2),0) showed as "((1, 2, 0))" (wrong, and
+  unreadable). Now "((1, 2), 0)".
+- FIXED Main.begin: /dev/stdin was opened with IO.try before the first
+  answer, so a run with stdin unopenable died ("No such device or
+  address") even for programs that need no input. Now: if stdin cannot be
+  opened, the session has no more lines (LAWS session on []).
+- lab/cmd/Fuzz.bend + fuzz.sh SEED COUNT: random programs (all forms, ^,
+  *, ;, numbers, lists) printed in Telomare text, run through the command
+  on one/many/gpu, compared with S.mean; every shown answer read back.
+  Seeds 1-5: 3594 runs, 0 failures (after the show fix).
+
 ## Next
 
 Everything README asks for is delivered and the gate passes (milestone 6).
