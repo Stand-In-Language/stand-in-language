@@ -111,15 +111,24 @@ def nat(s: String) -> Nat:
 def show(+r: S.D) -> String:
   U32.show(lspine(r, 0)) ++ " " ++ U32.show(rspine(r, 0)) ++ " " ++ U32.show(dig(12n, r))
 
+def kind(+r: S.D) -> String:
+  match r:
+    case S.Atom{}:
+      "atom"
+    case S.Pair{a, b}:
+      "pair"
+
 def timed(chip: String, j: Job) -> IO(Unit):
   Job{f, d} = j
   do IO<Unit>:
     t0 : Nat <- IO.now()
     +p : T.Program = T.of(f)
-    out : String = show(exec(chip, p, d))
-    IO.print(out)
-    t1 : Nat <- IO.now()
-    IO.print_err("ms " ++ Nat.show(Nat.sub(t1, t0)))
+    +r : S.D = exec(chip, p, d)
+    IO.print_err(kind(r))
+    +t1 : Nat <- IO.now()
+    IO.print(show(r))
+    t2 : Nat <- IO.now()
+    IO.print_err("ms " ++ Nat.show(Nat.sub(t1, t0)) ++ " show " ++ Nat.show(Nat.sub(t2, t1)))
 
 def go(args: List<String>) -> IO(Unit):
   match args:
