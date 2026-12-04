@@ -1,0 +1,97 @@
+# NOTES — where things stand
+
+Resume file. Read this first after a cut. Keep it current.
+
+## Status (update at each milestone)
+
+- [ ] impl/Telomare.bend (Program, run, time, space, one, many, gpu, of)
+- [ ] PROOF.bend — `bend PROOF.bend --verdict`
+- [ ] one core fast
+- [ ] every core
+- [ ] GPU
+- [ ] language front end + command + impl/build.sh
+- [ ] impl/GUIDE.md, impl/MEASURED.md, impl/GPU.md, impl/NEEDS.md
+
+Nothing is built yet. Scratch experiments live in impl/lab/ (never /tmp: it is
+lost on a cut).
+
+## Decisions
+
+- Reading the C that `bend x.bend -o x.c` emits for my own programs is in
+  bounds (the guide itself says to verify in the emitted C). Bend's sources in
+  the nix store are not read.
+- `T.one`, `T.many`, `T.gpu` are pure Bend. `T.gpu` is the forking evaluator
+  called with `!`. Anything foreign is only behind the command's GPU mode.
+- Counted time of a run = one step per form gone through (equal to S.work on
+  floor programs, plus one for the branch node). Space = cells held, counted
+  as trees (so >= the answer's size).
+
+## What Bend 2.0.39 does (learned by experiment)
+
+Checker:
+- `match` only on a parameter or pattern variable. A computed value goes
+  through a helper def.
+- No forward references in safe code. Base's `law f: ... ; def f.helper;
+  def f(..)` pattern is REFUSED in user files ("an unfilled law is a dead
+  claim: live code cannot use it"). So no mutual recursion at all.
+- Lazy If inside one structurally recursive def: two ways that pass the
+  termination check:
+  1. mode argument: `ev(f, m: Nat, d, c)`; `case If{t,p,q} 1n+z:
+     ev(If{t,p,q}, z, d, ev(t, 1n, d, Atom{}))` then `case If{t,p,q} 0n:`
+     matches `c`. A rebuilt `If{t,p,q}` counts as "unchanged".
+  2. a sub-node: `If{t, b}` with `b = Br{p, q}`; `ev(If{t,b}, d, c) =
+     ev(b, d, ev(t, d, Atom{}))`, and `Br` matches the parameter `c`.
+- Constructor literals need an annotation when bound by a let:
+  `+x = {Both{Same{}, Drop{}} : P}`.
+- `f!(x)` and parallel lets are accepted in pure defs.
+
+Runtime (from the emitted C):
+- A term is one u64: tag | rfc bit | 16-bit constructor id | 40-bit loc.
+  0-field constructors are immediates. Nat is a native u64 (max 2^48-1, past
+  it the run fail-stops with "a Nat past the largest immediate").
+- A def is a segment; a non-tail call pushes a frame on a per-thread stack
+  (2 GiB on the host, 2048 words per lane on a GPU) and returns through an
+  indirect jump; a tail self-call is a loop.
+- A type that is ever copied is "hot": every constructor of it seals its
+  fields (`rfc_seal`: one extra 1-word redirect cell per boxed field), and
+  every share/unshare is an atomic add/sub (~20 cycles). `S.D` is hot as soon
+  as Both uses d twice.
+- Ownership is inferred per parameter, whole program: a parameter is
+  borrowed (`term_peek`, no counts) when its def only matches it or passes
+  it to borrowers AND some call site still uses the value afterwards;
+  otherwise the def owns it (`ctr_take`, frees/sinks). A def that returns
+  the parameter itself owns it.
+- A def with no parallel let (transitively) is `nofk`: it always runs
+  sequentially with stack frames. A def with one runs in "grow" mode (every
+  non-tail call is a heap task) until the frontier is wide enough, then each
+  lane drains sequentially. No work stealing. So `T.one` must be a separate
+  def with no parallel let.
+- `!` without CUDA (this machine): same binary, runs on the CPU pool.
+- Timing seen: 2^24 calls of a tiny recursive def: 0.09 s on one thread.
+  Naive floor interpreter: ~40 ns per loop iteration of
+  `Twice^24{Both{Same, Drop}}`.
+
+Machine:
+- OpenCL: rusticl sees the RX 580 only with `RUSTICL_ENABLE=radeonsi`
+  (OpenCL 3.1, SPIR-V IL 1.0-1.6, 2 GiB max alloc). Vulkan: RADV works.
+- clang 21.1.8.
+
+## Plan
+
+1. Program = small core (floor forms, lazy If). `run` counted; `time`,
+   `space` bounds; prove the nine laws with a simple evaluator first.
+2. Fast evaluator: compile Program to an internal code, prove
+   `exec(compile(p), d) == sem(p, d)`. Ideas, by expected gain:
+   early exit of `Twice^n{If{t, step, Same}}` loops; borrowed tests and
+   fused paths (fewer atomics); `Both{p, p}` evaluated once; counters for
+   Twice nests.
+3. `T.many`: fork only at Both nodes whose static cost is large.
+4. GPU: try Bend's device dialect over OpenCL on the RX 580 (thin shim:
+   host glue + dialect header, logic stays in Bend); else document and ship
+   the CUDA route (impl/GPU.md).
+5. Front end (parser, session command) in Bend; build.sh; GUIDE; MEASURED.
+
+## Log
+
+- (start) read README/Spec/LAWS, guide, base; probed runtime and GPU APIs.
+- (cut 1, 13 min in) /tmp lost; restarted with scratch in impl/lab/.
