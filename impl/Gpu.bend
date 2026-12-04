@@ -24,6 +24,11 @@ type Job is Data:
 def Gpu.run(jobs: List<&2, Job>) -> IO(List<&2, S.D>):
   import "./gpu.c"
 
+# on the cores: T.pexec, with the code and plan read after it (so that
+# T.pexec, and T.exec under it, only borrow them: see impl/NOTES.md)
+def cpu(+f: T.Code, +m: T.Plan, +d: S.D, c: Bool) -> S.D:
+  T.done2(T.done(T.pexec(f, m, d, c), f), m)
+
 # A tree of forks: jobs at its leaves, and what is known without running.
 type JT is Data:
   JLeaf{+j: Job}
@@ -165,7 +170,7 @@ def put(n: Nat, ws: List<&2, Wk>, +rs: List<&2, S.D>, vs: List<&2, S.D>) -> S.D:
 def answer(rs: List<&2, S.D>, +t: JT, +f: T.Code, +m: T.Plan, +d: S.D, c: Bool) -> S.D:
   match rs:
     case Nil{}:
-      T.done2(T.done(T.pexec(f, m, d, c), f), m)
+      cpu(f, m, d, c)
     case Con{r, more}:
       put(Nat.mul(3n, forms(t)), [W{t}], Con{r, more}, [])
 
@@ -174,16 +179,16 @@ def answer(rs: List<&2, S.D>, +t: JT, +f: T.Code, +m: T.Plan, +d: S.D, c: Bool) 
 def wide(n: U32) -> Bool:
   U32.is_le(256, n)
 
-def offload(w: Bool, +t: JT, +f: T.Code, +m: T.Plan, +d: S.D, c: Bool) -> IO(S.D):
+def offload(w: Bool, +t: JT, +f: T.Code, +m: T.Plan, +d: S.D, +c: Bool) -> IO(S.D):
   match w:
     case False{}:
-      IO.pure(S.D, T.done2(T.done(T.pexec(f, m, d, c), f), m))
+      IO.pure(S.D, cpu(f, m, d, c))
     case True{}:
       do IO<S.D>:
         rs : List<&2, S.D> <- Gpu.run(flat(t, []))
         return answer(rs, t, f, m, d, c)
 
-def fork(+f: T.Code, +m: T.Plan, +d: S.D, c: Bool) -> IO(S.D):
+def fork(+f: T.Code, +m: T.Plan, +d: S.D, +c: Bool) -> IO(S.D):
   +t = collect(f, m, d, c)
   offload(wide(width(t, 0)), t, f, m, d, c)
 
@@ -250,4 +255,4 @@ def drive(+f: T.Code, +m: T.Plan, +d: S.D, c: Bool) -> IO(S.D):
     case T.Swp{p, q} T.PFork{a, b}:
       fork(T.Swp{p, q}, T.PFork{a, b}, d, c)
     case f m:
-      IO.pure(S.D, T.done2(T.done(T.pexec(f, m, d, c), f), m))
+      IO.pure(S.D, cpu(f, m, d, c))

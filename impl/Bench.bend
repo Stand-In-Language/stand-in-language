@@ -3,6 +3,7 @@
 import Base
 import ../Spec.bend as S
 import ./Telomare.bend as T
+import ./Gpu.bend as G
 
 def tw(n: Nat, f: S.F) -> S.F:
   match n:
@@ -103,6 +104,8 @@ def job(name: String, +k: Nat, +m: Nat) -> Job:
       Job{tw(k, S.If{S.Left{}, S.Both{S.Then{S.Left{}, S.Left{}}, S.Both{S.Right{}, S.Drop{}}}, S.Both{S.Right{}, S.Left{}}}), S.Pair{chain(m, S.Atom{}), S.Atom{}}}
     case "tree":
       Job{mapt(k, tw(20n, addstep())), fullc(k, m)}
+    case "spin":
+      Job{mapt(k, tw(m, S.If{S.Left{}, S.Both{S.Then{S.Left{}, S.Left{}}, S.Both{S.Right{}, S.Drop{}}}, S.Both{S.Right{}, S.Left{}}})), full(k, S.Pair{chain(20n, S.Atom{}), S.Atom{}})}
     case "lazy":
       Job{mapt(k, tw(m, addstep())), full(k, S.Atom{})}
     case "dbl":
@@ -151,10 +154,26 @@ def bound(j: Job) -> IO(Unit):
   +n : Nat = S.size(d)
   IO.print("size " ++ Nat.show(n) ++ " time " ++ Nat.show(T.time(p, n)) ++ " space " ++ Nat.show(T.space(p, n)))
 
+# the command's GPU (Gpu.bend): code and plan made first, as the command does
+def timed_cl(j: Job) -> IO(Unit):
+  Job{f, d} = j
+  do IO<Unit>:
+    t0 : Nat <- IO.now()
+    +co : T.Code = T.code(T.compile(T.of(f)))
+    +pl : T.Plan = T.plan(co)
+    +r : S.D <- G.drive(co, pl, d, False{})
+    IO.print_err(kind(r))
+    +t1 : Nat <- IO.now()
+    IO.print(show(r))
+    t2 : Nat <- IO.now()
+    IO.print_err("ms " ++ Nat.show(Nat.sub(t1, t0)) ++ " show " ++ Nat.show(Nat.sub(t2, t1)))
+
 def pick(chip: String, j: Job) -> IO(Unit):
   match chip:
     case "bound":
       bound(j)
+    case "cl":
+      timed_cl(j)
     case c:
       timed(c, j)
 
