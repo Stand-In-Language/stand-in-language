@@ -11,6 +11,7 @@ import Base
 import ../Spec.bend as S
 import ./Telomare.bend as T
 import ./Lang.bend as L
+import ./Gpu.bend as G
 
 # chip: 1 one, 2 many, 3 gpu. text: 1 if lines are text, 0 if data.
 type Cfg is Data:
@@ -113,15 +114,18 @@ def eval(chip: U32, +co: T.Code, +pl: T.Plan, +d: S.D) -> S.D:
   match chip:
     case 2:
       T.pgo2(co, pl, d)
-    case 3:
-      T.pgo2!(co, pl, d)
     case _:
       T.go(co, d)
 
-def answer(cfg: Cfg, +co: T.Code, +pl: T.Plan, +d: S.D) -> S.D:
+# gpu: the program runs as T.pexec runs it, and its wide trees of forks
+# go to the GPU (impl/Gpu.bend, through OpenCL); on the cores when there
+# is no GPU, or the tree is narrow. The answer is T.gpu's.
+def answer(+cfg: Cfg, +co: T.Code, +pl: T.Plan, +d: S.D) -> IO(S.D):
   match cfg:
+    case Cfg{3, text, path}:
+      G.drive(co, pl, d, False{})
     case Cfg{chip, text, path}:
-      eval(chip, co, pl, d)
+      IO.pure(S.D, eval(chip, co, pl, d))
 
 def out(cfg: Cfg, +d: S.D) -> String:
   match cfg:
@@ -178,7 +182,8 @@ def loop(n: Nat, ph: Ph, io: File & Result<&1, &1, U32 & String, String>,
         +line : String = L.cat_rev(pend, head)
         +x : L.Line = input(cfg, line)
         warn(x, line)
-        loop(z, PAns{answer(cfg, co, pl, S.Pair{line_d(x), st})}, io, [], rest, cfg, co, pl)
+        a : S.D <- answer(cfg, co, pl, S.Pair{line_d(x), st})
+        loop(z, PAns{a}, io, [], rest, cfg, co, pl)
     case 1n+z PCut{st, Cut{head, rest, k}}:
       match io:
         case (f, r):
@@ -200,7 +205,8 @@ def loop(n: Nat, ph: Ph, io: File & Result<&1, &1, U32 & String, String>,
         +line : String = SCon{c, t}
         +x : L.Line = input(cfg, line)
         warn(x, line)
-        loop(z, PAns{answer(cfg, co, pl, S.Pair{line_d(x), st})}, io, [], "", cfg, co, pl)
+        a : S.D <- answer(cfg, co, pl, S.Pair{line_d(x), st})
+        loop(z, PAns{a}, io, [], "", cfg, co, pl)
 
 # No standard input to read (it cannot be opened): the session has no more
 # lines, so the first answer's show is all it shows (LAWS.bend: session on
@@ -221,15 +227,17 @@ def opened(r: Result<&1, &1, U32 & String, File>, +cfg: Cfg, +co: T.Code,
       alone(cfg, a)
 
 # The program is compiled once (T.compile) and its forks planned once
-# (T.plan); each call of the session then runs T.go, T.pgo2 or T.pgo2!.
+# (T.plan); each call of the session then runs T.go, T.pgo2 or G.drive.
 # T.one(p, d) is T.go(T.code(T.compile(p)), d) by definition, and T.many
-# and T.gpu are T.pgo of the same code: the session is LAWS.bend's.
+# and T.gpu are T.pgo of the same code; G.drive answers as T.pgo (tested,
+# not proved: its GPU interpreter is C): the session is LAWS.bend's.
 def begin(+cfg: Cfg, p: T.Program) -> IO(Unit):
   +co : T.Code = T.code(T.compile(p))
   +pl : T.Plan = T.plan(co)
   do IO<Unit>:
     r : Result<&1, &1, U32 & String, File> <- File.open("/dev/stdin", "r")
-    opened(r, cfg, co, pl, answer(cfg, co, pl, S.Atom{}))
+    a : S.D <- answer(cfg, co, pl, S.Atom{})
+    opened(r, cfg, co, pl, a)
 
 def report(errs: List<&2, String>) -> IO(Unit):
   match errs:
