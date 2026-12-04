@@ -255,6 +255,4 @@ def drive(+f: T.Code, +m: T.Plan, +d: S.D, +c: Bool) -> IO(S.D):
     case T.Swp{p, q} T.PFork{a, b}:
       fork(T.Swp{p, q}, T.PFork{a, b}, d, c)
     case f m:
-      do IO<S.D>:
-        IO.print_err("catch-all")
-        offload(True{}, JLeaf{Job{f, d, c}}, f, m, d, c)
+      offload(True{}, JLeaf{Job{f, d, c}}, f, m, d, c)

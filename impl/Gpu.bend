@@ -174,11 +174,74 @@ def answer(rs: List<&2, S.D>, +t: JT, +f: T.Code, +m: T.Plan, +d: S.D, c: Bool) 
     case Con{r, more}:
       put(Nat.mul(3n, forms(t)), [W{t}], Con{r, more}, [])
 
-# A tree of fewer leaves than this stays on the cores: the GPU pays for
-# itself only on wide work (impl/MEASURED.md).
-def wide(n: U32) -> Bool:
-  U32.is_le(256, n)
+# The work below a code, roughly: forms gone through, a loop counted at
+# every round it may make, up to 2^30.
+def cap(n: U32) -> U32:
+  U32.min(1073741824, n)
 
+def est(c: T.Code) -> U32:
+  match c:
+    case T.Zap{}:
+      1
+    case T.Get{p}:
+      1
+    case T.On{p, x}:
+      cap((1 + est(x) : U32))
+    case T.Seq{p, q}:
+      cap((est(p) + est(q) : U32))
+    case T.Dup{p, q}:
+      cap((1 + est(p) + est(q) : U32))
+    case T.Par{p, q}:
+      cap((1 + est(p) + est(q) : U32))
+    case T.Swp{p, q}:
+      cap((1 + est(p) + est(q) : U32))
+    case T.KR{p}:
+      cap((1 + est(p) : U32))
+    case T.KL{q}:
+      cap((1 + est(q) : U32))
+    case T.Sel{t, b}:
+      cap((1 + est(b) : U32))
+    case T.Tst{t, b}:
+      cap((est(t) + est(b) : U32))
+    case T.Alt{p, q}:
+      cap((est(p) + est(q) : U32))
+    case T.Opt{p}:
+      cap((1 + est(p) : U32))
+    case T.Opn{q}:
+      cap((1 + est(q) : U32))
+    case T.Rep{p}:
+      cap((2 * est(p) : U32))
+    case T.TwW{t, o}:
+      cap((2 * est(o) : U32))
+    case T.TwU{t, o}:
+      cap((2 * est(o) : U32))
+    case T.TwGW{t, o}:
+      cap((2 * (est(t) + est(o)) : U32))
+    case T.TwGU{t, o}:
+      cap((2 * (est(t) + est(o)) : U32))
+
+# the work of a tree's jobs, up to 2^30
+def work(t: JT, n: U32) -> U32:
+  match t:
+    case JLeaf{Job{c, d, k}}:
+      cap((n + est(c) : U32))
+    case JPair{a, b}:
+      work(a, work(b, n))
+    case JLit{d}:
+      n
+
+def both(a: Bool, b: Bool) -> Bool:
+  match a:
+    case True{}:
+      b
+    case False{}:
+      False{}
+
+# A tree stays on the cores unless it has 256 leaves or more, and work
+# worth 2^28 forms or more: the GPU costs some 100 ms to start, and pays for
+# itself only on wide, heavy work (impl/MEASURED.md, section 5).
+def wide(+t: JT) -> Bool:
+  both(U32.is_le(256, width(t, 0)), U32.is_le(268435456, work(t, 0)))
 def offload(w: Bool, +t: JT, +f: T.Code, +m: T.Plan, +d: S.D, +c: Bool) -> IO(S.D):
   match w:
     case False{}:
@@ -190,7 +253,7 @@ def offload(w: Bool, +t: JT, +f: T.Code, +m: T.Plan, +d: S.D, +c: Bool) -> IO(S.
 
 def fork(+f: T.Code, +m: T.Plan, +d: S.D, +c: Bool) -> IO(S.D):
   +t = collect(f, m, d, c)
-  offload(wide(width(t, 0)), t, f, m, d, c)
+  offload(wide(t), t, f, m, d, c)
 
 def wrap(x: S.D, side: Bool) -> S.D:
   match side:
