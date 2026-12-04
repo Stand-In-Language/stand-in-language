@@ -9,7 +9,7 @@ Resume file. Read this first after a cut. Keep it current.
 - [x] one core fast: compile + exec in Telomare.bend, proved in Fast.bend (verdict OK)
 - [x] every core: pexec + plan in Telomare.bend, proved (Fast.bend pexec_ok, many_sem); verdict OK
 - [~] GPU: T.gpu = pgo!(..) (the forking evaluator under `!`), proved (gpu_sem). Not yet: OpenCL attempt/decision, GPU.md
-- [ ] language front end + command + impl/build.sh
+- [x] language front end (Lang.bend), command (Main.bend), impl/build.sh -> impl/bin/telomare, impl/bin/bench
 - [ ] impl/GUIDE.md, impl/MEASURED.md, impl/GPU.md, impl/NEEDS.md
 
 Nothing is built yet. Scratch experiments live in impl/lab/ (never /tmp: it is
@@ -174,10 +174,26 @@ Machine:
 - lab/pf/par4.txt is the text that went into Telomare.bend; lab/F3.bend
   the lab twin (tb.sh F3 many).
 
+## Milestone 4 (front end + command + build.sh)
+
+- Lang.bend: chars -> classes -> lex -> fuse -> parse (one stack machine,
+  no mutual recursion) -> E -> to_f -> S.F; data notation (read_line,
+  show, show_text). Main.bend: `telomare [one|many|gpu] [text] FILE`,
+  session loop on a Nat fuel, stdin read in chunks (interactive).
+- Syntax: same drop left right; (f, g) both; f g or f ; g then;
+  if(t, p, q); twice(f); f ^ k (2^k times); f * n (n times); numbers,
+  "strings", [lists] are constants; `name = expr` definitions; the
+  program is `main` or the last definition; # comments.
+- Bend traps met: string-literal patterns inside a big two-scrutinee
+  match overflow the checker (classify words in a small def first);
+  tuple patterns only in a single-scrutinee match; always run bend
+  under `timeout`.
+- examples/echo.tel, examples/sum.tel run on one, many, gpu.
+
 ## Next
 
-Front end (syntax, parser, session command) in Bend + impl/build.sh +
-GUIDE.md; then MEASURED.md; GPU.md and the OpenCL question; then more
+GUIDE.md; MEASURED.md (seconds per step, bytes per cell, crossover);
+GPU.md + the OpenCL question (time-boxed); final report. Then more
 speed if time is left (see Ideas).
 
 ## Ideas not done

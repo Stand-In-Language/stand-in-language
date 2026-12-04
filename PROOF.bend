@@ -25,7 +25,8 @@ import ./impl/Fast.bend as X
 def L.total(p, d):
   (T.run(p, d), {==})
 
-# time: steps <= steps(p, n) <= n + (steps(p, n) + grow(p, n)).
+# time: steps <= steps(p, n) <= n + (steps(p, n) + grow(p, n))
+#   <= forms(p) + (n + (steps(p, n) + grow(p, n))).
 law time:
   for +p: T.Program
   for +d: S.D
@@ -40,14 +41,34 @@ def time(p, d):
       Nat.add(T.steps(p, S.size(d)), T.grow(p, S.size(d))),
       T.time(p, S.size(d)),
       O.add_r(T.steps(p, S.size(d)), T.grow(p, S.size(d))),
-      O.add_l(S.size(d),
-        Nat.add(T.steps(p, S.size(d)), T.grow(p, S.size(d))))))
+      O.trans(Nat.add(T.steps(p, S.size(d)), T.grow(p, S.size(d))),
+        Nat.add(S.size(d),
+          Nat.add(T.steps(p, S.size(d)), T.grow(p, S.size(d)))),
+        T.time(p, S.size(d)),
+        O.add_l(S.size(d),
+          Nat.add(T.steps(p, S.size(d)), T.grow(p, S.size(d)))),
+        O.add_l(T.forms(p),
+          Nat.add(S.size(d),
+            Nat.add(T.steps(p, S.size(d)), T.grow(p, S.size(d))))))))
 
 def L.time(p, d):
   time(p, d)
 
+# space: cells held <= cells(p, n) <= forms(p) + cells(p, n).
+law space:
+  for +p: T.Program
+  for +d: S.D
+  O.Le(S.space(T.run(p, d)), T.space(p, S.size(d)))
+
+def space(p, d):
+  O.trans(S.space(T.run(p, d)),
+    T.cells(p, S.size(d)),
+    T.space(p, S.size(d)),
+    B.space_ok(p, d, S.Atom{}),
+    O.add_l(T.forms(p), T.cells(p, S.size(d))))
+
 def L.space(p, d):
-  B.space_ok(p, d, S.Atom{})
+  space(p, d)
 
 def L.floor(f, d):
   F.of_out(f, d, S.Atom{})

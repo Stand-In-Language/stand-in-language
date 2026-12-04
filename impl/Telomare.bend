@@ -217,11 +217,36 @@ def cells(+f: Program, +n: Nat) -> Nat:
 # are taken in (and freed, where the program drops them), and the cells of
 # the answer, which are given out. The floor's work counts neither, and a
 # real run pays for both.
-def time(+p: Program, +n: Nat) -> Nat:
-  Nat.add(n, Nat.add(steps(p, n), grow(p, n)))
+# forms: the size of the program itself. It is in both bounds, because a
+# run reads its program once before it starts (compile), and holds it.
+def forms(f: Program) -> Nat:
+  match f:
+    case Same{}:
+      1n
+    case Drop{}:
+      1n
+    case Both{p, q}:
+      1n+Nat.add(forms(p), forms(q))
+    case Left{}:
+      1n
+    case Right{}:
+      1n
+    case Then{p, q}:
+      1n+Nat.add(forms(p), forms(q))
+    case If{t, b}:
+      1n+Nat.add(forms(t), forms(b))
+    case Br{p, q}:
+      1n+Nat.add(forms(p), forms(q))
+    case Twice{p}:
+      1n+forms(p)
 
+# time: the program, the input, the forms gone through, the answer.
+def time(+p: Program, +n: Nat) -> Nat:
+  Nat.add(forms(p), Nat.add(n, Nat.add(steps(p, n), grow(p, n))))
+
+# space: the program, and the cells held at once.
 def space(+p: Program, +n: Nat) -> Nat:
-  cells(p, n)
+  Nat.add(forms(p), cells(p, n))
 
 # The three chips
 # ---------------
