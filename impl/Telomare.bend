@@ -815,6 +815,17 @@ def planof(a: WP) -> Plan:
     case WP{w, m}:
       m
 
+# A fork that shares its input (Dup) makes its halves count on the same
+# cells from different cores, which is slow: it must be much heavier to
+# be worth it.
+def heavier(w: U32) -> Bool:
+  U32.is_le(65536, w)
+
+def wpg(a: WP, b: WP) -> WP:
+  match a b:
+    case WP{+w, m} WP{+v, n}:
+      WP{wsum(1, wsum(w, v)), fork2(heavier(w), heavier(v), m, n)}
+
 def weigh(c: Code) -> WP:
   match c:
     case Zap{}:
@@ -826,7 +837,7 @@ def weigh(c: Code) -> WP:
     case Seq{p, q}:
       wp2(weigh(p), weigh(q))
     case Dup{p, q}:
-      wpf(weigh(p), weigh(q))
+      wpg(weigh(p), weigh(q))
     case Par{p, q}:
       wpf(weigh(p), weigh(q))
     case Swp{p, q}:
