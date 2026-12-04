@@ -11,7 +11,7 @@ import Telomare.Driver (CompiledProgram (..), SizingOption (..),
                         compileMainReporting, compileUnitTest, erasedChecks,
                         evalLoopCore, keepAccum, plainEval, programIteration,
                         programPlan)
-import Telomare.EAL (CodeGuidance (..), EALLiftedResult (..),
+import Telomare.EAL (CapShape (..), CodeGuidance (..), EALLiftedResult (..),
                      deriveSizedGuidance, ealCaptureLayouts, inferEALCompiled,
                      inferEALFaithful, inferEALWithLifting)
 import Telomare.Eval.IC (ICMeter (..), ICPlan (..), admitIC, evalIC)
@@ -83,6 +83,23 @@ omegaApplied = se (p omega (p omega z)) where
   omega = d 1 (se (p (LeftB EnvB) EnvB))
 
 -- * Assertion helpers
+
+-- | Whether two capture layouts can describe the same value: they disagree
+-- only where one knows code and the other data, or pair structure the
+-- other rules out.
+consistentShapes :: CapShape -> CapShape -> Bool
+consistentShapes CapOther _ = True
+consistentShapes _ CapOther = True
+consistentShapes (CapPair l r) (CapPair l' r') =
+  consistentShapes l l' && consistentShapes r r'
+consistentShapes CapData s = couldBeData s
+consistentShapes s CapData = couldBeData s
+consistentShapes a b = a == b
+
+couldBeData :: CapShape -> Bool
+couldBeData CapCode       = False
+couldBeData (CapPair a b) = couldBeData a && couldBeData b
+couldBeData _dataOrOther  = True
 
 -- | The IC runtime and the reference evaluator must both produce exactly
 -- this outcome.
@@ -162,8 +179,13 @@ main = do
           Right _ -> assertFailure "admitted"
     -- the driver's post-sizing guidance is derived from the unsized
     -- program's size-independent certificate, and it is the guidance
-    -- inferring the sized program again gives: the same bodies, the same
-    -- capture layouts
+    -- inferring the sized program again gives: the same bodies, and capture
+    -- layouts that agree with it wherever both know something. Neither is
+    -- always the finer: a check sizing erases can be the only thing that
+    -- inspects a captured value (a Prelude requirement such as `numLimit`,
+    -- read only by `succ`'s check), so inferring again knows nothing of it
+    -- where the derived layout keeps what the check knew, and bodies whose
+    -- images coincide meet their layouts in the derived guidance
     derivedAgrees :: String -> TestTree
     derivedAgrees src = testCase src $
       case (parse src, compileMainReporting MainSizing (parseAuxModule src : prelude)
@@ -178,7 +200,12 @@ main = do
               (inferEALFaithful t3) (cpExpr cp)
           either (assertFailure . show) (const (pure ())) (ealLiftedMain full)
           Map.keysSet (ealGuidance derived) @?= Map.keysSet (ealGuidance full)
-          ealCaptureLayouts derived @?= ealCaptureLayouts full
+          let derivedLayouts = ealCaptureLayouts derived
+              fullLayouts = ealCaptureLayouts full
+          assertBool "a closure built in the sized program has no derived layout"
+            (Map.keysSet fullLayouts `Set.isSubsetOf` Map.keysSet derivedLayouts)
+          Map.filter not (Map.intersectionWith consistentShapes derivedLayouts fullLayouts)
+            @?= mempty
           -- the program's guidance is main's and its input prologue's
           Map.keysSet (cpGuidance cp) @?= Map.keysSet (ealGuidance full)
             <> foldMap (Map.keysSet . ealGuidance . inferEALCompiled) (cpPrologue cp)
@@ -492,19 +519,19 @@ main = do
         ]
     , testGroup "compiled program corpus (IC vs reference evaluator)"
         [ corpus "main = 0"
-        , corpus "main = succByte 0"
-        , corpus "main = (\\f x -> f (f (f x))) ((\\f x -> f (f x)) succByte) 0"
-        , corpus "main = plus $3 $2 succByte 0"
-        , corpus "main = times $3 $2 succByte 0"
-        , corpus "main = dEqual 2 1"
-        , corpus "main = dEqual 2 2"
+        , corpus "main = succ 0"
+        , corpus "main = (\\f x -> f (f (f x))) ((\\f x -> f (f x)) succ) 0"
+        , corpus "main = plus $3 $2 succ 0"
+        , corpus "main = times $3 $2 succ 0"
+        , corpus "main = numEqual 2 1"
+        , corpus "main = numEqual 2 2"
         , corpus "main = listLength [1,2,3]"
         , corpus "main = listPlus [1,2] [3,4]"
         , corpus "main = listEqual \"ab\" \"ab\""
         , corpus "main = map left [1,2]"
-        , corpus "main = foldr (\\a b -> plus (d2c a) (d2c b) succByte 0) 1 [2,4,6]"
+        , corpus "main = foldr (\\a b -> plus (d2c a) (d2c b) succ 0) 1 [2,4,6]"
         , corpus "main = take $5 [1,2,3]"
-        , corpus "main = c2Byte (minus $4 $3)"
+        , corpus "main = c2d (minusC $4 $3)"
         , corpus ("main = let f = \\a b -> (a,b)\n"
                <> "           g = if 1 then f 1 else left\n"
                <> "       in g 1")
@@ -551,11 +578,11 @@ main = do
         [ driverAdmits ("main = \\input -> (let t = \\f x -> f (f x)\n"
                      <> "                    in t (\\b -> t id 0) 0, 0)")
         , driverAdmits "main = \\input -> (concat [\"a\", \"b\"], 0)"
-        , driverAdmits ("main = \\input -> (concat [succByte (left input), \" is \"]"
+        , driverAdmits ("main = \\input -> (concat [succ (left input), \" is \"]"
                      <> ", 0)")
           -- a recursive function inside its own step argument, directly
           -- and through a wrapper with no recursion of its own
-        , driverAdmits "main = \\input -> (d2c 1 (\\x -> d2c 1 succByte x) 0, 0)"
+        , driverAdmits "main = \\input -> (d2c 1 (\\x -> d2c 1 succ x) 0, 0)"
         , driverAdmits ("main = \\input -> (foldr (\\a b -> foldr (\\x l -> (x,l)) b a)"
                      <> " 0 [[1],[2]], 0)")
         , driverAdmits "main = \\input -> (concat [concat [\"a\", \"b\"], \"c\"], 0)"
@@ -567,7 +594,7 @@ main = do
           -- input a refinement bounds
         , driverAdmits ("validPlayer = \\x -> not (toBool ($3 left x))\n"
                      <> "main = \\input -> let p : validPlayer = left input\n"
-                     <> "                 in (concat [concat [\"a\", \"b\"], (d2c p succByte 0, 0)], 0)")
+                     <> "                 in (concat [concat [\"a\", \"b\"], (d2c p succ 0, 0)], 0)")
         ]
     , testGroup "programs --ic refuses"
         -- fact: each list item becomes a Church numeral inside foldr
@@ -578,23 +605,23 @@ main = do
         -- once; since the variable budget the refusal takes about 2
         -- minutes and 6 GB, where it used to run out of memory
         [ driverRefuses "code vs data" ("b = \\x -> if x then \"1\" else \"0\"\n"
-            <> "main = \\input -> (concat [ b (dEqual (dFactorial 5) 120) ], 0)")
+            <> "main = \\input -> (concat [ b (numEqual (dFactorial 5) 120) ], 0)")
         ]
     , testGroup "post-sizing guidance derived from the unsized certificate"
         [ derivedAgrees "main = \\input -> (d2c 2 (\\x -> (x,0)) 0, 0)"
         , derivedAgrees "main = \\input -> (map (\\x -> (x,0)) [1,2], 0)"
-        , derivedAgrees "main = \\input -> (d2c 1 (\\x -> d2c 1 succByte x) 0, 0)"
+        , derivedAgrees "main = \\input -> (d2c 1 (\\x -> d2c 1 succ x) 0, 0)"
         , derivedAgrees "main = \\input -> (concat [concat [\"a\", \"b\"], \"c\"], 0)"
           -- a pass-through step: no level is shared by every chain length
           -- at the post-sizing levels, but a uniform one exists a level up
         , derivedAgrees "main = \\input -> (map (\\a -> 0) [d2c 1 id [1]], 0)"
         , derivedAgrees ("validPlayer = \\x -> not (toBool ($3 left x))\n"
                       <> "main = \\input -> let p : validPlayer = left input\n"
-                      <> "                 in (concat [concat [\"a\", \"b\"], (d2c p succByte 0, 0)], 0)")
+                      <> "                 in (concat [concat [\"a\", \"b\"], (d2c p succ 0, 0)], 0)")
         , testCase "a sized program that is not the certified one is not derived" $
-            case ( parse "main = \\input -> (d2c 2 succByte 0, 0)"
+            case ( parse "main = \\input -> (d2c 2 succ 0, 0)"
                  , compileMainReporting MainSizing
-                     (parseAuxModule "main = \\input -> (d2c 3 succByte 0, 0)" : prelude)
+                     (parseAuxModule "main = \\input -> (d2c 3 succ 0, 0)" : prelude)
                      "AuxModule" ) of
               (Right t3, Right other) ->
                 case deriveSizedGuidance (chainLinks (sizingReportCounts (cpSizing other))) (const False)
@@ -611,14 +638,14 @@ main = do
             -- equation cycle; the exact solver (2026-10-13) certifies it,
             -- with boxes passing through the applications of the boxed
             -- numeral results
-            case parse "main = $3 $2 succByte 0" of
+            case parse "main = $3 $2 succ 0" of
               Left e -> assertFailure $ "parse failed: " <> e
               Right t3 -> do
                 case ealLiftedMain (inferEALWithLifting t3) of
                   Right _ -> pure ()
                   Left e -> assertFailure $
                     "expected EAL acceptance, got " <> show e
-                case compiled "main = $3 $2 succByte 0" of
+                case compiled "main = $3 $2 succ 0" of
                   Left e  -> assertFailure $ "compilation failed: " <> e
                   Right t -> icEval t @?= eval t
         , testCase "EAL-rejected and diverging: runtime runs out of fuel" $

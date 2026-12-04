@@ -359,8 +359,8 @@ binds.
 
 ```telomare
 classify = \n -> case n of
-  (x : \v -> dEqual v 0) -> "zero"
-  (x : \v -> dEqual v 1) -> "one"
+  (x : \v -> numEqual v 0) -> "zero"
+  (x : \v -> numEqual v 1) -> "one"
   _                      -> "many"
 ```
 

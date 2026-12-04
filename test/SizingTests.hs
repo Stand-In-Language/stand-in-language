@@ -122,15 +122,15 @@ sizingSpec = do
           renderSizingCertificate report `shouldSatisfy` isInfixOf "65536"
 
   describe "where refinement checks go" $ do
-    it "runs simpleplus.tel's input check before main, and erases the Prelude's Bool checks" $ do
-      -- the Prelude's Bool checks always pass where simpleplus calls them;
-      -- its input check depends on the input alone, matters wherever it
-      -- fails (its value is in the output), and the case on the input means
-      -- it cannot fail on the input-less first call. succByte's Num check
-      -- stays in main: validDigit bounds only a digit's left spine, so
-      -- `succByte x` fails on an input character that is not a numeral
+    it "keeps simpleplus.tel's input checks in main, and erases the Prelude's Bool checks" $ do
+      -- the Prelude's Bool checks always pass where simpleplus calls them.
+      -- validDigit's `Byte x` decides 256 input positions, too deep to
+      -- follow ('deepDecision'), so where its check fails is unknown and it
+      -- stays in main, as does succ's Num check: validDigit's own bounds
+      -- cover only a digit's left spine, so `succ x` fails on an input
+      -- character that is not a numeral
       kinds <- remainingChecks "test/programs/simpleplus.tel" "simpleplus"
-      kinds `shouldBe` Right ([RefinementAbort], [RefinementAbort])
+      kinds `shouldBe` Right ([RefinementAbort], [])
 
     it "erases a check that holds because two uses of one input agree" $ do
       -- deciding it means remembering, in the branch that runs the check,

@@ -6,7 +6,7 @@
 module Main where
 
 import RefinementTests (assertErrorWith, assertExprWith, evalWithBindings,
-                        loadBindings, refinementTests)
+                        loadPreludeBindings, refinementTests)
 
 import Test.Tasty
 import Test.Tasty.HUnit
@@ -22,10 +22,10 @@ tests = testGroup "Prelude Tests" [ unitTestsNatArithmetic
                                  , refinementTests
                                  ]
 
--- |Evaluate @expr@ in the scope of @Prelude.tel@ alone.
+-- |Evaluate @expr@ in the scope of @Prelude.tel@ ('loadPreludeBindings').
 evalExprString :: String -> IO (Either String String)
 evalExprString input = do
-  preludeBindings <- loadBindings "Prelude.tel"
+  preludeBindings <- loadPreludeBindings
   evalWithBindings preludeBindings input
 
 assertExpr :: String -> String -> Assertion
@@ -52,20 +52,20 @@ genInt4 = choose (0, 6)
 
 unitTestsNatArithmetic :: TestTree
 unitTestsNatArithmetic = testGroup "Unit tests on natural arithmetic expresions"
-  [ testCase "test addition" $ assertExpr "plusByte 1 2" (show (1 + 2 :: Integer))
-  , testCase "test subtraction" $ assertExpr "minusByte 5 3" (show (5 - 3 :: Integer))
-  , testCase "test subtraction below zero fails numDec's check" $ assertError "minusByte 0 1" "check failed on 0"
-  , testCase "test multiplication" $ assertExpr "timesByte 3 4" (show (3 * 4 :: Integer))
-  , testCase "test division" $ assertExpr "dDiv 8 2" (show (8 `div` 2 :: Integer))
-  , testCase "test division by zero" $ assertError "dDiv 1 0" "check failed on 0"
-  , testCase "test equality" $ assertExpr "dEqual 3 3" "1"
-  , testCase "test inequality" $ assertExpr "dEqual 3 4" "0"
-  , testCase "test modulo" $ assertExpr "modByte 10 3" (show (10 `mod` 3 :: Integer))
+  [ testCase "test addition" $ assertExpr "plus 1 2" (show (1 + 2 :: Integer))
+  , testCase "test subtraction" $ assertExpr "minus 5 3" (show (5 - 3 :: Integer))
+  , testCase "test subtraction below zero fails dec's check" $ assertError "minus 0 1" "check failed on 0"
+  , testCase "test multiplication" $ assertExpr "times 3 4" (show (3 * 4 :: Integer))
+  , testCase "test division" $ assertExpr "div 8 2" (show (8 `div` 2 :: Integer))
+  , testCase "test division by zero" $ assertError "div 1 0" "check failed on 0"
+  , testCase "test equality" $ assertExpr "numEqual 3 3" "1"
+  , testCase "test inequality" $ assertExpr "numEqual 3 4" "0"
+  , testCase "test modulo" $ assertExpr "mod 10 3" (show (10 `mod` 3 :: Integer))
   , testCase "test gcd" $ assertExpr "gcd 48 18" (show (gcd 48 18 :: Integer))
   , testCase "test lcm" $ assertExpr "lcm 12 15" (show (lcm 12 15 :: Integer))
-  , testCase "test exponentiation" $ assertExpr "powByte 2 3" (show (2 ^ (3 :: Integer) :: Integer))
-  , testCase "test exponentiation with zero exponent" $ assertExpr "powByte 5 0" "1"
-  , testCase "test raise zero to the zero power" $ assertExpr "powByte 0 0" "1"
+  , testCase "test exponentiation" $ assertExpr "pow 2 3" (show (2 ^ (3 :: Integer) :: Integer))
+  , testCase "test exponentiation with zero exponent" $ assertExpr "pow 5 0" "1"
+  , testCase "test raise zero to the zero power" $ assertExpr "pow 0 0" "1"
   ]
 
 ---------------------
@@ -79,8 +79,8 @@ qcPropsNatArithmetic = testGroup "Property tests on natural arithmetic expressio
         x <- generate genInt
         y <- generate genInt
         res <- evalExprString
-                 ( "dEqual (plusByte " <> show x <> " " <> show y <>
-                   ") (plusByte " <> show y <> " " <> show x <> ")" )
+                 ( "numEqual (plus " <> show x <> " " <> show y <>
+                   ") (plus " <> show y <> " " <> show x <> ")" )
         pure $ case res of
           Left err  -> err === "1"
           Right val -> val === "1"
@@ -90,8 +90,8 @@ qcPropsNatArithmetic = testGroup "Property tests on natural arithmetic expressio
         y <- generate genInt2
         z <- generate genInt2
         res <- evalExprString
-                 ( "dEqual (plusByte (plusByte " <> show x <> " " <> show y
-                 <> ")" <> show z <> ") (plusByte " <> show x <> "(plusByte "
+                 ( "numEqual (plus (plus " <> show x <> " " <> show y
+                 <> ")" <> show z <> ") (plus " <> show x <> "(plus "
                  <> show y <> " " <> show z <>"))" )
         pure $ case res of
           Left err  -> err === "1"
@@ -99,7 +99,7 @@ qcPropsNatArithmetic = testGroup "Property tests on natural arithmetic expressio
   , QC.testProperty "Neutral Additive" $
       \() -> withMaxSuccess 16 . QC.idempotentIOProperty $ do
         x   <- generate genInt
-        res <- evalExprString ("plusByte " <> show x <> " 0")
+        res <- evalExprString ("plus " <> show x <> " 0")
         pure $ case res of
           Left err  -> err === show x
           Right val -> val === show x
@@ -108,8 +108,8 @@ qcPropsNatArithmetic = testGroup "Property tests on natural arithmetic expressio
         x <- generate genInt3
         y <- generate genInt3
         res <- evalExprString
-                 ( "dEqual (timesByte " <> show x <> " " <> show y <>
-                   ") (timesByte " <> show y <> " " <> show x <> ")" )
+                 ( "numEqual (times " <> show x <> " " <> show y <>
+                   ") (times " <> show y <> " " <> show x <> ")" )
         pure $ case res of
           Left err  -> err === "1"
           Right val -> val === "1"
@@ -119,8 +119,8 @@ qcPropsNatArithmetic = testGroup "Property tests on natural arithmetic expressio
         y <- generate genInt4
         z <- generate genInt4
         res <- evalExprString
-                 ( "dEqual (timesByte (timesByte " <> show x <> " " <> show y
-                 <> ")" <> show z <> ") (timesByte " <> show x <> "(timesByte "
+                 ( "numEqual (times (times " <> show x <> " " <> show y
+                 <> ")" <> show z <> ") (times " <> show x <> "(times "
                  <> show y <> " " <> show z <>"))" )
         pure $ case res of
           Left err  -> err === "1"
@@ -128,7 +128,7 @@ qcPropsNatArithmetic = testGroup "Property tests on natural arithmetic expressio
   , QC.testProperty "Neutral Multiplicative" $
       \() -> withMaxSuccess 16 . QC.idempotentIOProperty $ do
         x   <- generate genInt
-        res <- evalExprString ("timesByte " <> show x <> " 1")
+        res <- evalExprString ("times " <> show x <> " 1")
         pure $ case res of
           Left err  -> err === show x
           Right val -> val === show x

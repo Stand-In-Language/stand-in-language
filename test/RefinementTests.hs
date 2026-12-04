@@ -9,6 +9,7 @@
 module RefinementTests
   ( refinementTests
   , loadBindings
+  , loadPreludeBindings
   , evalWithBindings
   , assertExprWith
   , assertErrorWith
@@ -46,6 +47,14 @@ loadBindings path = do
   raw <- Strict.readFile path
   parseBindings path raw
 
+-- |'Prelude.tel''s bindings, with the definitions the Prelude requires of
+-- whoever uses it (as a module importing it would supply them).
+loadPreludeBindings :: IO [(String, ExpandedSurfaceTerm)]
+loadPreludeBindings = do
+  prelude <- loadBindings "Prelude.tel"
+  required <- parseBindings "Prelude requirements" "numLimit = 255\nequal = numEqual\n"
+  pure (prelude <> required)
+
 -- |Evaluate @expr@ in the scope of the given bindings.
 evalWithBindings :: [(String, ExpandedSurfaceTerm)] -> String -> IO (Either String String)
 evalWithBindings bindings input =
@@ -64,10 +73,10 @@ evalWithBindings bindings input =
             Just r  -> pure . Right . show $ PrettyBasic r
             Nothing -> pure . Left $ "conversion error from result:\n" <> prettyPrint result
 
--- |Evaluate @expr@ in the scope of @Prelude.tel@.
+-- |Evaluate @expr@ in the scope of @Prelude.tel@ ('loadPreludeBindings').
 evalPreludeExpr :: String -> IO (Either String String)
 evalPreludeExpr input = do
-  preludeBindings <- loadBindings "Prelude.tel"
+  preludeBindings <- loadPreludeBindings
   evalWithBindings preludeBindings input
 
 -- |Assert that @input@ evaluates to @expected@ under the given evaluator.
@@ -127,7 +136,7 @@ refinementTests = testGroup "Refinement annotations, guards and list assignments
         "check failed on 1"
   , testCase "an inline expression refinement that holds yields the expression" $
       assertEvalEquals
-        "(succByte 1 : Num 255)"
+        "(succ 1 : Num 255)"
         "2"
   , testCase "an inline expression refinement that fails is rejected statically" $
       assertStaticCheckError
@@ -157,23 +166,23 @@ refinementTests = testGroup "Refinement annotations, guards and list assignments
   -- matching goes on to the next alternative.
   , testCase "a case guard that holds selects its alternative" $
       assertEvalEquals
-        "case 3 of\n  (x : \\v -> dEqual v 3) -> 30\n  _ -> 40"
+        "case 3 of\n  (x : \\v -> numEqual v 3) -> 30\n  _ -> 40"
         "30"
   , testCase "a case guard that fails falls through" $
       assertEvalEquals
-        "case 4 of\n  (x : \\v -> dEqual v 3) -> 30\n  _ -> 40"
+        "case 4 of\n  (x : \\v -> numEqual v 3) -> 30\n  _ -> 40"
         "40"
   , testCase "a guard nested in a pair pattern runs on its part" $
       assertEvalEquals
-        "case (1, 5) of\n  (a, (b : \\v -> dEqual v 4)) -> b\n  (a, b) -> a"
+        "case (1, 5) of\n  (a, (b : \\v -> numEqual v 4)) -> b\n  (a, b) -> a"
         "1"
   , testCase "a guard bound variable gets the matched value" $
       assertEvalEquals
-        "case (1, 4) of\n  (a, (b : \\v -> dEqual v 4)) -> b\n  (a, b) -> a"
+        "case (1, 4) of\n  (a, (b : \\v -> numEqual v 4)) -> b\n  (a, b) -> a"
         "4"
   , testCase "a case whose guards all fail aborts" $
       assertStaticCheckError
-        "case 4 of\n  (x : \\v -> dEqual v 3) -> \"three\""
+        "case 4 of\n  (x : \\v -> numEqual v 3) -> \"three\""
         "Non-exhaustive patterns in case"
   , testCase "a guard nested in a lambda parameter aborts as a mismatch" $
       assertStaticCheckError
