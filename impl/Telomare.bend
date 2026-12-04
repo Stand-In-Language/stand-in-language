@@ -288,6 +288,8 @@ type Code is Data:
   Rep{+p: Code}
   TwW{+t: Path, +o: Code}
   TwU{+t: Path, +o: Code}
+  TwGW{+t: Code, +o: Code}
+  TwGU{+t: Code, +o: Code}
 
 def pairq(d: S.D) -> Bool:
   match d:
@@ -378,6 +380,12 @@ def exec(+f: Code, +d: S.D, c: Bool) -> S.D:
     case TwU{t, o}:
       +d1 = exec(o, d, False{})
       exec(o, d1, isp(t, d1))
+    case TwGW{t, o}:
+      +d1 = exec(o, d, True{})
+      exec(o, d1, pairq(exec(t, d1, False{})))
+    case TwGU{t, o}:
+      +d1 = exec(o, d, False{})
+      exec(o, d1, pairq(exec(t, d1, False{})))
 
 # what a compiled piece is seen as, by the pieces around it
 type Shape is Data:
@@ -388,6 +396,8 @@ type Shape is Data:
   HOptF{+x: Code}
   HWhen{+t: Path, +x: Code}
   HUnls{+t: Path, +x: Code}
+  HWhenG{+t: Code, +x: Code}
+  HUnlsG{+t: Code, +x: Code}
   HAny{+c: Code}
 
 def code(s: Shape) -> Code:
@@ -406,6 +416,10 @@ def code(s: Shape) -> Code:
       Sel{t, Opt{x}}
     case HUnls{t, x}:
       Sel{t, Opn{x}}
+    case HWhenG{t, x}:
+      Tst{t, Opt{x}}
+    case HUnlsG{t, x}:
+      Tst{t, Opn{x}}
     case HAny{c}:
       c
 
@@ -443,6 +457,10 @@ def then_get(p: Path, b: Shape) -> Shape:
       HOn{p, Sel{t, Opt{x}}}
     case HUnls{t, x}:
       HOn{p, Sel{t, Opn{x}}}
+    case HWhenG{t, x}:
+      HOn{p, Tst{t, Opt{x}}}
+    case HUnlsG{t, x}:
+      HOn{p, Tst{t, Opn{x}}}
     case HAny{c}:
       HOn{p, c}
 
@@ -462,6 +480,10 @@ def mk_then(a: Shape, b: Shape) -> Shape:
       HAny{Seq{Sel{t, Opt{x}}, code(b)}}
     case HUnls{t, x}:
       HAny{Seq{Sel{t, Opn{x}}, code(b)}}
+    case HWhenG{t, x}:
+      HAny{Seq{Tst{t, Opt{x}}, code(b)}}
+    case HUnlsG{t, x}:
+      HAny{Seq{Tst{t, Opn{x}}, code(b)}}
     case HAny{c}:
       HAny{Seq{c, code(b)}}
 
@@ -506,6 +528,10 @@ def side(s: Shape) -> Side:
       SX{Sel{t, Opt{x}}}
     case HUnls{t, x}:
       SX{Sel{t, Opn{x}}}
+    case HWhenG{t, x}:
+      SX{Tst{t, Opt{x}}}
+    case HUnlsG{t, x}:
+      SX{Tst{t, Opn{x}}}
     case HAny{c}:
       SX{c}
 
@@ -572,6 +598,10 @@ def isid(s: Shape) -> Bool:
       False{}
     case HUnls{t, x}:
       False{}
+    case HWhenG{t, x}:
+      False{}
+    case HUnlsG{t, x}:
+      False{}
     case HAny{c}:
       False{}
 
@@ -605,27 +635,59 @@ def if_path(p: Path, b: Shape) -> Shape:
       HAny{Sel{p, Sel{t, Opt{x}}}}
     case HUnls{t, x}:
       HAny{Sel{p, Sel{t, Opn{x}}}}
+    case HWhenG{t, x}:
+      HAny{Sel{p, Tst{t, Opt{x}}}}
+    case HUnlsG{t, x}:
+      HAny{Sel{p, Tst{t, Opn{x}}}}
     case HAny{c}:
       HAny{Sel{p, c}}
+
+# a test that is not a walk
+def if_code(tc: Code, b: Shape) -> Shape:
+  match b:
+    case HGet{q}:
+      HAny{Tst{tc, Get{q}}}
+    case HNil{}:
+      HAny{Tst{tc, Zap{}}}
+    case HOn{q, y}:
+      HAny{Tst{tc, On{q, y}}}
+    case HOptT{x}:
+      HWhenG{tc, x}
+    case HOptF{x}:
+      HUnlsG{tc, x}
+    case HWhen{t, x}:
+      HAny{Tst{tc, Sel{t, Opt{x}}}}
+    case HUnls{t, x}:
+      HAny{Tst{tc, Sel{t, Opn{x}}}}
+    case HWhenG{t, x}:
+      HAny{Tst{tc, Tst{t, Opt{x}}}}
+    case HUnlsG{t, x}:
+      HAny{Tst{tc, Tst{t, Opn{x}}}}
+    case HAny{c}:
+      HAny{Tst{tc, c}}
 
 def mk_if(t: Shape, b: Shape) -> Shape:
   match t:
     case HGet{p}:
       if_path(p, b)
     case HNil{}:
-      HAny{Tst{Zap{}, code(b)}}
+      if_code(Zap{}, b)
     case HOn{p, x}:
-      HAny{Tst{On{p, x}, code(b)}}
+      if_code(On{p, x}, b)
     case HOptT{x}:
-      HAny{Tst{Opt{x}, code(b)}}
+      if_code(Opt{x}, b)
     case HOptF{x}:
-      HAny{Tst{Opn{x}, code(b)}}
+      if_code(Opn{x}, b)
     case HWhen{u, x}:
-      HAny{Tst{Sel{u, Opt{x}}, code(b)}}
+      if_code(Sel{u, Opt{x}}, b)
     case HUnls{u, x}:
-      HAny{Tst{Sel{u, Opn{x}}, code(b)}}
+      if_code(Sel{u, Opn{x}}, b)
+    case HWhenG{u, x}:
+      if_code(Tst{u, Opt{x}}, b)
+    case HUnlsG{u, x}:
+      if_code(Tst{u, Opn{x}}, b)
     case HAny{c}:
-      HAny{Tst{c, code(b)}}
+      if_code(c, b)
 
 # Twice of a walk: the walk is not written out twice (a tower of Twice
 # would write it 2^k times); it is run twice.
@@ -654,6 +716,10 @@ def mk_twice(a: Shape) -> Shape:
       HWhen{t, TwW{t, Opt{x}}}
     case HUnls{+t, x}:
       HUnls{t, TwU{t, Opn{x}}}
+    case HWhenG{+t, x}:
+      HWhenG{t, TwGW{t, Opt{x}}}
+    case HUnlsG{+t, x}:
+      HUnlsG{t, TwGU{t, Opn{x}}}
     case HAny{c}:
       HAny{Rep{c}}
 
@@ -714,6 +780,10 @@ def done(r: S.D, f: Code) -> S.D:
     case TwW{t, o}:
       r
     case TwU{t, o}:
+      r
+    case TwGW{t, o}:
+      r
+    case TwGU{t, o}:
       r
 
 def go(+c: Code, +d: S.D) -> S.D:
@@ -862,6 +932,10 @@ def weigh(c: Code) -> WP:
       WP{w2(weigh(o)), PRun{}}
     case TwU{t, o}:
       WP{w2(weigh(o)), PRun{}}
+    case TwGW{t, o}:
+      WP{w2(wp2(weigh(t), weigh(o))), PRun{}}
+    case TwGU{t, o}:
+      WP{w2(wp2(weigh(t), weigh(o))), PRun{}}
 
 def plan(c: Code) -> Plan:
   planof(weigh(c))
@@ -989,6 +1063,12 @@ def pexec(+f: Code, +m: Plan, +d: S.D, c: Bool) -> S.D:
     case TwU{t, o} _:
       +d1 = exec(o, d, False{})
       exec(o, d1, isp(t, d1))
+    case TwGW{t, o} _:
+      +d1 = exec(o, d, True{})
+      exec(o, d1, pairq(exec(t, d1, False{})))
+    case TwGU{t, o} _:
+      +d1 = exec(o, d, False{})
+      exec(o, d1, pairq(exec(t, d1, False{})))
 
 # r, read after the plan is done with (as `done` is for the code)
 def done2(r: S.D, m: Plan) -> S.D:

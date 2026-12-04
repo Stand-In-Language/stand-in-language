@@ -8,12 +8,12 @@ Resume file. Read this first after a cut. Keep it current.
 - [x] PROOF.bend — `bend PROOF.bend --verdict` prints ALL PROOFS CHECK (all nine laws, v0)
 - [x] one core fast: compile + exec in Telomare.bend, proved in Fast.bend (verdict OK)
 - [x] every core: pexec + plan in Telomare.bend, proved (Fast.bend pexec_ok, many_sem); verdict OK
-- [~] GPU: T.gpu = pgo!(..) (the forking evaluator under `!`), proved (gpu_sem). Not yet: OpenCL attempt/decision, GPU.md
+- [x] GPU: T.gpu = pgo!(..), proved (gpu_sem); no OpenCL route (MEASURED.md s5); CUDA route documented (GPU.md), never run on a GPU
 - [x] language front end (Lang.bend), command (Main.bend), impl/build.sh -> impl/bin/telomare, impl/bin/bench
-- [ ] impl/GUIDE.md, impl/MEASURED.md, impl/GPU.md, impl/NEEDS.md
+- [x] impl/GUIDE.md, impl/MEASURED.md, impl/GPU.md, impl/NEEDS.md written
 
-Nothing is built yet. Scratch experiments live in impl/lab/ (never /tmp: it is
-lost on a cut).
+Built by impl/build.sh: impl/bin/telomare, impl/bin/bench. Scratch
+experiments live in impl/lab/ (never /tmp: it is lost on a cut).
 
 ## Decisions
 
@@ -190,11 +190,25 @@ Machine:
   under `timeout`.
 - examples/echo.tel, examples/sum.tel run on one, many, gpu.
 
+## Milestone 5 (bounds, thresholds, docs)
+
+- T.time and T.space now include forms(p) (the program is compiled once
+  a run and held); PROOF.bend time/space adjusted; verdict OK.
+- mk_twice no longer writes a walk out twice (Twice^k{Left} would be
+  2^k path cells): twice_get -> Rep{Get{p}}.
+- Forks: Par/Swp at weight >= 4096 both halves; Dup (shared input) at
+  65536 (cap), because halves that share input fight over counts.
+- Main.bend compiles once per session (T.go / T.pgo2 on the code).
+- Bench.bend: jobs tree, lazy; `bound` mode; 6th arg = repeat count.
+- Known and documented, not fixed: bounds double per round for steps
+  that rebuild a pair (grow is blind to how a pair splits), and then
+  overflow native Nat; left-nested Left/Right chains compile in
+  quadratic time; `many` is slower on work that only looks heavy.
+
 ## Next
 
-GUIDE.md; MEASURED.md (seconds per step, bytes per cell, crossover);
-GPU.md + the OpenCL question (time-boxed); final report. Then more
-speed if time is left (see Ideas).
+Everything README asks for is delivered. If time is left: tighter
+bounds (split-aware grow), general tests in early-exit loops.
 
 ## Ideas not done
 

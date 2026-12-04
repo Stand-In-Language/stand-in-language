@@ -126,6 +126,10 @@ def side_ok(s, d):
       {==}
     case T.HUnls{t, x}:
       {==}
+    case T.HWhenG{t, x}:
+      {==}
+    case T.HUnlsG{t, x}:
+      {==}
     case T.HAny{c}:
       {==}
 
@@ -225,6 +229,10 @@ def then_get_ok(p, b, d, c):
       {==}
     case T.HUnls{t, x}:
       {==}
+    case T.HWhenG{t, x}:
+      {==}
+    case T.HUnlsG{t, x}:
+      {==}
     case T.HAny{k}:
       {==}
 
@@ -251,6 +259,10 @@ def mk_then_ok(a, b, d, c):
     case T.HWhen{t, x}:
       {==}
     case T.HUnls{t, x}:
+      {==}
+    case T.HWhenG{t, x}:
+      {==}
+    case T.HUnlsG{t, x}:
       {==}
     case T.HAny{k}:
       {==}
@@ -297,6 +309,12 @@ def isid_ok(s, d, c, e):
         O.clash(e))
     case T.HUnls{t, x}:
       Empty.absurd({d == T.exec(T.code(T.HUnls{t, x}), d, c) : S.D},
+        O.clash(e))
+    case T.HWhenG{t, x}:
+      Empty.absurd({d == T.exec(T.code(T.HWhenG{t, x}), d, c) : S.D},
+        O.clash(e))
+    case T.HUnlsG{t, x}:
+      Empty.absurd({d == T.exec(T.code(T.HUnlsG{t, x}), d, c) : S.D},
         O.clash(e))
     case T.HAny{k}:
       Empty.absurd({d == T.exec(T.code(T.HAny{k}), d, c) : S.D}, O.clash(e))
@@ -372,6 +390,41 @@ def if_path_ok(p, b, d, c):
       {==}
     case T.HUnls{t, x}:
       {==}
+    case T.HWhenG{t, x}:
+      {==}
+    case T.HUnlsG{t, x}:
+      {==}
+    case T.HAny{k}:
+      {==}
+
+law if_code_ok:
+  for +tc: T.Code
+  for +b: T.Shape
+  for +d: S.D
+  for +c: Bool
+  {T.exec(T.code(T.if_code(tc, b)), d, c)
+    == T.exec(T.code(b), d, T.pairq(T.exec(tc, d, False{}))) : S.D}
+
+def if_code_ok(tc, b, d, c):
+  match b:
+    case T.HGet{q}:
+      {==}
+    case T.HNil{}:
+      {==}
+    case T.HOn{q, y}:
+      {==}
+    case T.HOptT{x}:
+      {==}
+    case T.HOptF{x}:
+      {==}
+    case T.HWhen{t, x}:
+      {==}
+    case T.HUnls{t, x}:
+      {==}
+    case T.HWhenG{t, x}:
+      {==}
+    case T.HUnlsG{t, x}:
+      {==}
     case T.HAny{k}:
       {==}
 
@@ -390,19 +443,23 @@ def mk_if_ok(t, b, d, c):
         == T.exec(T.code(b), d, _) : S.D}
       if_path_ok(p, b, d, c)
     case T.HNil{}:
-      {==}
+      if_code_ok(T.Zap{}, b, d, c)
     case T.HOn{p, x}:
-      {==}
+      if_code_ok(T.On{p, x}, b, d, c)
     case T.HOptT{x}:
-      {==}
+      if_code_ok(T.Opt{x}, b, d, c)
     case T.HOptF{x}:
-      {==}
+      if_code_ok(T.Opn{x}, b, d, c)
     case T.HWhen{u, x}:
-      {==}
+      if_code_ok(T.Sel{u, T.Opt{x}}, b, d, c)
     case T.HUnls{u, x}:
-      {==}
+      if_code_ok(T.Sel{u, T.Opn{x}}, b, d, c)
+    case T.HWhenG{u, x}:
+      if_code_ok(T.Tst{u, T.Opt{x}}, b, d, c)
+    case T.HUnlsG{u, x}:
+      if_code_ok(T.Tst{u, T.Opn{x}}, b, d, c)
     case T.HAny{k}:
-      {==}
+      if_code_ok(k, b, d, c)
 
 # Twice
 # -----
@@ -447,6 +504,45 @@ def unls_step(t, x, d, b, e):
     case False{}:
       {==}
 
+# the same doubling, for a loop whose test is any code
+law wheng_step:
+  for +t: T.Code
+  for +x: T.Code
+  for +d: S.D
+  for +b: Bool
+  for +e: {T.pairq(T.exec(t, d, False{})) == b : Bool}
+  {T.exec(T.Opt{T.TwGW{t, T.Opt{x}}}, d, b)
+    == T.exec(T.Opt{x}, T.exec(T.Opt{x}, d, b),
+      T.pairq(T.exec(t, T.exec(T.Opt{x}, d, b), False{}))) : S.D}
+
+def wheng_step(t, x, d, b, e):
+  match b:
+    case True{}:
+      {==}
+    case False{}:
+      %Equal.sym(Bool, T.pairq(T.exec(t, d, False{})), False{}, e) :
+        {d == T.exec(T.Opt{x}, d, _) : S.D}
+      {==}
+
+law unlsg_step:
+  for +t: T.Code
+  for +x: T.Code
+  for +d: S.D
+  for +b: Bool
+  for +e: {T.pairq(T.exec(t, d, False{})) == b : Bool}
+  {T.exec(T.Opn{T.TwGU{t, T.Opn{x}}}, d, b)
+    == T.exec(T.Opn{x}, T.exec(T.Opn{x}, d, b),
+      T.pairq(T.exec(t, T.exec(T.Opn{x}, d, b), False{}))) : S.D}
+
+def unlsg_step(t, x, d, b, e):
+  match b:
+    case True{}:
+      %Equal.sym(Bool, T.pairq(T.exec(t, d, False{})), True{}, e) :
+        {d == T.exec(T.Opn{x}, d, _) : S.D}
+      {==}
+    case False{}:
+      {==}
+
 law mk_twice_ok:
   for +a: T.Shape
   for +d: S.D
@@ -476,6 +572,10 @@ def mk_twice_ok(a, d, c):
       when_step(t, x, d, T.isp(t, d), {==})
     case T.HUnls{t, x}:
       unls_step(t, x, d, T.isp(t, d), {==})
+    case T.HWhenG{t, x}:
+      wheng_step(t, x, d, T.pairq(T.exec(t, d, False{})), {==})
+    case T.HUnlsG{t, x}:
+      unlsg_step(t, x, d, T.pairq(T.exec(t, d, False{})), {==})
     case T.HAny{k}:
       {==}
 
@@ -584,6 +684,10 @@ def done_ok(r, f):
     case T.TwW{t, o}:
       {==}
     case T.TwU{t, o}:
+      {==}
+    case T.TwGW{t, o}:
+      {==}
+    case T.TwGU{t, o}:
       {==}
 
 law go_ok:
@@ -883,6 +987,22 @@ def pexec_ok(f, m, d, c):
     case T.TwU{t, o} T.PWalk2{a, b}:
       {==}
     case T.TwU{t, o} T.PFork{a, b}:
+      {==}
+    case T.TwGW{t, o} T.PRun{}:
+      {==}
+    case T.TwGW{t, o} T.PWalk1{a}:
+      {==}
+    case T.TwGW{t, o} T.PWalk2{a, b}:
+      {==}
+    case T.TwGW{t, o} T.PFork{a, b}:
+      {==}
+    case T.TwGU{t, o} T.PRun{}:
+      {==}
+    case T.TwGU{t, o} T.PWalk1{a}:
+      {==}
+    case T.TwGU{t, o} T.PWalk2{a, b}:
+      {==}
+    case T.TwGU{t, o} T.PFork{a, b}:
       {==}
 
 law done2_ok:
