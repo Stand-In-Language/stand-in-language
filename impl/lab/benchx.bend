@@ -92,6 +92,8 @@ def job(name: String, +k: Nat, +m: Nat) -> Job:
       Job{mapt(k, tw(m, addstep())), full(k, S.Pair{chain(1000n, S.Atom{}), S.Atom{}})}
     case "dup":
       Job{dupt(k, tw(m, addstep())), S.Pair{chain(1000n, S.Atom{}), S.Atom{}}}
+    case "pong":
+      Job{tw(k, S.If{S.Left{}, S.Both{S.Then{S.Left{}, S.Left{}}, S.Both{S.Right{}, S.Drop{}}}, S.Both{S.Right{}, S.Left{}}}), S.Pair{chain(m, S.Atom{}), S.Atom{}}}
     case "dbl":
       Job{tw(k, S.Both{S.Same{}, S.Same{}}), S.Atom{}}
     case _:
