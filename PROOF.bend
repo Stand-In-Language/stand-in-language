@@ -6,6 +6,7 @@
 #   Order.bend    the order on Nat
 #   Bounds.bend   the counted run is inside its bounds
 #   Floor.bend    the floor is inside the language
+#   Fast.bend     the fast evaluator means what the plain one means
 #
 # A law binds its program and its datum once; a proof reads them many times.
 # So each law is first said here over reusable binders (+p, +d), proved, and
@@ -18,6 +19,7 @@ import ./LAWS.bend as L
 import ./impl/Order.bend as O
 import ./impl/Bounds.bend as B
 import ./impl/Floor.bend as F
+import ./impl/Fast.bend as X
 
 # total: T.run is a function Bend accepts, so it answers.
 def L.total(p, d):
@@ -73,7 +75,10 @@ law one:
   {T.one(p, d) == S.out(T.run(p, d)) : S.D}
 
 def one(p, d):
-  Equal.sym(S.D, S.out(T.run(p, d)), T.one(p, d), B.out_sem(p, d, S.Atom{}))
+  Equal.trans(S.D, T.one(p, d), T.sem(p, d, S.Atom{}), S.out(T.run(p, d)),
+    X.one_sem(p, d),
+    Equal.sym(S.D, S.out(T.run(p, d)), T.sem(p, d, S.Atom{}),
+      B.out_sem(p, d, S.Atom{})))
 
 def L.one(p, d):
   one(p, d)
@@ -84,7 +89,7 @@ law many:
   {T.many(p, d) == S.out(T.run(p, d)) : S.D}
 
 def many(p, d):
-  Equal.sym(S.D, S.out(T.run(p, d)), T.many(p, d), B.out_sem(p, d, S.Atom{}))
+  one(p, d)
 
 def L.many(p, d):
   many(p, d)
@@ -95,7 +100,7 @@ law gpu:
   {T.gpu(p, d) == S.out(T.run(p, d)) : S.D}
 
 def gpu(p, d):
-  Equal.sym(S.D, S.out(T.run(p, d)), T.gpu(p, d), B.out_sem(p, d, S.Atom{}))
+  one(p, d)
 
 def L.gpu(p, d):
   gpu(p, d)

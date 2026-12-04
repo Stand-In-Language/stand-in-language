@@ -6,7 +6,7 @@ Resume file. Read this first after a cut. Keep it current.
 
 - [x] impl/Telomare.bend v0: Program, run, time, space, of; one=many=gpu=plain `sem` (slow, correct)
 - [x] PROOF.bend — `bend PROOF.bend --verdict` prints ALL PROOFS CHECK (all nine laws, v0)
-- [ ] one core fast
+- [x] one core fast: compile + exec in Telomare.bend, proved in Fast.bend (verdict OK)
 - [ ] every core
 - [ ] GPU
 - [ ] language front end + command + impl/build.sh
@@ -137,8 +137,29 @@ Machine:
   (up 22: 432 vs 999 ms): always time the bend-built binary.
 - bench.bend prints `ms EVAL show SHOW`; jobs up/down/add/map/dup/dbl/pong.
 
+## Milestone 2 (one core fast, proved)
+
+- Telomare.bend now ends with the fast evaluator: Path, Code, exec
+  (borrowed code, owned data), Shape, compile (mk_both/mk_then/mk_if/
+  mk_alt/mk_twice), done/go. T.one = go(code(compile(p)), d);
+  many/gpu are still the same term (next: forking pexec).
+- Fast.bend: comp_ok (exec(code(compile p), d, pairq c) == sem(p, d, c)),
+  one_sem. PROOF.bend one/many/gpu go through X.one_sem + B.out_sem.
+  `bend PROOF.bend --verdict` = ALL PROOFS CHECK.
+- Why it is fast: (1) `done(exec(c, d), c)` keeps a later reader, so
+  exec only peeks code; (2) Par/Swp split the input instead of sharing
+  it, KR/KL move it; (3) Twice over If{path, step, Same} exits early.
+- lab numbers, one core, v0 -> now (ms): pong 22 100: 1088 -> 219;
+  up 22: 246 -> 123; down 22 100000: 218 -> 2; add 22 2000000:
+  526 -> 102; map 8 12: 139 -> 20; dup 8 12: 135 -> 20; dbl 20: 77 -> 36.
+- Proof idioms that cost time: a default arm in a proof does NOT split
+  (list every constructor); match order must follow binder order;
+  `%e : P` puts `_` where the RIGHT side of e stands in the goal.
+- lab/tb.sh NAME builds bench_NAME from lab/NAME.bend and compares
+  answers with v0; lab/Telomare.v0.bend is the old file.
+
 ## Next
 
-Phase 2: fast evaluator. Keep `sem` as the meaning; add
-`exec(compile(p), d)` and prove it equal to `sem(p, d, Atom)`; then
-one/many/gpu switch to it. Only L.one/L.many/L.gpu change.
+Every core: pexec (exec with parallel lets at Par/Swp/Dup), proved equal
+to exec; then gpu = pexec under `!`; then front end, build.sh, GUIDE,
+MEASURED, GPU.md.

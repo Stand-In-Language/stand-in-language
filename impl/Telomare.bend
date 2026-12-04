@@ -226,11 +226,468 @@ def space(+p: Program, +n: Nat) -> Nat:
 # The three chips
 # ---------------
 
+# The fast evaluator
+# ==================
+# `sem` above says what a program means. What runs is `exec` on the Code
+# that `compile` makes of the program; impl/Fast.bend proves the two agree.
+#
+# Code is read, never taken apart (borrowed), and the data is owned and
+# moved. Three things make it fast:
+#   - Left/Right chains are one walk (Get, On);
+#   - a Both whose halves read different halves of the input splits the
+#     input instead of sharing it (Par, Swp), and a Both with a Drop half
+#     moves it (KR, KL);
+#   - Twice over `If{path, step, Same}` stops at the first failed test
+#     (TwW under Sel/Opt; TwU is the same for `If{path, Same, step}`).
+
+type Path is Data:
+  PEnd{}
+  PL{+r: Path}
+  PR{+r: Path}
+
+type Code is Data:
+  Zap{}
+  Get{+p: Path}
+  On{+p: Path, +x: Code}
+  Seq{+p: Code, +q: Code}
+  Dup{+p: Code, +q: Code}
+  Par{+p: Code, +q: Code}
+  Swp{+p: Code, +q: Code}
+  KR{+p: Code}
+  KL{+q: Code}
+  Sel{+t: Path, +b: Code}
+  Tst{+t: Code, +b: Code}
+  Alt{+p: Code, +q: Code}
+  Opt{+p: Code}
+  Opn{+q: Code}
+  Rep{+p: Code}
+  TwW{+t: Path, +o: Code}
+  TwU{+t: Path, +o: Code}
+
+def pairq(d: S.D) -> Bool:
+  match d:
+    case S.Atom{}:
+      False{}
+    case S.Pair{a, b}:
+      True{}
+
+def isp(+p: Path, +d: S.D) -> Bool:
+  match p d:
+    case PEnd{} S.Atom{}:
+      False{}
+    case PEnd{} S.Pair{a, b}:
+      True{}
+    case PL{r} S.Atom{}:
+      False{}
+    case PL{r} S.Pair{a, b}:
+      isp(r, a)
+    case PR{r} S.Atom{}:
+      False{}
+    case PR{r} S.Pair{a, b}:
+      isp(r, b)
+
+def get(+p: Path, d: S.D) -> S.D:
+  match p:
+    case PEnd{}:
+      d
+    case PL{r}:
+      get(r, S.left(d))
+    case PR{r}:
+      get(r, S.right(d))
+
+def exec(+f: Code, +d: S.D, c: Bool) -> S.D:
+  match f:
+    case Zap{}:
+      S.Atom{}
+    case Get{p}:
+      get(p, d)
+    case On{p, x}:
+      exec(x, get(p, d), False{})
+    case Seq{p, q}:
+      exec(q, exec(p, d, False{}), False{})
+    case Dup{p, q}:
+      S.Pair{exec(p, d, False{}), exec(q, d, False{})}
+    case Par{p, q}:
+      match d:
+        case S.Atom{}:
+          S.Pair{exec(p, S.Atom{}, False{}), exec(q, S.Atom{}, False{})}
+        case S.Pair{a, b}:
+          S.Pair{exec(p, a, False{}), exec(q, b, False{})}
+    case Swp{p, q}:
+      match d:
+        case S.Atom{}:
+          S.Pair{exec(p, S.Atom{}, False{}), exec(q, S.Atom{}, False{})}
+        case S.Pair{a, b}:
+          S.Pair{exec(p, b, False{}), exec(q, a, False{})}
+    case KR{p}:
+      S.Pair{exec(p, d, False{}), S.Atom{}}
+    case KL{q}:
+      S.Pair{S.Atom{}, exec(q, d, False{})}
+    case Sel{t, b}:
+      exec(b, d, isp(t, d))
+    case Tst{t, b}:
+      exec(b, d, pairq(exec(t, d, False{})))
+    case Alt{p, q}:
+      match c:
+        case True{}:
+          exec(p, d, False{})
+        case False{}:
+          exec(q, d, False{})
+    case Opt{p}:
+      match c:
+        case True{}:
+          exec(p, d, False{})
+        case False{}:
+          d
+    case Opn{q}:
+      match c:
+        case True{}:
+          d
+        case False{}:
+          exec(q, d, False{})
+    case Rep{p}:
+      exec(p, exec(p, d, False{}), False{})
+    case TwW{t, o}:
+      +d1 = exec(o, d, True{})
+      exec(o, d1, isp(t, d1))
+    case TwU{t, o}:
+      +d1 = exec(o, d, False{})
+      exec(o, d1, isp(t, d1))
+
+# what a compiled piece is seen as, by the pieces around it
+type Shape is Data:
+  HGet{+p: Path}
+  HNil{}
+  HOn{+p: Path, +x: Code}
+  HOptT{+x: Code}
+  HOptF{+x: Code}
+  HWhen{+t: Path, +x: Code}
+  HUnls{+t: Path, +x: Code}
+  HAny{+c: Code}
+
+def code(s: Shape) -> Code:
+  match s:
+    case HGet{p}:
+      Get{p}
+    case HNil{}:
+      Zap{}
+    case HOn{p, x}:
+      On{p, x}
+    case HOptT{x}:
+      Opt{x}
+    case HOptF{x}:
+      Opn{x}
+    case HWhen{t, x}:
+      Sel{t, Opt{x}}
+    case HUnls{t, x}:
+      Sel{t, Opn{x}}
+    case HAny{c}:
+      c
+
+def cat(p: Path, q: Path) -> Path:
+  match p:
+    case PEnd{}:
+      q
+    case PL{r}:
+      PL{cat(r, q)}
+    case PR{r}:
+      PR{cat(r, q)}
+
+def on(r: Path, x: Code) -> Code:
+  match r:
+    case PEnd{}:
+      x
+    case PL{s}:
+      On{PL{s}, x}
+    case PR{s}:
+      On{PR{s}, x}
+
+def then_get(p: Path, b: Shape) -> Shape:
+  match b:
+    case HGet{q}:
+      HGet{cat(p, q)}
+    case HNil{}:
+      HNil{}
+    case HOn{q, y}:
+      HOn{cat(p, q), y}
+    case HOptT{x}:
+      HOn{p, Opt{x}}
+    case HOptF{x}:
+      HOn{p, Opn{x}}
+    case HWhen{t, x}:
+      HOn{p, Sel{t, Opt{x}}}
+    case HUnls{t, x}:
+      HOn{p, Sel{t, Opn{x}}}
+    case HAny{c}:
+      HOn{p, c}
+
+def mk_then(a: Shape, b: Shape) -> Shape:
+  match a:
+    case HGet{p}:
+      then_get(p, b)
+    case HNil{}:
+      HAny{Seq{Zap{}, code(b)}}
+    case HOn{p, x}:
+      HOn{p, Seq{x, code(b)}}
+    case HOptT{x}:
+      HAny{Seq{Opt{x}, code(b)}}
+    case HOptF{x}:
+      HAny{Seq{Opn{x}, code(b)}}
+    case HWhen{t, x}:
+      HAny{Seq{Sel{t, Opt{x}}, code(b)}}
+    case HUnls{t, x}:
+      HAny{Seq{Sel{t, Opn{x}}, code(b)}}
+    case HAny{c}:
+      HAny{Seq{c, code(b)}}
+
+# which half of its input a piece reads
+type Side is Data:
+  SL{+c: Code}
+  SR{+c: Code}
+  SN{}
+  SX{+c: Code}
+
+def side_get(p: Path) -> Side:
+  match p:
+    case PEnd{}:
+      SX{Get{PEnd{}}}
+    case PL{r}:
+      SL{Get{r}}
+    case PR{r}:
+      SR{Get{r}}
+
+def side_on(p: Path, x: Code) -> Side:
+  match p:
+    case PEnd{}:
+      SX{On{PEnd{}, x}}
+    case PL{r}:
+      SL{on(r, x)}
+    case PR{r}:
+      SR{on(r, x)}
+
+def side(s: Shape) -> Side:
+  match s:
+    case HGet{p}:
+      side_get(p)
+    case HNil{}:
+      SN{}
+    case HOn{p, x}:
+      side_on(p, x)
+    case HOptT{x}:
+      SX{Opt{x}}
+    case HOptF{x}:
+      SX{Opn{x}}
+    case HWhen{t, x}:
+      SX{Sel{t, Opt{x}}}
+    case HUnls{t, x}:
+      SX{Sel{t, Opn{x}}}
+    case HAny{c}:
+      SX{c}
+
+def both(a: Side, b: Side) -> Shape:
+  match a b:
+    case SL{x} SL{y}:
+      HOn{PL{PEnd{}}, Dup{x, y}}
+    case SL{x} SR{y}:
+      HAny{Par{x, y}}
+    case SL{x} SN{}:
+      HOn{PL{PEnd{}}, KR{x}}
+    case SL{x} SX{y}:
+      HAny{Dup{On{PL{PEnd{}}, x}, y}}
+    case SR{x} SL{y}:
+      HAny{Swp{x, y}}
+    case SR{x} SR{y}:
+      HOn{PR{PEnd{}}, Dup{x, y}}
+    case SR{x} SN{}:
+      HOn{PR{PEnd{}}, KR{x}}
+    case SR{x} SX{y}:
+      HAny{Dup{On{PR{PEnd{}}, x}, y}}
+    case SN{} SL{y}:
+      HOn{PL{PEnd{}}, KL{y}}
+    case SN{} SR{y}:
+      HOn{PR{PEnd{}}, KL{y}}
+    case SN{} SN{}:
+      HAny{KR{Zap{}}}
+    case SN{} SX{y}:
+      HAny{KL{y}}
+    case SX{x} SL{y}:
+      HAny{Dup{x, On{PL{PEnd{}}, y}}}
+    case SX{x} SR{y}:
+      HAny{Dup{x, On{PR{PEnd{}}, y}}}
+    case SX{x} SN{}:
+      HAny{KR{x}}
+    case SX{x} SX{y}:
+      HAny{Dup{x, y}}
+
+def mk_both(a: Shape, b: Shape) -> Shape:
+  both(side(a), side(b))
+
+def isid_get(p: Path) -> Bool:
+  match p:
+    case PEnd{}:
+      True{}
+    case PL{r}:
+      False{}
+    case PR{r}:
+      False{}
+
+def isid(s: Shape) -> Bool:
+  match s:
+    case HGet{p}:
+      isid_get(p)
+    case HNil{}:
+      False{}
+    case HOn{p, x}:
+      False{}
+    case HOptT{x}:
+      False{}
+    case HOptF{x}:
+      False{}
+    case HWhen{t, x}:
+      False{}
+    case HUnls{t, x}:
+      False{}
+    case HAny{c}:
+      False{}
+
+def alt(ia: Bool, ib: Bool, a: Code, b: Code) -> Shape:
+  match ia ib:
+    case True{} True{}:
+      HOptT{a}
+    case False{} True{}:
+      HOptT{a}
+    case True{} False{}:
+      HOptF{b}
+    case False{} False{}:
+      HAny{Alt{a, b}}
+
+def mk_alt(+a: Shape, +b: Shape) -> Shape:
+  alt(isid(a), isid(b), code(a), code(b))
+
+def if_path(p: Path, b: Shape) -> Shape:
+  match b:
+    case HGet{q}:
+      HAny{Sel{p, Get{q}}}
+    case HNil{}:
+      HAny{Sel{p, Zap{}}}
+    case HOn{q, y}:
+      HAny{Sel{p, On{q, y}}}
+    case HOptT{x}:
+      HWhen{p, x}
+    case HOptF{x}:
+      HUnls{p, x}
+    case HWhen{t, x}:
+      HAny{Sel{p, Sel{t, Opt{x}}}}
+    case HUnls{t, x}:
+      HAny{Sel{p, Sel{t, Opn{x}}}}
+    case HAny{c}:
+      HAny{Sel{p, c}}
+
+def mk_if(t: Shape, b: Shape) -> Shape:
+  match t:
+    case HGet{p}:
+      if_path(p, b)
+    case HNil{}:
+      HAny{Tst{Zap{}, code(b)}}
+    case HOn{p, x}:
+      HAny{Tst{On{p, x}, code(b)}}
+    case HOptT{x}:
+      HAny{Tst{Opt{x}, code(b)}}
+    case HOptF{x}:
+      HAny{Tst{Opn{x}, code(b)}}
+    case HWhen{u, x}:
+      HAny{Tst{Sel{u, Opt{x}}, code(b)}}
+    case HUnls{u, x}:
+      HAny{Tst{Sel{u, Opn{x}}, code(b)}}
+    case HAny{c}:
+      HAny{Tst{c, code(b)}}
+
+def mk_twice(a: Shape) -> Shape:
+  match a:
+    case HGet{+p}:
+      HGet{cat(p, p)}
+    case HNil{}:
+      HNil{}
+    case HOn{+p, +x}:
+      HAny{Rep{On{p, x}}}
+    case HOptT{x}:
+      HAny{Rep{Opt{x}}}
+    case HOptF{x}:
+      HAny{Rep{Opn{x}}}
+    case HWhen{+t, x}:
+      HWhen{t, TwW{t, Opt{x}}}
+    case HUnls{+t, x}:
+      HUnls{t, TwU{t, Opn{x}}}
+    case HAny{c}:
+      HAny{Rep{c}}
+
+def compile(f: Program) -> Shape:
+  match f:
+    case Same{}:
+      HGet{PEnd{}}
+    case Drop{}:
+      HNil{}
+    case Both{p, q}:
+      mk_both(compile(p), compile(q))
+    case Left{}:
+      HGet{PL{PEnd{}}}
+    case Right{}:
+      HGet{PR{PEnd{}}}
+    case Then{p, q}:
+      mk_then(compile(p), compile(q))
+    case If{t, b}:
+      mk_if(compile(t), compile(b))
+    case Br{p, q}:
+      mk_alt(compile(p), compile(q))
+    case Twice{p}:
+      mk_twice(compile(p))
+
+# r, read after the code is done with: keeps the code borrowed in exec
+def done(r: S.D, f: Code) -> S.D:
+  match f:
+    case Zap{}:
+      r
+    case Get{p}:
+      r
+    case On{p, x}:
+      r
+    case Seq{p, q}:
+      r
+    case Dup{p, q}:
+      r
+    case Par{p, q}:
+      r
+    case Swp{p, q}:
+      r
+    case KR{p}:
+      r
+    case KL{q}:
+      r
+    case Sel{t, b}:
+      r
+    case Tst{t, b}:
+      r
+    case Alt{p, q}:
+      r
+    case Opt{p}:
+      r
+    case Opn{q}:
+      r
+    case Rep{p}:
+      r
+    case TwW{t, o}:
+      r
+    case TwU{t, o}:
+      r
+
+def go(+c: Code, +d: S.D) -> S.D:
+  done(exec(c, d, False{}), c)
+
 def one(+p: Program, +d: S.D) -> S.D:
-  sem(p, d, S.Atom{})
+  go(code(compile(p)), d)
 
 def many(+p: Program, +d: S.D) -> S.D:
-  sem(p, d, S.Atom{})
+  go(code(compile(p)), d)
 
 def gpu(+p: Program, +d: S.D) -> S.D:
-  sem(p, d, S.Atom{})
+  go(code(compile(p)), d)
