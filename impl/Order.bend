@@ -207,3 +207,188 @@ def max(a, b, c, d, ab, cd):
   max_in(a, c, Nat.max(b, d),
     trans(a, b, Nat.max(b, d), ab, max_l(b, d)),
     trans(c, d, Nat.max(b, d), cd, max_r(b, d)))
+
+# Sums, rearranged
+# ----------------
+
+# a + 0 <= a
+law add_z:
+  for +a: Nat
+  Le(Nat.add(a, 0n), a)
+
+def add_z(a):
+  match a:
+    case 0n:
+      {==}
+    case 1n+p:
+      add_z(p)
+
+# a <= a + 0
+law add_z2:
+  for +a: Nat
+  Le(a, Nat.add(a, 0n))
+
+def add_z2(a):
+  match a:
+    case 0n:
+      {==}
+    case 1n+p:
+      add_z2(p)
+
+# (a + b) + c <= a + (b + c)
+law assoc_l:
+  for +a: Nat
+  for +b: Nat
+  for +c: Nat
+  Le(Nat.add(Nat.add(a, b), c), Nat.add(a, Nat.add(b, c)))
+
+def assoc_l(a, b, c):
+  match a:
+    case 0n:
+      refl(Nat.add(b, c))
+    case 1n+p:
+      assoc_l(p, b, c)
+
+# a + (b + c) <= (a + b) + c
+law assoc_r:
+  for +a: Nat
+  for +b: Nat
+  for +c: Nat
+  Le(Nat.add(a, Nat.add(b, c)), Nat.add(Nat.add(a, b), c))
+
+def assoc_r(a, b, c):
+  match a:
+    case 0n:
+      refl(Nat.add(b, c))
+    case 1n+p:
+      assoc_r(p, b, c)
+
+# 1 + (a + b) <= a + (1 + b)
+law succ_r:
+  for +a: Nat
+  for +b: Nat
+  Le(1n+Nat.add(a, b), Nat.add(a, 1n+b))
+
+def succ_r(a, b):
+  match a:
+    case 0n:
+      refl(1n+b)
+    case 1n+p:
+      succ_r(p, b)
+
+# a + b <= b + a
+law comm:
+  for +a: Nat
+  for +b: Nat
+  Le(Nat.add(a, b), Nat.add(b, a))
+
+def comm(a, b):
+  match a:
+    case 0n:
+      add_z2(b)
+    case 1n+p:
+      trans(1n+Nat.add(p, b), 1n+Nat.add(b, p), Nat.add(b, 1n+p),
+        comm(p, b), succ_r(b, p))
+
+# (a + b) + (c + d) <= (a + c) + (b + d)
+law swap4:
+  for +a: Nat
+  for +b: Nat
+  for +c: Nat
+  for +d: Nat
+  Le(Nat.add(Nat.add(a, b), Nat.add(c, d)), Nat.add(Nat.add(a, c), Nat.add(b, d)))
+
+def swap4(a, b, c, d):
+  trans(Nat.add(Nat.add(a, b), Nat.add(c, d)),
+    Nat.add(a, Nat.add(b, Nat.add(c, d))),
+    Nat.add(Nat.add(a, c), Nat.add(b, d)),
+    assoc_l(a, b, Nat.add(c, d)),
+    trans(Nat.add(a, Nat.add(b, Nat.add(c, d))),
+      Nat.add(a, Nat.add(Nat.add(b, c), d)),
+      Nat.add(Nat.add(a, c), Nat.add(b, d)),
+      add_k(a, Nat.add(b, Nat.add(c, d)), Nat.add(Nat.add(b, c), d),
+        assoc_r(b, c, d)),
+      trans(Nat.add(a, Nat.add(Nat.add(b, c), d)),
+        Nat.add(a, Nat.add(Nat.add(c, b), d)),
+        Nat.add(Nat.add(a, c), Nat.add(b, d)),
+        add_k(a, Nat.add(Nat.add(b, c), d), Nat.add(Nat.add(c, b), d),
+          add_m(Nat.add(b, c), Nat.add(c, b), d, comm(b, c))),
+        trans(Nat.add(a, Nat.add(Nat.add(c, b), d)),
+          Nat.add(a, Nat.add(c, Nat.add(b, d))),
+          Nat.add(Nat.add(a, c), Nat.add(b, d)),
+          add_k(a, Nat.add(Nat.add(c, b), d), Nat.add(c, Nat.add(b, d)),
+            assoc_l(c, b, d)),
+          assoc_r(a, c, Nat.add(b, d))))))
+
+# Products
+# --------
+
+# a*w + b*w <= (a + b)*w
+law dist_le:
+  for +a: Nat
+  for +b: Nat
+  for +w: Nat
+  Le(Nat.add(Nat.mul(a, w), Nat.mul(b, w)), Nat.mul(Nat.add(a, b), w))
+
+def dist_le(a, b, w):
+  match a:
+    case 0n:
+      refl(Nat.mul(b, w))
+    case 1n+p:
+      trans(Nat.add(Nat.add(w, Nat.mul(p, w)), Nat.mul(b, w)),
+        Nat.add(w, Nat.add(Nat.mul(p, w), Nat.mul(b, w))),
+        Nat.add(w, Nat.mul(Nat.add(p, b), w)),
+        assoc_l(w, Nat.mul(p, w), Nat.mul(b, w)),
+        add_k(w, Nat.add(Nat.mul(p, w), Nat.mul(b, w)),
+          Nat.mul(Nat.add(p, b), w), dist_le(p, b, w)))
+
+# (a + b)*w <= a*w + b*w
+law dist_ge:
+  for +a: Nat
+  for +b: Nat
+  for +w: Nat
+  Le(Nat.mul(Nat.add(a, b), w), Nat.add(Nat.mul(a, w), Nat.mul(b, w)))
+
+def dist_ge(a, b, w):
+  match a:
+    case 0n:
+      refl(Nat.mul(b, w))
+    case 1n+p:
+      trans(Nat.add(w, Nat.mul(Nat.add(p, b), w)),
+        Nat.add(w, Nat.add(Nat.mul(p, w), Nat.mul(b, w))),
+        Nat.add(Nat.add(w, Nat.mul(p, w)), Nat.mul(b, w)),
+        add_k(w, Nat.mul(Nat.add(p, b), w),
+          Nat.add(Nat.mul(p, w), Nat.mul(b, w)), dist_ge(p, b, w)),
+        assoc_r(w, Nat.mul(p, w), Nat.mul(b, w)))
+
+# a <= b  ->  a*w <= b*w
+law mul_l:
+  for +a: Nat
+  for +b: Nat
+  for +w: Nat
+  for ab: Le(a, b)
+  Le(Nat.mul(a, w), Nat.mul(b, w))
+
+def mul_l(a, b, w, ab):
+  match a b:
+    case 0n x:
+      zero(Nat.mul(x, w))
+    case 1n+ap 0n:
+      Empty.absurd(Le(Nat.mul(1n+ap, w), 0n), clash(ab))
+    case 1n+ap 1n+bp:
+      add_k(w, Nat.mul(ap, w), Nat.mul(bp, w), mul_l(ap, bp, w, ab))
+
+# a <= b  ->  n*a <= n*b
+law mul_r:
+  for +n: Nat
+  for +a: Nat
+  for +b: Nat
+  for +ab: Le(a, b)
+  Le(Nat.mul(n, a), Nat.mul(n, b))
+
+def mul_r(n, a, b, ab):
+  match n:
+    case 0n:
+      {==}
+    case 1n+p:
+      add(a, b, Nat.mul(p, a), Nat.mul(p, b), ab, mul_r(p, a, b, ab))

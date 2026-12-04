@@ -25,8 +25,8 @@ import ./impl/Fast.bend as X
 def L.total(p, d):
   (T.run(p, d), {==})
 
-# time: steps <= steps(p, n) <= n + (steps(p, n) + grow(p, n))
-#   <= forms(p) + (n + (steps(p, n) + grow(p, n))).
+# time: steps <= steps(p) <= n + (steps(p) + grow(p, n))
+#   <= forms(p) + (n + (steps(p) + grow(p, n))).
 law time:
   for +p: T.Program
   for +d: S.D
@@ -34,22 +34,19 @@ law time:
 
 def time(p, d):
   O.trans(S.time(T.run(p, d)),
-    T.steps(p, S.size(d)),
+    T.steps(p),
     T.time(p, S.size(d)),
     B.time_ok(p, d, S.Atom{}),
-    O.trans(T.steps(p, S.size(d)),
-      Nat.add(T.steps(p, S.size(d)), T.grow(p, S.size(d))),
+    O.trans(T.steps(p),
+      Nat.add(T.steps(p), T.grow(p, S.size(d))),
       T.time(p, S.size(d)),
-      O.add_r(T.steps(p, S.size(d)), T.grow(p, S.size(d))),
-      O.trans(Nat.add(T.steps(p, S.size(d)), T.grow(p, S.size(d))),
-        Nat.add(S.size(d),
-          Nat.add(T.steps(p, S.size(d)), T.grow(p, S.size(d)))),
+      O.add_r(T.steps(p), T.grow(p, S.size(d))),
+      O.trans(Nat.add(T.steps(p), T.grow(p, S.size(d))),
+        Nat.add(S.size(d), Nat.add(T.steps(p), T.grow(p, S.size(d)))),
         T.time(p, S.size(d)),
-        O.add_l(S.size(d),
-          Nat.add(T.steps(p, S.size(d)), T.grow(p, S.size(d)))),
+        O.add_l(S.size(d), Nat.add(T.steps(p), T.grow(p, S.size(d)))),
         O.add_l(T.forms(p),
-          Nat.add(S.size(d),
-            Nat.add(T.steps(p, S.size(d)), T.grow(p, S.size(d))))))))
+          Nat.add(S.size(d), Nat.add(T.steps(p), T.grow(p, S.size(d))))))))
 
 def L.time(p, d):
   time(p, d)

@@ -213,6 +213,33 @@ Machine:
   lab/t5.tel: 2^40 rounds with a million to do: 0.22 s.
 - lab/Telomare.m5.bend, lab/Fast.m5.bend: the files before this step.
 
+## Milestone 7 (bounds that compute) — DONE, gate green
+
+(Second implementer from here on: took over after a cut, re-checked
+everything: verdict green, build fine, numbers as claimed.)
+
+- Problem was real: `bench bound add 6 10` (64 rounds!) died with "Nat
+  past the largest immediate"; grow doubled per round, and steps/cells
+  made 2^k calls for Twice^k.
+- Now (Telomare.bend): Mask = W{k} | MN{k, l, r} (how often each part of
+  the input is read); lin(f) = Lin{mask, gain}, size(out) <= msize(mask,
+  d) + gain (Bounds.lin_ok). Both: madd; Br: mmax; Then after Left/Right:
+  mask nested; else lseq (mscale by maxw). grow(f, n) = n*maxw + gain.
+  steps(f) has no n (1 + 2 steps(p) at Twice). cells at Twice: one call at
+  max(n, grow(p, n)). time = forms + n + steps + grow; space = forms +
+  cells.
+- Proof pieces: Order.bend (assoc, comm, swap4, dist_le/ge, mul_l/r, all
+  as Le, no rewriting), Bounds.bend (msize, w1, matom, pat2/pat4/scl,
+  madd_ok, mmax_l/r, mscale_ok, msize_le, nest_l/r, chain, gen, thn,
+  lin_ok, grow_mono, cells_mono, out_grow, time_ok, space_ok).
+- Bend proof facts learned: lets in defs unfold in proofs; matching a
+  constructor in a proof refines hypotheses too (thn); a helper lemma that
+  takes the IHs as arguments replaces mutual recursion (gen, chain).
+- Numbers (bench bound): add 22 2000000: time 5.4e7, space 3.1e7; add 32
+  10: 5.2e10 / 2.6e10; map 12 12: 2.1e8 / 5.1e10; dbl 20: still overflows
+  (its answer IS 2^(2^20) cells as a tree: legit).
+- Old files: lab/m7/old/. Lab mirror (Spec, LAWS, PROOF, impl/*) in lab/m7.
+
 ## Next
 
 Everything README asks for is delivered and the gate passes (milestone 6).

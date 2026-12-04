@@ -147,51 +147,155 @@ def dec(n: Nat) -> Nat:
     case 1n+p:
       p
 
+# How big an answer gets. A Mask says what a piece reads of its input, and
+# how often: W{k} reads all of it k times over; MN{k, l, r} counts the pair
+# itself k times, and reads its left by l and its right by r. Lin{m, g}
+# says: the answer has at most the cells that m counts in the input, plus
+# g (Bounds.bend: lin_ok). A step that takes a pair apart and puts the
+# pieces back in another order reads each cell once, so a loop of it
+# grows by its gain alone, not by doubling.
+type Mask is Data:
+  W{+k: Nat}
+  MN{+k: Nat, +l: Mask, +r: Mask}
+
+type Lin is Data:
+  Lin{+m: Mask, +g: Nat}
+
+def lmask(l: Lin) -> Mask:
+  match l:
+    case Lin{m, g}:
+      m
+
+def lgain(l: Lin) -> Nat:
+  match l:
+    case Lin{m, g}:
+      g
+
+# the most times any cell is read
+def maxw(m: Mask) -> Nat:
+  match m:
+    case W{k}:
+      k
+    case MN{k, l, r}:
+      Nat.max(k, Nat.max(maxw(l), maxw(r)))
+
+# both read: the counts add
+def madd(a: Mask, b: Mask) -> Mask:
+  match a b:
+    case W{x} W{y}:
+      W{Nat.add(x, y)}
+    case W{+x} MN{k, l, r}:
+      MN{Nat.add(x, k), madd(W{x}, l), madd(W{x}, r)}
+    case MN{k, l, r} W{+y}:
+      MN{Nat.add(k, y), madd(l, W{y}), madd(r, W{y})}
+    case MN{k, l, r} MN{j, u, v}:
+      MN{Nat.add(k, j), madd(l, u), madd(r, v)}
+
+# one or the other reads: the larger count
+def mmax(a: Mask, b: Mask) -> Mask:
+  match a b:
+    case W{x} W{y}:
+      W{Nat.max(x, y)}
+    case W{+x} MN{k, l, r}:
+      MN{Nat.max(x, k), mmax(W{x}, l), mmax(W{x}, r)}
+    case MN{k, l, r} W{+y}:
+      MN{Nat.max(k, y), mmax(l, W{y}), mmax(r, W{y})}
+    case MN{k, l, r} MN{j, u, v}:
+      MN{Nat.max(k, j), mmax(l, u), mmax(r, v)}
+
+# every count w times over
+def mscale(+w: Nat, m: Mask) -> Mask:
+  match m:
+    case W{k}:
+      W{Nat.mul(k, w)}
+    case MN{k, l, r}:
+      MN{Nat.mul(k, w), mscale(w, l), mscale(w, r)}
+
+def lboth(+a: Lin, +b: Lin) -> Lin:
+  Lin{madd(lmask(a), lmask(b)), 1n+Nat.add(lgain(a), lgain(b))}
+
+def lbr(+a: Lin, +b: Lin) -> Lin:
+  Lin{mmax(lmask(a), lmask(b)), Nat.max(lgain(a), lgain(b))}
+
+# b after a, knowing only how big a's answer is
+def lseq(+a: Lin, +b: Lin) -> Lin:
+  Lin{mscale(maxw(lmask(b)), lmask(a)),
+    Nat.add(Nat.mul(lgain(a), maxw(lmask(b))), lgain(b))}
+
+# b after p: after a walk, b's mask is put where the walk goes
+def lthen(p: Program, +a: Lin, +b: Lin) -> Lin:
+  match p:
+    case Same{}:
+      b
+    case Drop{}:
+      lseq(a, b)
+    case Both{x, y}:
+      lseq(a, b)
+    case Left{}:
+      Lin{MN{0n, lmask(b), W{0n}}, lgain(b)}
+    case Right{}:
+      Lin{MN{0n, W{0n}, lmask(b)}, lgain(b)}
+    case Then{x, y}:
+      lseq(a, b)
+    case If{x, y}:
+      lseq(a, b)
+    case Br{x, y}:
+      lseq(a, b)
+    case Twice{x}:
+      lseq(a, b)
+
+def lin(f: Program) -> Lin:
+  match f:
+    case Same{}:
+      Lin{W{1n}, 0n}
+    case Drop{}:
+      Lin{W{0n}, 0n}
+    case Both{p, q}:
+      lboth(lin(p), lin(q))
+    case Left{}:
+      Lin{MN{0n, W{1n}, W{0n}}, 0n}
+    case Right{}:
+      Lin{MN{0n, W{0n}, W{1n}}, 0n}
+    case Then{+p, q}:
+      lthen(p, lin(p), lin(q))
+    case If{t, b}:
+      lin(b)
+    case Br{p, q}:
+      lbr(lin(p), lin(q))
+    case Twice{p}:
+      +a = lin(p)
+      lseq(a, a)
+
 # The most cells in the answer, on an input of n cells.
 def grow(+f: Program, +n: Nat) -> Nat:
-  match f:
-    case Same{}:
-      n
-    case Drop{}:
-      0n
-    case Both{p, q}:
-      1n+Nat.add(grow(p, n), grow(q, n))
-    case Left{}:
-      dec(n)
-    case Right{}:
-      dec(n)
-    case Then{p, q}:
-      grow(q, grow(p, n))
-    case If{t, b}:
-      grow(b, n)
-    case Br{p, q}:
-      Nat.max(grow(p, n), grow(q, n))
-    case Twice{p}:
-      grow(p, grow(p, n))
+  +l = lin(f)
+  Nat.add(Nat.mul(n, maxw(lmask(l))), lgain(l))
 
-# The most forms gone through.
-def steps(+f: Program, +n: Nat) -> Nat:
+# The most forms gone through (whatever the input).
+def steps(f: Program) -> Nat:
   match f:
     case Same{}:
       1n
     case Drop{}:
       1n
     case Both{p, q}:
-      1n+Nat.add(steps(p, n), steps(q, n))
+      1n+Nat.add(steps(p), steps(q))
     case Left{}:
       1n
     case Right{}:
       1n
     case Then{p, q}:
-      1n+Nat.add(steps(p, n), steps(q, grow(p, n)))
+      1n+Nat.add(steps(p), steps(q))
     case If{t, b}:
-      1n+Nat.add(steps(t, n), steps(b, n))
+      1n+Nat.add(steps(t), steps(b))
     case Br{p, q}:
-      Nat.max(steps(p, n), steps(q, n))
+      Nat.max(steps(p), steps(q))
     case Twice{p}:
-      1n+Nat.add(steps(p, n), steps(p, grow(p, n)))
+      +s = steps(p)
+      1n+Nat.add(s, s)
 
-# The most cells held.
+# The most cells held. (Twice: both rounds are inside the larger of the
+# input and the first answer, so one look does for both.)
 def cells(+f: Program, +n: Nat) -> Nat:
   match f:
     case Same{}:
@@ -211,7 +315,7 @@ def cells(+f: Program, +n: Nat) -> Nat:
     case Br{p, q}:
       Nat.max(cells(p, n), cells(q, n))
     case Twice{p}:
-      Nat.max(cells(p, n), cells(p, grow(p, n)))
+      cells(p, Nat.max(n, grow(p, n)))
 
 # The time bound counts more than the forms: the n cells of the input, which
 # are taken in (and freed, where the program drops them), and the cells of
@@ -242,7 +346,7 @@ def forms(f: Program) -> Nat:
 
 # time: the program, the input, the forms gone through, the answer.
 def time(+p: Program, +n: Nat) -> Nat:
-  Nat.add(forms(p), Nat.add(n, Nat.add(steps(p, n), grow(p, n))))
+  Nat.add(forms(p), Nat.add(n, Nat.add(steps(p), grow(p, n))))
 
 # space: the program, and the cells held at once.
 def space(+p: Program, +n: Nat) -> Nat:

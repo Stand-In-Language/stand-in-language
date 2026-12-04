@@ -202,6 +202,24 @@ def loop(n: Nat, ph: Ph, io: File & Result<&1, &1, U32 & String, String>,
         warn(x, line)
         loop(z, PAns{answer(cfg, co, pl, S.Pair{line_d(x), st})}, io, [], "", cfg, co, pl)
 
+# No standard input to read (it cannot be opened): the session has no more
+# lines, so the first answer's show is all it shows (LAWS.bend: session on
+# no inputs).
+def alone(+cfg: Cfg, a: S.D) -> IO(Unit):
+  match a:
+    case S.Atom{}:
+      IO.pure(Unit, Unit{})
+    case S.Pair{show, st}:
+      IO.print(out(cfg, show))
+
+def opened(r: Result<&1, &1, U32 & String, File>, +cfg: Cfg, +co: T.Code,
+  +pl: T.Plan, a: S.D) -> IO(Unit):
+  match r:
+    case Done{f}:
+      loop(fuel(), PAns{a}, idle(f), [], "", cfg, co, pl)
+    case Fail{e}:
+      alone(cfg, a)
+
 # The program is compiled once (T.compile) and its forks planned once
 # (T.plan); each call of the session then runs T.go, T.pgo2 or T.pgo2!.
 # T.one(p, d) is T.go(T.code(T.compile(p)), d) by definition, and T.many
@@ -210,8 +228,8 @@ def begin(+cfg: Cfg, p: T.Program) -> IO(Unit):
   +co : T.Code = T.code(T.compile(p))
   +pl : T.Plan = T.plan(co)
   do IO<Unit>:
-    f : File <- IO.try(File, File.open("/dev/stdin", "r"))
-    loop(fuel(), PAns{answer(cfg, co, pl, S.Atom{})}, idle(f), [], "", cfg, co, pl)
+    r : Result<&1, &1, U32 & String, File> <- File.open("/dev/stdin", "r")
+    opened(r, cfg, co, pl, answer(cfg, co, pl, S.Atom{}))
 
 def report(errs: List<&2, String>) -> IO(Unit):
   match errs:
