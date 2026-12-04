@@ -1,0 +1,2 @@
+    case "spin":
+      Job{mapt(k, tw(m, S.If{S.Left{}, S.Both{S.Then{S.Left{}, S.Left{}}, S.Both{S.Right{}, S.Drop{}}}, S.Both{S.Right{}, S.Left{}}})), full(k, S.Pair{chain(20n, S.Atom{}), S.Atom{}})}

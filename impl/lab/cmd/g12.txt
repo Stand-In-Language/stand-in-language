@@ -1,0 +1,20 @@
+def g1(k: Nat, +a: GR2) -> GR2:
+  match k:
+    case 0n:
+      GR2{QW{gget(a)}, gseed(a)}
+    case 1n:
+      GR2{QP{gget(a), U32.to_nat((gseed(a) % 3 : U32))}, nx(gseed(a))}
+    case _:
+      GR2{QM{gget(a), U32.to_nat((gseed(a) % 5 : U32))}, nx(gseed(a))}
+
+def g2(k: Nat, +a: GR2, b: QG) -> GR2:
+  match k:
+    case 0n:
+      GR2{QB{gget(a), b}, gseed(a)}
+    case 1n:
+      GR2{QT{gget(a), b}, gseed(a)}
+    case 2n:
+      GR2{QSq{gget(a), b}, gseed(a)}
+    case _:
+      GR2{QLs{gget(a), b}, gseed(a)}
+

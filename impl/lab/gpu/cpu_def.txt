@@ -1,0 +1,5 @@
+# on the cores: T.pexec, with the code and plan read after it (so that
+# T.pexec, and T.exec under it, only borrow them: see impl/NOTES.md)
+def cpu(+f: T.Code, +m: T.Plan, +d: S.D, c: Bool) -> S.D:
+  T.done2(T.done(T.pexec(f, m, d, c), f), m)
+

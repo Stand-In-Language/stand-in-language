@@ -1,0 +1,9 @@
+def nat_or(m: Maybe<&2, Nat>) -> Nat:
+  match m:
+    case Some{n}:
+      n
+    case None{}:
+      1n
+
+def nat_of(s: String) -> Nat:
+  nat_or(Nat.read(s))

@@ -1,0 +1,24 @@
+  V32 C = {0}, P = {0}, L = {0}, R = {0}, J = {0}, vals = {0};
+  V64 stk = {0};
+  Memo cm, dm, cons, paths;
+  memo_init(&cm, 1024);
+  memo_init(&dm, 1024);
+  memo_init(&cons, 1024);
+  memo_init(&paths, 64);
+  v32_push(&L, 0); v32_push(&R, 0);  // cell 0: the atom
+  // the jobs: Job{code, datum, cond}, a List of them
+  size_t nj = 0;
+  int64_t root = 0;
+  for (Term js = jobs; term_tag(js) == TAG_CTR && term_aux(js) == CID_Con; js = FIELD(e, js, 1)) {
+    Term job = FIELD(e, js, 0);
+    root = tg_code(e, FIELD(e, job, 0), &C, &P, &cm, &cons, &paths, &stk, &vals);
+    if (root < 0) break;
+    uint32_t d = tg_data(e, FIELD(e, job, 1), &L, &R, &dm, &stk, &vals);
+    Term k = FIELD(e, job, 2);
+    v32_push(&J, (uint32_t)root); v32_push(&J, d);
+    v32_push(&J, term_aux(k) == CID_True ? 1 : 0);
+    nj++;
+  }
+  memo_free(&cm); memo_free(&dm); memo_free(&cons); memo_free(&paths);
+  free(vals.a);
+  if (root < 0) goto bail;

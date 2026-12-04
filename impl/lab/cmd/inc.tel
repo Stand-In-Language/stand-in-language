@@ -1,0 +1,2 @@
+inc = (same, 0)
+main = (0 inc ^ 22, 0)

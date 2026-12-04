@@ -1,0 +1,68 @@
+# No more cells than cells says.
+law space_ok:
+  for +f: T.Program
+  for +d: S.D
+  for +c: S.D
+  O.Le(S.space(T.run.go(f, d, c)), T.cells(f, S.size(d)))
+
+def space_ok(f, d, c):
+  match f:
+    case T.Same{}:
+      O.refl(S.size(d))
+    case T.Drop{}:
+      O.refl(S.size(d))
+    case T.Both{p, q}:
+      O.add(S.space(T.run.go(p, d, S.Atom{})), T.cells(p, S.size(d)),
+        S.space(T.run.go(q, d, S.Atom{})), T.cells(q, S.size(d)),
+        space_ok(p, d, S.Atom{}), space_ok(q, d, S.Atom{}))
+    case T.Left{}:
+      O.refl(S.size(d))
+    case T.Right{}:
+      O.refl(S.size(d))
+    case T.Then{p, q}:
+      O.max(S.space(T.run.go(p, d, S.Atom{})), T.cells(p, S.size(d)),
+        S.space(T.run.go(q, S.out(T.run.go(p, d, S.Atom{})), S.Atom{})),
+        T.cells(q, T.grow(p, S.size(d))),
+        space_ok(p, d, S.Atom{}),
+        O.trans(
+          S.space(T.run.go(q, S.out(T.run.go(p, d, S.Atom{})), S.Atom{})),
+          T.cells(q, S.size(S.out(T.run.go(p, d, S.Atom{})))),
+          T.cells(q, T.grow(p, S.size(d))),
+          space_ok(q, S.out(T.run.go(p, d, S.Atom{})), S.Atom{}),
+          cells_mono(q, S.size(S.out(T.run.go(p, d, S.Atom{}))),
+            T.grow(p, S.size(d)), out_grow(p, d, S.Atom{}))))
+    case T.If{t, b}:
+      O.max(Nat.add(S.size(d), S.space(T.run.go(t, d, S.Atom{}))),
+        Nat.add(S.size(d), T.cells(t, S.size(d))),
+        S.space(T.run.go(b, d, S.out(T.run.go(t, d, S.Atom{})))),
+        T.cells(b, S.size(d)),
+        O.add_k(S.size(d), S.space(T.run.go(t, d, S.Atom{})),
+          T.cells(t, S.size(d)), space_ok(t, d, S.Atom{})),
+        space_ok(b, d, S.out(T.run.go(t, d, S.Atom{}))))
+    case T.Br{p, q}:
+      match c:
+        case S.Atom{}:
+          O.trans(S.space(T.run.go(q, d, S.Atom{})),
+            T.cells(q, S.size(d)),
+            Nat.max(T.cells(p, S.size(d)), T.cells(q, S.size(d))),
+            space_ok(q, d, S.Atom{}),
+            O.max_r(T.cells(p, S.size(d)), T.cells(q, S.size(d))))
+        case S.Pair{x, y}:
+          O.trans(S.space(T.run.go(p, d, S.Atom{})),
+            T.cells(p, S.size(d)),
+            Nat.max(T.cells(p, S.size(d)), T.cells(q, S.size(d))),
+            space_ok(p, d, S.Atom{}),
+            O.max_l(T.cells(p, S.size(d)), T.cells(q, S.size(d))))
+    case T.Twice{p}:
+      O.max(S.space(T.run.go(p, d, S.Atom{})), T.cells(p, S.size(d)),
+        S.space(T.run.go(p, S.out(T.run.go(p, d, S.Atom{})), S.Atom{})),
+        T.cells(p, T.grow(p, S.size(d))),
+        space_ok(p, d, S.Atom{}),
+        O.trans(
+          S.space(T.run.go(p, S.out(T.run.go(p, d, S.Atom{})), S.Atom{})),
+          T.cells(p, S.size(S.out(T.run.go(p, d, S.Atom{})))),
+          T.cells(p, T.grow(p, S.size(d))),
+          space_ok(p, S.out(T.run.go(p, d, S.Atom{})), S.Atom{}),
+          cells_mono(p, S.size(S.out(T.run.go(p, d, S.Atom{}))),
+            T.grow(p, S.size(d)), out_grow(p, d, S.Atom{}))))
+

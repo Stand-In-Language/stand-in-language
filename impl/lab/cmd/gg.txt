@@ -1,0 +1,13 @@
+def gget(a: GR2) -> QG:
+  match a:
+    case GR2{g, s}:
+      g
+
+def gseed(a: GR2) -> U32:
+  match a:
+    case GR2{g, s}:
+      s
+def gseed(a: GR2) -> U32:
+  match a:
+    case GR2{g, s}:
+      s

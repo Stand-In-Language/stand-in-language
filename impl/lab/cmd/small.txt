@@ -1,0 +1,11 @@
+def small(d: S.D, n: Nat) -> Nat:
+  match d:
+    case S.Atom{}:
+      n
+    case S.Pair{a, b}:
+      match n:
+        case 0n:
+          0n
+        case 1n+p:
+          small(b, small(a, p))
+
