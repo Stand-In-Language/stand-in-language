@@ -4,8 +4,8 @@ Resume file. Read this first after a cut. Keep it current.
 
 ## Status (update at each milestone)
 
-- [ ] impl/Telomare.bend (Program, run, time, space, one, many, gpu, of)
-- [ ] PROOF.bend — `bend PROOF.bend --verdict`
+- [x] impl/Telomare.bend v0: Program, run, time, space, of; one=many=gpu=plain `sem` (slow, correct)
+- [x] PROOF.bend — `bend PROOF.bend --verdict` prints ALL PROOFS CHECK (all nine laws, v0)
 - [ ] one core fast
 - [ ] every core
 - [ ] GPU
@@ -95,3 +95,28 @@ Machine:
 
 - (start) read README/Spec/LAWS, guide, base; probed runtime and GPU APIs.
 - (cut 1, 13 min in) /tmp lost; restarted with scratch in impl/lab/.
+- (milestone 1) v0 proved: `bend PROOF.bend --verdict` = ALL PROOFS CHECK.
+  Files: impl/Telomare.bend, impl/Order.bend (Nat order lemmas),
+  impl/Bounds.bend (time_ok, space_ok, hold, out_grow, out_sem, monotone
+  bounds), impl/Floor.bend (of_sem, of_out, of_time), PROOF.bend.
+  `--verdict` works in the sandbox now (kernel placed in ~/.bend/bendtt).
+
+## Proof notes (how Bend proofs go)
+
+- Law binders in LAWS.bend are affine (`for p`, `for d`): the law's def may
+  use each once. So PROOF.bend restates each law with `+p`, `+d`, proves
+  that, and the `L.name` def just forwards.
+- A hypothesis used twice must be `for +h: P` and P must be Data: `Le` is
+  declared `-> Data`.
+- Rewrite `%e : P` with `e : {a == b}`: P is the CURRENT goal with `_` where
+  b stands; the new goal has a there. (To replace a by b, use Equal.sym.)
+- Definitions meant for proofs use projections (S.out(r)) on let-bound
+  runs, not destructuring lets: then S.out(run.go(Then{..})) computes.
+- T.time(p, n) = n + (steps(p, n) + grow(p, n)): forms + input cells +
+  answer cells. T.run's own time is forms only (= S.work on the floor).
+
+## Next
+
+Phase 2: fast evaluator. Keep `sem` as the meaning; add
+`exec(compile(p), d)` and prove it equal to `sem(p, d, Atom)`; then
+one/many/gpu switch to it. Only L.one/L.many/L.gpu change.

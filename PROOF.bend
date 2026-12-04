@@ -57,8 +57,9 @@ law honest_time:
   O.Le(S.work(f, d), S.time(T.run(T.of(f), d)))
 
 def honest_time(f, d):
-  %F.of_time(f, d, S.Atom{}) : O.Le(S.work(f, d), _)
-  O.refl(S.time(T.run(T.of(f), d)))
+  %Equal.sym(Nat, S.time(T.run(T.of(f), d)), S.work(f, d),
+    F.of_time(f, d, S.Atom{})) : O.Le(S.work(f, d), _)
+  O.refl(S.work(f, d))
 
 def L.honest_time(f, d):
   honest_time(f, d)
