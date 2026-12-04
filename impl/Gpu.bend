@@ -231,23 +231,23 @@ def work(t: JT, n: U32) -> U32:
       n
 
 # The size of a datum (as a tree), added to n, counted only up to lim.
-def sz(stop: Bool, d: S.D, n: U32, lim: U32) -> U32:
-  match stop:
-    case True{}:
+def sz(d: S.D, stop: Bool, +n: U32, +lim: U32) -> U32:
+  match d:
+    case S.Atom{}:
       n
-    case False{}:
-      match d:
-        case S.Atom{}:
+    case S.Pair{a, b}:
+      match stop:
+        case True{}:
           n
-        case S.Pair{a, b}:
-          +m = sz(U32.is_le(lim, n), a, (n + 1 : U32), lim)
-          sz(U32.is_le(lim, m), b, m, lim)
+        case False{}:
+          +m = sz(a, U32.is_le(lim, n), (n + 1 : U32), lim)
+          sz(b, U32.is_le(lim, m), m, lim)
 
 # the size of the jobs' inputs, as trees, up to lim
-def insize(t: JT, n: U32, lim: U32) -> U32:
+def insize(t: JT, +n: U32, +lim: U32) -> U32:
   match t:
     case JLeaf{Job{c, d, k}}:
-      sz(False{}, d, n, lim)
+      sz(d, U32.is_le(lim, n), n, lim)
     case JPair{a, b}:
       insize(a, insize(b, n, lim), lim)
     case JLit{d}:

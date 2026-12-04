@@ -114,7 +114,7 @@ impl/bin/bench gpu map 12 12 +RTS --gpu 4GB    # `!` on the card, heap capped at
 - **Answers: the same, on every route.** For `T.gpu` that is proved. For
   the command's OpenCL route it is tested, not proved (its interpreter is
   C): fuzzed here with every tree, however small, sent to the GPU
-  (impl/lab/gpu/fz: 2400 random programs, no difference from the floor's
+  (impl/lab/gpu/fz: 3191 random programs, no difference from the floor's
   answer), and the benchmark jobs give the same digests.
 - **Speed of the command's route**: on wide, heavy work that keeps its
   data small, two to three times `many` here (MEASURED.md, section 5).

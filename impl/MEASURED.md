@@ -37,18 +37,22 @@ The jobs are floor programs (impl/Bench.bend), sent through `T.of`:
 **Stated: 1e-7 s (100 ns) for each step of `T.time(p, n)`, plus 5 ms for
 a process to start.** For `T.one`, `T.many` and `T.gpu` alike.
 
-`T.time(p, n) = forms(p) + n + steps(p, n) + grow(p, n)`: the program's own
-size (it is compiled once a run), the input, the forms gone through, the
-answer.
+`T.time(p, n) = forms(p) + n + steps(p) + grow(p, n)`: the program's own
+size (it is compiled once a run), the input, the forms a run can go through
+(a `Twice` counts its body twice; this does not depend on the input), and
+a bound on the answer's size.
 
-Measured, one core:
+Measured, one core (T.time by `bench bound`, ms by `bench one`, best of
+three):
 
 | job | T.time | ms | ns per step |
 |---|---|---|---|
-| `up 20 0` | 5 242 902 | 31 | 5.9 |
-| `up 22 0` | 20 971 544 | 137 | 6.5 |
-| `down 22 1000000` | 18 777 242 | 22 | 1.2 |
-| `dup 16 0` | 132 645 862 | 38 | 0.3 |
+| `up 20 0` | 5 242 902 | 32 | 6.1 |
+| `up 22 0` | 20 971 544 | 132 | 6.3 |
+| `down 22 1000000` | 18 777 242 | 25 | 1.3 |
+| `dup 16 0` | 67 240 934 | 37 | 0.6 |
+| `add 22 2000000` | 54 331 682 | 127 | 2.3 |
+| `pong 22 100` | 50 331 884 | 217 | 4.3 |
 
 `up` is the tightest of these: every counted step is run and every round
 allocates. The margin to 100 ns is for what these jobs do not show:
@@ -66,12 +70,16 @@ of `Left`/`Right` nested to the left (`Then{Then{Then{Left, Left}, Left},
 ...}`) is fused in quadratic time. Nested to the right (as the language's
 parser nests it) it is linear.
 
-The bound itself is sound but can be far above the truth: `grow` does not
-know how a pair's size splits between its halves, so a loop whose step
-rebuilds a pair (`add`, `pong`, `dbl`) gets a bound that doubles every
-round. For such programs with large k the number is astronomical, and
-computing it natively stops with Bend's "Nat past the largest immediate"
-(a native Nat holds 2^48). The law holds (proved), and says little there.
+The bound is sound and, for loops, linear in the rounds: `grow` keeps, for
+each part of the input, how many times the answer can hold it (a mask) and
+how many new pairs it adds, so a loop whose step moves pairs around (`add`,
+`pong`) gets a bound that grows by the step's gain each round, not one that
+doubles. Where the answer itself is astronomically large as a tree, so is
+the bound: `dbl 20 0`
+(`Twice^20{Both{Same, Same}}`) makes a pair 2^20 deep whose halves are
+shared, 2^(2^20) cells counted as a tree, and computing its bound natively
+stops with Bend's "Nat past the largest immediate" (a native Nat holds
+2^48). The law holds there (proved) and says little.
 
 ## 2. Bytes for each cell of T.space
 
@@ -168,12 +176,17 @@ at a form took it apart and put it back (14 shared take-aparts and about
 instead of shared where the program allows, and a guarded loop stops when
 its guard fails.
 
-## 5. The GPU route: why none for this card
+## 5. The GPU
 
-Tried first, as asked: a route that runs both on this machine's Radeon
-RX 580 and on an NVIDIA CUDA machine, which means OpenCL (the card's
-driver here is Mesa's rusticl, OpenCL 3.1, seen only with
-`RUSTICL_ENABLE=radeonsi`). Found none worth having:
+Two routes (impl/GPU.md): `T.gpu`, the law's, is Bend's `!` and needs
+CUDA; the command's `gpu` is OpenCL and runs on this machine's Radeon
+RX 580 (Mesa's rusticl, OpenCL 3.1, seen only with
+`RUSTICL_ENABLE=radeonsi`; 8 GB, 2 GB a buffer, 64 KB local memory).
+
+### Why `T.gpu` itself does not run on this card
+
+The first route tried was to make Bend's `!` itself reach this card through
+OpenCL. It is not worth having:
 
 1. Bend's `!` compiles the whole emitted C program as one device kernel
    whose lanes share one heap with the host (CUDA managed memory, Metal
@@ -186,16 +199,86 @@ driver here is Mesa's rusticl, OpenCL 3.1, seen only with
    soundly on it.
 3. It would not be a thin shim. The device side is Bend's runtime itself:
    286 places in the emitted C (13 thousand lines) switch on the device
-   dialect, and 21 host functions drive the device. An OpenCL route is a
-   third dialect of that runtime plus a new driver, maintained against
-   every Bend release, all of it code outside Bend.
-4. The work is the wrong kind. A Telomare run chases pointers through a
-   tree and counts references; Bend's own guide says such divergent work
-   stays faster on the CPU. Even on the cores a fork pays only for wide
-   trees of heavy halves (section 3).
+   dialect, and 21 host functions drive the device. An OpenCL route there
+   is a third dialect of that runtime plus a new driver, maintained
+   against every Bend release.
 
-So the CUDA route was made ready instead: `T.gpu` is the forking
-evaluator called with `!` (pure Bend, proved equal to `T.run`'s answer),
-the command's `gpu` goes through the same code, and impl/GPU.md has the
-exact commands for an NVIDIA machine. Nothing outside Bend is relied on
-for any chip.
+So `T.gpu` stays the CUDA route (pure Bend, proved, never run on a GPU),
+and the command got its own route instead: one that does not need Bend's
+runtime on the device.
+
+### The command's route
+
+`G.drive` (impl/Gpu.bend) runs a program as `T.pexec` does, and hands each
+wide tree of forks to impl/gpu.c as a list of jobs; the GPU runs one job a
+lane with an interpreter of `T.exec`'s code, each lane with its own memory
+(collected when full) and stack, and the answers are built back as Bend
+data. What this costs, on top of the GPU's own run:
+
+- about 100 ms, once a process, to open OpenCL and build the kernel (the
+  very first run on a machine: about 230 ms);
+- the jobs flattened and sent: about 10 ms for a few thousand jobs on
+  small data;
+- the answers brought back and built as Bend data: about 30 ns a pair
+  (`map 12 12` sent to the GPU anyway: 4.1 million answer pairs, 40 ms to
+  read and 130 ms to build, against 10 ms for the GPU to run it).
+
+A GPU lane is slow (about 1 us a form: it waits on memory), so the GPU
+wins by running thousands of them at once. Measured: `spin k m` is a tree
+of 2^k leaves, each `Twice^m` of a step that moves a pair of small numbers
+back and forth (never idle), on 21 pairs of input. Whole evaluation, ms,
+best of three; `gpu` is `bench cl`, the command's route, start-up
+included; a dash: not run.
+
+| job | leaves | one | many | gpu |
+|---|---|---|---|---|
+| `spin 10 12` | 1024 | 237 | 29 | 29 (stays on the cores) |
+| `spin 10 16` | 1024 | 3443 | 420 | 675 (sent; since then it stays: 439) |
+| `spin 12 10` | 4096 | 224 | 33 | 34 (stays) |
+| `spin 12 12` | 4096 | 854 | 109 | 108 (stays) |
+| `spin 12 14` | 4096 | 3463 | 410 | 267 |
+| `spin 12 16` | 4096 | 13779 | 1629 | 695 |
+| `spin 13 12` | 8192 | - | 224 | 171 |
+| `spin 14 10` | 16384 | - | 127 | 128 (stays) |
+| `spin 14 12` | 16384 | - | 427 | 213 |
+| `spin 14 14` | 16384 | - | 1586 | 356 |
+| `spin 16 8` | 65536 | - | 194 | 212 (stays) |
+| `spin 16 10` | 65536 | - | 509 | 389 |
+| `spin 16 12` | 65536 | - | 1760 | 552 |
+
+Through the command, the whole process (seconds): impl/examples/pingpong.tel
+(4096 loops of 2^16 rounds on (20, 0)) takes 14.3 on `one`, 1.6 on `many`,
+0.73 on `gpu`. A tree of 4096 loops each counting 20000 down
+(impl/lab/gpu/cmd/wide.tel) takes 7.6, 2.2 and, when it was sent to the
+GPU, 4.7: the GPU ran it in 0.2 s, and 82 million answer pairs took 3 s to
+bring back. It now stays on the cores (2.5).
+
+The jobs where nothing forks wide (`map`, `dup`, `lazy`, `up`, ...) stay
+on the cores and take what `many` takes (`map 12 12`: 56 against 50;
+`lazy 12 12`: 14 against 15; `up 22 0`: 129 against 130).
+
+**Stated size for the command's `gpu`: a tree of at least 2048 forks'
+leaves (4096 to be safe) on small data, with at least 2^28 forms of work in
+all (about 0.2 s on every core here). Past it, `gpu` is faster than
+`many`: 1.3 times at 8192 leaves of 2^12 rounds, 2.3 times at 4096 leaves
+of 2^16, 4.5 times at 16384 leaves of 2^14.** Below it, and for data-heavy
+work, the command keeps the work on the cores, so `gpu` takes what `many`
+takes (to within 10%: `spin 16 8`, 212 against 194, is the walk over 65536
+leaves that decides). The rule (`G.wide`): 2048 leaves or more, work
+estimated from the code (forms, a loop counted at all its rounds) of 2^28
+or more, and the leaves' inputs smaller than a 64th of that work, since
+answers come back at 30 ns a pair and tend to be as big as inputs. The
+rule reads the code, not the run: a loop that stops early is counted at
+all its rounds, and a job whose data outgrows its lane's room (32768
+pairs at 4096 leaves) sends the whole tree back to the cores, after the
+time spent.
+
+Answers: the same as the floor's on every job above (the digests), and on
+3191 random programs run with every tree sent to the GPU, however small
+(impl/lab/gpu/fz; 897 of them with lanes of only 200 cells a half, so
+that they collect often). That is tested, not proved: the interpreter on
+the GPU is C.
+
+**`T.gpu` and "the GPU no slower than every core": open.** `T.gpu` runs
+here on the cores, as `T.many` (section 3). On an NVIDIA machine the
+commands in impl/GPU.md measure both routes.
