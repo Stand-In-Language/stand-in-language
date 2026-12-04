@@ -339,11 +339,12 @@ withLiteral isZero n (InputPath zs ps)
 --
 -- @charge@ is told the work a step does beyond being a step: the nodes it
 -- walks deciding a gate ('dataDecisionDepth'), which can be thousands, so
--- a caller with a budget counts that too.
+-- a caller with a budget counts that too. Where one branch is @dead@,
+-- the other is the value ('mergeExact').
 {-# INLINABLE exactSuperStepM #-}
 exactSuperStepM :: forall a f m. (Base a ~ f, Traversable f, Eq1 f, BasicBase f, StuckBase f, SuperBase f, AbortBase f, IndexedInputBase f, Recursive a, Corecursive a, MonadReader InputPath m)
-  => (Int -> m ()) -> (f a -> m a) -> (f a -> m a) -> f a -> m a
-exactSuperStepM charge step handleOther x = f x where
+  => (a -> Bool) -> (Int -> m ()) -> (f a -> m a) -> (f a -> m a) -> f a -> m a
+exactSuperStepM dead charge step handleOther x = f x where
   pbStep bf = step . embedS . bf
   -- run each side under what it knows, unless the path already decides
   branch n onZero onPair = do
@@ -352,9 +353,9 @@ exactSuperStepM charge step handleOther x = f x where
       Just True  -> onZero
       Just False -> onPair
       Nothing    -> case n of
-        Just n' -> mergeExact n <$> local (withLiteral True n') onZero
+        Just n' -> mergeExact dead n <$> local (withLiteral True n') onZero
                                 <*> local (withLiteral False n') onPair
-        Nothing -> mergeExact n <$> onZero <*> onPair
+        Nothing -> mergeExact dead n <$> onZero <*> onPair
   f = \case
     FillFunction GateB (IndexedEE (IVarF n)) -> asks (`pathDecides` n) >>= \case
       Just True  -> pure doLeft
@@ -417,10 +418,14 @@ dataDecisionDepth path v0 = (depth, walkBudget - max 0 left) where
 -- where the branches differ in shape. A closure merged so stays one
 -- closure, with its environment superposed, and applying it runs its code
 -- once. An unknown choice (@Nothing@) is not pushed down, since its two
--- uses would no longer be the same choice.
-mergeExact :: (Base g ~ f, Eq1 f, BasicBase f, StuckBase f, SuperBase f, AbortBase f, Recursive g, Corecursive g) => Maybe Integer -> g -> g -> g
-mergeExact n a b = case n of
-  Nothing -> if exactEq a b then a else superEE $ EitherPF n a b
+-- uses would no longer be the same choice. A @dead@ branch, one no run
+-- goes on from, is dropped for the other.
+mergeExact :: (Base g ~ f, Eq1 f, BasicBase f, StuckBase f, SuperBase f, AbortBase f, Recursive g, Corecursive g) => (g -> Bool) -> Maybe Integer -> g -> g -> g
+mergeExact dead n a b = case n of
+  Nothing
+    | dead a -> b
+    | dead b || exactEq a b -> a
+    | otherwise -> superEE $ EitherPF n a b
   Just n' -> go n' a b
   where
     -- what is known on each side is the one literal, so it is tested
@@ -428,7 +433,9 @@ mergeExact n a b = case n of
     go n' x y =
       let x' = peel True n' x
           y' = peel False n' y
-      in if isTrue# (reallyUnsafePtrEquality# x' y') then x' else case (x', y') of
+      in case (x', y') of
+        _ | dead x' -> y'
+          | dead y' || isTrue# (reallyUnsafePtrEquality# x' y') -> x'
         (PairB xl xr, PairB yl yr) -> PairB (go n' xl yl) (go n' xr yr)
         (AbortEE (AbortF o xm), AbortEE (AbortF o' ym)) | o == o' -> AbortB o (go n' xm ym)
         _ | exactEq x' y' -> x'
@@ -680,15 +687,17 @@ eraseChecks erase = cata $ \case
     , erase o -> c
   x -> embed x
 
+-- | A recursion's test on input: unsizeable where nothing bounds it. A
+-- bounded position is bounded only by those of its zeros that @known@ keeps.
 unsizedTestIndexed ::(Base g ~ f, BasicBase f, AbortBase f, IndexedInputBase f, Recursive g, Corecursive g)
-  => Set Integer -> (UnsizedRecursionToken -> g -> g) -> UnsizedRecursionToken -> g -> g
-unsizedTestIndexed zeroes handleOther ri = \case
+  => (Set Integer -> Set Integer) -> Set Integer -> (UnsizedRecursionToken -> g -> g) -> UnsizedRecursionToken -> g -> g
+unsizedTestIndexed known zeroes handleOther ri = \case
   iv@(IndexedEE (IVarF n)) -> debugTrace ("evalRecursionTest ivar " <> show n) $ if isUnbounded zeroes n
     then debugTrace ("evalRecursion punted to abort on " <> show n) AbortB sizingOrigin . dataB . AbortUnsizeable . i2B . fromEnum $ ri
     else if Set.member n zeroes
     then debugTrace ("unsizedTestIndexed resolved to zero for var " <> show n) ZeroB
     else iv
-  bv@(IndexedEE (BoundedF zs n)) -> if isUnbounded zs n
+  bv@(IndexedEE (BoundedF zs n)) -> if isUnbounded (known zs) n
     then AbortB sizingOrigin . dataB . AbortUnsizeable . i2B . fromEnum $ ri
     else bv
   x -> handleOther ri x
@@ -731,7 +740,7 @@ unsizedStep _maxSize recursionTest fullStep handleOther =
   in \case
     UnsizedFW (SizeStepStubF tok n (BasicEE (PairSF _ trb))) ->
       PairB (deferB unsizedStepMrfa (unsizedStepBody tok (n + 1))) trb
-    UnsizedFW (RecursionTestF ri x) -> recursionTest ri x
+    UnsizedFW (RecursionTestF ri _ x) -> recursionTest ri x
     StuckFW (LeftSF (UnsizedEE (SizeStageF sm x))) -> combineSizes sm . fullStep . embedS $ LeftSF x
     StuckFW (RightSF (UnsizedEE (SizeStageF sm x))) -> combineSizes sm . fullStep . embedS $ RightSF x
     StuckFW (SetEnvSF (UnsizedEE (SizeStageF sm x))) -> combineSizes sm . fullStep . embedS $ SetEnvSF x
@@ -739,7 +748,7 @@ unsizedStep _maxSize recursionTest fullStep handleOther =
     FillFunction GateB (UnsizedEE (SizeStageF sm x)) -> combineSizes sm . fullStep $ FillFunction GateB x
     -- stuck value
     ss@(UnsizedFW (SizeStageF _ _)) -> embed ss
-    t@(UnsizedFW (RecursionTestF _ _)) -> embed t
+    t@(UnsizedFW (RecursionTestF {})) -> embed t
     x -> handleOther x
 
 -- |The steps the real evaluator is stuck on ('Telomare.Fast' fails them
@@ -778,7 +787,7 @@ stuckSizingStepM handleOther x = case x of
 {-# INLINABLE unsizedStepM''' #-}
 unsizedStepM''' :: forall a f m. (Base a ~ f, Traversable f, BasicBase f, StuckBase f, AbortBase f, UnsizedBase f, Recursive a, Corecursive a
                                    , Eq a, PrettyPrintable a, Monad m)
-  => Int -> Set Integer -> (UnsizedRecursionToken -> a -> m a) -> (SizedRecursion -> m ()) -> (f a -> m a) -> f a -> m a
+  => Int -> Set Integer -> (UnsizedRecursionToken -> a -> a -> m a) -> (SizedRecursion -> m ()) -> (f a -> m a) -> f a -> m a
 unsizedStepM''' maxSize _zeros recursionTest recordSizes handleOther x = f x where
   f = \case
     -- the oracle applied to trb = (tWrap, (r, (b, 0))): wrap the test thunk
@@ -787,7 +796,7 @@ unsizedStepM''' maxSize _zeros recursionTest recordSizes handleOther x = f x whe
     UnsizedFW (UnsizedStubF tok (BasicEE (PairSF trb _))) -> case trb of
       BasicEE (PairSF tw rest) -> case tw of
         BasicEE (PairSF (StuckEE (DeferSF sid tf)) e) ->
-          let nt = PairB (StuckEE . DeferSF sid . unsizedEE $ RecursionTestF tok tf) e
+          let nt = PairB (StuckEE . DeferSF sid . unsizedEE $ RecursionTestF tok EnvB tf) e
           in pure $ PairB (deferB unsizedStepMrfa (unsizedStepBody tok 1))
                           (PairB nt rest)
         z -> error $ "unsizedStepM''' unexpected test shape:\n" <> prettyPrint z
@@ -798,7 +807,7 @@ unsizedStepM''' maxSize _zeros recursionTest recordSizes handleOther x = f x whe
     UnsizedFW (SizeStepStubF tok n _) | n > maxSize -> pure . AbortB sizingOrigin . dataB . AbortRecursion . i2B $ fromEnum tok
     UnsizedFW (SizeStepStubF tok n (BasicEE (PairSF _ trb))) ->
       pure $ PairB (deferB unsizedStepMrfa (unsizedStepBody tok (n + 1))) trb
-    UnsizedFW (RecursionTestF ri x') -> recursionTest ri x'
+    UnsizedFW (RecursionTestF ri e x') -> recursionTest ri e x'
     UnsizedFW (SizeStageF sr x') -> debugTrace ("Hit SizeStage: " <> show sr) $ x' <$ recordSizes sr
     UnsizedFW (TraceF s x') -> pure $ debugTrace ("Hit TraceF: " <> s <> "\n" <> prettyPrint x') x'
     _ -> handleOther x

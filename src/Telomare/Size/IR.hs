@@ -181,7 +181,8 @@ instance ShallowEq1 AbortableF where
     sizing = (== SizingAbort) . abortKind
 
 data UnsizedRecursionF f
-  = RecursionTestF UnsizedRecursionToken f
+  -- | A recursion's test: the environment it runs in, and its result.
+  = RecursionTestF UnsizedRecursionToken f f
   | UnsizedStubF UnsizedRecursionToken f
   | SizeStageF SizedRecursion f
   | RefinementWrapperF AbortOrigin f f
@@ -192,7 +193,7 @@ data UnsizedRecursionF f
 instance Traversable UnsizedRecursionF where
   {-# INLINE traverse #-}
   traverse f = \case
-    RecursionTestF t x        -> RecursionTestF t <$> f x
+    RecursionTestF t e x      -> liftA2 (RecursionTestF t) (f e) (f x)
     UnsizedStubF t x          -> UnsizedStubF t <$> f x
     SizeStageF sr x           -> SizeStageF sr <$> f x
     RefinementWrapperF l tc x -> liftA2 (RefinementWrapperF l) (f tc) (f x)
@@ -201,12 +202,12 @@ instance Traversable UnsizedRecursionF where
 
 instance Eq1 UnsizedRecursionF where
   liftEq test a b = case (a, b) of
-    (RecursionTestF ta a', RecursionTestF tb b') -> ta == tb && test a' b'
+    (RecursionTestF ta ea a', RecursionTestF tb eb b') -> ta == tb && test ea eb && test a' b'
     _                                            -> False
 
 instance Show1 UnsizedRecursionF where
   liftShowsPrec showsPrec' _showList _prec x = case x of
-    RecursionTestF be inner -> shows "RecursionTestF (" . shows be . shows " " . showsPrec' 0 inner . shows ")"
+    RecursionTestF be _ inner -> shows "RecursionTestF (" . shows be . shows " " . showsPrec' 0 inner . shows ")"
     SizeStageF sm inner -> shows "SizeStageF " . shows sm
       . shows " (" . showsPrec' 0 inner . shows ")"
     SizeStepStubF _ _ inner -> shows "SizeStepStubF (" . showsPrec' 0 inner . shows ")"
@@ -218,7 +219,7 @@ instance PrettyPrintable1 SuperPositionF where
 
 instance PrettyPrintable1 UnsizedRecursionF where
   showP1 = \case
-    RecursionTestF (UnsizedRecursionToken ind) x -> indentWithOneChild' ("T(" <> show ind <> ")") $ showP x
+    RecursionTestF (UnsizedRecursionToken ind) _ x -> indentWithOneChild' ("T(" <> show ind <> ")") $ showP x
     UnsizedStubF (UnsizedRecursionToken ind) x -> indentWithOneChild' ("#" <> show ind) $ showP x
     SizeStageF _ x -> indentWithOneChild' "^" $ showP x
     RefinementWrapperF o tc x -> indentWithTwoChildren' (":" <> renderAbortOrigin o) (showP tc) (showP x)

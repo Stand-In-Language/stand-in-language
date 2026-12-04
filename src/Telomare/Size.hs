@@ -212,12 +212,12 @@ unfoldRecursion :: Int -> UnsizedRecursionF InputSizingExpr -> InputSizingExpr
 unfoldRecursion fuel = \case
   UnsizedStubF tok (BasicEE (PairSF (BasicEE (PairSF tw rest)) _))
     | BasicEE (PairSF (StuckEE (DeferSF sid tf)) e) <- tw ->
-        let nt = PairB (StuckEE . DeferSF sid . unsizedEE $ RecursionTestF tok tf) e
+        let nt = PairB (StuckEE . DeferSF sid . unsizedEE $ RecursionTestF tok EnvB tf) e
         in PairB (deferB unsizedStepMrfa (unsizedStepBody tok 1)) (PairB nt rest)
   SizeStepStubF tok n (BasicEE (PairSF _ trb))
     | n <= fuel -> PairB (deferB unsizedStepMrfa (unsizedStepBody tok (n + 1))) trb
   SizeStageF _ x -> x
-  RecursionTestF _ x | decided x -> x
+  RecursionTestF _ _ x | decided x -> x
   _ -> indexedEE AnyF
   where
     decided = \case
@@ -299,9 +299,19 @@ sizeTermM sizingSettings x = tidyUp . transformNoDeferM evalStep $ mx where
       other -> Data.Foldable.fold (snd <$> other)
   unhandledGate g = error ("sizeTermM unhandled gate input: " <> show g)
   gateResult = gateBasicResult (gateAbortResult (gateIndexedResult (gateSuperResult gateResult unhandledGate)))
-  unsizedTest :: UnsizedRecursionToken -> UnsizedExpr -> UnsizedExpr
-  unsizedTest ri = unsizedTestIndexed zeros (unsizedTestSuper (unsizedTest ri) (const id)) ri
-  unsizedTest' ri = (\v -> debugTrace ("unsizedTest evaluated to value of\n" <> prettyPrint v) v) . unsizedTest ri
+  -- a test's value is bounded only by what was known of the input before
+  -- the test ran: the zeros its environment holds. A check in the test
+  -- narrows its value too, but what that learns cannot bound the recursion
+  -- running it: a check that each right child is Zero (NoRight) would
+  -- otherwise bound every left spine, and the unfolding run to the fuel.
+  unsizedTest :: UnsizedRecursionToken -> UnsizedExpr -> UnsizedExpr -> UnsizedExpr
+  unsizedTest ri env = test where
+    known = Set.intersection (knownZeros env)
+    test = unsizedTestIndexed known zeros (unsizedTestSuper test (const id)) ri
+  unsizedTest' ri env = (\v -> debugTrace ("unsizedTest evaluated to value of\n" <> prettyPrint v) v) . unsizedTest ri env
+  knownZeros = cata $ \case
+    IndexedFW (BoundedF zs _) -> zs
+    other                     -> Data.Foldable.fold other
   unhandledError err = throw $ UGException ("sizeTermM unhandled case\n" <> prettyPrint err)
   -- a check is sized as compiled, over every value that reaches it, and what
   -- follows it runs on the value narrowed to what passing it requires
@@ -317,7 +327,7 @@ sizeTermM sizingSettings x = tidyUp . transformNoDeferM evalStep $ mx where
         _ | isJust (foldAborted checked) -> checked
           | otherwise -> fromMaybe c (narrowChecked fuel o tc c)
     other -> handleOther other
-  evalStep = basicStepM (stuckStepM (abortStepM (indexedInputStepM zeros (indexedSuperStepM (superStepM gateResult evalStep (checkStep (unsizedStepM''' fuel zeros (\ri -> pure . unsizedTest' ri) (`StrictAccum` ()) (stuckSizingStepM unhandledError))))))))
+  evalStep = basicStepM (stuckStepM (abortStepM (indexedInputStepM zeros (indexedSuperStepM (superStepM gateResult evalStep (checkStep (unsizedStepM''' fuel zeros (\ri env -> pure . unsizedTest' ri env) (`StrictAccum` ()) (stuckSizingStepM unhandledError))))))))
 
 -- |The value a refinement check passes on, narrowed to what passing it
 -- requires. The check runs over the value symbolically ('refinementCheckStep'),
@@ -388,8 +398,8 @@ data CheckAnalysis = CheckAnalysis
     -- ^ Every run of each check that may fail. A check missing here can
     -- never fail.
   , checkResult :: UnsizedExpr
-    -- ^ main's result over the symbolic input, with every fired abort's
-    -- place in it holding the same aborted value.
+    -- ^ main's result over the symbolic input, with every abort the run
+    -- kept ('analyzeChecks') holding the same aborted value in its place.
   }
 
 -- |Run a sized main once over a symbolic input, through exact
@@ -408,11 +418,22 @@ data CheckAnalysis = CheckAnalysis
 -- every run, an input they rule out must never reach main, or there must
 -- be none. What the abstract run cannot follow (data applied as a
 -- function, a stuck projection) becomes an unknown value, and a check
--- reaching one may fail. A fired abort is recorded and then forgotten:
--- every aborted value is the same one, so that runs differing only in
--- which check stopped them merge.
-analyzeChecks :: Int -> UnsizedExpr -> Set Integer -> CompiledExpr -> Maybe CheckAnalysis
-analyzeChecks budget input zeros prog =
+-- reaching one may fail.
+--
+-- A fired abort is recorded and then forgotten. Those of the checks @kept@
+-- are each the same aborted value, so that runs differing only in which
+-- check stopped them merge, and the result says where they are seen. Any
+-- other is dead: a superposition drops a branch holding it, so what
+-- follows runs on the value the check passes alone, as sizing narrows
+-- ('narrowChecked'). Otherwise every check that may fail splits what
+-- follows it in two, and the splits multiply. A real run uses an aborted
+-- value where the dropped branch was, and what is computed from one does
+-- not check anything; so every check fires here wherever it does in a
+-- real run, and perhaps where it does not. Whether a failure is seen is
+-- left to a run keeping that check's aborts ('seenFailures',
+-- 'checkVerdicts').
+analyzeChecks :: Int -> (AbortOrigin -> Bool) -> UnsizedExpr -> Set Integer -> CompiledExpr -> Maybe CheckAnalysis
+analyzeChecks budget kept input zeros prog =
   case State.runState (runExceptT (runReaderT run (zeroPath zeros))) (0, Map.empty) of
     (Left (), _)            -> Nothing
     (Right result, (_, fs)) -> Just (CheckAnalysis (reverse <$> fs) result)
@@ -423,7 +444,7 @@ analyzeChecks budget input zeros prog =
   evalStep :: UnsizedExprF UnsizedExpr
     -> ReaderT InputPath (ExceptT () (State.State (Int, Map AbortOrigin [CheckFire]))) UnsizedExpr
   evalStep = basicStepM (stuckStepM (record (abortStepM (indexedInputStepM zeros
-    (exactSuperStepM charge evalStep unknown)))))
+    (exactSuperStepM dead charge evalStep unknown)))))
   -- every step that is not plain data or code movement is counted
   record handleOther x = do
     (n, fs) <- State.get
@@ -435,10 +456,10 @@ analyzeChecks budget input zeros prog =
     let n' = n + 1
     n' `seq` fs' `seq` State.put (n', fs')
     case x of
-      -- once recorded, which check fired no longer matters: an aborted value
-      -- only propagates, and one of them for all lets outcomes merge
-      AbortFW _ -> pure firedAbort'
-      _         -> handleOther x
+      AbortFW (AbortF o _)
+        | kept o    -> pure firedAbort'
+        | otherwise -> pure deadAbort
+      _ -> handleOther x
   -- what a step walks deciding a gate counts with the steps: on a run
   -- whose values are deep superpositions, that walk is most of the work
   charge k = do
@@ -448,13 +469,21 @@ analyzeChecks budget input zeros prog =
     n' `seq` State.put (n', fs)
   unknown _ = pure (indexedEE AnyF)
   firedAbort' = AbortB unknownOrigin ZeroB
+  deadAbort = AbortB deadOrigin ZeroB
+  dead = \case
+    AbortEE (AbortF o _) -> o == deadOrigin
+    _                    -> False
+
+-- |The origin of the aborts 'analyzeChecks' does not keep.
+deadOrigin :: AbortOrigin
+deadOrigin = AbortOrigin UnknownAbort (GeneratedLoc "dead abort" Nothing)
 
 -- |The refinement checks of a sized main that may fail on some run
 -- ('analyzeChecks').
 mayFailChecks :: Int -> UnsizedExpr -> Set Integer -> CompiledExpr -> Maybe (Set AbortOrigin)
-mayFailChecks budget input zeros prog = Map.keysSet . checkFires <$> analyzeChecks budget input zeros prog
+mayFailChecks budget input zeros prog = Map.keysSet . checkFires <$> analyzeChecks budget (const False) input zeros prog
 
--- |The checks of a sized main that may fail on a call the loop can make
+-- |Which of the given checks of a sized main may fail on a call the loop can make
 -- ('Telomare.Driver.evalLoopCore'): the first, input-less one, or one on
 -- any input and a state that an iteration which did not abort made
 -- ('stepProgram'). Nothing when deciding that is over the budget.
@@ -465,21 +494,32 @@ mayFailChecks budget input zeros prog = Map.keysSet . checkFires <$> analyzeChec
 -- earlier one that passed them all, and a check main's step preserves is
 -- never failed. Main need not make it, though no check of the input alone
 -- decides it.
-reachableFailures :: Int -> CompiledExpr -> Maybe (Set AbortOrigin)
-reachableFailures budget sized =
-  (<>) . seenFailures <$> analyzeChecks budget ZeroB Set.empty sized
-       <*> (seenFailures <$> analyzeChecks budget stepInput Set.empty (stepProgram sized))
+reachableFailures :: Int -> Set AbortOrigin -> CompiledExpr -> Maybe (Set AbortOrigin)
+reachableFailures budget checks sized = do
+  first <- failures checks ZeroB sized
+  later <- failures (checks `Set.difference` first) stepInput (stepProgram sized)
+  pure (first <> later)
   where
     stepInput = PairB (indexedEE $ IVarF 1) (indexedEE $ IVarF 2)
+    failures cs input prog =
+      let analyze kept = analyzeChecks budget kept input Set.empty prog
+      in seenFailures (analyze . (==)) cs <$> analyze (const False)
 
--- |The checks that fail on some run where the failure is seen: where the
--- result is not free of aborts. A check in the branch an @if@ does not
--- take runs too ('runTree'), and its failure is never seen.
-seenFailures :: CheckAnalysis -> Set AbortOrigin
-seenFailures (CheckAnalysis fires result) = Map.keysSet $ Map.filter (any seen) fires where
-  seen (CheckFire path _) = case abortStatus path result of
-    AbortFree -> False
-    _         -> True
+-- |Which of the given checks fail on some run where the failure is seen:
+-- where the result is not free of aborts, on a run that keeps only the
+-- check's own (@alone@). A check in the branch an @if@ does not take runs
+-- too ('runTree'), and its failure is never seen. One whose run is over
+-- budget is taken to be seen.
+seenFailures :: (AbortOrigin -> Maybe CheckAnalysis) -> Set AbortOrigin -> CheckAnalysis -> Set AbortOrigin
+seenFailures alone checks (CheckAnalysis fires _) =
+  Map.keysSet . Map.filterWithKey seenAlone $ Map.restrictKeys fires checks
+  where
+    seenAlone o _ = case alone o of
+      Nothing                            -> True
+      Just (CheckAnalysis fires' result) -> any (seen result) (Map.findWithDefault [] o fires')
+    seen result (CheckFire path _) = case abortStatus path result of
+      AbortFree -> False
+      _         -> True
 
 -- |Two iterations of main as one program over (input, earlier): main's
 -- call on earlier, then, where that iteration did not end the loop, its
@@ -654,14 +694,20 @@ data CheckVerdict = CheckVerdict
 
 -- |Where each check that may fail goes. A check whose every run depends
 -- on the input alone ('fireReads', 'onInput') is decided run by run
--- ('runTree'). It stays in main if any part of any run is undecided, and
--- then entirely: deciding its other failures before main as well would
--- only make them twice. Any other check stays in main.
-checkVerdicts :: CheckAnalysis -> Map AbortOrigin CheckVerdict
-checkVerdicts (CheckAnalysis fires result) = verdict <$> fires where
-  verdict fs
-    | all (maybe False (all onInput) . fireReads) fs
-    , let runs = [ (firePath f, runTree result f) | f <- fs ]
+-- ('runTree'), on a run that keeps only its own aborts (@alone@), so that
+-- main's result says where its failures are seen. It stays in main if any
+-- part of any run is undecided, or that run is over budget, and then
+-- entirely: deciding its other failures before main as well would only
+-- make them twice. Any other check stays in main.
+checkVerdicts :: (AbortOrigin -> Maybe CheckAnalysis) -> CheckAnalysis -> Map AbortOrigin CheckVerdict
+checkVerdicts alone (CheckAnalysis fires _) = Map.mapWithKey verdict fires where
+  onInputAlone = all (maybe False (all onInput) . fireReads)
+  verdict o fs
+    | onInputAlone fs
+    , Just (CheckAnalysis fires' result) <- alone o
+    , let fs' = Map.findWithDefault [] o fires'
+    , onInputAlone fs'
+    , let runs = [ (firePath f, runTree result f) | f <- fs' ]
     , not (any (undecidedIn . snd) runs) = CheckVerdict runs False
     | otherwise = CheckVerdict [] True
 
@@ -725,17 +771,19 @@ checkDecisionBudget = 100000000
 -- checks is over budget, every check stays in main; when only deciding
 -- them over the loop's calls is, the checks that main keeps stay.
 checkPlan :: CompiledExpr -> (AbortOrigin -> Bool, Maybe CompiledExpr)
-checkPlan sized = case analyzeChecks checkDecisionBudget (indexedEE $ IVarF 0) Set.empty sized of
+checkPlan sized = case analyze (const False) of
   Nothing -> (const False, Nothing)
   Just analysis ->
-    let verdicts = checkVerdicts analysis
+    let verdicts = checkVerdicts (analyze . (==)) analysis
         -- the loop's calls are decided only when main keeps a check
         reachable
-          | any keptInMain verdicts = reachableFailures checkDecisionBudget sized
+          | any keptInMain verdicts = reachableFailures checkDecisionBudget (Map.keysSet verdicts) sized
           | otherwise               = Nothing
         planned = maybe verdicts (Map.restrictKeys verdicts) reachable
         erased o = maybe True (not . keptInMain) (Map.lookup o planned)
     in (erased, inputPrologue planned)
+  where
+    analyze kept = analyzeChecks checkDecisionBudget kept (indexedEE $ IVarF 0) Set.empty sized
 
 -- |Substitute sized chains for a term's recursion holes.
 setSizes :: Map UnsizedRecursionToken (Maybe Int) -> UnsizedExpr -> UnsizedExpr
