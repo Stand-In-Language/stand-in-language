@@ -32,11 +32,16 @@ complaints go to standard error.
 `many` uses every core the machine gives. To hold it to fewer, end the
 command with `+RTS --threads 8`.
 
-`gpu` runs on an NVIDIA card through CUDA (see impl/GPU.md). On a machine
-without one it runs on the cores, as `many` does, and answers the same.
+`gpu` runs the wide parts of the work on the GPU through OpenCL: on this
+machine's AMD card, and on an NVIDIA card through its driver (see
+impl/GPU.md). The rest of the work, and all of it on a machine without
+OpenCL, runs on the cores as `many` does. The answers are the same.
 
-The three chips always give the same answers (this is proved). They differ
-only in time. See section 9 for which to pick.
+The three chips always give the same answers. They differ only in time.
+See section 9 for which to pick. (That `one` and `many` answer as the
+language says is proved, in PROOF.bend; so is it for `T.gpu`, the GPU
+function the laws name. The command's OpenCL route is C, and is tested,
+not proved: impl/GPU.md.)
 
 ## 3. The eight forms
 
@@ -220,8 +225,18 @@ Every chip gives the same answers. On time:
   more than they do. So `many` is never much slower than `one`, and is
   faster when the work is a tree of heavy pairs: about 5 to 7 times on 16
   threads for the trees in impl/MEASURED.md.
-- `gpu` hands the same pairs to the GPU. Pick it only on a machine with an
-  NVIDIA card and CUDA, and for work with many heavy pairs.
+- `gpu` runs as `many` does, except where the work splits into a wide
+  tree of pairs: 256 halves or more, with about 2^28 forms of work or more
+  in all (a `^ k` counted as 2^k rounds). Such a tree goes to the GPU at
+  once, a GPU lane for each half. Pick `gpu` for that: thousands of
+  independent loops on small data, like impl/examples/pingpong.tel (4096
+  loops of 2^16 rounds: 0.9 s on `gpu` here, 2.1 s on `many`, 16 s on
+  `one`). It costs about 100 ms the first time a run hands work over, and
+  about 30 ns for each pair of the answers it brings back, so work that is
+  light, or whose answers are big (millions of pairs), is faster on
+  `many`. A half whose data grows past its lane's room (32768 pairs at
+  4096 halves) sends the whole tree back to the cores: same answer, time
+  lost.
 - Pick `one` for a chain of steps (a loop over a list or a number): such
   work has nothing to run side by side.
 

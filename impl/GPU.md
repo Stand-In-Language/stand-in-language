@@ -1,26 +1,64 @@
 # The GPU
 
-`T.gpu(p, d)` is `T.pgo!(T.code(T.compile(p)), d)`: the forking evaluator
-(`T.pexec`, the one `T.many` runs) called with Bend's `!`, which hands the
-call and every parallel let under it to the GPU. It is pure Bend; its
-answer is proved equal to `T.run`'s (`L.gpu` in PROOF.bend, by
-`gpu_sem` in impl/Fast.bend). The command's `gpu` runs the same code.
+There are two GPU routes, for two different things.
 
-Bend 2.0.39 runs `!` on the GPU through CUDA on Linux (Metal on macOS).
-Without CUDA, as on the machine this was built on (an AMD Radeon RX 580),
-the same binary runs `!` on the cores. Why no OpenCL route was built for
-that card is in impl/MEASURED.md, section 5. **Nothing below has been run:
-there was no NVIDIA machine.** What is known is what Bend's guide says and
-what its emitted C shows.
+- **The command's `gpu`** (`impl/bin/telomare gpu FILE`, and `bench cl`):
+  OpenCL. It runs on this machine's AMD Radeon RX 580, and it is meant to
+  run the same way on an NVIDIA card, whose driver ships OpenCL. It was
+  built and measured here (impl/MEASURED.md, section 5). It has **not**
+  been run on an NVIDIA card: there was none.
+- **`T.gpu`**, the function the laws name: `T.pgo!(T.code(T.compile(p)), d)`,
+  the forking evaluator (`T.pexec`, the one `T.many` runs) called with
+  Bend's `!`. It is pure Bend and its answer is proved equal to `T.run`'s
+  (`L.gpu` in PROOF.bend, by `gpu_sem` in impl/Fast.bend). Bend 2.0.39
+  runs `!` on a GPU through CUDA only (Metal on macOS). On this machine it
+  runs on the cores. **It has never run on a GPU.**
 
-## What an NVIDIA machine needs
+## The command's route, and the code outside Bend it relies on
 
-- an NVIDIA card and driver;
-- CUDA 12 or 13, at `$CUDA_HOME`, `/usr/local/cuda` or `/opt/cuda`
-  (Bend's guide: these are where it looks);
-- clang 19 or newer (a binary that uses `!` needs it), and bend 2.0.39.
+`G.drive` (impl/Gpu.bend, Bend) runs the program as `T.pexec` would. Where
+`T.pexec` would fork, it gathers the whole tree of forks below into a list
+of jobs (a job: the compiled code of one leaf, its input, its condition),
+and if the tree is wide and heavy enough (256 jobs or more, and about 2^28
+forms of work or more, estimated from the code: `G.wide`) it hands the
+list to the effect `Gpu.run`. The answers come back in order and are put
+together into the tree's answer in Bend. When the GPU cannot answer (no
+OpenCL, no GPU device, a job that outgrows its lane's memory), `Gpu.run`
+answers `[]` and the tree runs on the cores (`T.pexec`): the answer is the
+same either way.
 
-## Commands
+Code outside Bend: **impl/gpu.c**, C, one file, about 800 lines. It holds
+
+- the OpenCL kernel's source (a string, compiled by the driver at run
+  time): an interpreter of `T.exec` over `T.Code`, one GPU lane per job,
+  each lane with its own memory for pairs (two halves, copied between when
+  full) and its own stack. It runs in launches of bounded length until
+  every lane is done; two small kernels then make the answers compact and
+  copy them out;
+- the host side: it turns the jobs (Bend terms) into flat arrays for the
+  device (shared code and shared input are sent once), launches, and
+  builds the answers back as Bend terms (`io_node`, counts set for
+  shared cells).
+
+At run time it needs **the system's OpenCL library** (`libOpenCL.so.1`, the
+ICD loader) **and a vendor OpenCL driver** (here Mesa's rusticl; on NVIDIA,
+NVIDIA's driver). It finds them with `dlopen` when the first wide tree
+comes: nothing is linked when building, no OpenCL headers are needed, and
+a machine without OpenCL runs the command as before, on the cores.
+`RUSTICL_ENABLE=radeonsi` is set for the process if it is not set (rusticl
+hides this card without it; other drivers ignore it).
+
+`TELOMARE_GPU_VERBOSE=1` makes it say what it does on standard error:
+the device, its memory, and for each hand-over the jobs, the memory each
+lane got, and the time of each phase.
+
+## Commands on an NVIDIA machine
+
+What it needs: an NVIDIA card and driver with OpenCL (the `libOpenCL.so.1`
+loader and NVIDIA's ICD: on most distributions the driver package or
+`ocl-icd`); bend 2.0.39 and clang. For `T.gpu` through `!` also CUDA 12
+or 13 at `$CUDA_HOME`, `/usr/local/cuda` or `/opt/cuda` (Bend's guide:
+where it looks), and clang 19 or newer.
 
 ```
 cd telomare
@@ -28,35 +66,42 @@ cd telomare
 # 1. the proofs do not depend on the machine
 bend PROOF.bend --verdict              # expect: ALL PROOFS CHECK
 
-# 2. build: each binary that uses `!` gets its GPU program beside it
+# 2. build (with CUDA present, each binary that uses `!` gets its GPU
+#    program beside it: impl/bin/bench.gpu)
 impl/build.sh
-ls impl/bin/telomare.gpu impl/bin/bench.gpu
-#    expect both files. They must stay beside the binaries. If they are
-#    missing, bend did not find CUDA: check $CUDA_HOME.
 
-# 3. same answers on every chip (the answer's kind and digest)
-impl/bin/bench one  map 10 12
-impl/bin/bench many map 10 12
-impl/bin/bench gpu  map 10 12
-#    expect the same two lines three times (`pair`, then `11 12 2558703921`),
-#    then `ms EVAL show SHOW`, each chip its own EVAL
+# 3. the command's route: is the card found?
+TELOMARE_GPU_VERBOSE=1 impl/bin/bench cl spin 14 12
+#    expect on standard error "gpu: <the card's name>", its memory, then
+#    "gpu: 16384 jobs, ..." with phase times; on standard output the same
+#    two lines as
+impl/bin/bench many spin 14 12
+#    (`pair`, then `34 16 2558703921`). If it says "gpu: no OpenCL" or
+#    "gpu: no GPU device", the loader or the driver is missing; the answer
+#    is still right (it ran on the cores).
 
 # 4. the command
 printf '3\n4\n100\n' | impl/bin/telomare gpu impl/examples/sum.tel
-#    expect four lines: 0 3 7 107
+#    expect four lines: 0 3 7 107 (narrow work: it stays on the cores)
+echo 20 | impl/bin/telomare gpu impl/examples/pingpong.tel
+#    expect 0, then the first counter's last state; the same as with `many`
 
-# 5. the measured law: T.gpu no slower than T.many, past a size
-for k in 6 8 10 12 14; do
-  for chip in one many gpu; do
-    echo "$chip map $k 12: $(impl/bin/bench $chip map $k 12 2>&1 | grep ms)"
+# 5. the size past which the GPU wins (fill in MEASURED.md section 5)
+for k in 10 12 14 16; do for m in 10 12 14 16; do
+  for chip in many cl; do
+    echo "$chip spin $k $m: $(impl/bin/bench $chip spin $k $m 2>&1 | grep ms)"
   done
-done
-#    on the build machine (16 threads): one 5 19 72 294 ms, many 2 4 13 46 ms
-#    for k = 6 8 10 12. Fill in impl/MEASURED.md section 3 with the gpu column.
+done; done
+#    here (RX 580 against 16 threads of a Ryzen 7 3700X) the GPU is
+#    faster from about 2^28 forms of work in 4096 jobs or more (MEASURED.md)
 
-# 6. to see that `!` really left the cores, run it both ways
-impl/bin/bench gpu map 12 12 +RTS --gpu off    # `!` on the cores (what this machine did)
-impl/bin/bench gpu map 12 12 +RTS --gpu 4GB    # `!` on the card, its heap capped at 4 GB
+# 6. T.gpu through Bend's `!` (CUDA): the same answers
+impl/bin/bench one  map 10 12
+impl/bin/bench many map 10 12
+impl/bin/bench gpu  map 10 12
+#    expect the same two lines three times (`pair`, then `11 12 2558703921`)
+impl/bin/bench gpu map 12 12 +RTS --gpu off    # `!` on the cores
+impl/bin/bench gpu map 12 12 +RTS --gpu 4GB    # `!` on the card, heap capped at 4 GB
 #    (a binary built without CUDA answers the second with
 #    "bend: this binary has no CUDA or Metal GPU support")
 ```
@@ -66,26 +111,27 @@ impl/bin/bench gpu map 12 12 +RTS --gpu 4GB    # `!` on the card, its heap cappe
 
 ## What to expect
 
-- **Answers: the same.** That is the law, and it is proved for the Bend
-  function. If the GPU run stops with a runtime error instead of an
-  answer, see the limits below; a wrong answer would be a Bend bug.
-- **Speed: probably not better than `many`, except on very wide trees.**
-  Bend's guide: "The GPU shines on uniform numeric work like mandelbrot or
-  nbody; divergent work like n-queens stays faster on the CPU." A Telomare
-  run is divergent work: it walks a tree of code and a tree of data, and
-  counts references. What goes to the GPU is what `many` forks: a `Both`
-  whose two halves are both heavy (4096 forms as written; 65536 if they
-  share their input). `map 12 12` makes 4095 such forks, `map 14 6` about
-  two thousand. Programs that fork nothing (`up`, `add`, `pong`, `dbl`,
-  any chain of steps) run where they would on `one`, and their `gpu` time
-  should be their `one` time.
-- **Limits to watch.** Each GPU lane has a small stack (2048 words in the
-  emitted C, against 2 GiB on the host). The evaluator's calls nest as
-  deep as the program's forms nest, not as deep as the data, so ordinary
-  programs are far inside it; a very deep program (a number written out as
-  a constant in the thousands, a `Then` chain thousands long) inside a
-  forked half may run out and stop the run. The device heap is whatever
-  `--gpu` allows.
+- **Answers: the same, on every route.** For `T.gpu` that is proved. For
+  the command's OpenCL route it is tested, not proved (its interpreter is
+  C): fuzzed here with every tree, however small, sent to the GPU
+  (impl/lab/gpu/fz: 2400 random programs, no difference from the floor's
+  answer), and the benchmark jobs give the same digests.
+- **Speed of the command's route**: on wide, heavy work that keeps its
+  data small, two to three times `many` here (MEASURED.md, section 5).
+  Each process pays about 100 ms to start OpenCL the first time it hands
+  work over; work whose answers are large (millions of pairs) pays about
+  30 ns a pair to bring them back and is faster on `many`. An NVIDIA card
+  should do better on the device part; the host part is the same.
+- **Limits of the command's route.** A lane has up to 2^28 / jobs pairs
+  of room (at 4096 jobs: 32768 pairs, both halves; at most 4 million) and
+  256 frames of stack (frames nest as the program's forms nest, not as
+  deep as the data). A job that needs more stops its lane, and the whole
+  tree runs on the cores instead: right answer, time lost.
+- **Speed of `T.gpu` through `!`: probably not better than `many`, except
+  on very wide trees.** Bend's guide: "The GPU shines on uniform numeric
+  work like mandelbrot or nbody; divergent work like n-queens stays faster
+  on the CPU." Each GPU lane of Bend's has 2048 words of stack, so a very
+  deep program inside a forked half may stop the run.
 
 ## If there is no card
 

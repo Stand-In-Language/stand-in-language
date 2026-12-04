@@ -1,13 +1,18 @@
 # NEEDS — tools this sandbox lacks
 
-## A CUDA machine (still missing)
+## An NVIDIA machine (still missing)
 
 Bend's `!` reaches a GPU through CUDA on Linux, and this machine's card is
-an AMD Radeon RX 580. `T.gpu` and the command's `gpu` were built and run,
-on the cores; they were never run on a GPU. The measured law "the GPU no
-slower than every core" is open for that reason. impl/GPU.md has the exact
-commands for an NVIDIA machine; impl/MEASURED.md, section 5, says why no
-OpenCL route was built for the Radeon.
+an AMD Radeon RX 580. So `T.gpu`, the GPU function the laws name, was
+built and run on the cores only: it never ran on a GPU, and "the GPU no
+slower than every core" is open for it. The command's `gpu` goes through
+OpenCL instead, and that ran on this card (impl/MEASURED.md, section 5);
+it was never run on an NVIDIA card either. impl/GPU.md has the exact
+commands for an NVIDIA machine, for both routes.
+
+The OpenCL route needed nothing installed: the sandbox has Mesa's rusticl
+and an OpenCL loader (`/toolbox/lib/libOpenCL.so.1` is among the places it
+looks). No OpenCL headers were needed: impl/gpu.c declares what it uses.
 
 ## A profiler (worked around)
 
