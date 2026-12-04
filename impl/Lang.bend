@@ -660,7 +660,7 @@ def show_go(d: S.D, +k: U32, acc: List<&2, String>) -> List<&2, String>:
     case S.Pair{a, S.Atom{}}:
       show_go(a, (k + 1 : U32), acc)
     case S.Pair{a, b}:
-      rep_str(U32.to_nat(k), ", 0)", ")")
+      String.append(")", rep_str(U32.to_nat(k), ", 0)", ""))
         <> show_go(b, 0, ", " <> show_go(a, 0, rep_str(U32.to_nat(k), "(", "(") <> acc))
 
 def cat_rev(ps: List<&2, String>, acc: String) -> String:
