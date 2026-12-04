@@ -287,8 +287,21 @@ T.gpu (the law's) is unchanged: T.pgo!, pure Bend, proved.
   spin 14 12 202/435; spin 16 10 (65536 jobs) 372/531; spin 12 12
   296/120; map 12 12 300/55 (4.1M answer cells: building them 132 ms,
   readback 40 ms); init ~100 ms per process (first ever ~230: compile).
-- TODO: fuzz the GPU path with offload forced (lab copy with wide=1),
-  docs (MEASURED s3/s5, GPU.md, GUIDE s2/s9, NEEDS), final gate.
+- Offload rule (G.wide): >= 256 jobs AND est work >= 2^28 forms (G.est:
+  forms, loops x2 per level, capped 2^30). Calibrated on spin: spin 12 12
+  (2^27) loses on the GPU (init), spin 14 12 / 13 12 win.
+- Tests: lab/gpu/fz/mk.sh builds telomare-all (G.wide True, drive catch-all
+  offloaded too, CID names re-mangled for the lab path); lab/gpu/fz/fuzz.sh
+  SEED COUNT. Seeds 1-8: 2194 cases, 0 fail, all answered on the GPU.
+  TELOMARE_GPU_ROOM=n (gpu.c, tests only) shrinks lanes to force GC.
+- BEND QUIRK: in the lab copy, drive with borrowed `c: Bool` whose
+  catch-all did `offload(True{}, JLeaf{Job{f, d, c}}, f, m, d, c)` compiled
+  without complaint but never performed the Gpu.run effect (answers still
+  right, from the cores). With `+c` it works. Production code never puts
+  a borrowed binder into the job and also passes it on (fork has +c).
+- Answer build on the host costs ~30 ns a cell (alloc+count+io_node), so
+  output-heavy wide work loses (lab/gpu/cmd/wide.tel). Not fixed.
+- TODO: docs (MEASURED s1-s3,s5), measure (lab/gpu/measure.sh), final gate.
 
 ## Next
 
