@@ -1,0 +1,12 @@
+- `gpu` runs as `many` does, except where the work splits into a wide
+  tree of pairs: 256 halves or more, with about 2^28 forms of work or more
+  in all (a `^ k` counted as 2^k rounds). Such a tree goes to the GPU at
+  once, a GPU lane for each half. Pick `gpu` for that: thousands of
+  independent loops on small data, like impl/examples/pingpong.tel (4096
+  loops of 2^16 rounds: 0.9 s on `gpu` here, 2.1 s on `many`, 16 s on
+  `one`). It costs about 100 ms the first time a run hands work over, and
+  about 30 ns for each pair of the answers it brings back, so work that is
+  light, or whose answers are big (millions of pairs), is faster on
+  `many`. A half whose data grows past its lane's room (32768 pairs at
+  4096 halves) sends the whole tree back to the cores: same answer, time
+  lost.

@@ -1,0 +1,897 @@
+P (((if((drop, same), twice(left), (drop ^ 2)) ; twice((drop * 1))), ([left, if(3, right, left)] * 4)) * 0)
+I ((0, 0), (0, 0))
+E (1, 1)
+P if(1, twice([(left * 4), same]), right)
+I (((0, ((0, 0), 0)), (((0, 0), (0, 0)), (0, 0))), ((0, ((0, 0), 0)), 0))
+E (0, ((0, ((((0, 2), ((1, 1), 1)), ((0, 2), 0)), 0)), 0))
+P right
+I (0, 0)
+E 0
+P (if(left, (((drop, 3) left) ; drop), if([(3 * 0), if(0, 2, same)], (twice(right), (left ^ 0)), ((same ^ 0) ; twice(1)))), ((((same ^ 1), (drop ^ 1)), (drop, (2, left))), if((if(right, same, right) * 4), if((same ^ 1), [left, 3], if(drop, left, drop)), ((right * 4) ^ 2))))
+I (0, (((0, (0, 0)), ((0, 0), (0, 0))), 0))
+E (1, ((((0, (((0, 1), (1, 1)), 0)), 0), (0, 3)), (0, 4)))
+P [right, (1, same)]
+I (0, (((0, (0, 0)), (0, (0, 0))), (((0, 0), 0), (0, (0, 0)))))
+E ((((0, 1), (0, 1)), (2, (0, 1))), ((1, (0, (((0, 1), (0, 1)), (2, (0, 1))))), 0))
+P ((twice(((right ^ 2), (left * 3))) ; ((if(right, right, same) ; if(same, drop, left)), ((right ^ 0) ; (left ^ 2)))), if(if((same [left, same]), [if(0, left, 1), (2 * 3)], (if(0, 2, left) ^ 1)), twice((right, twice(drop))), twice(((drop, 0) * 2))))
+I (((((0, 0), (0, 0)), ((0, 0), (0, 0))), (((0, 0), 0), 0)), 0)
+E (1, 1)
+P if(3, ([[(drop, 2), [same, drop]], if(left, if(same, right, 0), same)] ; (if((0 * 3), (drop, 0), twice(right)) * 2)), right)
+I ((0, 0), (0, (((0, 0), (0, 0)), ((0, 0), (0, 0)))))
+E 0
+P [((((same ; drop) ; (right, same)), left), 3), ((if(if(right, drop, right), drop, twice(drop)) ; [(left * 3), [left, same]]) (((same left) same), (if(drop, left, left), (left ; drop))))]
+I (((0, ((0, 0), (0, 0))), (0, 0)), ((0, ((0, 0), (0, 0))), ((0, (0, 0)), (0, 0))))
+E (((1, ((0, (1, 1)), 1)), 3), ((0, 1), 0))
+P same
+I ((((0, (0, 0)), ((0, 0), (0, 0))), 0), ((0, (0, (0, 0))), (((0, 0), (0, 0)), 0)))
+E ((((0, 1), (1, 1)), 0), ((0, (0, 1)), ((1, 1), 0)))
+P (if(((if(drop, drop, right), (left drop)) * 3), left, same), 0)
+I ((0, ((0, (0, 0)), ((0, 0), (0, 0)))), ((0, ((0, 0), (0, 0))), (0, ((0, 0), (0, 0)))))
+E ((0, ((0, 1), (1, 1))), 0)
+P if(same, if(twice(((right * 0) ; (same drop))), if((if(same, drop, left) ^ 0), ((same * 0) ^ 2), 1), drop), 0)
+I ((0, (((0, 0), (0, 0)), ((0, 0), 0))), ((((0, 0), 0), 0), (((0, 0), (0, 0)), (0, 0))))
+E 0
+P ((twice([(left left), (same ; same)]) ^ 1) if((((same ^ 2), (1, left)) ((right * 1), (left drop))), ((same, twice(3)), if((drop ; right), (2 ^ 2), 3)), same))
+I (((((0, 0), (0, 0)), ((0, 0), 0)), ((0, 0), ((0, 0), 0))), (0, 0))
+E (((0, ((1, (((1, 1), ((((1, 1), 2), (((((1, 1), 2), (1, 2)), 1), 0)), 0)), 0)), 0)), 3), 3)
+P ([(twice([right, drop]), ([left, left], (right * 3))), [((left, same) ; [drop, left]), if((same, same), (same, 3), (2, same))]], (same, if(((3, right) * 3), left, (same, if(drop, left, drop)))))
+I ((((0, (0, 0)), ((0, 0), (0, 0))), ((0, 0), 0)), 0)
+E ((((1, 1), (((((0, 1), (1, 1)), 2), ((((0, 1), (1, 1)), 2), 0)), 0)), (((0, ((((0, 1), (1, 1)), 2), 0)), ((((((0, 1), (1, 1)), 2), 0), 3), 0)), 0)), (((((0, 1), (1, 1)), 2), 0), (((0, 1), (1, 1)), 2)))
+P if(([if(drop, (left same), if(right, same, right)), (twice(left), [right, drop])] ; (if(if(drop, drop, same), (right * 1), left), (if(0, same, left) * 2))), same, twice(if(((right same) * 4), ((same ^ 2), (right ^ 0)), ((drop, drop), twice(left)))))
+I (((0, ((0, 0), 0)), 0), 0)
+E (((0, 2), 0), 0)
+P if((2 ; twice(([drop, left], [right, 0]))), (3 ^ 1), (twice((if(left, 0, 0), if(left, drop, 0))), drop))
+I (((((0, 0), (0, 0)), ((0, 0), (0, 0))), ((0, (0, 0)), 0)), ((0, ((0, 0), (0, 0))), (((0, 0), 0), 0)))
+E 3
+P right
+I (0, ((0, ((0, 0), 0)), (((0, 0), (0, 0)), (0, 0))))
+E ((0, 2), ((1, 1), 1))
+P (2 ^ 0)
+I (0, 0)
+E 2
+P if(twice(((twice(same) ; (right * 0)) ((right ^ 2) ^ 0))), [if(([left, left] if(same, left, left)), [[1, left], (left * 1)], ((left, drop) (right ^ 0))), twice(same)], (left * 1))
+I (0, ((0, (0, (0, 0))), 0))
+E 0
+P (3 ^ 0)
+I (((0, ((0, 0), 0)), (((0, 0), 0), 0)), ((((0, 0), (0, 0)), ((0, 0), (0, 0))), (((0, 0), (0, 0)), 0)))
+E 3
+P ((((left * 4) * 0) * 1) ; if((twice(if(left, same, left)) ; if((same, right), (right, drop), (left * 0))), (if(same, twice(same), if(0, right, drop)), (if(left, left, left) ; (drop, same))), (if((same * 3), if(same, left, left), (right drop)) * 3)))
+I (((0, ((0, 0), (0, 0))), (((0, 0), 0), (0, 0))), (((0, (0, 0)), (0, (0, 0))), 0))
+E ((((0, (1, 1)), (2, 1)), (((0, 1), (0, 1)), 0)), (0, ((0, (1, 1)), (2, 1))))
+P if(((same, if((1 ; drop), [3, right], twice(drop))), if([(1 ^ 1), (same ^ 1)], (right ^ 2), ((drop, left), (left, right)))), if((right, ([drop, 1] ; (left left))), (if(3, [left, 1], [right, same]) ; drop), (if((same left), (drop drop), (1, 2)) ; ((3 same) ^ 0))), (((if(right, same, 3) ; (right * 4)), ((0, left) if(2, right, 2))) ^ 2))
+I ((((0, (0, 0)), (0, (0, 0))), 0), 0)
+E 0
+P (0 ; same)
+I (0, (((0, (0, 0)), ((0, 0), 0)), ((0, 0), ((0, 0), (0, 0)))))
+E 0
+P twice([(((drop ; drop) * 3), ((3 * 2) if(right, 2, 2))), 2])
+I ((((0, (0, 0)), (0, 0)), (0, ((0, 0), (0, 0)))), 0)
+E ((0, 2), 3)
+P (if(left, twice(((drop ^ 0), (1, same))), if(((right, right) ; if(same, drop, drop)), if((0, same), if(same, right, right), (drop * 4)), twice(2))), (((if(2, right, left) right) ^ 0) ^ 0))
+I (0, (0, 0))
+E 3
+P twice(left)
+I ((0, ((0, 0), ((0, 0), (0, 0)))), (((0, 0), 0), 0))
+E 0
+P twice(right)
+I (0, (0, 0))
+E 0
+P (0 ; same)
+I ((((0, (0, 0)), 0), 0), 0)
+E 0
+P twice(drop)
+I (((0, ((0, 0), (0, 0))), (0, 0)), 0)
+E 0
+P (((drop * 0) * 4) * 1)
+I ((((0, (0, 0)), ((0, 0), (0, 0))), 0), ((((0, 0), 0), ((0, 0), (0, 0))), 0))
+E ((((0, 1), (1, 1)), 0), ((2, (1, 1)), 0))
+P same
+I (((0, 0), ((0, (0, 0)), 0)), ((((0, 0), (0, 0)), ((0, 0), (0, 0))), (((0, 0), (0, 0)), 0)))
+E ((1, ((0, 1), 0)), (((1, 1), (1, 1)), ((1, 1), 0)))
+P if([(((drop, right) * 0), (same ^ 1)), [(same ; (1, right)), (twice(left) * 1)]], ((((drop, 0) ^ 2) ; ((1, same) ; left)) twice(((drop * 4) (drop drop)))), ((((3, right) ; (drop * 2)) ((right, right) ; (0, same))) if((if(same, drop, 3) * 4), ((right ; drop) ; if(1, same, right)), (twice(right), (right * 3)))))
+I ((((0, (0, 0)), 0), 0), (0, (0, ((0, 0), (0, 0)))))
+E 0
+P twice((twice(([same, right] (same left))), (if(twice(drop), (2 * 2), [right, right]), ((drop ; 3) * 1))))
+I (0, 0)
+E ((1, ((0, 1), 3)), ((((0, 1), 3), (((0, 1), 3), 0)), 3))
+P (((3 ; same) ; (drop ; ((right ; left), if(right, drop, drop)))) * 4)
+I ((((0, 0), ((0, 0), (0, 0))), ((0, (0, 0)), ((0, 0), 0))), 0)
+E 1
+P twice(((if(if(left, 0, drop), if(left, left, same), (2, left)), if((drop, same), (right * 1), left)) ^ 1))
+I (0, ((((0, 0), (0, 0)), ((0, 0), (0, 0))), (((0, 0), (0, 0)), 0)))
+E ((2, (2, (2, 3))), (((1, 1), (1, 1)), ((1, 1), 0)))
+P if([if(((0 ; drop) (same, 3)), if([drop, left], [same, right], (drop same)), if((left, left), right, (drop ; same))), ((same ^ 0), (if(left, same, drop), [right, same]))], (((if(right, left, left), (left, same)) ^ 2) * 4), twice(left))
+I (0, (0, 0))
+E (0, (0, (0, (0, (0, (0, (0, (0, (0, (0, (0, (0, (0, (0, (0, (0, (0, (0, (0, (0, (0, (0, (0, (0, (0, (0, (0, (0, (0, (0, (0, (0, (0, 1)))))))))))))))))))))))))))))))))
+P twice(((((1 ; left) ^ 0) ; ((left ; left) * 1)), 1))
+I ((((0, 0), ((0, 0), (0, 0))), 0), ((0, ((0, 0), 0)), 0))
+E (0, 1)
+P ((same ^ 0), (((same, (drop ^ 2)) (same ^ 1)) (3, (if(right, same, drop) ; drop))))
+I ((((0, (0, 0)), ((0, 0), 0)), (0, ((0, 0), (0, 0)))), (((0, (0, 0)), (0, (0, 0))), 0))
+E (((((0, 1), 2), (0, (1, 1))), (((0, 1), (0, 1)), 0)), 4)
+P 0
+I (((((0, 0), (0, 0)), ((0, 0), 0)), (0, ((0, 0), 0))), ((0, 0), 0))
+E 0
+P (drop, (([(same, drop), (right ; same)], ((left, right) * 0)), if(if(drop, left, (drop * 0)), if((right drop), drop, (right, right)), ((0 ^ 1) ^ 0))))
+I (0, 0)
+E (0, (((2, 1), 1), 1))
+P (if(((if(1, same, drop), 0) ; twice((drop * 1))), (if(if(same, 2, right), (same * 2), same) ((left right) * 0)), twice(((0 ^ 0) twice(same)))), if(if(((drop right) left), (if(0, right, same) if(same, 3, same)), ((right ^ 1) if(right, right, drop))), twice(if(twice(left), if(right, 0, 2), if(right, 0, drop))), if(twice((1, same)), ([0, right] * 1), twice(same))))
+I (((0, 0), (0, 0)), ((((0, 0), 0), (0, (0, 0))), (((0, 0), (0, 0)), ((0, 0), 0))))
+E 1
+P if(3, twice((same ^ 0)), (([(left * 1), twice(drop)] ; if(1, (same, left), (1 ; 1))) ^ 0))
+I (0, 0)
+E 1
+P ([((twice(same) ^ 0) ; (if(same, same, drop), (right, drop))), ((same drop) * 4)], twice([twice([drop, left]), right]))
+I ((0, (((0, 0), 0), ((0, 0), 0))), (0, ((0, (0, 0)), (0, 0))))
+E (((((0, (2, 2)), (0, ((0, 1), 1))), ((0, ((0, 1), 1)), 0)), 1), ((0, 1), (((0, ((0, 1), 1)), 0), 0)))
+P (if(same, right, twice(((drop * 4) * 1))) (3 ^ 0))
+I ((0, 0), ((((0, 0), (0, 0)), 0), 0))
+E 3
+P ([[twice(left), [3, [1, same]]], (((same right), (same ; drop)) twice((left left)))] ^ 2)
+I ((((0, (0, 0)), 0), (0, (0, (0, 0)))), (((0, 0), ((0, 0), (0, 0))), ((0, (0, 0)), (0, (0, 0)))))
+E ((((0, 1), 0), ((3, ((1, (((((0, 1), 0), ((3, ((1, (((((0, 1), 0), ((3, ((1, (((((0, 1), 0), ((3, ((1, (((((0, 1), 0), (0, (0, 1))), ((1, (1, 1)), ((0, 1), (0, 1)))), 0)), 0)), 0)), 1), 0)), 0)), 0)), 1), 0)), 0)), 0)), 1), 0)), 0)), 0)), 1)
+P (same * 1)
+I ((((0, 0), ((0, 0), 0)), ((0, (0, 0)), ((0, 0), 0))), (0, 0))
+E (((1, 2), ((0, 1), 2)), 1)
+P (((((3 ; right) ; [left, drop]) ; right) * 4) ^ 1)
+I (((((0, 0), 0), ((0, 0), (0, 0))), 0), 0)
+E 1
+P if(((twice(twice(left)), ((drop ^ 0) * 3)) ; [2, ((same drop), if(right, drop, 2))]), (if(if((left ^ 2), (0 ^ 2), (right ^ 2)), 2, if(twice(drop), if(2, right, drop), (right ; drop))) * 1), same)
+I (0, 0)
+E 0
+P ((twice(((1, right) * 3)) ((if(3, 2, 1) ; 1), (twice(2) ^ 0))) * 1)
+I ((((0, 0), ((0, 0), 0)), 0), ((0, ((0, 0), 0)), 0))
+E (1, 2)
+P twice((([(drop ; same), left] ^ 1) * 4))
+I (((0, 0), (0, ((0, 0), (0, 0)))), 0)
+E (0, 1)
+P ((if(((same, drop) ; if(left, drop, right)), [[3, 0], (drop ^ 2)], 3) if(((drop drop), same), twice((drop ; left)), ([left, right] ; (left drop)))) [left, ([right, (left 3)] ^ 2)])
+I (((((0, 0), (0, 0)), ((0, 0), (0, 0))), 0), (0, (0, 0)))
+E (0, ((4, 4), 0))
+P (twice(drop), (twice([(1, drop), (left ; left)]) ; (([same, same] ^ 0) ; (drop ^ 0))))
+I ((0, (((0, 0), (0, 0)), ((0, 0), 0))), 0)
+E 1
+P if(((((left * 0) * 2) * 1), (((same, right) ^ 2), (if(drop, left, 2) ^ 1))), if(if(same, ((0, same) (right, right)), if((drop, same), drop, (left, drop))), if(((1 same) ; if(same, left, drop)), twice(if(drop, same, 1)), if((same, left), (2 ; left), (right left))), (((drop, left) ^ 0) * 1)), ((if((left, right), (left drop), (right left)) same) (if((3 ^ 0), if(same, 2, left), 2), twice((same * 3)))))
+I (((0, (0, (0, 0))), (((0, 0), (0, 0)), ((0, 0), 0))), (((0, (0, 0)), ((0, 0), 0)), 0))
+E 1
+P (left, if(if((drop, (right, same)), ((left * 2) twice(drop)), ([same, 0] ^ 0)), 3, ([[left, 1], (drop right)], left)))
+I (0, (0, 0))
+E (0, (((0, 2), 1), 0))
+P [(same * 2), if(right, (((3 ^ 2) ; drop), (twice(left), (left 1))), (right if((right left), twice(drop), (drop, same))))]
+I (((0, (0, 0)), 0), (((0, (0, 0)), ((0, 0), (0, 0))), (((0, 0), (0, 0)), 0)))
+E ((((0, 1), 0), (((0, 1), (1, 1)), ((1, 1), 0))), ((0, ((0, 1), 1)), 0))
+P (same (right ^ 0))
+I (0, ((0, 0), 0))
+E 2
+P [[same, [same, (same * 0)]], twice(if([(0 same), (right ^ 2)], ((same drop) same), ((same ^ 1) (same, drop))))]
+I (0, (0, ((0, (0, 0)), 0)))
+E (((0, (0, ((0, 1), 0))), (((0, (0, ((0, 1), 0))), ((0, (0, ((0, 1), 0))), 0)), 0)), 1)
+P ((twice(((right ; 1), (same ^ 0))) (((0 * 1) * 2), twice((same * 3)))) ^ 1)
+I (0, ((((0, 0), (0, 0)), 0), 0))
+E (0, (1, (1, (0, (1, (1, (0, (((1, 1), 0), 0))))))))
+P if(if((2 * 1), if(((same, same) (0 0)), same, [[left, same], same]), (if(twice(left), (drop ^ 1), [left, same]) ; [same, if(drop, left, 3)])), twice((((right ^ 2) * 0) ((drop * 1) ^ 1))), ((0 ; ((drop, right) (drop 3))), (if(if(same, drop, 3), (right drop), (0 same)) twice((left * 1)))))
+I (0, 0)
+E 0
+P ([[if(2, (2 1), if(same, right, drop)), ((right * 3) ; (3 * 1))], [same, [[same, right], (left ^ 0)]]] * 4)
+I (((((0, 0), 0), 0), ((0, 0), ((0, 0), (0, 0)))), ((0, 0), ((0, (0, 0)), 0)))
+E ((1, 4), ((((1, 4), ((((1, 4), ((((1, 4), ((((3, (1, (1, 1))), (1, ((0, 1), 0))), (((((3, (1, (1, 1))), (1, ((0, 1), 0))), ((1, ((0, 1), 0)), 0)), ((3, (1, (1, 1))), 0)), 0)), 0)), (((((1, 4), ((((3, (1, (1, 1))), (1, ((0, 1), 0))), (((((3, (1, (1, 1))), (1, ((0, 1), 0))), ((1, ((0, 1), 0)), 0)), ((3, (1, (1, 1))), 0)), 0)), 0)), (((((3, (1, (1, 1))), (1, ((0, 1), 0))), (((((3, (1, (1, 1))), (1, ((0, 1), 0))), ((1, ((0, 1), 0)), 0)), ((3, (1, (1, 1))), 0)), 0)), 0), 0)), ((1, 4), 0)), 0)), 0)), (((((1, 4), ((((1, 4), ((((3, (1, (1, 1))), (1, ((0, 1), 0))), (((((3, (1, (1, 1))), (1, ((0, 1), 0))), ((1, ((0, 1), 0)), 0)), ((3, (1, (1, 1))), 0)), 0)), 0)), (((((1, 4), ((((3, (1, (1, 1))), (1, ((0, 1), 0))), (((((3, (1, (1, 1))), (1, ((0, 1), 0))), ((1, ((0, 1), 0)), 0)), ((3, (1, (1, 1))), 0)), 0)), 0)), (((((3, (1, (1, 1))), (1, ((0, 1), 0))), (((((3, (1, (1, 1))), (1, ((0, 1), 0))), ((1, ((0, 1), 0)), 0)), ((3, (1, (1, 1))), 0)), 0)), 0), 0)), ((1, 4), 0)), 0)), 0)), (((((1, 4), ((((3, (1, (1, 1))), (1, ((0, 1), 0))), (((((3, (1, (1, 1))), (1, ((0, 1), 0))), ((1, ((0, 1), 0)), 0)), ((3, (1, (1, 1))), 0)), 0)), 0)), (((((1, 4), ((((3, (1, (1, 1))), (1, ((0, 1), 0))), (((((3, (1, (1, 1))), (1, ((0, 1), 0))), ((1, ((0, 1), 0)), 0)), ((3, (1, (1, 1))), 0)), 0)), 0)), (((((3, (1, (1, 1))), (1, ((0, 1), 0))), (((((3, (1, (1, 1))), (1, ((0, 1), 0))), ((1, ((0, 1), 0)), 0)), ((3, (1, (1, 1))), 0)), 0)), 0), 0)), ((1, 4), 0)), 0)), 0), 0)), ((1, 4), 0)), 0)), 0)), (((((1, 4), ((((1, 4), ((((1, 4), ((((3, (1, (1, 1))), (1, ((0, 1), 0))), (((((3, (1, (1, 1))), (1, ((0, 1), 0))), ((1, ((0, 1), 0)), 0)), ((3, (1, (1, 1))), 0)), 0)), 0)), (((((1, 4), ((((3, (1, (1, 1))), (1, ((0, 1), 0))), (((((3, (1, (1, 1))), (1, ((0, 1), 0))), ((1, ((0, 1), 0)), 0)), ((3, (1, (1, 1))), 0)), 0)), 0)), (((((3, (1, (1, 1))), (1, ((0, 1), 0))), (((((3, (1, (1, 1))), (1, ((0, 1), 0))), ((1, ((0, 1), 0)), 0)), ((3, (1, (1, 1))), 0)), 0)), 0), 0)), ((1, 4), 0)), 0)), 0)), (((((1, 4), ((((1, 4), ((((3, (1, (1, 1))), (1, ((0, 1), 0))), (((((3, (1, (1, 1))), (1, ((0, 1), 0))), ((1, ((0, 1), 0)), 0)), ((3, (1, (1, 1))), 0)), 0)), 0)), (((((1, 4), ((((3, (1, (1, 1))), (1, ((0, 1), 0))), (((((3, (1, (1, 1))), (1, ((0, 1), 0))), ((1, ((0, 1), 0)), 0)), ((3, (1, (1, 1))), 0)), 0)), 0)), (((((3, (1, (1, 1))), (1, ((0, 1), 0))), (((((3, (1, (1, 1))), (1, ((0, 1), 0))), ((1, ((0, 1), 0)), 0)), ((3, (1, (1, 1))), 0)), 0)), 0), 0)), ((1, 4), 0)), 0)), 0)), (((((1, 4), ((((3, (1, (1, 1))), (1, ((0, 1), 0))), (((((3, (1, (1, 1))), (1, ((0, 1), 0))), ((1, ((0, 1), 0)), 0)), ((3, (1, (1, 1))), 0)), 0)), 0)), (((((1, 4), ((((3, (1, (1, 1))), (1, ((0, 1), 0))), (((((3, (1, (1, 1))), (1, ((0, 1), 0))), ((1, ((0, 1), 0)), 0)), ((3, (1, (1, 1))), 0)), 0)), 0)), (((((3, (1, (1, 1))), (1, ((0, 1), 0))), (((((3, (1, (1, 1))), (1, ((0, 1), 0))), ((1, ((0, 1), 0)), 0)), ((3, (1, (1, 1))), 0)), 0)), 0), 0)), ((1, 4), 0)), 0)), 0), 0)), ((1, 4), 0)), 0)), 0)), (((((1, 4), ((((1, 4), ((((3, (1, (1, 1))), (1, ((0, 1), 0))), (((((3, (1, (1, 1))), (1, ((0, 1), 0))), ((1, ((0, 1), 0)), 0)), ((3, (1, (1, 1))), 0)), 0)), 0)), (((((1, 4), ((((3, (1, (1, 1))), (1, ((0, 1), 0))), (((((3, (1, (1, 1))), (1, ((0, 1), 0))), ((1, ((0, 1), 0)), 0)), ((3, (1, (1, 1))), 0)), 0)), 0)), (((((3, (1, (1, 1))), (1, ((0, 1), 0))), (((((3, (1, (1, 1))), (1, ((0, 1), 0))), ((1, ((0, 1), 0)), 0)), ((3, (1, (1, 1))), 0)), 0)), 0), 0)), ((1, 4), 0)), 0)), 0)), (((((1, 4), ((((1, 4), ((((3, (1, (1, 1))), (1, ((0, 1), 0))), (((((3, (1, (1, 1))), (1, ((0, 1), 0))), ((1, ((0, 1), 0)), 0)), ((3, (1, (1, 1))), 0)), 0)), 0)), (((((1, 4), ((((3, (1, (1, 1))), (1, ((0, 1), 0))), (((((3, (1, (1, 1))), (1, ((0, 1), 0))), ((1, ((0, 1), 0)), 0)), ((3, (1, (1, 1))), 0)), 0)), 0)), (((((3, (1, (1, 1))), (1, ((0, 1), 0))), (((((3, (1, (1, 1))), (1, ((0, 1), 0))), ((1, ((0, 1), 0)), 0)), ((3, (1, (1, 1))), 0)), 0)), 0), 0)), ((1, 4), 0)), 0)), 0)), (((((1, 4), ((((3, (1, (1, 1))), (1, ((0, 1), 0))), (((((3, (1, (1, 1))), (1, ((0, 1), 0))), ((1, ((0, 1), 0)), 0)), ((3, (1, (1, 1))), 0)), 0)), 0)), (((((1, 4), ((((3, (1, (1, 1))), (1, ((0, 1), 0))), (((((3, (1, (1, 1))), (1, ((0, 1), 0))), ((1, ((0, 1), 0)), 0)), ((3, (1, (1, 1))), 0)), 0)), 0)), (((((3, (1, (1, 1))), (1, ((0, 1), 0))), (((((3, (1, (1, 1))), (1, ((0, 1), 0))), ((1, ((0, 1), 0)), 0)), ((3, (1, (1, 1))), 0)), 0)), 0), 0)), ((1, 4), 0)), 0)), 0), 0)), ((1, 4), 0)), 0)), 0), 0)), ((1, 4), 0)), 0)), 0))
+P if(((((right drop) ; right) ; 2) * 0), ((((3, 0), (1 same)), ((drop ^ 2), [left, drop])) ((drop ^ 1), if((3 ^ 0), if(same, drop, same), twice(drop)))), if((((right, same) * 0) ^ 1), if(((1 ; 2) (right ; drop)), (if(left, drop, same), (same, right)), (twice(right), (right ; same))), (((left, 2) ; drop) ^ 2)))
+I ((((0, (0, 0)), (0, (0, 0))), ((0, (0, 0)), 0)), ((0, ((0, 0), 0)), (((0, 0), (0, 0)), ((0, 0), 0))))
+E 1
+P ([(([drop, right] ; twice(right)), if((right * 2), same, (right, right))), if(((1 ; left), twice(3)), if(twice(right), if(left, left, right), same), right)], if(((if(same, left, drop), same) ; ((left * 2), right)), if(([drop, right] ; (same ^ 0)), if(right, left, [drop, drop]), right), same))
+I (0, 0)
+E (((0, 1), 2), (0, 1))
+P (((drop ; ([same, 3], (right, drop))), (drop * 1)), ((((3, right), [left, drop]), right) * 3))
+I (((((0, 0), 0), 0), ((0, 0), ((0, 0), (0, 0)))), 0)
+E ((((0, 4), 1), 0), ((4, ((4, ((4, ((3, (1, (1, 1))), 1)), 1)), 1)), 0))
+P twice(right)
+I (((0, ((0, 0), 0)), (((0, 0), (0, 0)), ((0, 0), (0, 0)))), 0)
+E 0
+P 0
+I ((0, ((0, (0, 0)), ((0, 0), 0))), (0, ((0, 0), ((0, 0), (0, 0)))))
+E 0
+P (drop ; (same ; if([(right ; same), [2, 3]], twice((same * 1)), (right ; [1, left]))))
+I (0, ((((0, 0), (0, 0)), ((0, 0), (0, 0))), ((0, (0, 0)), ((0, 0), 0))))
+E 0
+P [left, (twice(((left ; left), if(right, right, right))) ^ 2)]
+I ((0, ((0, (0, 0)), (0, (0, 0)))), (((0, (0, 0)), ((0, 0), 0)), (0, 0)))
+E ((0, ((0, 1), (0, 1))), ((0, (((0, 1), 2), 1)), 0))
+P ([(((drop same) ; (right * 3)) ; twice((drop * 3))), [if((left ; drop), [right, drop], [right, same]), ((3 ^ 1) * 1)]] (right * 4))
+I ((0, 0), ((((0, 0), (0, 0)), ((0, 0), 0)), (0, 0)))
+E 0
+P (if((((3 ^ 1) ^ 2) ; (drop (1 ^ 2))), same, same), ((((left ; 1) ; (same, same)) ; ((right, left) ^ 1)), [((0, 2), [left, left]), right]))
+I (0, (((0, (0, 0)), 0), 0))
+E ((0, (((0, 1), 0), 0)), ((1, 1), (((0, 2), (0, 1)), ((((0, 1), 0), 0), 0))))
+P 1
+I ((0, (((0, 0), 0), 0)), 0)
+E 1
+P left
+I ((0, (((0, 0), (0, 0)), ((0, 0), 0))), 0)
+E (0, ((1, 1), 2))
+P (if((twice(twice(right)) * 0), ((if(left, right, left) ; same) ; (if(left, same, right) ; drop)), if(if(twice(drop), if(2, 1, left), (left * 0)), if((same ; 2), drop, right), 3)), right)
+I (0, (((0, (0, 0)), (0, 0)), (0, 0)))
+E (0, (((0, 1), 1), 1))
+P same
+I (0, 0)
+E 1
+P (if((twice((right * 1)), (left drop)), (((right, drop), (0 ^ 1)) ^ 2), (if(1, right, same) ; twice((3 ; right)))) * 2)
+I ((0, (((0, 0), 0), ((0, 0), (0, 0)))), ((0, (0, (0, 0))), 0))
+E 2
+P (if((([same, same] (drop right)), right), [if((1 ; right), [drop, right], (right, left)), same], twice((twice(drop), (3 ^ 1)))) if((((3 * 3) ^ 0), ((same ; left) ^ 2)), (twice(if(left, right, right)) * 1), [([drop, same] (left, 0)), right]))
+I ((0, 0), ((((0, 0), (0, 0)), 0), (((0, 0), (0, 0)), ((0, 0), (0, 0)))))
+E 0
+P (if((((drop 1), (same ; drop)) * 0), (2 ; [1, [drop, same]]), twice((1 ^ 0))), if(if(right, (twice(same) ; [right, right]), twice(drop)), same, (((drop left) ^ 0), ((drop * 4) * 2))))
+I ((((0, 0), 0), ((0, (0, 0)), 0)), 0)
+E ((1, ((0, 3), 0)), 1)
+P ((twice(if(drop, twice(drop), (drop same))), ((right ^ 2) * 0)) ^ 0)
+I ((((0, (0, 0)), ((0, 0), (0, 0))), (0, ((0, 0), 0))), ((((0, 0), (0, 0)), ((0, 0), (0, 0))), (((0, 0), 0), ((0, 0), (0, 0)))))
+E (0, ((((0, 1), (1, 1)), (0, 2)), (((1, 1), (1, 1)), (2, (1, 1)))))
+P ((if((twice(left), (right * 2)), if((right * 1), [drop, left], if(left, right, right)), [(right right), (drop ; left)]) ; ([if(0, left, same), (same, right)] ; ((2, same), (left ; same)))), ((if((drop, left), [3, left], [left, left]) (twice(right) ; (drop * 0))), ((if(left, same, right) * 4) ^ 1)))
+I (0, ((((0, 0), (0, 0)), ((0, 0), 0)), 0))
+E (((2, ((0, 1), (((0, 1), 1), 0))), (0, 1)), (0, (((1, 1), 2), 0)))
+P right
+I (0, ((((0, 0), 0), ((0, 0), (0, 0))), ((0, 0), ((0, 0), (0, 0)))))
+E ((2, (1, 1)), (1, (1, 1)))
+P twice([(((1 * 0) ; if(same, drop, drop)) ((drop ^ 2), (drop ^ 0))), if(((left, same) (drop, same)), (if(left, 0, same) 0), ((same * 1) ^ 1))])
+I ((((0, 0), 0), (0, (0, (0, 0)))), ((((0, 0), (0, 0)), 0), 0))
+E (1, 1)
+P (((((right ; left) ; if(left, 3, 3)), if(if(0, drop, same), if(left, same, right), (right 1))), same) ^ 0)
+I ((0, (0, ((0, 0), (0, 0)))), (((0, (0, 0)), 0), (0, 0)))
+E ((3, ((0, (0, (1, 1))), (((0, 1), 0), 1))), ((0, (0, (1, 1))), (((0, 1), 0), 1)))
+P twice(twice((((left, right) * 2) ; if(if(2, same, 0), (0 ; drop), (1, same)))))
+I (((((0, 0), 0), ((0, 0), (0, 0))), 0), (0, (((0, 0), 0), (0, (0, 0)))))
+E 0
+P ((left, (((drop right) ^ 0) if(if(drop, right, left), 0, (same ; drop)))), if(right, (if(if(right, same, drop), if(2, same, 2), if(same, same, right)), ((same, same) ^ 1)), if(if((drop, 1), twice(3), (same left)), ((same ; right) * 4), twice((same, 1)))))
+I ((0, (0, 0)), 0)
+E (((0, 1), 0), 0)
+P ((((left, (1 2)) [twice(same), 1]) ; 1), ((((left ^ 2), [1, drop]) ; same) * 4))
+I (0, 0)
+E (1, (0, (1, 1)))
+P twice(same)
+I (((0, 0), (((0, 0), 0), (0, 0))), (((0, 0), ((0, 0), (0, 0))), 0))
+E ((1, (2, 1)), ((1, (1, 1)), 0))
+P 1
+I (((((0, 0), (0, 0)), ((0, 0), (0, 0))), (0, ((0, 0), 0))), ((0, 0), 0))
+E 1
+P (drop ; left)
+I ((((0, (0, 0)), 0), 0), 0)
+E 0
+P (((if(if(drop, same, left), (same, right), if(same, same, left)) ; if(twice(same), if(right, right, drop), left)) ^ 2) ^ 2)
+I ((0, (((0, 0), 0), 0)), 0)
+E 0
+P (((if(if(3, right, left), (2, left), (drop * 1)) [if(right, same, left), (3 ^ 1)]), if(((same * 1) (3 ^ 0)), (if(same, left, right) (same same)), ((2 ; 0) ; (1 left)))) * 4)
+I (((0, 0), 0), 0)
+E (((2, ((2, ((2, (0, 4)), 4)), 4)), 4), ((2, ((2, (0, 4)), 4)), 4))
+P [((((right ^ 0), (same same)) * 0) * 2), (drop (((1, left) ^ 0), twice(right)))]
+I (0, (((0, (0, 0)), (0, 0)), (0, 0)))
+E ((0, (((0, 1), 1), 1)), 4)
+P (((left ; if(twice(right), twice(drop), same)), same) ^ 1)
+I (0, (0, 0))
+E (0, (0, (0, 1)))
+P ((0, if(right, if((0 ; right), (same, 0), twice(left)), (drop, (right ; right)))), same)
+I (((0, 0), ((0, 0), (0, (0, 0)))), 0)
+E ((0, 1), ((1, (1, (0, 1))), 0))
+P if(([[(1, right), drop], ((left ^ 0), [drop, left])] * 1), (if(((right ^ 1) ; left), if((0 right), (drop left), (3 * 0)), 1) * 4), (if(if((right ; 2), (2, same), (drop, 3)), (drop left), 2) drop))
+I (0, 0)
+E 1
+P if((3 * 2), ((drop, ((same, same), (drop ^ 2))), (((same * 3) ^ 1), [twice(right), same])), [if((twice(drop) * 2), twice((drop ; 1)), 2), (same, ((right ^ 1) ; (right, left)))])
+I ((0, 0), ((0, ((0, 0), (0, 0))), (((0, 0), (0, 0)), ((0, 0), 0))))
+E ((0, (((1, ((0, (1, 1)), ((1, 1), 2))), (1, ((0, (1, 1)), ((1, 1), 2)))), 0)), ((1, ((0, (1, 1)), ((1, 1), 2))), (((1, 1), 2), ((1, ((0, (1, 1)), ((1, 1), 2))), 0))))
+P twice(([left, if((drop, drop), same, if(left, drop, left))] * 1))
+I (0, 0)
+E (0, ((0, 2), 0))
+P (((if(2, 3, right) * 1) ; if((left if(1, same, left)), ((2 * 1) ^ 1), if((right same), [same, same], if(same, drop, same)))) ((if(if(right, drop, same), same, (left drop)) [twice(same), [3, left]]), (((drop, 1), (right ; right)) ; if(right, twice(3), [drop, 2]))))
+I ((((0, 0), ((0, 0), (0, 0))), 0), ((((0, 0), (0, 0)), (0, 0)), (((0, 0), (0, 0)), ((0, 0), (0, 0)))))
+E ((2, ((3, 2), 0)), (0, 3))
+P if((if(2, ((same, drop) ^ 0), twice((same ; right))) ; ([twice(drop), [3, right]] * 3)), (((2 twice(drop)), if(left, twice(right), (1 * 2))) twice(left)), (([if(drop, drop, left), (0, drop)] * 2), if(drop, if((left, same), twice(same), right), ((left * 0) ^ 0))))
+I (((0, (0, (0, 0))), ((0, (0, 0)), (0, 0))), ((((0, 0), (0, 0)), 0), 0))
+E 0
+P [((right, drop) * 2), ([[(left ^ 1), twice(left)], ((same drop) (right ; same))] ^ 2)]
+I (0, 0)
+E (1, (((0, 1), 1), 0))
+P 3
+I ((0, 0), 0)
+E 3
+P ((((if(same, same, same) * 2) ^ 2) * 1), same)
+I (0, ((0, ((0, 0), (0, 0))), ((0, (0, 0)), ((0, 0), 0))))
+E ((0, ((0, (1, 1)), ((0, 1), 2))), (0, ((0, (1, 1)), ((0, 1), 2))))
+P twice((drop, drop))
+I (0, ((((0, 0), 0), (0, (0, 0))), 0))
+E 1
+P (((((right right) ; (0, left)), (if(drop, drop, drop), if(2, left, 1))), [((2 drop), left), [(drop * 3), [drop, right]]]) ^ 2)
+I (0, 0)
+E (((0, (0, ((0, (((0, (1, 1)), ((0, ((0, ((1, ((0, ((0, 1), 0)), 0)), 0)), 0)), 0)), 0)), 0))), (0, ((0, (0, ((0, ((1, ((0, ((0, 1), 0)), 0)), 0)), 0))), (0, ((0, (0, ((0, 1), 0))), (0, (1, 1))))))), ((0, ((0, (0, ((0, ((1, ((0, ((0, 1), 0)), 0)), 0)), 0))), (0, ((0, (0, ((0, 1), 0))), (0, (1, 1)))))), ((0, ((0, (((0, ((0, (0, ((0, 1), 0))), (0, (1, 1)))), ((0, ((0, (((0, (1, 1)), ((0, ((0, ((1, ((0, ((0, 1), 0)), 0)), 0)), 0)), 0)), 0)), 0)), 0)), 0)), 0)), 0)))
+P twice(([(if(same, drop, left) * 4), ((0 * 2) ^ 0)], (([drop, 1] ^ 1) * 4)))
+I ((((0, (0, 0)), (0, (0, 0))), 0), (0, (0, ((0, 0), 0))))
+E ((0, 1), (0, 2))
+P [(([(2, drop), (same ^ 2)], ((1 ^ 0), [right, right])), if(if([0, same], left, if(drop, same, 1)), if(2, (right ; 2), (left ; drop)), if(if(right, right, left), if(right, same, left), [drop, right]))), if(if(twice((right ; left)), if(if(same, drop, right), (drop, same), right), ((right drop) (same, same))), if(drop, right, (if(same, 3, 1), twice(0))), [((2 drop) right), ((left, same) ; (drop, right))])]
+I ((0, (((0, 0), 0), ((0, 0), (0, 0)))), (0, (((0, 0), (0, 0)), 0)))
+E ((((3, (((0, (2, (1, 1))), (0, ((1, 1), 0))), 0)), (1, ((0, ((1, 1), 0)), ((0, ((1, 1), 0)), 0)))), 2), 5)
+P twice([(([same, drop] (right * 1)) (if(same, right, right) if(drop, drop, 3))), if(if((same, drop), if(left, left, 2), drop), if([same, left], if(left, same, drop), if(right, left, 0)), if(if(1, same, 0), (1, 3), same))])
+I (((0, ((0, 0), (0, 0))), (((0, 0), (0, 0)), 0)), 0)
+E (3, ((3, ((((0, (1, 1)), ((1, 1), 0)), 0), 0)), 0))
+P [0, (same, (((same, 2) ^ 0) * 1))]
+I ((0, (((0, 0), (0, 0)), 0)), 0)
+E (0, ((((0, ((1, 1), 0)), 0), (((0, ((1, 1), 0)), 0), 2)), 0))
+P [[twice(((2, left) ; (right, same))), (((0 * 0) twice(left)) ; if((right, same), (right 3), (same * 2)))], twice(1)]
+I (((((0, 0), 0), (0, 0)), (0, ((0, 0), (0, 0)))), (0, 0))
+E (((((2, 1), (0, (1, 1))), (2, ((2, 1), (0, (1, 1))))), 4), 2)
+P if(right, if((if(if(3, left, left), (drop left), (left, same)), [if(left, left, left), if(left, 0, left)]), (twice(if(same, right, 1)), drop), twice(((same ; same) * 4))), if(2, drop, (if(drop, (drop, drop), (right ^ 2)), ((right ; 0) ^ 0))))
+I (0, 0)
+E 0
+P twice((([[left, 1], (drop 2)] ; [if(right, right, 0), (same ; drop)]) ; 1))
+I ((0, (((0, 0), (0, 0)), ((0, 0), (0, 0)))), (0, (((0, 0), (0, 0)), 0)))
+E 1
+P (([((right ^ 0) twice(right)), if((drop right), (left, 0), left)] ^ 0), ([((drop * 0) * 4), if(twice(1), (left same), (drop same))] ^ 2))
+I (0, (0, 0))
+E ((0, 1), (((((0, 1), 1), ((0, 1), 0)), (((0, 1), 1), 0)), ((((0, 1), 1), ((0, 1), 0)), 0)))
+P ((if((if(right, left, right) ; if(3, 0, drop)), same, [same, [right, left]]) if(0, ((left ; left), if(left, 2, 0)), [(right ; 1), (right ; 2)])) ^ 1)
+I (0, ((((0, 0), (0, 0)), 0), 0))
+E (1, 3)
+P (if((((right, drop), (right, left)) * 3), (drop, (left if(left, left, 1))), if(if((right right), right, (left ^ 0)), (3 ; if(drop, 0, drop)), [(3 * 0), [drop, right]])) ^ 0)
+I (((((0, 0), 0), 0), 0), (0, (0, ((0, 0), (0, 0)))))
+E (0, 3)
+P drop
+I (0, 0)
+E 0
+P twice(twice(((if(right, left, 0) if(right, 2, drop)), left)))
+I (0, ((((0, 0), (0, 0)), ((0, 0), (0, 0))), (((0, 0), 0), (0, (0, 0)))))
+E 1
+P if([twice(if((drop, same), right, (right ^ 0))), right], ((((right, same) ^ 1), (right, [same, same])), (if(if(2, right, same), (same ^ 1), (same ^ 0)), twice(if(right, left, right)))), if(drop, ([left, (left, left)], (if(right, right, right), (right, 3))), twice(((left ^ 0), if(1, 0, drop)))))
+I ((0, ((0, 0), ((0, 0), 0))), 0)
+E (((((0, (1, 2)), 0), (0, ((0, (1, 2)), 0))), (0, (((0, (1, 2)), 0), (((0, (1, 2)), 0), 0)))), (((0, (1, 2)), 0), 0))
+P (if(if(twice(if(right, 1, right)), if((same * 2), (right right), twice(left)), twice((2 ^ 0))), (((left ; drop) ; same), [right, (left left)]), ((if(right, left, same), if(same, same, 1)) ^ 1)) if(((same ^ 1) ^ 1), drop, same))
+I (((((0, 0), 0), 0), (((0, 0), (0, 0)), ((0, 0), (0, 0)))), 0)
+E 0
+P (twice(right) ; (if(if(if(right, same, 2), (drop * 4), (same, same)), if((left right), [right, left], (right * 2)), if(if(right, left, same), if(drop, drop, drop), (left ^ 1))), if(if((3 ; right), (right, 2), left), 3, ([3, drop] * 3))))
+I (((0, 0), (((0, 0), (0, 0)), ((0, 0), 0))), (0, 0))
+E (0, (3, 1))
+P twice((if(((left ^ 0), twice(same)), drop, if((drop ; same), (same ^ 1), (same, right))), (([right, drop] * 2), [left, twice(3)])))
+I (0, 0)
+E (0, ((1, 1), (0, 4)))
+P (if(((if(right, drop, right) (left ; drop)), ((2 ^ 0) * 3)), ((drop ^ 1) (if(right, same, drop), (3, drop))), (((left * 2), (3 ^ 1)) * 4)) ; (if(((1 ; drop) * 2), ((1 left) ^ 2), ((drop, right) ^ 0)) * 2))
+I (0, (0, ((0, 0), 0)))
+E (0, 4)
+P drop
+I (0, ((0, ((0, 0), (0, 0))), ((0, 0), ((0, 0), (0, 0)))))
+E 0
+P ((if((if(left, right, drop) * 0), ((right ; drop) right), same), if([(right * 1), if(1, drop, same)], (if(0, 2, same), 1), (if(drop, right, right) * 2))) if(if(left, ((left ^ 2) ; 1), ([drop, left], if(same, same, right))), ((if(same, drop, drop), (3, same)) ; drop), right))
+I (0, ((((0, 0), (0, 0)), 0), 0))
+E 0
+P if((([drop, (same * 3)] ; ((right right), (3 ^ 0))) ^ 2), ([right, [if(right, same, drop), (drop, left)]] ; if(3, (if(same, left, drop) (left drop)), twice(if(drop, right, same)))), same)
+I (((((0, 0), 0), (0, (0, 0))), ((0, (0, 0)), 0)), 0)
+E 0
+P drop
+I ((((0, (0, 0)), ((0, 0), 0)), ((0, (0, 0)), 0)), ((0, 0), 0))
+E 0
+P ((drop ^ 2), (([same, (same, drop)] ; ((drop, right), if(left, right, right))) ^ 1))
+I (0, ((0, 0), 0))
+E (0, ((0, ((((0, (((0, 2), 0), 0)), (((0, 2), 0), 0)), 0), 0)), ((((0, (((0, 2), 0), 0)), (((0, 2), 0), 0)), 0), 0)))
+P 3
+I (0, 0)
+E 3
+P (((0, [(left ; left), (same ; 1)]) * 2), if((if((2, 0), (left, 1), if(right, 1, same)) * 0), if((twice(left), (left, drop)), (if(drop, same, left) * 3), ((2 3) ; [drop, right])), (twice(left) ^ 2)))
+I (0, ((0, 0), (((0, 0), (0, 0)), ((0, 0), (0, 0)))))
+E ((0, (0, 2)), 0)
+P (twice(((right * 3) right)) ([if(left, same, (right ; right)), (twice(same) ; left)], (((same * 1), (2 * 2)) right)))
+I (((((0, 0), (0, 0)), ((0, 0), 0)), ((0, (0, 0)), 0)), 0)
+E ((0, 1), 2)
+P ((same ^ 0) twice(left))
+I (((((0, 0), (0, 0)), 0), 0), ((((0, 0), 0), ((0, 0), 0)), (((0, 0), (0, 0)), 0)))
+E ((1, 1), 0)
+P ((([(left same), (same, 1)] ^ 1) * 1), (if(if(if(right, 1, same), twice(same), (left left)), right, ((3 ; right) (left * 2))), if(((1 right) ; (right right)), if(same, 0, (3 right)), 2)))
+I (0, 0)
+E ((0, (((0, ((1, 1), 0)), 1), 0)), (0, 2))
+P (if(if(left, ((same ^ 0) left), ([left, left] ; if(left, same, right))), ((if(left, drop, 1) ; (3, 2)), same), if((twice(right) * 2), if((same, left), if(3, drop, drop), twice(0)), ((right, drop) ; (right drop)))) ; ((((left, 3) (same, right)), left) ; (right, if((same right), (left right), (left * 3)))))
+I ((((0, (0, 0)), 0), 0), 0)
+E ((3, 2), 3)
+P (twice(((twice(same), same) if(right, left, (2 same)))), twice((if((1 ^ 0), twice(0), if(same, right, left)) ^ 1)))
+I ((0, ((0, (0, 0)), ((0, 0), (0, 0)))), ((((0, 0), (0, 0)), (0, (0, 0))), (0, 0)))
+E (((0, ((0, 1), (1, 1))), (((1, 1), (0, 1)), 1)), 0)
+P ((if(([2, 3], twice(left)), if((same drop), (drop ^ 0), (same 0)), 3), ((right, if(right, left, same)), (if(drop, 1, same), left))), ((((drop * 0), 2), ((drop * 4) ; (right ^ 2))), twice(((same ; 1), (left ; same)))))
+I (((((0, 0), (0, 0)), 0), ((0, (0, 0)), ((0, 0), (0, 0)))), (0, (((0, 0), (0, 0)), (0, (0, 0)))))
+E ((0, (((0, ((1, 1), (0, 1))), (((1, 1), 0), ((0, 1), (1, 1)))), (((((1, 1), 0), ((0, 1), (1, 1))), (0, ((1, 1), (0, 1)))), (((1, 1), 0), ((0, 1), (1, 1)))))), (((((((1, 1), 0), ((0, 1), (1, 1))), (0, ((1, 1), (0, 1)))), 2), 0), (1, 1)))
+P if((if([[2, 1], (drop, right)], (twice(same) ; (0, drop)), twice((2 drop))) ; ((left ^ 2), drop)), ([(same (same ; 2)), twice((0 ^ 0))] ^ 1), 0)
+I (0, (0, (((0, 0), (0, 0)), ((0, 0), (0, 0)))))
+E (2, 1)
+P (((((right left), drop), ([same, same] same)), ([if(drop, drop, left), (right, right)] ; (twice(2) * 2))) * 1)
+I ((0, ((0, (0, 0)), ((0, 0), (0, 0)))), (((0, (0, 0)), ((0, 0), (0, 0))), 0))
+E (((((0, 1), (1, 1)), 0), (((0, ((0, 1), (1, 1))), (((0, 1), (1, 1)), 0)), (((0, ((0, 1), (1, 1))), (((0, 1), (1, 1)), 0)), 0))), 2)
+P right
+I (0, ((0, ((0, 0), (0, 0))), ((0, (0, 0)), (0, 0))))
+E ((0, (1, 1)), ((0, 1), 1))
+P (([([right, same], 1), ((same ; 2) if(drop, drop, same))] ; same), twice(((left, (drop ; left)) * 1)))
+I ((0, 0), (0, 0))
+E ((((1, ((1, 1), 0)), 1), 3), 2)
+P (same ((if(if(1, same, 1), (left * 2), (drop drop)) ; ((drop ^ 2) same)) * 4))
+I (0, (0, (((0, 0), (0, 0)), 0)))
+E 0
+P twice(if([(same ^ 1), [(left * 0), (right ^ 2)]], if(if((left, right), drop, (0 * 2)), if((drop ^ 0), if(right, 1, drop), (drop ^ 2)), ((1 drop) * 1)), if(((right ^ 1) (same, same)), left, ([drop, 1] ; left))))
+I (((((0, 0), (0, 0)), ((0, 0), 0)), ((0, (0, 0)), 0)), 0)
+E 0
+P [twice((((same ; 1), (left, left)) ((same ^ 0) (right, same)))), if((right, ((drop right) ; if(drop, 2, right))), (left, right), twice(((3, 0) ; (right * 1))))]
+I ((0, ((0, (0, 0)), (0, 0))), 0)
+E (((((0, ((0, 1), 1)), (0, ((0, 1), 1))), ((0, ((0, 1), 1)), (0, ((0, 1), 1)))), (1, (((0, ((0, 1), 1)), (0, ((0, 1), 1))), ((0, ((0, 1), 1)), (0, ((0, 1), 1)))))), (((0, ((0, 1), 1)), 0), 0))
+P if(([twice((same, drop)), ((same ; drop) * 0)], (((2 ^ 0) ^ 0) (right ^ 0))), twice((((right ; drop) ; twice(1)) 0)), ((twice((drop, same)), if(right, (right drop), [drop, left])), same))
+I ((((0, (0, 0)), (0, (0, 0))), 0), ((0, 0), 0))
+E 0
+P (((drop ; ((0, 3) same)) ^ 1), (same ; drop))
+I ((0, 0), 0)
+E ((0, 3), 0)
+P ([if(if((right ; drop), (left * 1), (left, left)), (if(left, left, left), (left ; 1)), ((right, drop) ^ 0)), (2 * 3)], (twice((left ; twice(right))), ((if(drop, left, drop), left) * 0)))
+I (0, ((0, (0, (0, 0))), (0, 0)))
+E (((0, 1), 3), (0, (0, ((0, (0, 1)), 1))))
+P (if((twice(if(right, drop, right)) * 4), (if(if(drop, left, right), (left, 3), same), right), ((2 ^ 2) * 1)) * 2)
+I ((0, ((0, (0, 0)), 0)), ((((0, 0), (0, 0)), 0), (((0, 0), 0), ((0, 0), (0, 0)))))
+E 2
+P ([((if(0, same, right) (drop, left)) ^ 2), drop] * 1)
+I (0, (0, (0, ((0, 0), (0, 0)))))
+E (1, 1)
+P (((((same left) twice(left)), if(twice(same), if(right, drop, 1), (left 1))), (twice(1) * 1)) twice((if(if(same, 2, 1), same, twice(left)) * 3)))
+I (0, ((0, (0, (0, 0))), ((0, (0, 0)), (0, (0, 0)))))
+E (1, 1)
+P (if(((right * 0) twice([right, left])), (right ; same), ((twice(left), left) ; ((drop left) ^ 1))) ^ 1)
+I ((0, (0, ((0, 0), (0, 0)))), ((((0, 0), (0, 0)), (0, (0, 0))), (((0, 0), 0), ((0, 0), 0))))
+E (2, 2)
+P (drop, if(1, (twice((same ^ 0)) ^ 1), (((drop ^ 0), (same * 3)) * 2)))
+I (((((0, 0), (0, 0)), 0), ((0, (0, 0)), ((0, 0), 0))), ((((0, 0), (0, 0)), ((0, 0), (0, 0))), ((0, (0, 0)), (0, (0, 0)))))
+E (0, ((((1, 1), 0), ((0, 1), 2)), (((1, 1), (1, 1)), ((0, 1), (0, 1)))))
+P (((if([same, drop], left, same) * 2) ^ 2), (([(right 2), if(1, drop, 3)] if(twice(same), [left, drop], if(0, drop, same))), twice(((1, left) (right ^ 0)))))
+I (((((0, 0), (0, 0)), ((0, 0), 0)), (((0, 0), (0, 0)), (0, (0, 0)))), ((((0, 0), (0, 0)), 0), 0))
+E (0, ((2, 1), ((1, 1), 2)))
+P ((twice(right), (if((right, left), (left, right), if(left, left, same)) * 0)) ^ 1)
+I (((((0, 0), (0, 0)), (0, 0)), (((0, 0), 0), ((0, 0), (0, 0)))), ((0, 0), ((0, (0, 0)), ((0, 0), (0, 0)))))
+E ((1, ((0, 1), (1, 1))), (((0, 1), (1, 1)), ((((1, 1), 1), (2, (1, 1))), (1, ((0, 1), (1, 1))))))
+P [(((left if(0, left, same)), (same, (right left))) twice((if(drop, left, right) * 0))), (twice(((3 ; 1) * 1)) * 2)]
+I (((0, 0), (((0, 0), 0), 0)), 0)
+E (((1, 3), (((1, 3), 0), 0)), 2)
+P right
+I ((0, (((0, 0), (0, 0)), 0)), 0)
+E 0
+P ((left ; (((2, drop) ; 0) * 1)) * 2)
+I (((((0, 0), (0, 0)), ((0, 0), (0, 0))), (((0, 0), 0), (0, 0))), ((((0, 0), (0, 0)), ((0, 0), (0, 0))), 0))
+E 0
+P left
+I ((0, (0, ((0, 0), (0, 0)))), ((((0, 0), 0), (0, 0)), (0, 0)))
+E (0, (0, (1, 1)))
+P twice(right)
+I ((0, (((0, 0), (0, 0)), 0)), (((0, 0), 0), 0))
+E 0
+P if((if(if((left, left), (right right), (1 ^ 2)), 0, if((right ^ 2), left, (drop drop))) ^ 0), (same, left), if(left, if((right twice(2)), ((2 ^ 2), (right, same)), ((drop, 3), if(right, right, drop))), if((if(same, right, left), if(2, right, 0)), (if(drop, 0, 1) * 4), (twice(left), (right * 2)))))
+I (0, 0)
+E 1
+P (if(right, right, (drop * 1)) ^ 1)
+I ((((0, (0, 0)), 0), (((0, 0), 0), 0)), ((((0, 0), (0, 0)), 0), (0, (0, (0, 0)))))
+E (0, (0, 1))
+P (((((left * 2), same) ; if(if(drop, same, same), drop, if(drop, same, drop))), 2), ((((drop * 4), right) * 0) * 3))
+I (0, (((0, 0), ((0, 0), (0, 0))), (((0, 0), (0, 0)), 0)))
+E ((0, 2), (0, ((1, (1, 1)), ((1, 1), 0))))
+P ((twice((0, if(left, right, same))) ; [if((2 * 0), if(right, 1, drop), if(2, right, drop)), if((drop * 4), if(2, drop, same), (0 ^ 1))]) * 0)
+I (((((0, 0), (0, 0)), ((0, 0), (0, 0))), 0), 0)
+E ((((1, 1), (1, 1)), 0), 0)
+P (right * 3)
+I (((((0, 0), (0, 0)), (0, (0, 0))), (((0, 0), (0, 0)), 0)), (0, (0, 0)))
+E 0
+P ([if(twice(if(0, left, same)), [0, 0], left), (((left * 1), (right ^ 1)) ; if((right same), twice(left), (drop, same)))] ^ 2)
+I (0, (((0, 0), 0), (0, ((0, 0), (0, 0)))))
+E ((0, 1), ((0, ((0, 1), 0)), 0))
+P twice([right, left])
+I (((0, (0, (0, 0))), 0), 0)
+E ((((0, (0, 1)), 0), 0), 1)
+P ((0 * 3) * 4)
+I (0, 0)
+E 0
+P if(twice(left), left, twice(if(twice((0 right)), if(0, (left * 4), (right, 2)), left)))
+I (((0, ((0, 0), (0, 0))), 0), (((0, (0, 0)), 0), 0))
+E ((0, (1, 1)), 0)
+P ([drop, (left, ((3 left) * 1))] ; ((if((same, 3), (same * 2), [left, left]) (if(drop, drop, same) * 1)) ^ 0))
+I (((((0, 0), (0, 0)), ((0, 0), (0, 0))), ((0, (0, 0)), ((0, 0), (0, 0)))), 0)
+E (0, (((((1, 1), (1, 1)), ((0, 1), (1, 1))), 2), 0))
+P (drop ^ 1)
+I (((0, 0), (0, ((0, 0), (0, 0)))), 0)
+E 0
+P (if([(if(same, drop, drop) ; if(drop, same, same)), same], (left, twice(if(1, right, left))), if(if((same * 3), (right * 0), same), twice((drop, same)), if((right ^ 0), if(left, 0, left), (right, right)))) * 2)
+I ((0, (0, 0)), ((((0, 0), (0, 0)), (0, 0)), 0))
+E ((0, 1), 0)
+P [((if(if(same, left, same), same, same) ^ 0) ; right), if(3, if((drop, left), twice(if(same, right, right)), ([right, right], [0, right])), ((if(3, same, same) ; twice(same)), right))]
+I (0, 0)
+E (0, 1)
+P right
+I ((((0, (0, 0)), 0), (((0, 0), (0, 0)), 0)), ((0, 0), (0, ((0, 0), (0, 0)))))
+E (1, (0, (1, 1)))
+P if((if(((right, right) right), ((right * 3) * 4), right), [(if(right, right, 0), right), if(twice(drop), left, (drop * 2))]), (same if(right, if(if(left, 2, same), (left right), (drop same)), twice((left, drop)))), (if(((left, left) * 1), ((right ; drop) ; (drop, left)), [[0, left], left]), (left ; if((2 ^ 0), (left left), (same, 3)))))
+I (0, (0, (((0, 0), 0), ((0, 0), 0))))
+E 0
+P if(if(drop, (([drop, right] ^ 0), ((same ; left), (right right))), if(if(2, [right, right], (same ^ 2)), ((drop ; same), (3 ^ 2)), if([drop, drop], twice(1), same))), same, (if((left if(drop, drop, same)), (left (drop, drop)), left), (drop, if((drop 0), twice(left), twice(drop)))))
+I (0, ((((0, 0), (0, 0)), ((0, 0), (0, 0))), (((0, 0), 0), 0)))
+E (0, (((1, 1), (1, 1)), 3))
+P if(((((same, 0) * 4), ((drop, right) (right right))), 2), drop, ((same * 1) ^ 1))
+I (((((0, 0), 0), 0), 0), ((((0, 0), 0), 0), (((0, 0), (0, 0)), ((0, 0), 0))))
+E 0
+P if((left ^ 1), same, ((((right, same) (same, right)) ^ 0) ^ 0))
+I ((0, (((0, 0), (0, 0)), ((0, 0), (0, 0)))), (0, (((0, 0), 0), ((0, 0), 0))))
+E (((0, (2, 2)), ((0, ((1, 1), (1, 1))), (0, (2, 2)))), ((0, ((1, 1), (1, 1))), (0, (2, 2))))
+P right
+I (0, 0)
+E 0
+P (same ; right)
+I (((((0, 0), (0, 0)), (0, 0)), (((0, 0), (0, 0)), ((0, 0), (0, 0)))), (((0, 0), 0), ((0, (0, 0)), ((0, 0), (0, 0)))))
+E (2, ((0, 1), (1, 1)))
+P (([([2, same] ^ 2), ((left, drop) * 2)] ; [right, ((right, right) * 4)]) ^ 1)
+I ((0, 0), 0)
+E (5, ((5, 5), 0))
+P (right * 4)
+I (0, 0)
+E 0
+P ((((if(right, same, 2), [right, left]) ((left ^ 0) if(left, drop, 1))) ^ 0), if((([left, 3], (same, right)), ([drop, 1] ^ 0)), (if([same, left], (right right), (3 drop)), (twice(drop) ^ 0)), (if((left, right), (same ; drop), (left ^ 1)) same)))
+I (((((0, 0), (0, 0)), 0), (0, 0)), (0, (((0, 0), (0, 0)), ((0, 0), (0, 0)))))
+E (0, (((1, 1), (1, 1)), 0))
+P ((left ; right) (if(if(if(left, left, right), if(same, left, left), (same * 0)), if((right, left), (drop, 0), (right * 0)), ((right ; right) ; (drop, same))) ; (twice((drop ^ 0)) * 4)))
+I (0, (((0, 0), ((0, 0), 0)), ((0, (0, 0)), ((0, 0), (0, 0)))))
+E 0
+P if(((((2 left) 0), if([0, 2], if(2, right, right), (drop same))) * 4), ((twice(right) * 4) * 1), [twice(if(left, (same left), (right same))), (((drop * 4) ; (drop ^ 1)), if((drop, left), if(right, 0, drop), if(drop, drop, 0)))])
+I ((((0, 0), ((0, 0), (0, 0))), ((0, (0, 0)), 0)), ((((0, 0), (0, 0)), (0, (0, 0))), 0))
+E 0
+P (if(([drop, (drop right)], left), ([(drop * 1), (same, same)] ^ 1), (2 if((drop ^ 2), (left * 0), twice(right)))) ; ((((same ^ 1), (drop right)) if(twice(left), (right * 3), twice(2))) ^ 0))
+I ((0, (0, 0)), ((0, ((0, 0), (0, 0))), 0))
+E 2
+P (((((right drop) * 2) * 1) (((same same) (same ^ 2)) ^ 1)), (3, [left, twice(twice(same))]))
+I ((0, ((0, (0, 0)), (0, 0))), ((((0, 0), 0), (0, 0)), (0, ((0, 0), (0, 0)))))
+E (0, (3, ((0, ((0, 1), 1)), (((0, ((0, 1), 1)), ((2, 1), (0, (1, 1)))), 0))))
+P (((([drop, drop], (right * 4)) ^ 1) * 3), (twice(((drop ; same), twice(drop))) * 1))
+I (((0, 0), 0), ((((0, 0), (0, 0)), ((0, 0), (0, 0))), (0, ((0, 0), (0, 0)))))
+E (((0, 1), 0), 1)
+P (((if((2 ; right), twice(1), twice(1)), if([left, right], if(same, drop, same), if(drop, 3, 1))) ([(drop, same), (same ; left)], ([drop, same], left))) ^ 1)
+I (((0, ((0, 0), (0, 0))), (((0, 0), (0, 0)), 0)), ((((0, 0), (0, 0)), 0), (((0, 0), (0, 0)), (0, (0, 0)))))
+E (((0, 2), 2), ((0, 3), 1))
+P left
+I (0, ((0, ((0, 0), 0)), (((0, 0), 0), ((0, 0), (0, 0)))))
+E 0
+P if(if(right, left, ((if(right, drop, left) ^ 2), [(same ; right), twice(1)])), ((((drop drop), twice(right)) ^ 2) * 1), (3 ^ 2))
+I (((((0, 0), (0, 0)), 0), (0, (0, (0, 0)))), ((((0, 0), (0, 0)), (0, (0, 0))), (0, 0)))
+E 1
+P (if(left, if(([right, same] * 2), if(if(drop, same, left), (same right), (right ; same)), if(right, (1 same), if(drop, 3, left))), if(((same, right) ^ 2), (drop * 1), ((same ; right) ^ 1))) ^ 0)
+I (0, (0, (0, ((0, 0), (0, 0)))))
+E 0
+P twice((2 * 3))
+I ((0, ((0, 0), (0, (0, 0)))), 0)
+E 2
+P (twice(if(if((left right), drop, same), ((same ^ 1) * 4), [left, (drop drop)])) (drop, (same * 0)))
+I (((((0, 0), (0, 0)), 0), 0), 0)
+E (0, ((((1, 1), 0), 0), 0))
+P if(if((if((same * 1), same, (1 * 4)), ((same ; 0), if(2, drop, left))), [((same ; same) (same ^ 2)), ((left, drop) ^ 1)], if(((right ^ 2), (1 ; 3)), if(right, (drop, right), (3, drop)), ([right, drop] * 0))), ((twice((drop 3)), 1), (((left ; same) ; if(same, same, same)) ^ 2)), if((if((right ; left), left, if(right, right, drop)) ((1 right) * 0)), right, [if(if(3, same, 0), (2, left), if(drop, left, right)), ((drop, 1) * 2)]))
+I ((((0, (0, 0)), 0), (((0, 0), (0, 0)), 0)), 0)
+E ((3, 1), 0)
+P ((twice((if(3, left, right) * 3)), ((twice(left) ^ 0) ; ([same, left], right))) * 4)
+I ((0, (((0, 0), (0, 0)), 0)), ((((0, 0), (0, 0)), ((0, 0), (0, 0))), 0))
+E (0, ((0, 1), 0))
+P ([(left if(twice(right), (left, 1), if(right, right, same))), if(drop, ([0, right] * 4), ([right, left] ; [1, drop]))] ; (([(left ^ 1), [same, 1]], (twice(left) ; (same ^ 2))), right))
+I ((0, 0), ((0, 0), (0, ((0, 0), (0, 0)))))
+E (((0, (((1, ((1, 1), 0)), 2), 0)), 0), ((1, 1), 0))
+P if(twice((drop ; if(if(same, 3, same), drop, [same, right]))), same, (left ^ 2))
+I (((((0, 0), (0, 0)), 0), 0), (0, (0, 0)))
+E ((((1, 1), 0), 0), (0, 1))
+P [(drop ; (if((0 * 0), twice(right), drop) [(right ; drop), (same ^ 0)])), twice((if(if(1, drop, same), (1 * 2), same), same))]
+I (((0, 0), 0), ((0, 0), (0, (0, 0))))
+E ((0, 1), ((((2, (1, (0, 1))), (2, (1, (0, 1)))), ((2, (1, (0, 1))), (2, (1, (0, 1))))), 0))
+P ((if(twice((drop ; same)), if((left same), twice(drop), (same left)), (if(right, drop, same), (left ; same))), right) twice(twice(0)))
+I ((((0, (0, 0)), ((0, 0), (0, 0))), ((0, (0, 0)), ((0, 0), (0, 0)))), (0, (((0, 0), 0), (0, (0, 0)))))
+E 0
+P if((((if(0, left, drop) * 4) * 0) * 0), drop, (same (([right, left] if(3, same, 3)), ((same * 2), twice(drop)))))
+I (0, 0)
+E 0
+P (((if((same * 4), twice(same), if(same, left, drop)) ; drop) * 3) * 2)
+I (((0, (0, 0)), (((0, 0), (0, 0)), ((0, 0), 0))), ((((0, 0), 0), ((0, 0), (0, 0))), 0))
+E 0
+P (((((left ^ 0) drop) if(right, if(drop, left, same), (left left))), [if(left, if(drop, left, right), (same * 0)), same]) [((if(right, right, right), [left, right]) * 4), (([drop, drop] * 1) ; ((left drop) ^ 2))])
+I ((0, 0), ((0, 0), 0))
+E ((((0, ((2, ((1, 2), 0)), 0)), (((2, ((1, 2), 0)), ((0, ((2, ((1, 2), 0)), 0)), 0)), 0)), (((2, ((1, 2), 0)), ((0, ((2, ((1, 2), 0)), 0)), 0)), (((0, ((2, ((1, 2), 0)), 0)), (((2, ((1, 2), 0)), ((0, ((2, ((1, 2), 0)), 0)), 0)), 0)), 0))), 1)
+P if(if(twice(if((same, right), drop, (right drop))), if(([2, left] ^ 0), (same * 0), twice((2, left))), drop), (2 ; (left, (if(left, drop, 1), (right * 0)))), 0)
+I ((0, (((0, 0), 0), 0)), ((((0, 0), 0), ((0, 0), (0, 0))), 0))
+E 0
+P 3
+I ((0, 0), ((0, (0, 0)), (0, 0)))
+E 3
+P (right, if(if(([right, right] ^ 2), ((same, left), right), (if(same, right, left) ; 0)), (((same * 2) ^ 1) ^ 1), (if(right, (drop ; right), (drop ; left)) [twice(1), (0 * 2)])))
+I (((((0, 0), (0, 0)), 0), 0), 0)
+E (0, ((((1, 1), 0), 0), 0))
+P (right ^ 0)
+I (((0, (0, (0, 0))), 0), 0)
+E 0
+P (((if((drop ^ 1), [left, drop], (drop ^ 2)) * 0), twice(((3 * 3) ^ 0))), (if(twice(if(drop, drop, drop)), (2 ; (right, left)), ([2, same] ^ 0)), [if(if(0, left, same), if(left, 2, left), if(1, left, same)), (if(drop, same, right) * 1)]))
+I ((((0, (0, 0)), (0, (0, 0))), (((0, 0), 0), 0)), (0, (0, (0, 0))))
+E ((((((0, 1), (0, 1)), 3), (0, (0, 1))), 3), ((2, (((((0, 1), (0, 1)), 3), (0, (0, 1))), 0)), (2, ((0, (0, 1)), 0))))
+P if((([(right same), if(same, drop, left)] * 4) twice(if(right, (same 2), right))), [(((drop, drop) * 2) [(right, right), (same ^ 1)]), drop], (twice(((same * 4), (drop ^ 0))) ^ 1))
+I ((0, (((0, 0), (0, 0)), (0, (0, 0)))), 0)
+E ((((((0, ((1, 1), (0, 1))), 0), 0), 0), 0), 0)
+P drop
+I ((0, 0), 0)
+E 0
+P 0
+I (0, (0, 0))
+E 0
+P twice((if(if([drop, right], [3, left], (same drop)), ((drop * 4) * 1), if((drop * 2), if(left, 3, right), (drop ; same))) ; 0))
+I (((0, ((0, 0), (0, 0))), (((0, 0), (0, 0)), ((0, 0), 0))), 0)
+E 0
+P (((((left, drop) ^ 2) ; (twice(drop) ^ 1)), ((same, (right ^ 0)) [if(drop, same, 1), if(same, 2, 1)])) * 4)
+I (0, 0)
+E (0, (1, 3))
+P twice(((((2, left), if(left, right, left)), [0, (drop ^ 1)]) ; (right * 2)))
+I (0, ((0, ((0, 0), (0, 0))), (((0, 0), 0), (0, (0, 0)))))
+E 1
+P ((((if(drop, right, left) ; 3) ; ([2, 3] * 0)) * 0) ((if((right 1), (right ^ 0), (same * 1)) 2), twice(2)))
+I ((0, (((0, 0), 0), ((0, 0), 0))), ((((0, 0), (0, 0)), ((0, 0), 0)), 0))
+E (2, 2)
+P twice(((same ; ((drop ; 0) ^ 2)) ; twice(left)))
+I (((((0, 0), (0, 0)), ((0, 0), 0)), 0), (0, (0, 0)))
+E 0
+P right
+I (0, (0, (((0, 0), (0, 0)), (0, (0, 0)))))
+E (0, ((1, 1), (0, 1)))
+P (([((right, 2) * 0), left], (left right)), (([(right, left), if(right, 3, left)] twice((1 ; right))), twice(drop)))
+I ((0, (0, ((0, 0), (0, 0)))), 0)
+E (((((0, (0, (1, 1))), 0), ((0, (0, (1, 1))), 0)), (0, (1, 1))), 1)
+P (drop if(if(3, ((left, 1), (left same)), [(left 3), twice(left)]), if((same (left * 4)), (right, (same ^ 0)), ((left, left), 0)), if(if((right, left), right, [same, left]), (if(drop, drop, right), left), same)))
+I (0, ((((0, 0), (0, 0)), ((0, 0), (0, 0))), (((0, 0), (0, 0)), (0, (0, 0)))))
+E 2
+P (right, twice(same))
+I ((0, (((0, 0), 0), (0, 0))), (((0, (0, 0)), ((0, 0), 0)), ((0, 0), ((0, 0), (0, 0)))))
+E ((((0, 1), 2), (1, (1, 1))), ((0, (2, 1)), (((0, 1), 2), (1, (1, 1)))))
+P (((((drop ; 1) ; (same * 2)), drop) ^ 2) ^ 2)
+I (0, ((((0, 0), (0, 0)), 0), (0, 0)))
+E 2
+P (twice(if(2, [right, [left, left]], (left, twice(0)))), (((twice(0), twice(left)), (if(same, drop, same) * 3)) ^ 2))
+I ((((0, (0, 0)), ((0, 0), 0)), (0, (0, (0, 0)))), (0, 0))
+E (((((((0, 1), 2), (0, (0, 1))), ((((0, 1), 2), (0, (0, 1))), 0)), 0), ((1, 2), 0)), 2)
+P ((([if(right, left, left), if(drop, left, 2)] * 3) ; (((0 ^ 2) (0, same)) ^ 2)), (drop, (0 ; if((left ; same), (1, right), (same, left)))))
+I (((0, 0), (0, (0, (0, 0)))), (0, ((0, 0), 0)))
+E (1, (0, 1))
+P same
+I ((0, 0), ((0, ((0, 0), (0, 0))), (0, ((0, 0), 0))))
+E (1, ((0, (1, 1)), (0, 2)))
+P ((((twice(same) (1 right)) * 2) ; (same * 2)) ^ 0)
+I (0, 0)
+E 0
+P ((if([(left ; same), [same, left]], ([drop, drop], (same, drop)), left) ^ 2) (if(((3, right) ^ 2), [(right, left), (same, right)], ((drop 2) ; 0)) [((left ; 1) (same * 0)), ((drop ; same) ^ 1)]))
+I ((0, 0), (0, 0))
+E (1, 1)
+P [same, left]
+I ((0, (((0, 0), (0, 0)), 0)), 0)
+E (((0, ((1, 1), 0)), 0), ((0, ((1, 1), 0)), 0))
+P 1
+I (((0, ((0, 0), 0)), ((0, (0, 0)), 0)), ((((0, 0), (0, 0)), ((0, 0), 0)), ((0, (0, 0)), 0)))
+E 1
+P twice(((right, if(if(drop, 3, same), twice(right), if(right, 0, same))) * 1))
+I (0, 0)
+E 1
+P if(([if(twice(left), (0, drop), (left * 3)), ((2 left), 0)], twice(([2, left] ; if(left, same, right)))), ((if((right ^ 1), (drop ^ 0), (same ; right)), (left, if(1, same, left))) ^ 1), ((if((same, same), (0 drop), (right, same)), ((drop * 3) (right right))) ; (1, drop)))
+I ((0, ((0, (0, 0)), ((0, 0), 0))), 0)
+E (0, (0, (0, ((0, ((0, 1), 2)), ((0, ((0, 1), 2)), 0)))))
+P ((if(((left, 1) ; (same ^ 0)), (if(left, same, 0), if(same, drop, right)), (right ; (2 ^ 2))), ((drop ; (0, 3)) ([drop, 2] ; if(right, same, right)))) [if([same, if(right, right, same)], if(if(right, right, left), (same ^ 0), (drop, drop)), same), ((if(left, right, same), [3, same]) * 3)])
+I (0, 0)
+E ((1, (0, 3)), (((3, (((0, 3), (3, ((1, (0, 3)), 0))), 0)), (3, (((3, ((1, (0, 3)), 0)), (3, (((0, 3), (3, ((1, (0, 3)), 0))), 0))), 0))), 0))
+P right
+I (((0, ((0, 0), (0, 0))), (((0, 0), (0, 0)), (0, (0, 0)))), 0)
+E 0
+P [[twice(twice((left ^ 0))), [(if(drop, right, drop), if(same, right, left)), ((left, left) ^ 1)]], (if(if([right, drop], (left ; 3), (drop ; 0)), (if(1, same, left) ; [drop, same]), [twice(drop), drop]) * 1)]
+I (0, ((((0, 0), (0, 0)), (0, (0, 0))), 0))
+E ((0, (((0, (((1, 1), (0, 1)), 0)), 2), 0)), ((0, ((0, (((1, 1), (0, 1)), 0)), 0)), 0))
+P if((same ^ 1), 1, if(((drop ^ 2) ((right same), (same, right))), ((twice(right) ; (left ; drop)) ; if((right * 0), (same ^ 0), (right ^ 0))), if([if(3, right, left), (right, left)], ((drop, drop), (right * 3)), [(same * 3), twice(2)])))
+I (((0, 0), (((0, 0), (0, 0)), ((0, 0), (0, 0)))), 0)
+E 1
+P (twice((if([left, drop], (left same), twice(1)) ^ 1)), if(twice(twice([drop, right])), right, [((2 ; 3), if(right, 3, 3)), ((drop, left), 2)]))
+I (0, (0, (((0, 0), 0), (0, 0))))
+E (0, (0, (2, 1)))
+P right
+I (((0, ((0, 0), (0, 0))), (0, 0)), (0, (0, 0)))
+E (0, 1)
+P if(if(((if(left, drop, left), (1 * 3)), ((drop * 3), if(same, left, drop))), twice(drop), if(((drop * 2) ; (left ^ 1)), (twice(right) ; (drop ; left)), [(drop ; left), (left * 1)])), twice(1), same)
+I (0, (0, (0, 0)))
+E (0, (0, 1))
+P (if([left, (drop (0, same))], (left * 2), [(if(right, left, 1) ; if(left, 2, same)), (if(left, left, 0) ; 2)]) ^ 1)
+I (((((0, 0), (0, 0)), ((0, 0), 0)), ((0, (0, 0)), ((0, 0), 0))), ((0, 0), (((0, 0), 0), ((0, 0), (0, 0)))))
+E 1
+P ((if([same, (left, drop)], 3, ([left, right] right)), (drop ^ 0)) * 3)
+I (((0, ((0, 0), (0, 0))), (((0, 0), 0), (0, 0))), 0)
+E 4
+P left
+I ((0, 0), 0)
+E 1
+P 3
+I (((((0, 0), 0), ((0, 0), 0)), 0), 0)
+E 3
+P right
+I (0, ((((0, 0), (0, 0)), (0, (0, 0))), (0, ((0, 0), (0, 0)))))
+E (((1, 1), (0, 1)), (0, (1, 1)))
+P twice(((twice((drop left)), (if(right, same, drop), (right same))) (((left * 4) * 2) drop)))
+I (0, 0)
+E 0
+P same
+I (((((0, 0), (0, 0)), 0), ((0, (0, 0)), (0, (0, 0)))), (((0, 0), ((0, 0), (0, 0))), (((0, 0), 0), ((0, 0), (0, 0)))))
+E ((((1, 1), 0), ((0, 1), (0, 1))), ((1, (1, 1)), (2, (1, 1))))
+P (if((right drop), ((drop ^ 0), ((right, same) if(right, right, 3))), if((if(same, right, drop), (2, drop)), if(drop, [right, same], twice(same)), 1)) * 2)
+I (((0, 0), 0), ((((0, 0), (0, 0)), (0, 0)), (((0, 0), (0, 0)), ((0, 0), (0, 0)))))
+E (2, (((1, 1), 1), ((1, 1), (1, 1))))
+P (((if(if(left, drop, drop), if(same, right, drop), [same, same]) * 0) right) twice(twice(same)))
+I ((((0, (0, 0)), 0), 0), ((((0, 0), (0, 0)), (0, (0, 0))), ((0, (0, 0)), ((0, 0), (0, 0)))))
+E (((1, 1), (0, 1)), ((0, 1), (1, 1)))
+P (if(twice(twice([3, right])), (((right, drop) ^ 1) (twice(right) (1 same))), 0) ^ 2)
+I (((((0, 0), 0), ((0, 0), 0)), 0), ((0, ((0, 0), (0, 0))), ((0, (0, 0)), ((0, 0), (0, 0)))))
+E 1
+P ([(((left ^ 1), (same left)) drop), if(((drop left) same), if([drop, left], twice(left), if(drop, same, same)), [same, twice(right)])] ; (right (((same ; same) * 0) * 0)))
+I (0, 0)
+E ((1, 1), 0)
+P (if(((if(0, drop, same) * 0) * 2), drop, drop), [((if(2, right, same), if(right, drop, drop)) ; left), (right, if(if(left, left, drop), if(same, left, drop), if(drop, same, 1)))])
+I ((0, (0, (0, 0))), ((((0, 0), (0, 0)), ((0, 0), (0, 0))), (((0, 0), 0), 0)))
+E (0, ((((1, 1), (1, 1)), 3), (((((1, 1), (1, 1)), 3), (0, (0, 1))), 0)))
+P if([[[if(left, right, drop), 0], if((right, drop), [right, 0], (left ^ 2))], (twice(right) * 2)], ((twice((0 ^ 2)), left) * 1), [[((right ^ 1), left), same], twice((same, if(right, right, same)))])
+I ((0, ((0, (0, 0)), ((0, 0), (0, 0)))), (((0, (0, 0)), ((0, 0), (0, 0))), (0, ((0, 0), 0))))
+E (0, (0, ((0, 1), (1, 1))))
+P (((if(drop, if(right, drop, 1), right) ; if(2, (0 * 1), (3 ; left))) * 2) * 0)
+I (0, (0, ((0, 0), 0)))
+E (0, (0, 2))
+P if((left, (twice(twice(right)), (if(3, left, same) [same, right]))), ([((right drop) twice(right)), ([1, right] (drop * 4))] * 3), ((((same same), (right * 2)) ; if(twice(drop), (drop * 4), (left, drop))), ((twice(same) ^ 2) * 0)))
+I (((((0, 0), (0, 0)), (0, 0)), (0, ((0, 0), (0, 0)))), (0, (((0, 0), (0, 0)), ((0, 0), (0, 0)))))
+E (0, 1)
+P same
+I (((((0, 0), 0), ((0, 0), (0, 0))), 0), 0)
+E (((2, (1, 1)), 0), 0)
+P ((twice(drop) * 2) (if(((right, same), right), (same, (right, same)), (left ^ 2)) ; ((left, (left, 2)) ; ((same * 3) ; (left ^ 2)))))
+I ((((0, 0), ((0, 0), (0, 0))), 0), (0, 0))
+E 0
+P ((([(2 left), [right, 2]] ; drop) ^ 2), right)
+I ((0, (((0, 0), (0, 0)), (0, 0))), ((((0, 0), 0), ((0, 0), 0)), (((0, 0), (0, 0)), ((0, 0), (0, 0)))))
+E (0, ((2, 2), ((1, 1), (1, 1))))
+P same
+I (0, 0)
+E 1
+P (twice((if(drop, (0 ; drop), twice(left)), ((drop, 3) * 0))), ((if((left, 2), [left, left], left) ^ 0), (if(twice(drop), (3, 2), twice(0)), 1)))
+I (0, (((0, 0), ((0, 0), (0, 0))), (((0, 0), 0), ((0, 0), 0))))
+E ((0, (0, (0, ((1, (1, 1)), (2, 2))))), ((0, 1), (0, 1)))
+P ((same, 0), if([(right (2, 1)), ((same * 4) ; (right, right))], if(right, left, ((right left) ; 3)), ([(same, left), if(left, same, same)] ^ 1)))
+I (((((0, 0), 0), (0, (0, 0))), 0), 0)
+E (((((2, (0, 1)), 0), 0), 0), 3)
+P left
+I (((0, ((0, 0), 0)), 0), 0)
+E ((0, 2), 0)
+P (((((right ; right), (drop ; same)) left) (((same, 1) ; (left ; 1)) ; drop)) ^ 1)
+I (((((0, 0), (0, 0)), ((0, 0), (0, 0))), 0), (0, (((0, 0), (0, 0)), 0)))
+E 0
+P (if((twice((same ; left)), twice(if(left, same, left))), if(if(if(1, right, right), (same left), (drop same)), ([drop, 3], (right ^ 2)), twice((drop ; 1))), if([if(left, drop, drop), twice(same)], [twice(left), (same left)], (right, (right * 1)))) ; if(if(((drop, 1), (left, drop)), ((left same), (drop, same)), (right (left, right))), (if(left, [drop, drop], if(left, 3, same)) * 4), [right, ((left * 3), (same, left))]))
+I (0, (0, 0))
+E 1
+P if(((left ^ 2) ^ 0), ((if((2, same), twice(drop), (same right)), ((same, 1) ; drop)) ; if(([same, right] * 2), (twice(right) ; (right ^ 2)), ((drop left), drop))), if((twice(3), (if(same, right, 0) ^ 0)), twice(left), if(twice((same ; same)), [(3, same), 1], twice(if(left, same, drop)))))
+I (((((0, 0), (0, 0)), 0), (((0, 0), (0, 0)), ((0, 0), 0))), (0, 0))
+E 0
+P (((if((same, left), (left ; left), (right, 1)) * 0) * 4), (left * 2))
+I (0, 0)
+E 2
+P ((if((if(drop, drop, 1) ; (left same)), (right ; drop), if((drop 2), [same, drop], if(right, 0, 1))) (drop, 2)), [twice(((1 ; 2) drop)), (if((drop, same), if(same, drop, left), (left ^ 0)) ; [if(same, right, left), (drop ^ 1)])])
+I ((0, ((0, (0, 0)), 0)), (((0, 0), 0), (((0, 0), (0, 0)), ((0, 0), (0, 0)))))
+E ((0, 2), (0, ((0, 1), 0)))
+P (drop ; same)
+I ((0, (0, ((0, 0), (0, 0)))), ((0, (0, 0)), 0))
+E 0
+P (3 twice((if((drop right), twice(drop), (right ; same)) ^ 1)))
+I ((0, 0), (0, (((0, 0), (0, 0)), ((0, 0), (0, 0)))))
+E 0
+P [(same twice((if(right, 1, left) ^ 0))), ((([right, 0] * 2) ^ 2) ; drop)]
+I (((0, (0, (0, 0))), 0), 0)
+E ((0, (0, 1)), 1)
+P ((same, (if((right, same), drop, (left, drop)), 3)) ; same)
+I ((0, (((0, 0), (0, 0)), ((0, 0), 0))), (0, 0))
+E (((0, ((1, 1), 2)), 1), (0, 3))
+P if(same, if(same, (((same drop), (drop * 1)) ^ 1), if((right, if(drop, right, left)), ((1, left) ; (right * 2)), (drop twice(drop)))), same)
+I (0, ((((0, 0), (0, 0)), (0, (0, 0))), (((0, 0), (0, 0)), ((0, 0), 0))))
+E 1
+P [(right, (if(left, (2 ; right), drop), (if(right, 2, same), (same, right)))), twice(if((0, if(drop, same, drop)), if(twice(1), same, (0 ; left)), ((drop, left) ^ 1)))]
+I (((((0, 0), (0, 0)), (0, (0, 0))), 0), 0)
+E ((0, (0, (((((1, 1), (0, 1)), 0), 0), (((((1, 1), (0, 1)), 0), 0), 0)))), (((((1, 1), (0, 1)), 0), 0), 0))
+P if(twice(if(drop, (drop ; (left * 0)), twice(if(same, left, same)))), if([((3, right) * 1), ((left * 2) (left, drop))], ((twice(right) (left, left)) * 4), ((twice(3) ^ 0) ; if((right ^ 0), (same * 3), if(right, right, left)))), ((right ^ 1), same))
+I (((0, ((0, 0), (0, 0))), (0, (0, (0, 0)))), 0)
+E (0, (((0, (1, 1)), (0, (0, 1))), 0))
+P (([((3, left) ; (right, left)), twice((drop ^ 2))] left), (same ; if(twice((left, drop)), (twice(drop) (right, left)), (same same))))
+I (((0, (0, (0, 0))), 0), (0, (0, 0)))
+E ((((0, (0, 1)), 0), 3), 1)
+P [((twice((right * 3)) ; (twice(left) ; (left, left))), if(((right left) * 1), (same ; (same ; drop)), drop)), if(if([(0 ; 3), if(left, right, right)], if(if(right, left, left), (left ^ 2), if(same, right, 0)), (drop ; (same drop))), (if((right * 3), 0, (1, left)) ^ 2), (([3, 0] * 4) ^ 0))]
+I (((0, (0, (0, 0))), 0), (0, 0))
+E (2, ((3, 1), 0))
+P [[[if((0 left), twice(left), (right left)), [if(right, 2, 0), drop]], same], [(((2 ^ 1), [right, right]), (twice(same), twice(left))), [(if(drop, 0, same) ; (right same)), left]]]
+I (0, ((0, ((0, 0), 0)), (((0, 0), (0, 0)), 0)))
+E ((((0, 2), ((2, 1), 0)), ((0, ((0, 2), ((1, 1), 0))), 0)), ((((2, (((0, 2), ((1, 1), 0)), (((0, 2), ((1, 1), 0)), 0))), ((0, ((0, 2), ((1, 1), 0))), 0)), ((((0, 2), ((1, 1), 0)), 1), 0)), 0))
+P ((if(twice((3 ; same)), [(0 same), if(left, left, 0)], (twice(left) * 0)) twice((if(left, same, same) ; (same right)))), drop)
+I ((0, (((0, 0), (0, 0)), 0)), ((((0, 0), (0, 0)), 0), ((0, (0, 0)), 0)))
+E 1
+P same
+I (0, 0)
+E 1
+P ((([if(3, drop, same), (left, same)] * 1), if(((2 same) ^ 2), if((left * 0), left, if(1, left, 2)), if(left, right, twice(same)))) * 1)
+I (((0, ((0, 0), (0, 0))), (((0, 0), (0, 0)), ((0, 0), (0, 0)))), (0, ((0, 0), ((0, 0), (0, 0)))))
+E ((0, ((((0, (1, 1)), ((1, 1), (1, 1))), (((0, (1, 1)), ((1, 1), (1, 1))), (0, (1, (1, 1))))), 0)), ((0, (1, 1)), ((1, 1), (1, 1))))
+P (if(3, ((drop [left, same]), ((drop, left), (left, right))), twice(if((left ^ 1), twice(drop), twice(same)))) if(if([(drop ; drop), (right ^ 0)], (1 [3, 2]), ((same ; drop) ^ 2)), ((if(same, right, 0) * 4) * 4), twice(if(twice(right), left, if(0, left, left)))))
+I (0, (0, ((0, (0, 0)), 0)))
+E 0
+P [(([(2, same), (1, drop)] [(right ; same), (left, same)]) ^ 0), (([(right, left), if(0, 3, drop)] * 0) * 1)]
+I ((0, ((0, (0, 0)), 0)), (((0, 0), 0), 0))
+E ((3, (((2, ((0, ((0, 1), 0)), 3)), ((2, ((0, ((0, 1), 0)), 3)), 3)), 0)), (((0, ((0, 1), 0)), 3), 0))
+P if(same, (if(if(if(right, same, 2), (left, right), [same, same]), ([drop, 2] * 1), drop) * 0), same)
+I (((0, ((0, 0), (0, 0))), ((0, (0, 0)), ((0, 0), (0, 0)))), 0)
+E (((0, (1, 1)), ((0, 1), (1, 1))), 0)
+P (if(((same same), ((right right) * 4)), 0, same), [([same, left], right), if(twice(twice(0)), if((same ^ 0), [same, left], (right, 1)), (right if(left, drop, left)))])
+I (((0, 0), (((0, 0), (0, 0)), 0)), 0)
+E (0, (((((1, ((1, 1), 0)), 0), ((1, ((1, 1), 0)), 0)), 0), 1))
+P (((if(drop, same, [same, left]), same), [((1, drop) ; [drop, left]), ((left ; drop) * 0)]) ; [(if((same ; left), (right, same), (left ; 2)) ^ 2), ((1 ; (same, left)), if((left * 4), (0 same), (drop ; right)))])
+I ((((0, 0), (0, (0, 0))), 0), (((0, (0, 0)), (0, 0)), 0))
+E (((((((((1, (0, 1)), 0), (((0, 1), 1), 0)), (((1, (0, 1)), 0), 0)), (((1, (0, 1)), 0), (((0, 1), 1), 0))), ((0, 2), ((((1, (0, 1)), 0), (((0, 1), 1), 0)), 0))), (((0, 2), ((((1, (0, 1)), 0), (((0, 1), 1), 0)), 0)), ((((((1, (0, 1)), 0), (((0, 1), 1), 0)), (((1, (0, 1)), 0), 0)), (((1, (0, 1)), 0), (((0, 1), 1), 0))), ((0, 2), ((((1, (0, 1)), 0), (((0, 1), 1), 0)), 0))))), ((((0, 2), ((((1, (0, 1)), 0), (((0, 1), 1), 0)), 0)), ((((((1, (0, 1)), 0), (((0, 1), 1), 0)), (((1, (0, 1)), 0), 0)), (((1, (0, 1)), 0), (((0, 1), 1), 0))), ((0, 2), ((((1, (0, 1)), 0), (((0, 1), 1), 0)), 0)))), (((((((1, (0, 1)), 0), (((0, 1), 1), 0)), (((1, (0, 1)), 0), 0)), (((1, (0, 1)), 0), (((0, 1), 1), 0))), ((0, 2), ((((1, (0, 1)), 0), (((0, 1), 1), 0)), 0))), (((0, 2), ((((1, (0, 1)), 0), (((0, 1), 1), 0)), 0)), ((((((1, (0, 1)), 0), (((0, 1), 1), 0)), (((1, (0, 1)), 0), 0)), (((1, (0, 1)), 0), (((0, 1), 1), 0))), ((0, 2), ((((1, (0, 1)), 0), (((0, 1), 1), 0)), 0))))))), 4)
+P (twice([((same ^ 1), (left, drop)), left]) ; if((if(left, (0 right), (left ; same)) * 2), (((same, left) (2, 3)), if(drop, (left, 0), (left right))), if((twice(left) ; same), ((same * 0), [left, right]), (left ^ 1))))
+I ((((0, 0), (0, (0, 0))), ((0, (0, 0)), ((0, 0), 0))), 0)
+E ((((((((1, (0, 1)), ((0, 1), 2)), 0), (((1, (0, 1)), ((0, 1), 2)), 0)), (((1, (0, 1)), ((0, 1), 2)), 0)), (((((1, (0, 1)), ((0, 1), 2)), 0), (((1, (0, 1)), ((0, 1), 2)), 0)), 0)), (((((1, (0, 1)), ((0, 1), 2)), 0), (((1, (0, 1)), ((0, 1), 2)), 0)), 0)), (((((((1, (0, 1)), ((0, 1), 2)), 0), (((1, (0, 1)), ((0, 1), 2)), 0)), (((1, (0, 1)), ((0, 1), 2)), 0)), (((((1, (0, 1)), ((0, 1), 2)), 0), (((1, (0, 1)), ((0, 1), 2)), 0)), 0)), ((((((1, (0, 1)), ((0, 1), 2)), 0), (((1, (0, 1)), ((0, 1), 2)), 0)), 0), 0)))
+P (same, (((left, if(0, left, 1)), (same * 2)), (left, if([left, left], left, (drop ; drop)))))
+I (((((0, 0), (0, 0)), ((0, 0), (0, 0))), (0, 0)), (0, 0))
+E (((((1, 1), (1, 1)), 1), 1), ((((((1, 1), (1, 1)), 1), 1), ((((1, 1), (1, 1)), 1), 1)), ((((1, 1), (1, 1)), 1), (((1, 1), (1, 1)), 1))))
+P ([([if(left, 2, 2), twice(drop)] ; ((drop drop) * 1)), if(if((drop * 3), (right ; left), (right same)), if(drop, (right same), [1, right]), twice((right * 4)))], (twice(twice([left, same])) * 3))
+I ((0, (0, (0, (0, 0)))), ((((0, 0), (0, 0)), 0), (0, ((0, 0), 0))))
+E ((0, ((1, ((((1, 1), 0), (0, 2)), 0)), 0)), ((0, (0, (0, 1))), (((0, (0, (0, 1))), (((0, (0, (0, 1))), (((0, (0, (0, 1))), (((0, (0, (0, 1))), (((0, (0, (0, 1))), (((0, (0, (0, 1))), (((0, (0, (0, 1))), (((0, (0, (0, 1))), (((0, (0, (0, 1))), (((0, (0, (0, 1))), (((0, (0, (0, 1))), (((0, (0, (0, 1))), (((1, 1), 0), (0, 2))), 0)), 0)), 0)), 0)), 0)), 0)), 0)), 0)), 0)), 0)), 0)), 0)))
+P drop
+I (0, 0)
+E 0
+P if((((twice(drop), (2, 2)) * 1) ^ 1), (if(if(twice(drop), if(same, right, drop), (2 ^ 0)), if(twice(left), (0, right), [drop, 1]), ((left ^ 2), (same ^ 1))), right), if((0 ^ 0), if(((drop ; same) ; (same, drop)), same, if(left, (same ^ 2), 3)), ((if(drop, right, drop) * 0) ; ((left * 1) ; left))))
+I (((0, (0, 0)), 0), 0)
+E 2
+P (if(((same * 4) ^ 0), (drop * 0), [right, (twice(right), right)]) ^ 1)
+I (0, 0)
+E 1
+P ((if(if((0 ^ 1), if(same, same, left), drop), twice((same ; right)), ((right, same) 1)) ([twice(drop), (left ; same)], if((same, same), drop, (3 right)))), (twice(if((left ^ 2), (left drop), (drop, left))) right))
+I (0, 0)
+E (((0, 1), 0), 0)
+P ((twice([(left * 0), right]) * 0) ; drop)
+I ((0, (0, 0)), 0)
+E 0
+P ([(twice((right ^ 0)) ^ 1), (twice((2 ; same)), ((drop ; drop) twice(right)))] left)
+I (0, ((((0, 0), (0, 0)), ((0, 0), 0)), ((0, 0), 0)))
+E 0
+P ([(((drop, left) ^ 2) ^ 1), right] ^ 2)
+I (((0, 0), (0, ((0, 0), (0, 0)))), 0)
+E (1, 4)
+P twice(((right * 2) ^ 0))
+I (0, 0)
+E 0
+P if(if([if((3, right), (left ; 1), (same ; right)), if(if(same, right, same), twice(right), (left drop))], (((1 ; left) ; (same ; 2)) drop), if(drop, (if(2, same, drop) ; twice(right)), twice((left, same)))), ((((drop, same) ^ 1), if((right * 4), (same ^ 1), [1, left])) ; 2), (0 * 1))
+I (0, ((((0, 0), (0, 0)), 0), (((0, 0), (0, 0)), 0)))
+E 0
+P if(((if(drop, (same right), (left ^ 2)), if((left * 2), (0 ; right), if(right, left, drop))) ^ 0), (right twice(same)), 0)
+I ((0, (((0, 0), (0, 0)), 0)), (((0, (0, 0)), ((0, 0), (0, 0))), 0))
+E (((0, 1), (1, 1)), 0)
+P drop
+I (0, ((((0, 0), 0), ((0, 0), (0, 0))), (((0, 0), (0, 0)), ((0, 0), 0))))
+E 0
+P [(((right ; (2 * 0)) ^ 1), (same, (twice(same) * 2))), if((twice((drop drop)) ; [(right ; left), (right, left)]), right, (((drop ; left), if(same, left, left)) left))]
+I (0, 0)
+E ((0, (1, 1)), 1)
+P right
+I (((((0, 0), (0, 0)), ((0, 0), 0)), ((0, (0, 0)), ((0, 0), (0, 0)))), ((((0, 0), (0, 0)), (0, (0, 0))), (((0, 0), 0), ((0, 0), (0, 0)))))
+E (((1, 1), (0, 1)), (2, (1, 1)))
+P if(if(if((if(left, right, 2), drop), if(right, (same ; drop), if(drop, drop, 3)), [twice(same), (drop ^ 0)]), (if((left ^ 2), (1 ^ 0), same) ^ 0), (((left * 0), (drop ; right)), (drop, [left, left]))), ((left ^ 1) ; [[left, [left, 3]], twice((right ; right))]), if(3, if(if((right, left), (right left), (drop ; same)), ((right, left) * 0), ((drop same) ; if(same, left, 3))), ((left, (right * 4)) ^ 2)))
+I ((0, 0), 0)
+E ((0, ((0, 4), 0)), 1)
+P twice(if(if(([same, left] ^ 2), if(left, twice(0), (drop, 3)), twice(left)), if([twice(1), if(drop, 1, 1)], (if(2, 0, right) ^ 0), if((right, left), if(2, drop, right), (drop ^ 2))), ((if(same, drop, same) if(same, right, right)) ; ((left ; left) ; (drop drop)))))
+I (0, ((0, 0), (0, 0)))
+E 0
+P ((right * 3) [if(((drop ; 3) ^ 2), (if(left, left, same), if(drop, right, drop)), [(right, 2), (same, right)]), ([(left, same), (same, 2)], ((right same), left))])
+I ((0, (((0, 0), 0), ((0, 0), (0, 0)))), (((0, (0, 0)), (0, 0)), ((0, (0, 0)), ((0, 0), 0))))
+E (2, ((((1, 2), ((2, 2), 0)), (0, 1)), 0))
+P if(if(twice([(3 ; same), (same 2)]), twice(if((left * 4), if(right, right, right), (left right))), if(right, twice((1 left)), ((drop ^ 2) ; (same, 3)))), twice(([(right, 0), (same ; drop)] ^ 0)), (if(right, if((drop 1), (drop drop), if(drop, same, 1)), (if(drop, same, 1) * 1)) ; if(if(twice(right), [3, 2], twice(drop)), ((left, same) ^ 1), ((left * 1), (right, right)))))
+I (((0, (0, (0, 0))), 0), (0, 0))
+E (0, 1)
+P ((((1 * 0) * 2), if(1, (3 ^ 2), drop)) * 2)
+I (0, 0)
+E ((1, 3), 3)
+P [(right * 1), if(if(if(twice(right), [left, right], if(2, drop, right)), if((right, drop), if(drop, same, drop), 0), ((left left), twice(left))), right, if(twice((2 * 1)), ((right, left) * 1), (twice(left) ; twice(2))))]
+I (((0, ((0, 0), (0, 0))), (0, (0, (0, 0)))), ((0, 0), (0, (0, (0, 0)))))
+E ((1, (0, (0, 1))), (((1, (0, (0, 1))), ((0, (1, 1)), (0, (0, 1)))), 0))
+P (same ; (same, if(((left, left) left), same, twice((drop, 1)))))
+I ((((0, 0), (0, 0)), 0), ((((0, 0), (0, 0)), (0, (0, 0))), (((0, 0), (0, 0)), 0)))
+E ((((1, 1), 0), (((1, 1), (0, 1)), ((1, 1), 0))), (((1, 1), 0), (((1, 1), (0, 1)), ((1, 1), 0))))
+P left
+I ((0, 0), ((((0, 0), (0, 0)), 0), (0, 0)))
+E 1

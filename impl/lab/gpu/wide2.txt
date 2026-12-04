@@ -1,0 +1,37 @@
+# The size of a datum (as a tree), added to n, counted only up to lim.
+def sz(d: S.D, n: U32, lim: U32) -> U32:
+  match d:
+    case S.Atom{}:
+      n
+    case S.Pair{a, b}:
+      szp(U32.is_le(lim, n), a, b, n, lim)
+
+def szp(stop: Bool, a: S.D, b: S.D, n: U32, lim: U32) -> U32:
+  match stop:
+    case True{}:
+      n
+    case False{}:
+      sz(b, sz(a, (n + 1 : U32), lim), lim)
+
+# the size of the jobs' inputs, as trees, up to lim
+def insize(t: JT, n: U32, lim: U32) -> U32:
+  match t:
+    case JLeaf{Job{c, d, k}}:
+      sz(d, n, lim)
+    case JPair{a, b}:
+      insize(a, insize(b, n, lim), lim)
+    case JLit{d}:
+      n
+
+# A tree goes to the GPU when it has 2048 leaves or more (fewer lanes than
+# that do not keep the GPU busy), work worth 2^28 forms or more (the GPU
+# costs some 100 ms to start), and inputs of fewer pairs than a 64th of the
+# work: answers come back at some 30 ns a pair, and answers tend to be as
+# big as inputs (impl/MEASURED.md, section 5).
+def light(+w: U32, +t: JT) -> Bool:
+  U32.is_le(insize(t, 0, (w >> 6 : U32)), (w >> 6 : U32))
+
+def wide(+t: JT) -> Bool:
+  +w = work(t, 0)
+  both(U32.is_le(2048, width(t, 0)), both(U32.is_le(268435456, w), light(w, t)))
+

@@ -1,0 +1,2 @@
+f = twice((((same ^ 2) ; ((0 * 1) ; (drop, right))) ^ 2))
+main = if(same, (left f, 1), (0, 1))

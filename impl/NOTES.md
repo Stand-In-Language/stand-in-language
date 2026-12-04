@@ -9,7 +9,7 @@ Resume file. Read this first after a cut. Keep it current.
 - [x] one core fast: compile + exec in Telomare.bend, proved in Fast.bend (verdict OK)
 - [x] every core: pexec + plan in Telomare.bend, proved (Fast.bend pexec_ok, many_sem); verdict OK
 - [x] GPU: T.gpu = pgo!(..), proved (gpu_sem); CUDA route documented (GPU.md), never run on a GPU
-- [~] command gpu mode: OpenCL route (Gpu.bend + gpu.c) built, runs on the RX 580; see "The OpenCL route"
+- [x] command gpu mode: OpenCL route (Gpu.bend + gpu.c), runs on the RX 580, fuzzed, measured; see "The OpenCL route"
 - [x] language front end (Lang.bend), command (Main.bend), impl/build.sh -> impl/bin/telomare, impl/bin/bench
 - [x] impl/GUIDE.md, impl/MEASURED.md, impl/GPU.md, impl/NEEDS.md written
 
@@ -255,75 +255,73 @@ everything: verdict green, build fine, numbers as claimed.)
   on one/many/gpu, compared with S.mean; every shown answer read back.
   Seeds 1-5: 3594 runs, 0 failures (after the show fix).
 
-## The OpenCL route (second implementer) — IN PROGRESS
+## The OpenCL route (second implementer) — DONE
 
-The command's `gpu` mode now reaches this machine's card (RX 580) and
-would reach an NVIDIA card the same way: OpenCL, loaded with dlopen at
-run time (no link flag, no header: impl/gpu.c declares what it uses).
-T.gpu (the law's) is unchanged: T.pgo!, pure Bend, proved.
+The command's `gpu` mode reaches this machine's card (RX 580) and would
+reach an NVIDIA card the same way: OpenCL, loaded with dlopen at run time
+(no link flag, no header: impl/gpu.c declares what it uses). T.gpu (the
+law's) is unchanged: T.pgo!, pure Bend, proved, never run on a GPU.
+Docs: impl/GPU.md (both routes, NVIDIA commands), MEASURED.md s5 (numbers,
+stated size), GUIDE s2/s9 (when to pick gpu), example impl/examples/pingpong.tel.
 
 - impl/Gpu.bend: G.drive(code, plan, d, c) runs as T.pexec, and where
   T.pexec would fork it collects the whole tree of forks below (collect,
   mirroring pexec), flattens its leaves into jobs (T.Code, datum, cond)
   and calls the effect Gpu.run(jobs) -> IO(answers | []). [] = no GPU,
   or a lane ran out of room: then the tree runs on the cores (cpu =
-  T.pexec). Trees under 256 leaves stay on the cores (G.wide).
-- impl/gpu.c (~780 lines C, the only foreign code): OpenCL kernel = an
+  T.pexec).
+- Offload rule G.wide (lazy chain wide1/wide2/wide3): >= 2048 leaves AND
+  est work >= 2^28 (G.est: forms, loops x2 per level, capped 2^30) AND
+  jobs' input size (as trees, capped walk `sz`) < work/64. Calibrated:
+  spin 10 16 (1024 jobs) lost on the GPU (675 vs 420); spin 12 12 (2^27)
+  lost (init); lab/gpu/cmd/wide.tel (82M answer cells) lost 4.7 s vs 2.2.
+  All three now stay on the cores.
+- impl/gpu.c (808 lines C, the only foreign code): OpenCL kernel = an
   interpreter of T.exec over T.Code, one lane per job, per-lane arenas
-  (interleaved), Cheney GC per lane, explicit stack, fuel-limited
-  launches resumed until done; pack + emit kernels compact answers; host
-  hash-conses code, shares input data, builds answer terms with
-  rfc sharing. LOCAL_CODE variant copies code+paths to local memory when
-  they fit (used for all bench programs). Memory: L and R each up to a
-  quarter of the card (<= 2^28 cells), K cells a half per lane in
-  [1024, 65536], else bail. TELOMARE_GPU_VERBOSE=1 prints phase times.
-  RUSTICL_ENABLE=radeonsi is set (rusticl needs it on this card).
+  (interleaved), Cheney GC per lane, explicit stack (256 frames),
+  fuel-limited launches resumed until done; pack + emit kernels compact
+  answers; host hash-conses code, shares input data, builds answer terms
+  with rfc counts (linear count pass + reverse build, walk for shared).
+  LOCAL_CODE variant copies code+paths to local memory when they fit.
+  Memory: L and R each <= min(global/4, maxalloc, 2^28 cells); K = cells a
+  half per lane in [1024, 2^22], else bail. Env: TELOMARE_GPU_VERBOSE=1
+  (phases), TELOMARE_GPU_ROOM=n (tests: small lanes).
 - Ownership guard: drive's catch-all goes through `cpu` (a def) so
   T.exec/T.pexec stay borrowing. Check after any change:
   `bend Main.bend -o lab/gpu/own/main.c; bash lab/own.sh lab/gpu/own/main.c`
-  -> Telomare_exec peek=18 take=2, Telomare_pexec peek=34 take=6.
+  -> Telomare_exec peek=18 take=2, Telomare_pexec peek=34 take=6. (OK at end.)
 - impl/Main.bend: answer is IO; chip 3 (gpu) -> G.drive. bench: `cl` chip.
-- Measured (ms, whole run, bench): spin 12 16 cl 696 / many 1801;
-  spin 14 12 202/435; spin 16 10 (65536 jobs) 372/531; spin 12 12
-  296/120; map 12 12 300/55 (4.1M answer cells: building them 132 ms,
-  readback 40 ms); init ~100 ms per process (first ever ~230: compile).
-- Offload rule (G.wide): >= 256 jobs AND est work >= 2^28 forms (G.est:
-  forms, loops x2 per level, capped 2^30). Calibrated on spin: spin 12 12
-  (2^27) loses on the GPU (init), spin 14 12 / 13 12 win.
-- Tests: lab/gpu/fz/mk.sh builds telomare-all (G.wide True, drive catch-all
-  offloaded too, CID names re-mangled for the lab path); lab/gpu/fz/fuzz.sh
-  SEED COUNT. Seeds 1-8: 2194 cases, 0 fail, all answered on the GPU.
-  TELOMARE_GPU_ROOM=n (gpu.c, tests only) shrinks lanes to force GC.
+- Measured: lab/gpu/measure.sh -> lab/gpu/measure-1.txt (MEASURED s1, s5).
+- Tests: lab/gpu/fz/mk.sh builds telomare-all (G.wide True, drive's
+  catch-all offloaded too, CID names re-mangled for the lab path, drive's
+  c made +c: see quirk); lab/gpu/fz/fuzz.sh SEED COUNT. Seeds 1-8 (2194),
+  11-13 with TELOMARE_GPU_ROOM=200 (897), 21 (100): 3191 cases, 0 fail,
+  all answered on the GPU. lab/cmd/fuzz.sh 31 200 (production one/many/
+  gpu): 600 ok, 0 fail.
 - BEND QUIRK: in the lab copy, drive with borrowed `c: Bool` whose
   catch-all did `offload(True{}, JLeaf{Job{f, d, c}}, f, m, d, c)` compiled
   without complaint but never performed the Gpu.run effect (answers still
-  right, from the cores). With `+c` it works. Production code never puts
-  a borrowed binder into the job and also passes it on (fork has +c).
-- Answer build on the host costs ~30 ns a cell (alloc+count+io_node), so
-  output-heavy wide work loses (lab/gpu/cmd/wide.tel). Not fixed.
-- TODO: docs (MEASURED s1-s3,s5), measure (lab/gpu/measure.sh), final gate.
+  right, from the cores). With `+c` it works. Production never puts a
+  borrowed binder into a job and passes it on (fork has +c); the GPU is
+  seen to run in production (bench cl, pingpong.tel with VERBOSE).
+- Not done: answer build on the host costs ~30 ns a cell (alloc + count +
+  io_node, memory-bound); a GPU-side post-order pack would cut it. Trees
+  with big inputs are kept on the cores instead.
 
 ## Next
 
-Everything README asks for is delivered and the gate passes (milestone 6).
+Everything README asks for is delivered. Gate at the end of the second
+implementer's work: `bend PROOF.bend --verdict` and impl/build.sh (see
+the result just below).
+Result (2026-12-04 18:18): ALL PROOFS CHECK; impl/build.sh check built
+both binaries from scratch; sum.tel and pingpong.tel give the same lines
+on one, many and gpu (pingpong's tree went to the GPU: 4096 jobs).
 
-ON NOW (milestone 7, optional, in lab/ until proved): tighter grow.
-Problem: grow doubles per round for a step that rebuilds a pair, so
-T.time/T.space overflow native Nat (2^48) for loops like add: the judge
-cannot compute the bound there.
-Design: lin(f) = Lin{mask, gain} | NoLin. Lin means
-size(out) <= msize(mask, d) + gain, mask = which parts of the input are
-read (MNone | MAll | MNode{l, r}). Both{p, q} is Lin when the masks are
-disjoint (gain 1 + gp + gq, mask union); Then{path, q} nests q's mask
-under the path (pth(p) = PYes{path}); Then{p, q} else: mask of p, gains
-add; Br: max; Twice: gain doubled. grow(f, n) = gr(f, lin(f), n):
-Lin -> gain + n, NoLin -> the old structural rule. Needs new grow_mono
-and out_grow in Bounds.bend (plus lin_ok, pth_ok, disj_sum, msize_le);
-the rest of Bounds.bend uses grow only through those two.
-Then: steps without the double call at Twice (steps does not depend on
-n), cells with one call at Twice, so bounds compute in O(k) for ^k.
-Files: lab/T7.bend, lab/Bounds7.bend. If cut: the gate is green without
-them; nothing in impl/ depends on lab/.
+Open (cannot be closed here): T.gpu has never run on a GPU (no CUDA
+machine); the command's OpenCL route has never run on an NVIDIA card.
+impl/GPU.md has the commands. Possible work: GPU-side post-order pack so
+answers build in one pass; per-job fallback instead of whole-tree
+fallback when one lane runs out of room.
 
 ## Ideas not done
 

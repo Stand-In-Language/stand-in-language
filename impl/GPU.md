@@ -19,8 +19,9 @@ There are two GPU routes, for two different things.
 `G.drive` (impl/Gpu.bend, Bend) runs the program as `T.pexec` would. Where
 `T.pexec` would fork, it gathers the whole tree of forks below into a list
 of jobs (a job: the compiled code of one leaf, its input, its condition),
-and if the tree is wide and heavy enough (256 jobs or more, and about 2^28
-forms of work or more, estimated from the code: `G.wide`) it hands the
+and if the tree is wide and heavy enough (2048 jobs or more, about 2^28
+forms of work or more estimated from the code, and inputs smaller than a
+64th of that work: `G.wide`) it hands the
 list to the effect `Gpu.run`. The answers come back in order and are put
 together into the tree's answer in Bend. When the GPU cannot answer (no
 OpenCL, no GPU device, a job that outgrows its lane's memory), `Gpu.run`
@@ -84,7 +85,7 @@ impl/bin/bench many spin 14 12
 printf '3\n4\n100\n' | impl/bin/telomare gpu impl/examples/sum.tel
 #    expect four lines: 0 3 7 107 (narrow work: it stays on the cores)
 echo 20 | impl/bin/telomare gpu impl/examples/pingpong.tel
-#    expect 0, then the first counter's last state; the same as with `many`
+#    expect two lines, 0 and (4, 16), as with `many`, in about half the time
 
 # 5. the size past which the GPU wins (fill in MEASURED.md section 5)
 for k in 10 12 14 16; do for m in 10 12 14 16; do
@@ -93,7 +94,8 @@ for k in 10 12 14 16; do for m in 10 12 14 16; do
   done
 done; done
 #    here (RX 580 against 16 threads of a Ryzen 7 3700X) the GPU is
-#    faster from about 2^28 forms of work in 4096 jobs or more (MEASURED.md)
+#    faster from about 2^28 forms of work in 4096 jobs or more (MEASURED.md;
+#    `cl` keeps lighter trees on the cores, so there it takes what `many` takes)
 
 # 6. T.gpu through Bend's `!` (CUDA): the same answers
 impl/bin/bench one  map 10 12
@@ -117,13 +119,15 @@ impl/bin/bench gpu map 12 12 +RTS --gpu 4GB    # `!` on the card, heap capped at
   (impl/lab/gpu/fz: 3191 random programs, no difference from the floor's
   answer), and the benchmark jobs give the same digests.
 - **Speed of the command's route**: on wide, heavy work that keeps its
-  data small, two to three times `many` here (MEASURED.md, section 5).
-  Each process pays about 100 ms to start OpenCL the first time it hands
-  work over; work whose answers are large (millions of pairs) pays about
-  30 ns a pair to bring them back and is faster on `many`. An NVIDIA card
-  should do better on the device part; the host part is the same.
-- **Limits of the command's route.** A lane has up to 2^28 / jobs pairs
-  of room (at 4096 jobs: 32768 pairs, both halves; at most 4 million) and
+  data small, 1.3 to 4.5 times faster than `many` here (MEASURED.md,
+  section 5); on anything else, what `many` takes. Each process pays
+  about 100 ms to start OpenCL the first time it hands work over, and
+  about 30 ns a pair to bring answers back (so trees whose inputs are
+  large stay on the cores). An NVIDIA card should do better on the device
+  part; the host part is the same.
+- **Limits of the command's route.** A lane has 2^27 / lanes pairs a half
+  of room (lanes: the jobs, up to a power of two; at 4096: 32768 pairs;
+  less on a card with under 8 GB, at most 4 million) and
   256 frames of stack (frames nest as the program's forms nest, not as
   deep as the data). A job that needs more stops its lane, and the whole
   tree runs on the cores instead: right answer, time lost.

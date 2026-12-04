@@ -226,17 +226,21 @@ Every chip gives the same answers. On time:
   faster when the work is a tree of heavy pairs: about 5 to 7 times on 16
   threads for the trees in impl/MEASURED.md.
 - `gpu` runs as `many` does, except where the work splits into a wide
-  tree of pairs: 256 halves or more, with about 2^28 forms of work or more
-  in all (a `^ k` counted as 2^k rounds). Such a tree goes to the GPU at
-  once, a GPU lane for each half. Pick `gpu` for that: thousands of
-  independent loops on small data, like impl/examples/pingpong.tel (4096
-  loops of 2^16 rounds: 0.9 s on `gpu` here, 2.1 s on `many`, 16 s on
-  `one`). It costs about 100 ms the first time a run hands work over, and
-  about 30 ns for each pair of the answers it brings back, so work that is
-  light, or whose answers are big (millions of pairs), is faster on
-  `many`. A half whose data grows past its lane's room (32768 pairs at
-  4096 halves) sends the whole tree back to the cores: same answer, time
-  lost.
+  tree of pairs whose halves are heavy: 2048 halves or more (at the
+  bottom of the tree), about 2^28 forms of work or more in all (a `^ k`
+  counted as 2^k rounds of its body), and inputs to the halves much
+  smaller than that work. Such a tree goes to the GPU at once, a GPU lane
+  for each half. Pick `gpu` for thousands of independent loops on small
+  data, like impl/examples/pingpong.tel (4096 loops of 2^16 rounds on
+  small numbers: 0.73 s on `gpu` here, 1.6 s on `many`, 14 s on `one`).
+  The tree must be in the program's text, as there (definitions
+  `t1 = (left t0, right t0)` and so on, each doubling it): the rounds of a
+  `^` loop run one after another, never side by side. Anything else runs
+  on the cores, so `gpu` is then as fast as `many`.
+  The GPU costs about 100 ms the first time a run hands work over, and
+  about 30 ns for each pair of the answers it brings back. A half whose
+  data grows past its lane's room (32768 pairs at 4096 halves) sends the
+  whole tree back to the cores: same answer, time lost.
 - Pick `one` for a chain of steps (a loop over a list or a number): such
   work has nothing to run side by side.
 

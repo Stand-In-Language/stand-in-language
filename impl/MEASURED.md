@@ -16,6 +16,7 @@ impl/bin/bench one  up 22 0          # chip, job, k, m: prints the answer's dige
 impl/bin/bench many map 12 12
 impl/bin/bench bound up 22 0         # size of the input, T.time and T.space at that size
 impl/bin/bench many tree 6 1000 100  # a sixth argument: the job that many times over, total ms
+impl/bin/bench cl spin 14 12         # the command's gpu (section 5); TELOMARE_GPU_VERBOSE=1 for its phases
 ```
 
 The jobs are floor programs (impl/Bench.bend), sent through `T.of`:
@@ -31,6 +32,7 @@ The jobs are floor programs (impl/Bench.bend), sent through `T.of`:
 | `dup k m` | a tree of 2^k `Both{p, p}`, leaves `Twice^m{step}` | (1000, 0) |
 | `tree k m` | as `map`, leaves `Twice^20{step}` | a full tree, leaves (m, 0), none shared |
 | `lazy k m` | as `map k m` | a full tree of atoms (the loops have nothing to do) |
+| `spin k m` | as `map`, leaves `Twice^m{If{Left, Both{Then{Left,Left}, Both{Right,Drop}}, Both{Right,Left}}}` (never idle) | a full tree of depth k, leaves (20, 0) |
 
 ## 1. Seconds for each step of T.time
 
@@ -142,10 +144,12 @@ costs about 6 us (4 million forks: 25 s). So:
   (4096 loops that stop at once): 4 ms on one, 10 ms on many. The weight
   is read from the text and cannot see that the loops have nothing to do.
 
-**GPU: not measured.** This machine's card cannot run Bend's `!` (section
-5), so `T.gpu` ran on the cores, where it is `T.many` to within noise
-(third column). "The GPU no slower than every core" is therefore open:
-impl/GPU.md has the commands that measure it on an NVIDIA machine.
+**`T.gpu` on a GPU: not measured.** This machine's card cannot run Bend's
+`!` (section 5), so `T.gpu` ran on the cores, where it is `T.many` to
+within noise (third column). "The GPU no slower than every core" is open
+for `T.gpu`: impl/GPU.md has the commands that measure it on an NVIDIA
+machine. The command's `gpu` does reach this card, through OpenCL: its
+numbers and the size past which it wins are in section 5.
 
 ## 4. Faster than what there was
 

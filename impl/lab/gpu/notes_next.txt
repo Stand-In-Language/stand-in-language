@@ -1,0 +1,12 @@
+## Next
+
+Everything README asks for is delivered. Gate at the end of the second
+implementer's work: `bend PROOF.bend --verdict` and impl/build.sh (see
+the last lines of this section for the result).
+
+Open (cannot be closed here): T.gpu has never run on a GPU (no CUDA
+machine); the command's OpenCL route has never run on an NVIDIA card.
+impl/GPU.md has the commands. Possible work: GPU-side post-order pack so
+answers build in one pass; per-job fallback instead of whole-tree
+fallback when one lane runs out of room.
+

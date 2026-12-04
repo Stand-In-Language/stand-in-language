@@ -1,0 +1,2 @@
+f = ((2, if(if([right, same], (1 * 4), twice(right)), ([same, left] (same ^ 2)), (1, (same ^ 2)))), ((([2, 3], (right, right)), if((drop * 4), if(drop, left, drop), (drop * 2))) ; [(if(drop, same, left) ^ 0), if((drop, drop), (right 3), (same, right))]))
+main = if(same, (left f, 1), (0, 1))

@@ -15,6 +15,10 @@
 // build or to run. On this machine's AMD card Mesa's rusticl serves it
 // (RUSTICL_ENABLE=radeonsi is set here if unset); on an NVIDIA machine the
 // driver's own OpenCL does.
+//
+// Environment: TELOMARE_GPU_VERBOSE=1 prints what happens and how long it
+// takes; TELOMARE_GPU_ROOM=n (tests only) gives each lane n cells a half
+// at most, so that lanes collect often and run out of room.
 
 #include <dlfcn.h>
 #include <stdint.h>
@@ -638,6 +642,10 @@ Term gpu_run_run(Env e, Term* f, IoWork* w) {
     uint32_t K = (uint32_t)(cap / N);
     if (K > (1u << 22)) K = 1u << 22;
     if (K < 1024) goto bail;
+    if (getenv("TELOMARE_GPU_ROOM")) {  // for tests: less room, more collections
+      uint32_t r = (uint32_t)atoi(getenv("TELOMARE_GPU_ROOM"));
+      if (r >= 64 && r < K) K = r;
+    }
     uint32_t SL = 256;  // stack frames a lane
     size_t ncell = (size_t)nin + 1 + (size_t)2 * K * N;
     if (ncell >= 0x7FFFFFFFu) goto bail;

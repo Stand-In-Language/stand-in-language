@@ -448,435 +448,472 @@ typedef struct { u8 ar, hot; u16 spine; } Cid;
 #define CID_File_close 137
 #define CID_IO_print 138
 #define CID_Gpu_Gpu_run 139
-#define FID_U32_show_go 0
-#define FID_Lang_is_lit 1
-#define FID_Lang_is_lit_k7 2
-#define FID_Lang_is_lit_k8 3
-#define FID_Lang_to_d 4
-#define FID_Lang_to_d_k11 5
-#define FID_Lang_to_d_k12 6
-#define FID_Lang_rep_str 7
-#define FID_Lang_rep_str_k14 8
-#define FID_U32_show 9
-#define FID_Gpu_forms 10
-#define FID_Gpu_forms_k19 11
-#define FID_Gpu_forms_k20 12
-#define FID_Lang_show_go 13
-#define FID_Lang_show_go_k28 14
-#define FID_Lang_show_go_k29 15
-#define FID_Lang_show_go_k30 16
-#define FID_Lang_show_go_k31 17
-#define FID_Lang_show_go_k32 18
-#define FID_Lang_show_go_k33 19
-#define FID_Lang_text_of 20
-#define FID_Lang_text_of_k35 21
-#define FID_Gpu_answer 22
-#define FID_Gpu_answer_k38 23
-#define FID_Gpu_flat 24
-#define FID_Gpu_flat_k40 25
-#define FID_Lang_read_line 26
-#define FID_Lang_read_line_k47 27
-#define FID_Lang_read_line_k48 28
-#define FID_Lang_read_line_k49 29
-#define FID_Lang_d_str 30
-#define FID_Lang_d_str_k51 31
-#define FID_Lang_show 32
-#define FID_Lang_show_k54 33
-#define FID_Gpu_width 34
-#define FID_Gpu_width_k58 35
-#define FID_Gpu_collect 36
-#define FID_Gpu_collect_k69 37
-#define FID_Gpu_collect_k70 38
-#define FID_Gpu_collect_k71 39
-#define FID_Gpu_collect_k72 40
-#define FID_Gpu_collect_k73 41
-#define FID_Gpu_collect_k74 42
-#define FID_Gpu_collect_k75 43
-#define FID_Gpu_collect_k76 44
-#define FID_Gpu_collect_k77 45
-#define FID_Gpu_collect_k78 46
-#define FID_Gpu_collect_k79 47
-#define FID_Gpu_collect_k80 48
-#define FID_Gpu_collect_k81 49
-#define FID_Gpu_collect_k82 50
-#define FID_Gpu_collect_k83 51
-#define FID_Gpu_collect_k84 52
-#define FID_Gpu_collect_k85 53
-#define FID_Gpu_collect_k86 54
-#define FID_Gpu_collect_k87 55
-#define FID_Gpu_collect_k88 56
-#define FID_Gpu_collect_k89 57
-#define FID_Gpu_collect_k90 58
-#define FID_Telomare_pexec 59
-#define FID_Telomare_pexec_k94 60
-#define FID_Telomare_pexec_k95 61
-#define FID_Telomare_pexec_k96 62
-#define FID_Telomare_pexec_k97 63
-#define FID_Telomare_pexec_k98 64
-#define FID_Telomare_pexec_k99 65
-#define FID_Telomare_pexec_j98 66
-#define FID_Telomare_pexec_k101 67
-#define FID_Telomare_pexec_k102 68
-#define FID_Telomare_pexec_k103 69
-#define FID_Telomare_pexec_k104 70
-#define FID_Telomare_pexec_k105 71
-#define FID_Telomare_pexec_k106 72
-#define FID_Telomare_pexec_k107 73
-#define FID_Telomare_pexec_k108 74
-#define FID_Telomare_pexec_j107 75
-#define FID_Telomare_pexec_k110 76
-#define FID_Telomare_pexec_k111 77
-#define FID_Telomare_pexec_j110 78
-#define FID_Telomare_pexec_k113 79
-#define FID_Telomare_pexec_k114 80
-#define FID_Telomare_pexec_k115 81
-#define FID_Telomare_pexec_k116 82
-#define FID_Telomare_pexec_k117 83
-#define FID_Telomare_pexec_k118 84
-#define FID_Telomare_pexec_k119 85
-#define FID_Telomare_pexec_k120 86
-#define FID_Telomare_pexec_k121 87
-#define FID_Telomare_pexec_k122 88
-#define FID_Telomare_pexec_j121 89
-#define FID_Telomare_pexec_k124 90
-#define FID_Telomare_pexec_k125 91
-#define FID_Telomare_pexec_j124 92
-#define FID_Telomare_pexec_k127 93
-#define FID_Telomare_pexec_k128 94
-#define FID_Telomare_pexec_k129 95
-#define FID_Telomare_pexec_k130 96
-#define FID_Telomare_pexec_k131 97
-#define FID_Telomare_pexec_k132 98
-#define FID_Telomare_pexec_k133 99
-#define FID_Telomare_pexec_k134 100
-#define FID_Telomare_pexec_k135 101
-#define FID_Telomare_pexec_k136 102
-#define FID_Telomare_pexec_k137 103
-#define FID_Telomare_pexec_k138 104
-#define FID_Telomare_pexec_k139 105
-#define FID_Telomare_pexec_k140 106
-#define FID_Telomare_pexec_k141 107
-#define FID_Telomare_pexec_k142 108
-#define FID_Telomare_pexec_k143 109
-#define FID_Telomare_pexec_k144 110
-#define FID_Telomare_cat 111
-#define FID_Telomare_cat_k155 112
-#define FID_Telomare_cat_k156 113
-#define FID_warn 114
-#define FID_warn_c169 115
-#define FID_warn_k170 116
-#define FID_input 117
-#define FID_input_k172 118
-#define FID_cut 119
-#define FID_cut_k174 120
-#define FID_out 121
-#define FID_out_k176 122
-#define FID_Telomare_go 123
-#define FID_Telomare_go_k178 124
-#define FID_Gpu_fork 125
-#define FID_Gpu_fork_k182 126
-#define FID_Gpu_fork_k183 127
-#define FID_Gpu_fork_k184 128
-#define FID_Gpu_fork_c185 129
-#define FID_Gpu_fork_k186 130
-#define FID_Gpu_fork_c187 131
-#define FID_Gpu_fork_c188 132
-#define FID_Gpu_fork_k189 133
-#define FID_Gpu_fork_c190 134
-#define FID_Telomare_exec 135
-#define FID_Telomare_exec_k194 136
-#define FID_Telomare_exec_k195 137
-#define FID_Telomare_exec_k196 138
-#define FID_Telomare_exec_k197 139
-#define FID_Telomare_exec_k198 140
-#define FID_Telomare_exec_k199 141
-#define FID_Telomare_exec_k200 142
-#define FID_Telomare_exec_k201 143
-#define FID_Telomare_exec_k202 144
-#define FID_Telomare_exec_k203 145
-#define FID_Telomare_exec_k204 146
-#define FID_Telomare_exec_k205 147
-#define FID_Telomare_exec_k206 148
-#define FID_Telomare_exec_k207 149
-#define FID_Telomare_exec_k208 150
-#define FID_Telomare_exec_k209 151
-#define FID_Telomare_exec_k210 152
-#define FID_Telomare_exec_k211 153
-#define FID_Telomare_exec_k212 154
-#define FID_Telomare_exec_k213 155
-#define FID_Telomare_exec_k214 156
-#define FID_Gpu_cpu 157
-#define FID_Gpu_cpu_k219 158
-#define FID_Lang_str_eq 159
-#define FID_Lang_str_eq_k248 160
-#define FID_Lang_f_str 161
-#define FID_Lang_f_str_k251 162
-#define FID_Lang_f_str_k252 163
-#define FID_Lang_f_num 164
-#define FID_Lang_f_num_k254 165
-#define FID_Lang_f_pow 166
-#define FID_Lang_f_pow_k256 167
-#define FID_loop 168
-#define FID_loop_k263 169
-#define FID_loop_c264 170
-#define FID_loop_c265 171
-#define FID_loop_k266 172
-#define FID_loop_c267 173
-#define FID_loop_c268 174
-#define FID_loop_k269 175
-#define FID_loop_k270 176
-#define FID_loop_k271 177
-#define FID_loop_k272 178
-#define FID_loop_c273 179
-#define FID_loop_c274 180
-#define FID_loop_k275 181
-#define FID_loop_c276 182
-#define FID_loop_c277 183
-#define FID_loop_c278 184
-#define FID_loop_c279 185
-#define FID_loop_k280 186
-#define FID_loop_k281 187
-#define FID_loop_k282 188
-#define FID_loop_k283 189
-#define FID_loop_k284 190
-#define FID_loop_c285 191
-#define FID_loop_c286 192
-#define FID_loop_k287 193
-#define FID_loop_c288 194
-#define FID_loop_c289 195
-#define FID_eval 196
-#define FID_eval_k291 197
-#define FID_Gpu_drive 198
-#define FID_Gpu_drive_k293 199
-#define FID_Gpu_drive_c294 200
-#define FID_Gpu_drive_c295 201
-#define FID_Gpu_drive_k296 202
-#define FID_Gpu_drive_c297 203
-#define FID_Gpu_drive_k298 204
-#define FID_Gpu_drive_c299 205
-#define FID_Gpu_drive_c300 206
-#define FID_Gpu_drive_k301 207
-#define FID_Gpu_drive_c302 208
-#define FID_Gpu_drive_k303 209
-#define FID_Gpu_drive_c304 210
-#define FID_Gpu_drive_k305 211
-#define FID_Gpu_drive_k306 212
-#define FID_Gpu_drive_c307 213
-#define FID_Gpu_drive_k308 214
-#define FID_Gpu_drive_c309 215
-#define FID_Gpu_drive_k310 216
-#define FID_Gpu_drive_c311 217
-#define FID_Gpu_drive_c312 218
-#define FID_Gpu_drive_k313 219
-#define FID_Gpu_drive_c314 220
-#define FID_Gpu_drive_c315 221
-#define FID_Gpu_drive_k316 222
-#define FID_Gpu_drive_c317 223
-#define FID_Gpu_drive_k318 224
-#define FID_Gpu_drive_c319 225
-#define FID_Gpu_drive_c320 226
-#define FID_Gpu_drive_c321 227
-#define FID_Gpu_drive_k322 228
-#define FID_Gpu_drive_c323 229
-#define FID_Gpu_drive_k324 230
-#define FID_Gpu_drive_c325 231
-#define FID_Gpu_drive_c326 232
-#define FID_Gpu_drive_c327 233
-#define FID_Gpu_drive_k328 234
-#define FID_Gpu_drive_c329 235
-#define FID_Gpu_drive_k330 236
-#define FID_Gpu_drive_c331 237
-#define FID_Gpu_drive_k332 238
-#define FID_Gpu_drive_c333 239
-#define FID_Gpu_drive_k334 240
-#define FID_Gpu_drive_c335 241
-#define FID_Gpu_drive_k336 242
-#define FID_Gpu_drive_c337 243
-#define FID_Telomare_weigh 244
-#define FID_Telomare_weigh_k339 245
-#define FID_Telomare_weigh_k340 246
-#define FID_Telomare_weigh_k341 247
-#define FID_Telomare_weigh_k342 248
-#define FID_Telomare_weigh_k343 249
-#define FID_Telomare_weigh_k344 250
-#define FID_Telomare_weigh_k345 251
-#define FID_Telomare_weigh_k346 252
-#define FID_Telomare_weigh_k347 253
-#define FID_Telomare_weigh_k348 254
-#define FID_Telomare_weigh_k349 255
-#define FID_Telomare_weigh_k350 256
-#define FID_Telomare_weigh_k351 257
-#define FID_Telomare_weigh_k352 258
-#define FID_Telomare_weigh_k353 259
-#define FID_Telomare_weigh_k354 260
-#define FID_Telomare_weigh_k355 261
-#define FID_Telomare_weigh_k356 262
-#define FID_Telomare_weigh_k357 263
-#define FID_Telomare_weigh_k358 264
-#define FID_Telomare_weigh_k359 265
-#define FID_Telomare_weigh_k360 266
-#define FID_Telomare_weigh_k361 267
-#define FID_Telomare_weigh_k362 268
-#define FID_Telomare_weigh_k363 269
-#define FID_Lang_chars 270
-#define FID_Lang_chars_k373 271
-#define FID_Lang_fuse 272
-#define FID_Lang_fuse_k377 273
-#define FID_Lang_fuse_k378 274
-#define FID_Lang_fuse_k379 275
-#define FID_Lang_fuse_k380 276
-#define FID_Lang_fuse_k381 277
-#define FID_Lang_fuse_k382 278
-#define FID_Lang_fuse_k383 279
-#define FID_Lang_fuse_k384 280
-#define FID_Lang_fuse_k385 281
-#define FID_Lang_fuse_k386 282
-#define FID_Lang_fuse_k387 283
-#define FID_Lang_fuse_k388 284
-#define FID_Lang_fuse_k389 285
-#define FID_Lang_fuse_k390 286
-#define FID_Lang_fuse_k391 287
-#define FID_Lang_fuse_k392 288
-#define FID_Lang_fuse_k393 289
-#define FID_Lang_fuse_k394 290
-#define FID_Lang_fuse_k395 291
-#define FID_Lang_fuse_k396 292
-#define FID_Lang_fuse_k397 293
-#define FID_Lang_fuse_k398 294
-#define FID_Lang_fuse_k399 295
-#define FID_Lang_ref_err 296
-#define FID_Lang_ref_err_k406 297
-#define FID_Lang_lookup 298
-#define FID_Lang_lookup_k414 299
-#define FID_Lang_lookup_k415 300
-#define FID_Lang_to_f 301
-#define FID_Lang_to_f_k418 302
-#define FID_Lang_to_f_k419 303
-#define FID_Lang_to_f_k420 304
-#define FID_Lang_to_f_k421 305
-#define FID_Lang_to_f_k422 306
-#define FID_Lang_to_f_k423 307
-#define FID_Lang_to_f_k424 308
-#define FID_Lang_to_f_k425 309
-#define FID_Lang_to_f_k426 310
-#define FID_Lang_to_f_k427 311
-#define FID_answer 312
-#define FID_answer_k432 313
-#define FID_answer_c433 314
-#define FID_Telomare_plan 315
-#define FID_Telomare_plan_k435 316
-#define FID_Telomare_compile 317
-#define FID_Telomare_compile_k437 318
-#define FID_Telomare_compile_k438 319
-#define FID_Telomare_compile_k439 320
-#define FID_Telomare_compile_k440 321
-#define FID_Telomare_compile_k441 322
-#define FID_Telomare_compile_k442 323
-#define FID_Telomare_compile_k443 324
-#define FID_Telomare_compile_k444 325
-#define FID_Telomare_compile_k445 326
-#define FID_Telomare_compile_k446 327
-#define FID_Telomare_compile_k447 328
-#define FID_String_append 329
-#define FID_String_append_k450 330
-#define FID_Lang_tokens 331
-#define FID_Lang_tokens_k453 332
-#define FID_Lang_parse 333
-#define FID_Lang_parse_k455 334
-#define FID_Lang_parse_k456 335
-#define FID_Lang_parse_k457 336
-#define FID_Lang_parse_k458 337
-#define FID_report 338
-#define FID_report_c460 339
-#define FID_report_k461 340
-#define FID_report_c462 341
-#define FID_report_c463 342
-#define FID_report_k464 343
-#define FID_Lang_program 344
-#define FID_Lang_program_k466 345
-#define FID_Telomare_of 346
-#define FID_Telomare_of_k468 347
-#define FID_Telomare_of_k469 348
-#define FID_Telomare_of_k470 349
-#define FID_Telomare_of_k471 350
-#define FID_Telomare_of_k472 351
-#define FID_Telomare_of_k473 352
-#define FID_Telomare_of_k474 353
-#define FID_Telomare_of_k475 354
-#define FID_Lang_cat_rev 355
-#define FID_Lang_cat_rev_k487 356
-#define FID_IO_pure 357
-#define FID_Lang_parse_text 358
-#define FID_Lang_parse_text_k496 359
-#define FID_slurp 360
-#define FID_slurp_c515 361
-#define FID_slurp_c516 362
-#define FID_slurp_k517 363
-#define FID_slurp_c518 364
-#define FID_slurp_c519 365
-#define FID_slurp_c520 366
-#define FID_slurp_k521 367
-#define FID_slurp_c522 368
-#define FID_slurp_c523 369
-#define FID_slurp_c524 370
-#define FID_slurp_k525 371
-#define FID_slurp_c526 372
-#define FID_slurp_c527 373
-#define FID_slurp_c528 374
-#define FID_IO_pass_c532 375
-#define FID_IO_pass_c533 376
-#define FID_usage_c537 377
-#define FID_usage_c538 378
-#define FID_usage_c539 379
-#define FID_usage_c540 380
-#define FID_usage_c541 381
-#define FID_usage_c542 382
-#define FID_usage_c543 383
-#define FID_usage_c544 384
-#define FID_usage_c545 385
-#define FID_IO_try_c547 386
-#define FID_IO_try_c548 387
-#define FID_IO_bind 388
-#define FID_IO_bind_c606 389
-#define FID_IO_bind_k607 390
-#define FID_main 391
-#define FID_main_c609 392
-#define FID_main_c610 393
-#define FID_main_c611 394
-#define FID_main_c612 395
-#define FID_main_c613 396
-#define FID_main_c614 397
-#define FID_main_k615 398
-#define FID_main_c616 399
-#define FID_main_c617 400
-#define FID_main_k618 401
-#define FID_main_k619 402
-#define FID_main_k620 403
-#define FID_main_k621 404
-#define FID_main_k622 405
-#define FID_main_c623 406
-#define FID_main_c624 407
-#define FID_main_k625 408
-#define FID_main_c626 409
-#define FID_main_c627 410
-#define FID_main_c628 411
-#define FID_main_k629 412
-#define FID_main_k630 413
-#define FID_main_c631 414
-#define FID_main_c632 415
-#define FID_main_c633 416
-#define FID_IO_args 417
-#define FID_IO_print_err 418
-#define FID_File_open 419
-#define FID_File_read 420
-#define FID_File_close 421
-#define FID_IO_print 422
-#define FID_Gpu_Gpu_run 423
-#define FID_IO_emit 424
-#define FID_Clo_apply 425
-#define FID_EXIT 426
-#define FID_ENTER 427
-CONSTV Fid FID_T[] = { { 3, 0, 0, 1 }, { 1, 0, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 1, 0, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 3, 0, 0, 1 }, { 3, 1, 0, 1 }, { 1, 0, 0, 1 }, { 1, 0, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 3, 0, 0, 1 }, { 2, 1, 0, 1 }, { 5, 1, 0, 1 }, { 5, 1, 0, 1 }, { 5, 1, 0, 1 }, { 3, 1, 0, 1 }, { 2, 1, 0, 1 }, { 1, 0, 0, 1 }, { 3, 2, 0, 1 }, { 6, 0, 0, 0 }, { 4, 1, 0, 1 }, { 2, 0, 0, 1 }, { 2, 1, 0, 1 }, { 1, 0, 0, 1 }, { 2, 2, 0, 1 }, { 3, 1, 0, 1 }, { 3, 1, 0, 1 }, { 1, 0, 0, 1 }, { 2, 1, 0, 1 }, { 1, 0, 0, 1 }, { 1, 1, 0, 1 }, { 2, 0, 0, 1 }, { 2, 1, 0, 1 }, { 4, 0, 0, 1 }, { 4, 1, 0, 1 }, { 2, 1, 0, 1 }, { 4, 1, 0, 1 }, { 2, 1, 0, 1 }, { 3, 1, 0, 1 }, { 2, 1, 0, 1 }, { 4, 1, 0, 1 }, { 2, 1, 0, 1 }, { 3, 1, 0, 1 }, { 2, 1, 0, 1 }, { 4, 1, 0, 1 }, { 2, 1, 0, 1 }, { 3, 1, 0, 1 }, { 2, 1, 0, 1 }, { 4, 1, 0, 1 }, { 2, 1, 0, 1 }, { 3, 1, 0, 1 }, { 2, 1, 0, 1 }, { 4, 1, 0, 1 }, { 2, 1, 0, 1 }, { 1, 1, 0, 1 }, { 1, 1, 0, 1 }, { 4, 0, 0, 0 }, { 3, 1, 0, 0 }, { 2, 1, 0, 1 }, { 4, 1, 0, 0 }, { 2, 1, 0, 1 }, { 4, 1, 0, 0 }, { 2, 1, 0, 1 }, { 2, 0, 0, 1 }, { 3, 1, 0, 1 }, { 2, 1, 0, 1 }, { 3, 1, 0, 0 }, { 2, 1, 0, 1 }, { 4, 1, 0, 0 }, { 2, 1, 0, 1 }, { 3, 1, 0, 0 }, { 2, 1, 0, 1 }, { 2, 0, 0, 1 }, { 4, 1, 0, 0 }, { 2, 1, 0, 1 }, { 2, 0, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 3, 1, 0, 1 }, { 2, 1, 0, 1 }, { 3, 1, 0, 0 }, { 2, 1, 0, 1 }, { 4, 1, 0, 0 }, { 2, 1, 0, 1 }, { 3, 1, 0, 0 }, { 2, 1, 0, 1 }, { 2, 0, 0, 1 }, { 4, 1, 0, 0 }, { 2, 1, 0, 1 }, { 2, 0, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 3, 1, 0, 1 }, { 2, 1, 0, 1 }, { 1, 1, 0, 1 }, { 1, 1, 0, 1 }, { 1, 1, 0, 1 }, { 1, 1, 0, 1 }, { 4, 1, 0, 0 }, { 3, 1, 0, 1 }, { 3, 1, 0, 0 }, { 2, 1, 0, 1 }, { 3, 1, 0, 1 }, { 3, 1, 0, 1 }, { 3, 1, 0, 1 }, { 3, 1, 0, 1 }, { 3, 1, 0, 1 }, { 3, 1, 0, 1 }, { 2, 0, 0, 1 }, { 1, 1, 0, 1 }, { 1, 1, 0, 1 }, { 3, 0, 0, 0 }, { 1, 0, 0, 0 }, { 1, 1, 0, 1 }, { 4, 0, 0, 1 }, { 1, 1, 0, 1 }, { 1, 0, 0, 1 }, { 35, 3, 0, 1 }, { 4, 0, 0, 1 }, { 3, 2, 0, 1 }, { 2, 0, 0, 1 }, { 2, 1, 0, 1 }, { 4, 0, 0, 0 }, { 5, 1, 0, 0 }, { 6, 1, 0, 0 }, { 1, 1, 0, 0 }, { 2, 0, 0, 0 }, { 6, 1, 0, 0 }, { 7, 0, 0, 0 }, { 6, 0, 0, 0 }, { 1, 1, 0, 0 }, { 2, 0, 0, 0 }, { 3, 0, 0, 1 }, { 2, 1, 0, 1 }, { 3, 1, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 3, 1, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 3, 1, 0, 1 }, { 2, 1, 0, 1 }, { 1, 1, 0, 1 }, { 1, 1, 0, 1 }, { 3, 1, 0, 1 }, { 2, 1, 0, 1 }, { 3, 1, 0, 1 }, { 3, 1, 0, 1 }, { 3, 1, 0, 1 }, { 3, 1, 0, 1 }, { 3, 1, 0, 1 }, { 3, 1, 0, 1 }, { 4, 0, 0, 0 }, { 3, 1, 0, 1 }, { 2, 0, 0, 1 }, { 3, 1, 0, 1 }, { 1, 0, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 1, 0, 0, 1 }, { 1, 1, 0, 1 }, { 2, 0, 0, 1 }, { 1, 1, 0, 1 }, { 17, 0, 0, 0 }, { 8, 1, 0, 0 }, { 6, 0, 0, 0 }, { 5, 0, 0, 1 }, { 14, 1, 0, 0 }, { 15, 0, 0, 0 }, { 14, 0, 0, 0 }, { 15, 3, 0, 0 }, { 13, 1, 0, 0 }, { 15, 2, 0, 0 }, { 15, 1, 0, 0 }, { 16, 0, 0, 0 }, { 15, 0, 0, 0 }, { 12, 1, 0, 0 }, { 13, 0, 0, 0 }, { 12, 0, 0, 0 }, { 11, 0, 0, 0 }, { 10, 0, 0, 0 }, { 12, 3, 0, 0 }, { 9, 1, 0, 0 }, { 9, 1, 0, 0 }, { 14, 2, 0, 0 }, { 14, 1, 0, 0 }, { 15, 0, 0, 0 }, { 14, 0, 0, 0 }, { 11, 1, 0, 0 }, { 12, 0, 0, 0 }, { 11, 0, 0, 0 }, { 4, 0, 0, 0 }, { 3, 1, 0, 1 }, { 4, 0, 0, 0 }, { 3, 1, 0, 0 }, { 4, 0, 0, 0 }, { 3, 0, 0, 0 }, { 1, 1, 0, 0 }, { 2, 0, 0, 0 }, { 3, 1, 0, 0 }, { 4, 0, 0, 0 }, { 3, 0, 0, 0 }, { 1, 1, 0, 0 }, { 2, 0, 0, 0 }, { 1, 1, 0, 0 }, { 2, 0, 0, 0 }, { 5, 1, 0, 0 }, { 1, 1, 0, 0 }, { 2, 0, 0, 0 }, { 1, 1, 0, 0 }, { 2, 0, 0, 0 }, { 1, 1, 0, 0 }, { 2, 0, 0, 0 }, { 2, 0, 0, 0 }, { 1, 1, 0, 0 }, { 2, 0, 0, 0 }, { 2, 0, 0, 0 }, { 1, 1, 0, 0 }, { 2, 0, 0, 0 }, { 1, 1, 0, 0 }, { 2, 0, 0, 0 }, { 1, 0, 0, 0 }, { 2, 0, 0, 0 }, { 1, 1, 0, 0 }, { 2, 0, 0, 0 }, { 1, 1, 0, 0 }, { 2, 0, 0, 0 }, { 1, 0, 0, 0 }, { 2, 0, 0, 0 }, { 1, 1, 0, 0 }, { 2, 0, 0, 0 }, { 1, 1, 0, 0 }, { 2, 0, 0, 0 }, { 1, 1, 0, 0 }, { 2, 0, 0, 0 }, { 1, 1, 0, 0 }, { 2, 0, 0, 0 }, { 1, 1, 0, 0 }, { 2, 0, 0, 0 }, { 1, 0, 0, 1 }, { 2, 2, 0, 1 }, { 3, 2, 0, 1 }, { 4, 2, 0, 1 }, { 3, 2, 0, 1 }, { 4, 2, 0, 1 }, { 3, 2, 0, 1 }, { 4, 2, 0, 1 }, { 3, 2, 0, 1 }, { 4, 2, 0, 1 }, { 2, 2, 0, 1 }, { 2, 2, 0, 1 }, { 2, 2, 0, 1 }, { 3, 2, 0, 1 }, { 4, 2, 0, 1 }, { 3, 2, 0, 1 }, { 4, 2, 0, 1 }, { 2, 2, 0, 1 }, { 2, 2, 0, 1 }, { 2, 2, 0, 1 }, { 2, 2, 0, 1 }, { 2, 2, 0, 1 }, { 3, 2, 0, 1 }, { 4, 2, 0, 1 }, { 3, 2, 0, 1 }, { 4, 2, 0, 1 }, { 1, 0, 0, 1 }, { 2, 1, 0, 1 }, { 1, 0, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 1, 1, 0, 1 }, { 1, 1, 0, 1 }, { 1, 1, 0, 1 }, { 1, 1, 0, 1 }, { 32, 1, 0, 1 }, { 1, 1, 0, 1 }, { 1, 1, 0, 1 }, { 1, 1, 0, 1 }, { 1, 1, 0, 1 }, { 32, 1, 0, 1 }, { 2, 1, 0, 1 }, { 1, 1, 0, 1 }, { 1, 1, 0, 1 }, { 2, 1, 0, 1 }, { 1, 1, 0, 1 }, { 1, 1, 0, 1 }, { 32, 1, 0, 1 }, { 32, 1, 0, 1 }, { 3, 1, 0, 1 }, { 4, 0, 0, 1 }, { 2, 1, 0, 1 }, { 2, 0, 0, 1 }, { 4, 1, 0, 1 }, { 4, 2, 0, 1 }, { 1, 0, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 3, 1, 0, 1 }, { 3, 1, 0, 1 }, { 3, 1, 0, 1 }, { 1, 1, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 6, 0, 0, 0 }, { 1, 1, 0, 0 }, { 2, 0, 0, 0 }, { 1, 0, 0, 1 }, { 2, 2, 0, 1 }, { 1, 0, 0, 1 }, { 4, 3, 0, 1 }, { 6, 3, 0, 1 }, { 4, 3, 0, 1 }, { 6, 3, 0, 1 }, { 1, 1, 0, 1 }, { 2, 1, 0, 1 }, { 4, 3, 0, 1 }, { 6, 3, 0, 1 }, { 4, 3, 0, 1 }, { 6, 3, 0, 1 }, { 3, 3, 0, 1 }, { 2, 0, 0, 1 }, { 2, 1, 0, 1 }, { 1, 0, 0, 1 }, { 1, 1, 0, 1 }, { 8, 0, 0, 1 }, { 11, 2, 0, 1 }, { 13, 2, 0, 1 }, { 10, 1, 0, 1 }, { 9, 1, 0, 1 }, { 1, 0, 0, 0 }, { 1, 0, 0, 0 }, { 2, 1, 0, 0 }, { 3, 0, 0, 0 }, { 2, 0, 0, 1 }, { 1, 1, 0, 1 }, { 1, 0, 0, 1 }, { 3, 2, 0, 1 }, { 1, 0, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 3, 1, 0, 1 }, { 3, 1, 0, 1 }, { 3, 1, 0, 1 }, { 1, 1, 0, 1 }, { 2, 0, 0, 1 }, { 2, 1, 0, 1 }, { 2, 0, 0, 0 }, { 1, 0, 0, 1 }, { 1, 1, 0, 1 }, { 6, 0, 0, 0 }, { 6, 0, 0, 0 }, { 2, 0, 0, 0 }, { 1, 1, 0, 0 }, { 2, 0, 0, 0 }, { 3, 0, 0, 0 }, { 2, 0, 0, 0 }, { 1, 1, 0, 0 }, { 2, 0, 0, 0 }, { 3, 0, 0, 0 }, { 2, 0, 0, 0 }, { 1, 1, 0, 0 }, { 2, 0, 0, 0 }, { 6, 0, 0, 0 }, { 5, 0, 0, 0 }, { 2, 0, 0, 0 }, { 3, 0, 0, 1 }, { 1, 0, 0, 0 }, { 1, 0, 0, 0 }, { 1, 0, 0, 0 }, { 1, 0, 0, 0 }, { 1, 0, 0, 0 }, { 1, 0, 0, 0 }, { 1, 0, 0, 0 }, { 1, 0, 0, 1 }, { 1, 0, 0, 1 }, { 2, 0, 0, 0 }, { 1, 0, 0, 1 }, { 3, 0, 0, 0 }, { 3, 0, 0, 0 }, { 2, 1, 0, 0 }, { 0, 0, 0, 0 }, { 1, 0, 0, 0 }, { 1, 0, 0, 0 }, { 5, 0, 0, 0 }, { 3, 0, 0, 0 }, { 4, 0, 0, 0 }, { 3, 0, 0, 0 }, { 3, 1, 0, 0 }, { 4, 0, 0, 0 }, { 3, 0, 0, 0 }, { 5, 2, 0, 0 }, { 4, 1, 0, 0 }, { 4, 1, 0, 0 }, { 6, 3, 0, 0 }, { 5, 1, 0, 0 }, { 6, 0, 0, 0 }, { 6, 0, 0, 0 }, { 9, 1, 0, 0 }, { 10, 0, 0, 0 }, { 9, 0, 0, 0 }, { 1, 0, 0, 0 }, { 4, 1, 0, 1 }, { 1, 1, 0, 0 }, { 2, 0, 0, 0 }, { 1, 0, 0, 1 }, { 1, 0, 0, 1 }, { 1, 0, 0, 1 }, { 2, 0, 0, 1 }, { 3, 0, 0, 1 }, { 3, 0, 0, 1 }, { 2, 0, 0, 1 }, { 2, 0, 0, 1 }, { 2, 0, 0, 1 }, { 1, 0, 0, 1 }, { 2, 0, 0, 0 } };
+#define FID_Gpu_sz 0
+#define FID_Gpu_sz_k1 1
+#define FID_Gpu_insize 2
+#define FID_Gpu_insize_k4 3
+#define FID_U32_show_go 4
+#define FID_Gpu_est 5
+#define FID_Gpu_est_k10 6
+#define FID_Gpu_est_k11 7
+#define FID_Gpu_est_k12 8
+#define FID_Gpu_est_k13 9
+#define FID_Gpu_est_k14 10
+#define FID_Gpu_est_k15 11
+#define FID_Gpu_est_k16 12
+#define FID_Gpu_est_k17 13
+#define FID_Gpu_est_k18 14
+#define FID_Gpu_est_k19 15
+#define FID_Gpu_est_k20 16
+#define FID_Gpu_est_k21 17
+#define FID_Gpu_est_k22 18
+#define FID_Gpu_est_k23 19
+#define FID_Gpu_est_k24 20
+#define FID_Gpu_est_k25 21
+#define FID_Gpu_est_k26 22
+#define FID_Gpu_est_k27 23
+#define FID_Gpu_est_k28 24
+#define FID_Gpu_est_k29 25
+#define FID_Gpu_est_k30 26
+#define FID_Gpu_est_k31 27
+#define FID_Gpu_est_k32 28
+#define FID_Gpu_est_k33 29
+#define FID_Gpu_est_k34 30
+#define FID_Lang_is_lit 31
+#define FID_Lang_is_lit_k42 32
+#define FID_Lang_is_lit_k43 33
+#define FID_Lang_to_d 34
+#define FID_Lang_to_d_k46 35
+#define FID_Lang_to_d_k47 36
+#define FID_Lang_rep_str 37
+#define FID_Lang_rep_str_k49 38
+#define FID_U32_show 39
+#define FID_Gpu_work 40
+#define FID_Gpu_work_k54 41
+#define FID_Gpu_work_k55 42
+#define FID_Gpu_forms 43
+#define FID_Gpu_forms_k59 44
+#define FID_Gpu_forms_k60 45
+#define FID_Lang_show_go 46
+#define FID_Lang_show_go_k68 47
+#define FID_Lang_show_go_k69 48
+#define FID_Lang_show_go_k70 49
+#define FID_Lang_show_go_k71 50
+#define FID_Lang_show_go_k72 51
+#define FID_Lang_show_go_k73 52
+#define FID_Lang_text_of 53
+#define FID_Lang_text_of_k75 54
+#define FID_Gpu_width 55
+#define FID_Gpu_width_k78 56
+#define FID_Gpu_answer 57
+#define FID_Gpu_answer_k83 58
+#define FID_Gpu_flat 59
+#define FID_Gpu_flat_k85 60
+#define FID_Lang_read_line 61
+#define FID_Lang_read_line_k92 62
+#define FID_Lang_read_line_k93 63
+#define FID_Lang_read_line_k94 64
+#define FID_Lang_d_str 65
+#define FID_Lang_d_str_k96 66
+#define FID_Lang_show 67
+#define FID_Lang_show_k99 68
+#define FID_Gpu_wide 69
+#define FID_Gpu_wide_k103 70
+#define FID_Gpu_wide_k104 71
+#define FID_Gpu_wide_k105 72
+#define FID_Gpu_collect 73
+#define FID_Gpu_collect_k115 74
+#define FID_Gpu_collect_k116 75
+#define FID_Gpu_collect_k117 76
+#define FID_Gpu_collect_k118 77
+#define FID_Gpu_collect_k119 78
+#define FID_Gpu_collect_k120 79
+#define FID_Gpu_collect_k121 80
+#define FID_Gpu_collect_k122 81
+#define FID_Gpu_collect_k123 82
+#define FID_Gpu_collect_k124 83
+#define FID_Gpu_collect_k125 84
+#define FID_Gpu_collect_k126 85
+#define FID_Gpu_collect_k127 86
+#define FID_Gpu_collect_k128 87
+#define FID_Gpu_collect_k129 88
+#define FID_Gpu_collect_k130 89
+#define FID_Gpu_collect_k131 90
+#define FID_Gpu_collect_k132 91
+#define FID_Gpu_collect_k133 92
+#define FID_Gpu_collect_k134 93
+#define FID_Gpu_collect_k135 94
+#define FID_Gpu_collect_k136 95
+#define FID_Telomare_pexec 96
+#define FID_Telomare_pexec_k140 97
+#define FID_Telomare_pexec_k141 98
+#define FID_Telomare_pexec_k142 99
+#define FID_Telomare_pexec_k143 100
+#define FID_Telomare_pexec_k144 101
+#define FID_Telomare_pexec_k145 102
+#define FID_Telomare_pexec_j144 103
+#define FID_Telomare_pexec_k147 104
+#define FID_Telomare_pexec_k148 105
+#define FID_Telomare_pexec_k149 106
+#define FID_Telomare_pexec_k150 107
+#define FID_Telomare_pexec_k151 108
+#define FID_Telomare_pexec_k152 109
+#define FID_Telomare_pexec_k153 110
+#define FID_Telomare_pexec_k154 111
+#define FID_Telomare_pexec_j153 112
+#define FID_Telomare_pexec_k156 113
+#define FID_Telomare_pexec_k157 114
+#define FID_Telomare_pexec_j156 115
+#define FID_Telomare_pexec_k159 116
+#define FID_Telomare_pexec_k160 117
+#define FID_Telomare_pexec_k161 118
+#define FID_Telomare_pexec_k162 119
+#define FID_Telomare_pexec_k163 120
+#define FID_Telomare_pexec_k164 121
+#define FID_Telomare_pexec_k165 122
+#define FID_Telomare_pexec_k166 123
+#define FID_Telomare_pexec_k167 124
+#define FID_Telomare_pexec_k168 125
+#define FID_Telomare_pexec_j167 126
+#define FID_Telomare_pexec_k170 127
+#define FID_Telomare_pexec_k171 128
+#define FID_Telomare_pexec_j170 129
+#define FID_Telomare_pexec_k173 130
+#define FID_Telomare_pexec_k174 131
+#define FID_Telomare_pexec_k175 132
+#define FID_Telomare_pexec_k176 133
+#define FID_Telomare_pexec_k177 134
+#define FID_Telomare_pexec_k178 135
+#define FID_Telomare_pexec_k179 136
+#define FID_Telomare_pexec_k180 137
+#define FID_Telomare_pexec_k181 138
+#define FID_Telomare_pexec_k182 139
+#define FID_Telomare_pexec_k183 140
+#define FID_Telomare_pexec_k184 141
+#define FID_Telomare_pexec_k185 142
+#define FID_Telomare_pexec_k186 143
+#define FID_Telomare_pexec_k187 144
+#define FID_Telomare_pexec_k188 145
+#define FID_Telomare_pexec_k189 146
+#define FID_Telomare_pexec_k190 147
+#define FID_Telomare_cat 148
+#define FID_Telomare_cat_k201 149
+#define FID_Telomare_cat_k202 150
+#define FID_warn 151
+#define FID_warn_c215 152
+#define FID_warn_k216 153
+#define FID_input 154
+#define FID_input_k218 155
+#define FID_cut 156
+#define FID_cut_k220 157
+#define FID_out 158
+#define FID_out_k222 159
+#define FID_Telomare_go 160
+#define FID_Telomare_go_k224 161
+#define FID_Gpu_fork 162
+#define FID_Gpu_fork_k228 163
+#define FID_Gpu_fork_k229 164
+#define FID_Gpu_fork_k230 165
+#define FID_Gpu_fork_c231 166
+#define FID_Gpu_fork_k232 167
+#define FID_Gpu_fork_c233 168
+#define FID_Gpu_fork_c234 169
+#define FID_Gpu_fork_k235 170
+#define FID_Gpu_fork_c236 171
+#define FID_Telomare_exec 172
+#define FID_Telomare_exec_k240 173
+#define FID_Telomare_exec_k241 174
+#define FID_Telomare_exec_k242 175
+#define FID_Telomare_exec_k243 176
+#define FID_Telomare_exec_k244 177
+#define FID_Telomare_exec_k245 178
+#define FID_Telomare_exec_k246 179
+#define FID_Telomare_exec_k247 180
+#define FID_Telomare_exec_k248 181
+#define FID_Telomare_exec_k249 182
+#define FID_Telomare_exec_k250 183
+#define FID_Telomare_exec_k251 184
+#define FID_Telomare_exec_k252 185
+#define FID_Telomare_exec_k253 186
+#define FID_Telomare_exec_k254 187
+#define FID_Telomare_exec_k255 188
+#define FID_Telomare_exec_k256 189
+#define FID_Telomare_exec_k257 190
+#define FID_Telomare_exec_k258 191
+#define FID_Telomare_exec_k259 192
+#define FID_Telomare_exec_k260 193
+#define FID_Gpu_cpu 194
+#define FID_Gpu_cpu_k265 195
+#define FID_Lang_str_eq 196
+#define FID_Lang_str_eq_k294 197
+#define FID_Lang_f_str 198
+#define FID_Lang_f_str_k297 199
+#define FID_Lang_f_str_k298 200
+#define FID_Lang_f_num 201
+#define FID_Lang_f_num_k300 202
+#define FID_Lang_f_pow 203
+#define FID_Lang_f_pow_k302 204
+#define FID_loop 205
+#define FID_loop_k309 206
+#define FID_loop_c310 207
+#define FID_loop_c311 208
+#define FID_loop_k312 209
+#define FID_loop_c313 210
+#define FID_loop_c314 211
+#define FID_loop_k315 212
+#define FID_loop_k316 213
+#define FID_loop_k317 214
+#define FID_loop_k318 215
+#define FID_loop_c319 216
+#define FID_loop_c320 217
+#define FID_loop_k321 218
+#define FID_loop_c322 219
+#define FID_loop_c323 220
+#define FID_loop_c324 221
+#define FID_loop_c325 222
+#define FID_loop_k326 223
+#define FID_loop_k327 224
+#define FID_loop_k328 225
+#define FID_loop_k329 226
+#define FID_loop_k330 227
+#define FID_loop_c331 228
+#define FID_loop_c332 229
+#define FID_loop_k333 230
+#define FID_loop_c334 231
+#define FID_loop_c335 232
+#define FID_eval 233
+#define FID_eval_k337 234
+#define FID_Gpu_drive 235
+#define FID_Gpu_drive_k339 236
+#define FID_Gpu_drive_c340 237
+#define FID_Gpu_drive_c341 238
+#define FID_Gpu_drive_k342 239
+#define FID_Gpu_drive_c343 240
+#define FID_Gpu_drive_k344 241
+#define FID_Gpu_drive_c345 242
+#define FID_Gpu_drive_c346 243
+#define FID_Gpu_drive_k347 244
+#define FID_Gpu_drive_c348 245
+#define FID_Gpu_drive_k349 246
+#define FID_Gpu_drive_c350 247
+#define FID_Gpu_drive_k351 248
+#define FID_Gpu_drive_k352 249
+#define FID_Gpu_drive_c353 250
+#define FID_Gpu_drive_k354 251
+#define FID_Gpu_drive_c355 252
+#define FID_Gpu_drive_k356 253
+#define FID_Gpu_drive_c357 254
+#define FID_Gpu_drive_c358 255
+#define FID_Gpu_drive_k359 256
+#define FID_Gpu_drive_c360 257
+#define FID_Gpu_drive_c361 258
+#define FID_Gpu_drive_k362 259
+#define FID_Gpu_drive_c363 260
+#define FID_Gpu_drive_k364 261
+#define FID_Gpu_drive_c365 262
+#define FID_Gpu_drive_c366 263
+#define FID_Gpu_drive_c367 264
+#define FID_Gpu_drive_k368 265
+#define FID_Gpu_drive_c369 266
+#define FID_Gpu_drive_k370 267
+#define FID_Gpu_drive_c371 268
+#define FID_Gpu_drive_c372 269
+#define FID_Gpu_drive_c373 270
+#define FID_Gpu_drive_k374 271
+#define FID_Gpu_drive_c375 272
+#define FID_Gpu_drive_k376 273
+#define FID_Gpu_drive_c377 274
+#define FID_Gpu_drive_k378 275
+#define FID_Gpu_drive_c379 276
+#define FID_Gpu_drive_k380 277
+#define FID_Gpu_drive_c381 278
+#define FID_Gpu_drive_k382 279
+#define FID_Gpu_drive_c383 280
+#define FID_Telomare_weigh 281
+#define FID_Telomare_weigh_k385 282
+#define FID_Telomare_weigh_k386 283
+#define FID_Telomare_weigh_k387 284
+#define FID_Telomare_weigh_k388 285
+#define FID_Telomare_weigh_k389 286
+#define FID_Telomare_weigh_k390 287
+#define FID_Telomare_weigh_k391 288
+#define FID_Telomare_weigh_k392 289
+#define FID_Telomare_weigh_k393 290
+#define FID_Telomare_weigh_k394 291
+#define FID_Telomare_weigh_k395 292
+#define FID_Telomare_weigh_k396 293
+#define FID_Telomare_weigh_k397 294
+#define FID_Telomare_weigh_k398 295
+#define FID_Telomare_weigh_k399 296
+#define FID_Telomare_weigh_k400 297
+#define FID_Telomare_weigh_k401 298
+#define FID_Telomare_weigh_k402 299
+#define FID_Telomare_weigh_k403 300
+#define FID_Telomare_weigh_k404 301
+#define FID_Telomare_weigh_k405 302
+#define FID_Telomare_weigh_k406 303
+#define FID_Telomare_weigh_k407 304
+#define FID_Telomare_weigh_k408 305
+#define FID_Telomare_weigh_k409 306
+#define FID_Lang_chars 307
+#define FID_Lang_chars_k419 308
+#define FID_Lang_fuse 309
+#define FID_Lang_fuse_k423 310
+#define FID_Lang_fuse_k424 311
+#define FID_Lang_fuse_k425 312
+#define FID_Lang_fuse_k426 313
+#define FID_Lang_fuse_k427 314
+#define FID_Lang_fuse_k428 315
+#define FID_Lang_fuse_k429 316
+#define FID_Lang_fuse_k430 317
+#define FID_Lang_fuse_k431 318
+#define FID_Lang_fuse_k432 319
+#define FID_Lang_fuse_k433 320
+#define FID_Lang_fuse_k434 321
+#define FID_Lang_fuse_k435 322
+#define FID_Lang_fuse_k436 323
+#define FID_Lang_fuse_k437 324
+#define FID_Lang_fuse_k438 325
+#define FID_Lang_fuse_k439 326
+#define FID_Lang_fuse_k440 327
+#define FID_Lang_fuse_k441 328
+#define FID_Lang_fuse_k442 329
+#define FID_Lang_fuse_k443 330
+#define FID_Lang_fuse_k444 331
+#define FID_Lang_fuse_k445 332
+#define FID_Lang_ref_err 333
+#define FID_Lang_ref_err_k452 334
+#define FID_Lang_lookup 335
+#define FID_Lang_lookup_k460 336
+#define FID_Lang_lookup_k461 337
+#define FID_Lang_to_f 338
+#define FID_Lang_to_f_k464 339
+#define FID_Lang_to_f_k465 340
+#define FID_Lang_to_f_k466 341
+#define FID_Lang_to_f_k467 342
+#define FID_Lang_to_f_k468 343
+#define FID_Lang_to_f_k469 344
+#define FID_Lang_to_f_k470 345
+#define FID_Lang_to_f_k471 346
+#define FID_Lang_to_f_k472 347
+#define FID_Lang_to_f_k473 348
+#define FID_answer 349
+#define FID_answer_k478 350
+#define FID_answer_c479 351
+#define FID_Telomare_plan 352
+#define FID_Telomare_plan_k481 353
+#define FID_Telomare_compile 354
+#define FID_Telomare_compile_k483 355
+#define FID_Telomare_compile_k484 356
+#define FID_Telomare_compile_k485 357
+#define FID_Telomare_compile_k486 358
+#define FID_Telomare_compile_k487 359
+#define FID_Telomare_compile_k488 360
+#define FID_Telomare_compile_k489 361
+#define FID_Telomare_compile_k490 362
+#define FID_Telomare_compile_k491 363
+#define FID_Telomare_compile_k492 364
+#define FID_Telomare_compile_k493 365
+#define FID_String_append 366
+#define FID_String_append_k496 367
+#define FID_Lang_tokens 368
+#define FID_Lang_tokens_k499 369
+#define FID_Lang_parse 370
+#define FID_Lang_parse_k501 371
+#define FID_Lang_parse_k502 372
+#define FID_Lang_parse_k503 373
+#define FID_Lang_parse_k504 374
+#define FID_report 375
+#define FID_report_c506 376
+#define FID_report_k507 377
+#define FID_report_c508 378
+#define FID_report_c509 379
+#define FID_report_k510 380
+#define FID_Lang_program 381
+#define FID_Lang_program_k512 382
+#define FID_Telomare_of 383
+#define FID_Telomare_of_k514 384
+#define FID_Telomare_of_k515 385
+#define FID_Telomare_of_k516 386
+#define FID_Telomare_of_k517 387
+#define FID_Telomare_of_k518 388
+#define FID_Telomare_of_k519 389
+#define FID_Telomare_of_k520 390
+#define FID_Telomare_of_k521 391
+#define FID_Lang_cat_rev 392
+#define FID_Lang_cat_rev_k533 393
+#define FID_IO_pure 394
+#define FID_Lang_parse_text 395
+#define FID_Lang_parse_text_k542 396
+#define FID_slurp 397
+#define FID_slurp_c561 398
+#define FID_slurp_c562 399
+#define FID_slurp_k563 400
+#define FID_slurp_c564 401
+#define FID_slurp_c565 402
+#define FID_slurp_c566 403
+#define FID_slurp_k567 404
+#define FID_slurp_c568 405
+#define FID_slurp_c569 406
+#define FID_slurp_c570 407
+#define FID_slurp_k571 408
+#define FID_slurp_c572 409
+#define FID_slurp_c573 410
+#define FID_slurp_c574 411
+#define FID_IO_pass_c578 412
+#define FID_IO_pass_c579 413
+#define FID_usage_c583 414
+#define FID_usage_c584 415
+#define FID_usage_c585 416
+#define FID_usage_c586 417
+#define FID_usage_c587 418
+#define FID_usage_c588 419
+#define FID_usage_c589 420
+#define FID_usage_c590 421
+#define FID_usage_c591 422
+#define FID_IO_try_c593 423
+#define FID_IO_try_c594 424
+#define FID_IO_bind 425
+#define FID_IO_bind_c652 426
+#define FID_IO_bind_k653 427
+#define FID_main 428
+#define FID_main_c655 429
+#define FID_main_c656 430
+#define FID_main_c657 431
+#define FID_main_c658 432
+#define FID_main_c659 433
+#define FID_main_c660 434
+#define FID_main_k661 435
+#define FID_main_c662 436
+#define FID_main_c663 437
+#define FID_main_k664 438
+#define FID_main_k665 439
+#define FID_main_k666 440
+#define FID_main_k667 441
+#define FID_main_k668 442
+#define FID_main_c669 443
+#define FID_main_c670 444
+#define FID_main_k671 445
+#define FID_main_c672 446
+#define FID_main_c673 447
+#define FID_main_c674 448
+#define FID_main_k675 449
+#define FID_main_k676 450
+#define FID_main_c677 451
+#define FID_main_c678 452
+#define FID_main_c679 453
+#define FID_IO_args 454
+#define FID_IO_print_err 455
+#define FID_File_open 456
+#define FID_File_read 457
+#define FID_File_close 458
+#define FID_IO_print 459
+#define FID_Gpu_Gpu_run 460
+#define FID_IO_emit 461
+#define FID_Clo_apply 462
+#define FID_EXIT 463
+#define FID_ENTER 464
+CONSTV Fid FID_T[] = { { 4, 0, 0, 1 }, { 3, 1, 0, 1 }, { 3, 0, 0, 1 }, { 3, 1, 0, 1 }, { 3, 0, 0, 1 }, { 1, 0, 0, 1 }, { 1, 1, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 1, 1, 0, 1 }, { 1, 1, 0, 1 }, { 1, 1, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 1, 1, 0, 1 }, { 1, 1, 0, 1 }, { 1, 1, 0, 1 }, { 1, 1, 0, 1 }, { 1, 1, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 1, 0, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 1, 0, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 3, 0, 0, 1 }, { 3, 1, 0, 1 }, { 1, 0, 0, 1 }, { 2, 0, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 1, 0, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 3, 0, 0, 1 }, { 2, 1, 0, 1 }, { 5, 1, 0, 1 }, { 5, 1, 0, 1 }, { 5, 1, 0, 1 }, { 3, 1, 0, 1 }, { 2, 1, 0, 1 }, { 1, 0, 0, 1 }, { 3, 2, 0, 1 }, { 2, 0, 0, 1 }, { 2, 1, 0, 1 }, { 6, 0, 0, 0 }, { 4, 1, 0, 1 }, { 2, 0, 0, 1 }, { 2, 1, 0, 1 }, { 1, 0, 0, 1 }, { 2, 2, 0, 1 }, { 3, 1, 0, 1 }, { 3, 1, 0, 1 }, { 1, 0, 0, 1 }, { 2, 1, 0, 1 }, { 1, 0, 0, 1 }, { 1, 1, 0, 1 }, { 1, 0, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 4, 0, 0, 1 }, { 4, 1, 0, 1 }, { 2, 1, 0, 1 }, { 4, 1, 0, 1 }, { 2, 1, 0, 1 }, { 3, 1, 0, 1 }, { 2, 1, 0, 1 }, { 4, 1, 0, 1 }, { 2, 1, 0, 1 }, { 3, 1, 0, 1 }, { 2, 1, 0, 1 }, { 4, 1, 0, 1 }, { 2, 1, 0, 1 }, { 3, 1, 0, 1 }, { 2, 1, 0, 1 }, { 4, 1, 0, 1 }, { 2, 1, 0, 1 }, { 3, 1, 0, 1 }, { 2, 1, 0, 1 }, { 4, 1, 0, 1 }, { 2, 1, 0, 1 }, { 1, 1, 0, 1 }, { 1, 1, 0, 1 }, { 4, 0, 0, 0 }, { 3, 1, 0, 0 }, { 2, 1, 0, 1 }, { 4, 1, 0, 0 }, { 2, 1, 0, 1 }, { 4, 1, 0, 0 }, { 2, 1, 0, 1 }, { 2, 0, 0, 1 }, { 3, 1, 0, 1 }, { 2, 1, 0, 1 }, { 3, 1, 0, 0 }, { 2, 1, 0, 1 }, { 4, 1, 0, 0 }, { 2, 1, 0, 1 }, { 3, 1, 0, 0 }, { 2, 1, 0, 1 }, { 2, 0, 0, 1 }, { 4, 1, 0, 0 }, { 2, 1, 0, 1 }, { 2, 0, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 3, 1, 0, 1 }, { 2, 1, 0, 1 }, { 3, 1, 0, 0 }, { 2, 1, 0, 1 }, { 4, 1, 0, 0 }, { 2, 1, 0, 1 }, { 3, 1, 0, 0 }, { 2, 1, 0, 1 }, { 2, 0, 0, 1 }, { 4, 1, 0, 0 }, { 2, 1, 0, 1 }, { 2, 0, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 3, 1, 0, 1 }, { 2, 1, 0, 1 }, { 1, 1, 0, 1 }, { 1, 1, 0, 1 }, { 1, 1, 0, 1 }, { 1, 1, 0, 1 }, { 4, 1, 0, 0 }, { 3, 1, 0, 1 }, { 3, 1, 0, 0 }, { 2, 1, 0, 1 }, { 3, 1, 0, 1 }, { 3, 1, 0, 1 }, { 3, 1, 0, 1 }, { 3, 1, 0, 1 }, { 3, 1, 0, 1 }, { 3, 1, 0, 1 }, { 2, 0, 0, 1 }, { 1, 1, 0, 1 }, { 1, 1, 0, 1 }, { 3, 0, 0, 0 }, { 1, 0, 0, 0 }, { 1, 1, 0, 1 }, { 4, 0, 0, 1 }, { 1, 1, 0, 1 }, { 1, 0, 0, 1 }, { 35, 3, 0, 1 }, { 4, 0, 0, 1 }, { 3, 2, 0, 1 }, { 2, 0, 0, 1 }, { 2, 1, 0, 1 }, { 4, 0, 0, 0 }, { 5, 1, 0, 0 }, { 6, 1, 0, 0 }, { 1, 1, 0, 0 }, { 2, 0, 0, 0 }, { 6, 1, 0, 0 }, { 7, 0, 0, 0 }, { 6, 0, 0, 0 }, { 1, 1, 0, 0 }, { 2, 0, 0, 0 }, { 3, 0, 0, 1 }, { 2, 1, 0, 1 }, { 3, 1, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 3, 1, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 3, 1, 0, 1 }, { 2, 1, 0, 1 }, { 1, 1, 0, 1 }, { 1, 1, 0, 1 }, { 3, 1, 0, 1 }, { 2, 1, 0, 1 }, { 3, 1, 0, 1 }, { 3, 1, 0, 1 }, { 3, 1, 0, 1 }, { 3, 1, 0, 1 }, { 3, 1, 0, 1 }, { 3, 1, 0, 1 }, { 4, 0, 0, 0 }, { 3, 1, 0, 1 }, { 2, 0, 0, 1 }, { 3, 1, 0, 1 }, { 1, 0, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 1, 0, 0, 1 }, { 1, 1, 0, 1 }, { 2, 0, 0, 1 }, { 1, 1, 0, 1 }, { 17, 0, 0, 0 }, { 8, 1, 0, 0 }, { 6, 0, 0, 0 }, { 5, 0, 0, 1 }, { 14, 1, 0, 0 }, { 15, 0, 0, 0 }, { 14, 0, 0, 0 }, { 15, 3, 0, 0 }, { 13, 1, 0, 0 }, { 15, 2, 0, 0 }, { 15, 1, 0, 0 }, { 16, 0, 0, 0 }, { 15, 0, 0, 0 }, { 12, 1, 0, 0 }, { 13, 0, 0, 0 }, { 12, 0, 0, 0 }, { 11, 0, 0, 0 }, { 10, 0, 0, 0 }, { 12, 3, 0, 0 }, { 9, 1, 0, 0 }, { 9, 1, 0, 0 }, { 14, 2, 0, 0 }, { 14, 1, 0, 0 }, { 15, 0, 0, 0 }, { 14, 0, 0, 0 }, { 11, 1, 0, 0 }, { 12, 0, 0, 0 }, { 11, 0, 0, 0 }, { 4, 0, 0, 0 }, { 3, 1, 0, 1 }, { 4, 0, 0, 0 }, { 3, 1, 0, 0 }, { 4, 0, 0, 0 }, { 3, 0, 0, 0 }, { 1, 1, 0, 0 }, { 2, 0, 0, 0 }, { 3, 1, 0, 0 }, { 4, 0, 0, 0 }, { 3, 0, 0, 0 }, { 1, 1, 0, 0 }, { 2, 0, 0, 0 }, { 1, 1, 0, 0 }, { 2, 0, 0, 0 }, { 5, 1, 0, 0 }, { 1, 1, 0, 0 }, { 2, 0, 0, 0 }, { 1, 1, 0, 0 }, { 2, 0, 0, 0 }, { 1, 1, 0, 0 }, { 2, 0, 0, 0 }, { 2, 0, 0, 0 }, { 1, 1, 0, 0 }, { 2, 0, 0, 0 }, { 2, 0, 0, 0 }, { 1, 1, 0, 0 }, { 2, 0, 0, 0 }, { 1, 1, 0, 0 }, { 2, 0, 0, 0 }, { 1, 0, 0, 0 }, { 2, 0, 0, 0 }, { 1, 1, 0, 0 }, { 2, 0, 0, 0 }, { 1, 1, 0, 0 }, { 2, 0, 0, 0 }, { 1, 0, 0, 0 }, { 2, 0, 0, 0 }, { 1, 1, 0, 0 }, { 2, 0, 0, 0 }, { 1, 1, 0, 0 }, { 2, 0, 0, 0 }, { 1, 1, 0, 0 }, { 2, 0, 0, 0 }, { 1, 1, 0, 0 }, { 2, 0, 0, 0 }, { 1, 1, 0, 0 }, { 2, 0, 0, 0 }, { 1, 0, 0, 1 }, { 2, 2, 0, 1 }, { 3, 2, 0, 1 }, { 4, 2, 0, 1 }, { 3, 2, 0, 1 }, { 4, 2, 0, 1 }, { 3, 2, 0, 1 }, { 4, 2, 0, 1 }, { 3, 2, 0, 1 }, { 4, 2, 0, 1 }, { 2, 2, 0, 1 }, { 2, 2, 0, 1 }, { 2, 2, 0, 1 }, { 3, 2, 0, 1 }, { 4, 2, 0, 1 }, { 3, 2, 0, 1 }, { 4, 2, 0, 1 }, { 2, 2, 0, 1 }, { 2, 2, 0, 1 }, { 2, 2, 0, 1 }, { 2, 2, 0, 1 }, { 2, 2, 0, 1 }, { 3, 2, 0, 1 }, { 4, 2, 0, 1 }, { 3, 2, 0, 1 }, { 4, 2, 0, 1 }, { 1, 0, 0, 1 }, { 2, 1, 0, 1 }, { 1, 0, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 1, 1, 0, 1 }, { 1, 1, 0, 1 }, { 1, 1, 0, 1 }, { 1, 1, 0, 1 }, { 32, 1, 0, 1 }, { 1, 1, 0, 1 }, { 1, 1, 0, 1 }, { 1, 1, 0, 1 }, { 1, 1, 0, 1 }, { 32, 1, 0, 1 }, { 2, 1, 0, 1 }, { 1, 1, 0, 1 }, { 1, 1, 0, 1 }, { 2, 1, 0, 1 }, { 1, 1, 0, 1 }, { 1, 1, 0, 1 }, { 32, 1, 0, 1 }, { 32, 1, 0, 1 }, { 3, 1, 0, 1 }, { 4, 0, 0, 1 }, { 2, 1, 0, 1 }, { 2, 0, 0, 1 }, { 4, 1, 0, 1 }, { 4, 2, 0, 1 }, { 1, 0, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 3, 1, 0, 1 }, { 3, 1, 0, 1 }, { 3, 1, 0, 1 }, { 1, 1, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 6, 0, 0, 0 }, { 1, 1, 0, 0 }, { 2, 0, 0, 0 }, { 1, 0, 0, 1 }, { 2, 2, 0, 1 }, { 1, 0, 0, 1 }, { 4, 3, 0, 1 }, { 6, 3, 0, 1 }, { 4, 3, 0, 1 }, { 6, 3, 0, 1 }, { 1, 1, 0, 1 }, { 2, 1, 0, 1 }, { 4, 3, 0, 1 }, { 6, 3, 0, 1 }, { 4, 3, 0, 1 }, { 6, 3, 0, 1 }, { 3, 3, 0, 1 }, { 2, 0, 0, 1 }, { 2, 1, 0, 1 }, { 1, 0, 0, 1 }, { 1, 1, 0, 1 }, { 8, 0, 0, 1 }, { 11, 2, 0, 1 }, { 13, 2, 0, 1 }, { 10, 1, 0, 1 }, { 9, 1, 0, 1 }, { 1, 0, 0, 0 }, { 1, 0, 0, 0 }, { 2, 1, 0, 0 }, { 3, 0, 0, 0 }, { 2, 0, 0, 1 }, { 1, 1, 0, 1 }, { 1, 0, 0, 1 }, { 3, 2, 0, 1 }, { 1, 0, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 2, 1, 0, 1 }, { 3, 1, 0, 1 }, { 3, 1, 0, 1 }, { 3, 1, 0, 1 }, { 1, 1, 0, 1 }, { 2, 0, 0, 1 }, { 2, 1, 0, 1 }, { 2, 0, 0, 0 }, { 1, 0, 0, 1 }, { 1, 1, 0, 1 }, { 6, 0, 0, 0 }, { 6, 0, 0, 0 }, { 2, 0, 0, 0 }, { 1, 1, 0, 0 }, { 2, 0, 0, 0 }, { 3, 0, 0, 0 }, { 2, 0, 0, 0 }, { 1, 1, 0, 0 }, { 2, 0, 0, 0 }, { 3, 0, 0, 0 }, { 2, 0, 0, 0 }, { 1, 1, 0, 0 }, { 2, 0, 0, 0 }, { 6, 0, 0, 0 }, { 5, 0, 0, 0 }, { 2, 0, 0, 0 }, { 3, 0, 0, 1 }, { 1, 0, 0, 0 }, { 1, 0, 0, 0 }, { 1, 0, 0, 0 }, { 1, 0, 0, 0 }, { 1, 0, 0, 0 }, { 1, 0, 0, 0 }, { 1, 0, 0, 0 }, { 1, 0, 0, 1 }, { 1, 0, 0, 1 }, { 2, 0, 0, 0 }, { 1, 0, 0, 1 }, { 3, 0, 0, 0 }, { 3, 0, 0, 0 }, { 2, 1, 0, 0 }, { 0, 0, 0, 0 }, { 1, 0, 0, 0 }, { 1, 0, 0, 0 }, { 5, 0, 0, 0 }, { 3, 0, 0, 0 }, { 4, 0, 0, 0 }, { 3, 0, 0, 0 }, { 3, 1, 0, 0 }, { 4, 0, 0, 0 }, { 3, 0, 0, 0 }, { 5, 2, 0, 0 }, { 4, 1, 0, 0 }, { 4, 1, 0, 0 }, { 6, 3, 0, 0 }, { 5, 1, 0, 0 }, { 6, 0, 0, 0 }, { 6, 0, 0, 0 }, { 9, 1, 0, 0 }, { 10, 0, 0, 0 }, { 9, 0, 0, 0 }, { 1, 0, 0, 0 }, { 4, 1, 0, 1 }, { 1, 1, 0, 0 }, { 2, 0, 0, 0 }, { 1, 0, 0, 1 }, { 1, 0, 0, 1 }, { 1, 0, 0, 1 }, { 2, 0, 0, 1 }, { 3, 0, 0, 1 }, { 3, 0, 0, 1 }, { 2, 0, 0, 1 }, { 2, 0, 0, 1 }, { 2, 0, 0, 1 }, { 1, 0, 0, 1 }, { 2, 0, 0, 0 } };
 CONSTV Cid CID_T[] = { { 2, 0, 0 }, { 0, 1, 0 }, { 2, 1, 0 }, { 2, 1, 0 }, { 1, 0, 0 }, { 2, 0, 0 }, { 1, 0, 0 }, { 1, 0, 0 }, { 1, 0, 0 }, { 1, 0, 0 }, { 1, 0, 0 }, { 0, 0, 0 }, { 1, 0, 0 }, { 0, 1, 0 }, { 0, 1, 0 }, { 0, 0, 0 }, { 0, 1, 0 }, { 2, 1, 0 }, { 1, 1, 0 }, { 3, 0, 0 }, { 2, 0, 0 }, { 2, 1, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 2, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 2, 0, 0 }, { 2, 0, 0 }, { 2, 0, 0 }, { 1, 0, 0 }, { 0, 1, 0 }, { 0, 1, 0 }, { 2, 1, 0 }, { 0, 1, 0 }, { 0, 1, 0 }, { 2, 1, 0 }, { 3, 1, 0 }, { 1, 1, 0 }, { 1, 1, 0 }, { 1, 1, 0 }, { 1, 1, 0 }, { 1, 1, 0 }, { 1, 1, 0 }, { 1, 1, 0 }, { 1, 1, 0 }, { 0, 1, 0 }, { 0, 1, 0 }, { 1, 1, 0 }, { 1, 1, 0 }, { 3, 1, 0 }, { 0, 0, 0 }, { 0, 1, 0 }, { 0, 1, 0 }, { 0, 1, 0 }, { 0, 1, 0 }, { 2, 1, 0 }, { 2, 1, 0 }, { 3, 1, 0 }, { 1, 1, 0 }, { 2, 1, 1 }, { 2, 1, 1 }, { 1, 1, 0 }, { 1, 1, 0 }, { 0, 1, 0 }, { 1, 1, 0 }, { 2, 1, 0 }, { 2, 1, 0 }, { 2, 1, 0 }, { 2, 1, 0 }, { 2, 1, 0 }, { 1, 1, 0 }, { 1, 1, 0 }, { 2, 1, 0 }, { 2, 1, 0 }, { 2, 1, 0 }, { 1, 1, 0 }, { 1, 1, 0 }, { 1, 1, 0 }, { 2, 1, 0 }, { 2, 1, 0 }, { 2, 1, 0 }, { 2, 1, 0 }, { 1, 0, 0 }, { 0, 0, 0 }, { 2, 0, 0 }, { 1, 0, 0 }, { 1, 0, 0 }, { 2, 0, 0 }, { 2, 0, 0 }, { 2, 0, 0 }, { 2, 0, 0 }, { 1, 0, 0 }, { 0, 1, 0 }, { 1, 1, 0 }, { 2, 1, 0 }, { 2, 1, 0 }, { 0, 1, 0 }, { 2, 1, 0 }, { 0, 0, 0 }, { 1, 0, 0 }, { 2, 1, 0 }, { 0, 0, 0 }, { 1, 0, 0 }, { 1, 0, 0 }, { 0, 0, 0 }, { 1, 0, 0 }, { 0, 1, 0 }, { 1, 1, 0 }, { 1, 1, 0 }, { 2, 0, 0 }, { 1, 0, 0 }, { 4, 0, 0 }, { 1, 0, 0 }, { 2, 0, 0 }, { 1, 0, 0 }, { 1, 0, 0 }, { 0, 0, 0 }, { 1, 0, 0 }, { 3, 0, 0 }, { 2, 0, 0 }, { 0, 0, 0 }, { 1, 0, 0 }, { 3, 1, 0 }, { 2, 1, 0 }, { 1, 1, 0 }, { 3, 1, 0 }, { 0, 0, 0 }, { 1, 0, 0 }, { 1, 1, 0 }, { 0, 1, 0 }, { 0, 0, 0 }, { 1, 0, 0 }, { 1, 0, 0 }, { 2, 0, 0 }, { 3, 0, 0 }, { 3, 0, 0 }, { 2, 0, 0 }, { 2, 0, 0 }, { 2, 0, 0 } };
 #define STAT_LEN 1073
 
@@ -952,7 +989,7 @@ CONSTV Cid CID_T[] = { { 2, 0, 0 }, { 0, 1, 0 }, { 2, 1, 0 }, { 2, 1, 0 }, { 1, 
 
 #define WL_ALL e, sp, seq, rn, r0, r1, r2, r3, r4, r5, rp, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16
 
-#define WL_TABLE WL_X(FID_U32_show_go) WL_X(FID_Lang_is_lit) WL_X(FID_Lang_is_lit_k7) WL_X(FID_Lang_is_lit_k8) WL_X(FID_Lang_to_d) WL_X(FID_Lang_to_d_k11) WL_X(FID_Lang_to_d_k12) WL_X(FID_Lang_rep_str) WL_X(FID_Lang_rep_str_k14) WL_X(FID_U32_show) WL_X(FID_Gpu_forms) WL_X(FID_Gpu_forms_k19) WL_X(FID_Gpu_forms_k20) WL_X(FID_Lang_show_go) WL_X(FID_Lang_show_go_k28) WL_X(FID_Lang_show_go_k29) WL_X(FID_Lang_show_go_k30) WL_X(FID_Lang_show_go_k31) WL_X(FID_Lang_show_go_k32) WL_X(FID_Lang_show_go_k33) WL_X(FID_Lang_text_of) WL_X(FID_Lang_text_of_k35) WL_X(FID_Gpu_answer) WL_X(FID_Gpu_answer_k38) WL_X(FID_Gpu_flat) WL_X(FID_Gpu_flat_k40) WL_X(FID_Lang_read_line) WL_X(FID_Lang_read_line_k47) WL_X(FID_Lang_read_line_k48) WL_X(FID_Lang_read_line_k49) WL_X(FID_Lang_d_str) WL_X(FID_Lang_d_str_k51) WL_X(FID_Lang_show) WL_X(FID_Lang_show_k54) WL_X(FID_Gpu_width) WL_X(FID_Gpu_width_k58) WL_X(FID_Gpu_collect) WL_X(FID_Gpu_collect_k69) WL_X(FID_Gpu_collect_k70) WL_X(FID_Gpu_collect_k71) WL_X(FID_Gpu_collect_k72) WL_X(FID_Gpu_collect_k73) WL_X(FID_Gpu_collect_k74) WL_X(FID_Gpu_collect_k75) WL_X(FID_Gpu_collect_k76) WL_X(FID_Gpu_collect_k77) WL_X(FID_Gpu_collect_k78) WL_X(FID_Gpu_collect_k79) WL_X(FID_Gpu_collect_k80) WL_X(FID_Gpu_collect_k81) WL_X(FID_Gpu_collect_k82) WL_X(FID_Gpu_collect_k83) WL_X(FID_Gpu_collect_k84) WL_X(FID_Gpu_collect_k85) WL_X(FID_Gpu_collect_k86) WL_X(FID_Gpu_collect_k87) WL_X(FID_Gpu_collect_k88) WL_X(FID_Gpu_collect_k89) WL_X(FID_Gpu_collect_k90) WL_X(FID_Telomare_pexec) WL_X(FID_Telomare_pexec_k94) WL_X(FID_Telomare_pexec_k95) WL_X(FID_Telomare_pexec_k96) WL_X(FID_Telomare_pexec_k97) WL_X(FID_Telomare_pexec_k98) WL_X(FID_Telomare_pexec_k99) WL_X(FID_Telomare_pexec_j98) WL_X(FID_Telomare_pexec_k101) WL_X(FID_Telomare_pexec_k102) WL_X(FID_Telomare_pexec_k103) WL_X(FID_Telomare_pexec_k104) WL_X(FID_Telomare_pexec_k105) WL_X(FID_Telomare_pexec_k106) WL_X(FID_Telomare_pexec_k107) WL_X(FID_Telomare_pexec_k108) WL_X(FID_Telomare_pexec_j107) WL_X(FID_Telomare_pexec_k110) WL_X(FID_Telomare_pexec_k111) WL_X(FID_Telomare_pexec_j110) WL_X(FID_Telomare_pexec_k113) WL_X(FID_Telomare_pexec_k114) WL_X(FID_Telomare_pexec_k115) WL_X(FID_Telomare_pexec_k116) WL_X(FID_Telomare_pexec_k117) WL_X(FID_Telomare_pexec_k118) WL_X(FID_Telomare_pexec_k119) WL_X(FID_Telomare_pexec_k120) WL_X(FID_Telomare_pexec_k121) WL_X(FID_Telomare_pexec_k122) WL_X(FID_Telomare_pexec_j121) WL_X(FID_Telomare_pexec_k124) WL_X(FID_Telomare_pexec_k125) WL_X(FID_Telomare_pexec_j124) WL_X(FID_Telomare_pexec_k127) WL_X(FID_Telomare_pexec_k128) WL_X(FID_Telomare_pexec_k129) WL_X(FID_Telomare_pexec_k130) WL_X(FID_Telomare_pexec_k131) WL_X(FID_Telomare_pexec_k132) WL_X(FID_Telomare_pexec_k133) WL_X(FID_Telomare_pexec_k134) WL_X(FID_Telomare_pexec_k135) WL_X(FID_Telomare_pexec_k136) WL_X(FID_Telomare_pexec_k137) WL_X(FID_Telomare_pexec_k138) WL_X(FID_Telomare_pexec_k139) WL_X(FID_Telomare_pexec_k140) WL_X(FID_Telomare_pexec_k141) WL_X(FID_Telomare_pexec_k142) WL_X(FID_Telomare_pexec_k143) WL_X(FID_Telomare_pexec_k144) WL_X(FID_Telomare_cat) WL_X(FID_Telomare_cat_k155) WL_X(FID_Telomare_cat_k156) WL_X(FID_warn) WL_X(FID_warn_c169) WL_X(FID_warn_k170) WL_X(FID_input) WL_X(FID_input_k172) WL_X(FID_cut) WL_X(FID_cut_k174) WL_X(FID_out) WL_X(FID_out_k176) WL_X(FID_Telomare_go) WL_X(FID_Telomare_go_k178) WL_X(FID_Gpu_fork) WL_X(FID_Gpu_fork_k182) WL_X(FID_Gpu_fork_k183) WL_X(FID_Gpu_fork_k184) WL_X(FID_Gpu_fork_c185) WL_X(FID_Gpu_fork_k186) WL_X(FID_Gpu_fork_c187) WL_X(FID_Gpu_fork_c188) WL_X(FID_Gpu_fork_k189) WL_X(FID_Gpu_fork_c190) WL_X(FID_Telomare_exec) WL_X(FID_Telomare_exec_k194) WL_X(FID_Telomare_exec_k195) WL_X(FID_Telomare_exec_k196) WL_X(FID_Telomare_exec_k197) WL_X(FID_Telomare_exec_k198) WL_X(FID_Telomare_exec_k199) WL_X(FID_Telomare_exec_k200) WL_X(FID_Telomare_exec_k201) WL_X(FID_Telomare_exec_k202) WL_X(FID_Telomare_exec_k203) WL_X(FID_Telomare_exec_k204) WL_X(FID_Telomare_exec_k205) WL_X(FID_Telomare_exec_k206) WL_X(FID_Telomare_exec_k207) WL_X(FID_Telomare_exec_k208) WL_X(FID_Telomare_exec_k209) WL_X(FID_Telomare_exec_k210) WL_X(FID_Telomare_exec_k211) WL_X(FID_Telomare_exec_k212) WL_X(FID_Telomare_exec_k213) WL_X(FID_Telomare_exec_k214) WL_X(FID_Gpu_cpu) WL_X(FID_Gpu_cpu_k219) WL_X(FID_Lang_str_eq) WL_X(FID_Lang_str_eq_k248) WL_X(FID_Lang_f_str) WL_X(FID_Lang_f_str_k251) WL_X(FID_Lang_f_str_k252) WL_X(FID_Lang_f_num) WL_X(FID_Lang_f_num_k254) WL_X(FID_Lang_f_pow) WL_X(FID_Lang_f_pow_k256) WL_X(FID_loop) WL_X(FID_loop_k263) WL_X(FID_loop_c264) WL_X(FID_loop_c265) WL_X(FID_loop_k266) WL_X(FID_loop_c267) WL_X(FID_loop_c268) WL_X(FID_loop_k269) WL_X(FID_loop_k270) WL_X(FID_loop_k271) WL_X(FID_loop_k272) WL_X(FID_loop_c273) WL_X(FID_loop_c274) WL_X(FID_loop_k275) WL_X(FID_loop_c276) WL_X(FID_loop_c277) WL_X(FID_loop_c278) WL_X(FID_loop_c279) WL_X(FID_loop_k280) WL_X(FID_loop_k281) WL_X(FID_loop_k282) WL_X(FID_loop_k283) WL_X(FID_loop_k284) WL_X(FID_loop_c285) WL_X(FID_loop_c286) WL_X(FID_loop_k287) WL_X(FID_loop_c288) WL_X(FID_loop_c289) WL_X(FID_eval) WL_X(FID_eval_k291) WL_X(FID_Gpu_drive) WL_X(FID_Gpu_drive_k293) WL_X(FID_Gpu_drive_c294) WL_X(FID_Gpu_drive_c295) WL_X(FID_Gpu_drive_k296) WL_X(FID_Gpu_drive_c297) WL_X(FID_Gpu_drive_k298) WL_X(FID_Gpu_drive_c299) WL_X(FID_Gpu_drive_c300) WL_X(FID_Gpu_drive_k301) WL_X(FID_Gpu_drive_c302) WL_X(FID_Gpu_drive_k303) WL_X(FID_Gpu_drive_c304) WL_X(FID_Gpu_drive_k305) WL_X(FID_Gpu_drive_k306) WL_X(FID_Gpu_drive_c307) WL_X(FID_Gpu_drive_k308) WL_X(FID_Gpu_drive_c309) WL_X(FID_Gpu_drive_k310) WL_X(FID_Gpu_drive_c311) WL_X(FID_Gpu_drive_c312) WL_X(FID_Gpu_drive_k313) WL_X(FID_Gpu_drive_c314) WL_X(FID_Gpu_drive_c315) WL_X(FID_Gpu_drive_k316) WL_X(FID_Gpu_drive_c317) WL_X(FID_Gpu_drive_k318) WL_X(FID_Gpu_drive_c319) WL_X(FID_Gpu_drive_c320) WL_X(FID_Gpu_drive_c321) WL_X(FID_Gpu_drive_k322) WL_X(FID_Gpu_drive_c323) WL_X(FID_Gpu_drive_k324) WL_X(FID_Gpu_drive_c325) WL_X(FID_Gpu_drive_c326) WL_X(FID_Gpu_drive_c327) WL_X(FID_Gpu_drive_k328) WL_X(FID_Gpu_drive_c329) WL_X(FID_Gpu_drive_k330) WL_X(FID_Gpu_drive_c331) WL_X(FID_Gpu_drive_k332) WL_X(FID_Gpu_drive_c333) WL_X(FID_Gpu_drive_k334) WL_X(FID_Gpu_drive_c335) WL_X(FID_Gpu_drive_k336) WL_X(FID_Gpu_drive_c337) WL_X(FID_Telomare_weigh) WL_X(FID_Telomare_weigh_k339) WL_X(FID_Telomare_weigh_k340) WL_X(FID_Telomare_weigh_k341) WL_X(FID_Telomare_weigh_k342) WL_X(FID_Telomare_weigh_k343) WL_X(FID_Telomare_weigh_k344) WL_X(FID_Telomare_weigh_k345) WL_X(FID_Telomare_weigh_k346) WL_X(FID_Telomare_weigh_k347) WL_X(FID_Telomare_weigh_k348) WL_X(FID_Telomare_weigh_k349) WL_X(FID_Telomare_weigh_k350) WL_X(FID_Telomare_weigh_k351) WL_X(FID_Telomare_weigh_k352) WL_X(FID_Telomare_weigh_k353) WL_X(FID_Telomare_weigh_k354) WL_X(FID_Telomare_weigh_k355) WL_X(FID_Telomare_weigh_k356) WL_X(FID_Telomare_weigh_k357) WL_X(FID_Telomare_weigh_k358) WL_X(FID_Telomare_weigh_k359) WL_X(FID_Telomare_weigh_k360) WL_X(FID_Telomare_weigh_k361) WL_X(FID_Telomare_weigh_k362) WL_X(FID_Telomare_weigh_k363) WL_X(FID_Lang_chars) WL_X(FID_Lang_chars_k373) WL_X(FID_Lang_fuse) WL_X(FID_Lang_fuse_k377) WL_X(FID_Lang_fuse_k378) WL_X(FID_Lang_fuse_k379) WL_X(FID_Lang_fuse_k380) WL_X(FID_Lang_fuse_k381) WL_X(FID_Lang_fuse_k382) WL_X(FID_Lang_fuse_k383) WL_X(FID_Lang_fuse_k384) WL_X(FID_Lang_fuse_k385) WL_X(FID_Lang_fuse_k386) WL_X(FID_Lang_fuse_k387) WL_X(FID_Lang_fuse_k388) WL_X(FID_Lang_fuse_k389) WL_X(FID_Lang_fuse_k390) WL_X(FID_Lang_fuse_k391) WL_X(FID_Lang_fuse_k392) WL_X(FID_Lang_fuse_k393) WL_X(FID_Lang_fuse_k394) WL_X(FID_Lang_fuse_k395) WL_X(FID_Lang_fuse_k396) WL_X(FID_Lang_fuse_k397) WL_X(FID_Lang_fuse_k398) WL_X(FID_Lang_fuse_k399) WL_X(FID_Lang_ref_err) WL_X(FID_Lang_ref_err_k406) WL_X(FID_Lang_lookup) WL_X(FID_Lang_lookup_k414) WL_X(FID_Lang_lookup_k415) WL_X(FID_Lang_to_f) WL_X(FID_Lang_to_f_k418) WL_X(FID_Lang_to_f_k419) WL_X(FID_Lang_to_f_k420) WL_X(FID_Lang_to_f_k421) WL_X(FID_Lang_to_f_k422) WL_X(FID_Lang_to_f_k423) WL_X(FID_Lang_to_f_k424) WL_X(FID_Lang_to_f_k425) WL_X(FID_Lang_to_f_k426) WL_X(FID_Lang_to_f_k427) WL_X(FID_answer) WL_X(FID_answer_k432) WL_X(FID_answer_c433) WL_X(FID_Telomare_plan) WL_X(FID_Telomare_plan_k435) WL_X(FID_Telomare_compile) WL_X(FID_Telomare_compile_k437) WL_X(FID_Telomare_compile_k438) WL_X(FID_Telomare_compile_k439) WL_X(FID_Telomare_compile_k440) WL_X(FID_Telomare_compile_k441) WL_X(FID_Telomare_compile_k442) WL_X(FID_Telomare_compile_k443) WL_X(FID_Telomare_compile_k444) WL_X(FID_Telomare_compile_k445) WL_X(FID_Telomare_compile_k446) WL_X(FID_Telomare_compile_k447) WL_X(FID_String_append) WL_X(FID_String_append_k450) WL_X(FID_Lang_tokens) WL_X(FID_Lang_tokens_k453) WL_X(FID_Lang_parse) WL_X(FID_Lang_parse_k455) WL_X(FID_Lang_parse_k456) WL_X(FID_Lang_parse_k457) WL_X(FID_Lang_parse_k458) WL_X(FID_report) WL_X(FID_report_c460) WL_X(FID_report_k461) WL_X(FID_report_c462) WL_X(FID_report_c463) WL_X(FID_report_k464) WL_X(FID_Lang_program) WL_X(FID_Lang_program_k466) WL_X(FID_Telomare_of) WL_X(FID_Telomare_of_k468) WL_X(FID_Telomare_of_k469) WL_X(FID_Telomare_of_k470) WL_X(FID_Telomare_of_k471) WL_X(FID_Telomare_of_k472) WL_X(FID_Telomare_of_k473) WL_X(FID_Telomare_of_k474) WL_X(FID_Telomare_of_k475) WL_X(FID_Lang_cat_rev) WL_X(FID_Lang_cat_rev_k487) WL_X(FID_IO_pure) WL_X(FID_Lang_parse_text) WL_X(FID_Lang_parse_text_k496) WL_X(FID_slurp) WL_X(FID_slurp_c515) WL_X(FID_slurp_c516) WL_X(FID_slurp_k517) WL_X(FID_slurp_c518) WL_X(FID_slurp_c519) WL_X(FID_slurp_c520) WL_X(FID_slurp_k521) WL_X(FID_slurp_c522) WL_X(FID_slurp_c523) WL_X(FID_slurp_c524) WL_X(FID_slurp_k525) WL_X(FID_slurp_c526) WL_X(FID_slurp_c527) WL_X(FID_slurp_c528) WL_X(FID_IO_pass_c532) WL_X(FID_IO_pass_c533) WL_X(FID_usage_c537) WL_X(FID_usage_c538) WL_X(FID_usage_c539) WL_X(FID_usage_c540) WL_X(FID_usage_c541) WL_X(FID_usage_c542) WL_X(FID_usage_c543) WL_X(FID_usage_c544) WL_X(FID_usage_c545) WL_X(FID_IO_try_c547) WL_X(FID_IO_try_c548) WL_X(FID_IO_bind) WL_X(FID_IO_bind_c606) WL_X(FID_IO_bind_k607) WL_X(FID_main) WL_X(FID_main_c609) WL_X(FID_main_c610) WL_X(FID_main_c611) WL_X(FID_main_c612) WL_X(FID_main_c613) WL_X(FID_main_c614) WL_X(FID_main_k615) WL_X(FID_main_c616) WL_X(FID_main_c617) WL_X(FID_main_k618) WL_X(FID_main_k619) WL_X(FID_main_k620) WL_X(FID_main_k621) WL_X(FID_main_k622) WL_X(FID_main_c623) WL_X(FID_main_c624) WL_X(FID_main_k625) WL_X(FID_main_c626) WL_X(FID_main_c627) WL_X(FID_main_c628) WL_X(FID_main_k629) WL_X(FID_main_k630) WL_X(FID_main_c631) WL_X(FID_main_c632) WL_X(FID_main_c633) WL_X(FID_IO_args) WL_X(FID_IO_print_err) WL_X(FID_File_open) WL_X(FID_File_read) WL_X(FID_File_close) WL_X(FID_IO_print) WL_X(FID_Gpu_Gpu_run) WL_X(FID_IO_emit) WL_X(FID_Clo_apply) WL_X(FID_EXIT)
+#define WL_TABLE WL_X(FID_Gpu_sz) WL_X(FID_Gpu_sz_k1) WL_X(FID_Gpu_insize) WL_X(FID_Gpu_insize_k4) WL_X(FID_U32_show_go) WL_X(FID_Gpu_est) WL_X(FID_Gpu_est_k10) WL_X(FID_Gpu_est_k11) WL_X(FID_Gpu_est_k12) WL_X(FID_Gpu_est_k13) WL_X(FID_Gpu_est_k14) WL_X(FID_Gpu_est_k15) WL_X(FID_Gpu_est_k16) WL_X(FID_Gpu_est_k17) WL_X(FID_Gpu_est_k18) WL_X(FID_Gpu_est_k19) WL_X(FID_Gpu_est_k20) WL_X(FID_Gpu_est_k21) WL_X(FID_Gpu_est_k22) WL_X(FID_Gpu_est_k23) WL_X(FID_Gpu_est_k24) WL_X(FID_Gpu_est_k25) WL_X(FID_Gpu_est_k26) WL_X(FID_Gpu_est_k27) WL_X(FID_Gpu_est_k28) WL_X(FID_Gpu_est_k29) WL_X(FID_Gpu_est_k30) WL_X(FID_Gpu_est_k31) WL_X(FID_Gpu_est_k32) WL_X(FID_Gpu_est_k33) WL_X(FID_Gpu_est_k34) WL_X(FID_Lang_is_lit) WL_X(FID_Lang_is_lit_k42) WL_X(FID_Lang_is_lit_k43) WL_X(FID_Lang_to_d) WL_X(FID_Lang_to_d_k46) WL_X(FID_Lang_to_d_k47) WL_X(FID_Lang_rep_str) WL_X(FID_Lang_rep_str_k49) WL_X(FID_U32_show) WL_X(FID_Gpu_work) WL_X(FID_Gpu_work_k54) WL_X(FID_Gpu_work_k55) WL_X(FID_Gpu_forms) WL_X(FID_Gpu_forms_k59) WL_X(FID_Gpu_forms_k60) WL_X(FID_Lang_show_go) WL_X(FID_Lang_show_go_k68) WL_X(FID_Lang_show_go_k69) WL_X(FID_Lang_show_go_k70) WL_X(FID_Lang_show_go_k71) WL_X(FID_Lang_show_go_k72) WL_X(FID_Lang_show_go_k73) WL_X(FID_Lang_text_of) WL_X(FID_Lang_text_of_k75) WL_X(FID_Gpu_width) WL_X(FID_Gpu_width_k78) WL_X(FID_Gpu_answer) WL_X(FID_Gpu_answer_k83) WL_X(FID_Gpu_flat) WL_X(FID_Gpu_flat_k85) WL_X(FID_Lang_read_line) WL_X(FID_Lang_read_line_k92) WL_X(FID_Lang_read_line_k93) WL_X(FID_Lang_read_line_k94) WL_X(FID_Lang_d_str) WL_X(FID_Lang_d_str_k96) WL_X(FID_Lang_show) WL_X(FID_Lang_show_k99) WL_X(FID_Gpu_wide) WL_X(FID_Gpu_wide_k103) WL_X(FID_Gpu_wide_k104) WL_X(FID_Gpu_wide_k105) WL_X(FID_Gpu_collect) WL_X(FID_Gpu_collect_k115) WL_X(FID_Gpu_collect_k116) WL_X(FID_Gpu_collect_k117) WL_X(FID_Gpu_collect_k118) WL_X(FID_Gpu_collect_k119) WL_X(FID_Gpu_collect_k120) WL_X(FID_Gpu_collect_k121) WL_X(FID_Gpu_collect_k122) WL_X(FID_Gpu_collect_k123) WL_X(FID_Gpu_collect_k124) WL_X(FID_Gpu_collect_k125) WL_X(FID_Gpu_collect_k126) WL_X(FID_Gpu_collect_k127) WL_X(FID_Gpu_collect_k128) WL_X(FID_Gpu_collect_k129) WL_X(FID_Gpu_collect_k130) WL_X(FID_Gpu_collect_k131) WL_X(FID_Gpu_collect_k132) WL_X(FID_Gpu_collect_k133) WL_X(FID_Gpu_collect_k134) WL_X(FID_Gpu_collect_k135) WL_X(FID_Gpu_collect_k136) WL_X(FID_Telomare_pexec) WL_X(FID_Telomare_pexec_k140) WL_X(FID_Telomare_pexec_k141) WL_X(FID_Telomare_pexec_k142) WL_X(FID_Telomare_pexec_k143) WL_X(FID_Telomare_pexec_k144) WL_X(FID_Telomare_pexec_k145) WL_X(FID_Telomare_pexec_j144) WL_X(FID_Telomare_pexec_k147) WL_X(FID_Telomare_pexec_k148) WL_X(FID_Telomare_pexec_k149) WL_X(FID_Telomare_pexec_k150) WL_X(FID_Telomare_pexec_k151) WL_X(FID_Telomare_pexec_k152) WL_X(FID_Telomare_pexec_k153) WL_X(FID_Telomare_pexec_k154) WL_X(FID_Telomare_pexec_j153) WL_X(FID_Telomare_pexec_k156) WL_X(FID_Telomare_pexec_k157) WL_X(FID_Telomare_pexec_j156) WL_X(FID_Telomare_pexec_k159) WL_X(FID_Telomare_pexec_k160) WL_X(FID_Telomare_pexec_k161) WL_X(FID_Telomare_pexec_k162) WL_X(FID_Telomare_pexec_k163) WL_X(FID_Telomare_pexec_k164) WL_X(FID_Telomare_pexec_k165) WL_X(FID_Telomare_pexec_k166) WL_X(FID_Telomare_pexec_k167) WL_X(FID_Telomare_pexec_k168) WL_X(FID_Telomare_pexec_j167) WL_X(FID_Telomare_pexec_k170) WL_X(FID_Telomare_pexec_k171) WL_X(FID_Telomare_pexec_j170) WL_X(FID_Telomare_pexec_k173) WL_X(FID_Telomare_pexec_k174) WL_X(FID_Telomare_pexec_k175) WL_X(FID_Telomare_pexec_k176) WL_X(FID_Telomare_pexec_k177) WL_X(FID_Telomare_pexec_k178) WL_X(FID_Telomare_pexec_k179) WL_X(FID_Telomare_pexec_k180) WL_X(FID_Telomare_pexec_k181) WL_X(FID_Telomare_pexec_k182) WL_X(FID_Telomare_pexec_k183) WL_X(FID_Telomare_pexec_k184) WL_X(FID_Telomare_pexec_k185) WL_X(FID_Telomare_pexec_k186) WL_X(FID_Telomare_pexec_k187) WL_X(FID_Telomare_pexec_k188) WL_X(FID_Telomare_pexec_k189) WL_X(FID_Telomare_pexec_k190) WL_X(FID_Telomare_cat) WL_X(FID_Telomare_cat_k201) WL_X(FID_Telomare_cat_k202) WL_X(FID_warn) WL_X(FID_warn_c215) WL_X(FID_warn_k216) WL_X(FID_input) WL_X(FID_input_k218) WL_X(FID_cut) WL_X(FID_cut_k220) WL_X(FID_out) WL_X(FID_out_k222) WL_X(FID_Telomare_go) WL_X(FID_Telomare_go_k224) WL_X(FID_Gpu_fork) WL_X(FID_Gpu_fork_k228) WL_X(FID_Gpu_fork_k229) WL_X(FID_Gpu_fork_k230) WL_X(FID_Gpu_fork_c231) WL_X(FID_Gpu_fork_k232) WL_X(FID_Gpu_fork_c233) WL_X(FID_Gpu_fork_c234) WL_X(FID_Gpu_fork_k235) WL_X(FID_Gpu_fork_c236) WL_X(FID_Telomare_exec) WL_X(FID_Telomare_exec_k240) WL_X(FID_Telomare_exec_k241) WL_X(FID_Telomare_exec_k242) WL_X(FID_Telomare_exec_k243) WL_X(FID_Telomare_exec_k244) WL_X(FID_Telomare_exec_k245) WL_X(FID_Telomare_exec_k246) WL_X(FID_Telomare_exec_k247) WL_X(FID_Telomare_exec_k248) WL_X(FID_Telomare_exec_k249) WL_X(FID_Telomare_exec_k250) WL_X(FID_Telomare_exec_k251) WL_X(FID_Telomare_exec_k252) WL_X(FID_Telomare_exec_k253) WL_X(FID_Telomare_exec_k254) WL_X(FID_Telomare_exec_k255) WL_X(FID_Telomare_exec_k256) WL_X(FID_Telomare_exec_k257) WL_X(FID_Telomare_exec_k258) WL_X(FID_Telomare_exec_k259) WL_X(FID_Telomare_exec_k260) WL_X(FID_Gpu_cpu) WL_X(FID_Gpu_cpu_k265) WL_X(FID_Lang_str_eq) WL_X(FID_Lang_str_eq_k294) WL_X(FID_Lang_f_str) WL_X(FID_Lang_f_str_k297) WL_X(FID_Lang_f_str_k298) WL_X(FID_Lang_f_num) WL_X(FID_Lang_f_num_k300) WL_X(FID_Lang_f_pow) WL_X(FID_Lang_f_pow_k302) WL_X(FID_loop) WL_X(FID_loop_k309) WL_X(FID_loop_c310) WL_X(FID_loop_c311) WL_X(FID_loop_k312) WL_X(FID_loop_c313) WL_X(FID_loop_c314) WL_X(FID_loop_k315) WL_X(FID_loop_k316) WL_X(FID_loop_k317) WL_X(FID_loop_k318) WL_X(FID_loop_c319) WL_X(FID_loop_c320) WL_X(FID_loop_k321) WL_X(FID_loop_c322) WL_X(FID_loop_c323) WL_X(FID_loop_c324) WL_X(FID_loop_c325) WL_X(FID_loop_k326) WL_X(FID_loop_k327) WL_X(FID_loop_k328) WL_X(FID_loop_k329) WL_X(FID_loop_k330) WL_X(FID_loop_c331) WL_X(FID_loop_c332) WL_X(FID_loop_k333) WL_X(FID_loop_c334) WL_X(FID_loop_c335) WL_X(FID_eval) WL_X(FID_eval_k337) WL_X(FID_Gpu_drive) WL_X(FID_Gpu_drive_k339) WL_X(FID_Gpu_drive_c340) WL_X(FID_Gpu_drive_c341) WL_X(FID_Gpu_drive_k342) WL_X(FID_Gpu_drive_c343) WL_X(FID_Gpu_drive_k344) WL_X(FID_Gpu_drive_c345) WL_X(FID_Gpu_drive_c346) WL_X(FID_Gpu_drive_k347) WL_X(FID_Gpu_drive_c348) WL_X(FID_Gpu_drive_k349) WL_X(FID_Gpu_drive_c350) WL_X(FID_Gpu_drive_k351) WL_X(FID_Gpu_drive_k352) WL_X(FID_Gpu_drive_c353) WL_X(FID_Gpu_drive_k354) WL_X(FID_Gpu_drive_c355) WL_X(FID_Gpu_drive_k356) WL_X(FID_Gpu_drive_c357) WL_X(FID_Gpu_drive_c358) WL_X(FID_Gpu_drive_k359) WL_X(FID_Gpu_drive_c360) WL_X(FID_Gpu_drive_c361) WL_X(FID_Gpu_drive_k362) WL_X(FID_Gpu_drive_c363) WL_X(FID_Gpu_drive_k364) WL_X(FID_Gpu_drive_c365) WL_X(FID_Gpu_drive_c366) WL_X(FID_Gpu_drive_c367) WL_X(FID_Gpu_drive_k368) WL_X(FID_Gpu_drive_c369) WL_X(FID_Gpu_drive_k370) WL_X(FID_Gpu_drive_c371) WL_X(FID_Gpu_drive_c372) WL_X(FID_Gpu_drive_c373) WL_X(FID_Gpu_drive_k374) WL_X(FID_Gpu_drive_c375) WL_X(FID_Gpu_drive_k376) WL_X(FID_Gpu_drive_c377) WL_X(FID_Gpu_drive_k378) WL_X(FID_Gpu_drive_c379) WL_X(FID_Gpu_drive_k380) WL_X(FID_Gpu_drive_c381) WL_X(FID_Gpu_drive_k382) WL_X(FID_Gpu_drive_c383) WL_X(FID_Telomare_weigh) WL_X(FID_Telomare_weigh_k385) WL_X(FID_Telomare_weigh_k386) WL_X(FID_Telomare_weigh_k387) WL_X(FID_Telomare_weigh_k388) WL_X(FID_Telomare_weigh_k389) WL_X(FID_Telomare_weigh_k390) WL_X(FID_Telomare_weigh_k391) WL_X(FID_Telomare_weigh_k392) WL_X(FID_Telomare_weigh_k393) WL_X(FID_Telomare_weigh_k394) WL_X(FID_Telomare_weigh_k395) WL_X(FID_Telomare_weigh_k396) WL_X(FID_Telomare_weigh_k397) WL_X(FID_Telomare_weigh_k398) WL_X(FID_Telomare_weigh_k399) WL_X(FID_Telomare_weigh_k400) WL_X(FID_Telomare_weigh_k401) WL_X(FID_Telomare_weigh_k402) WL_X(FID_Telomare_weigh_k403) WL_X(FID_Telomare_weigh_k404) WL_X(FID_Telomare_weigh_k405) WL_X(FID_Telomare_weigh_k406) WL_X(FID_Telomare_weigh_k407) WL_X(FID_Telomare_weigh_k408) WL_X(FID_Telomare_weigh_k409) WL_X(FID_Lang_chars) WL_X(FID_Lang_chars_k419) WL_X(FID_Lang_fuse) WL_X(FID_Lang_fuse_k423) WL_X(FID_Lang_fuse_k424) WL_X(FID_Lang_fuse_k425) WL_X(FID_Lang_fuse_k426) WL_X(FID_Lang_fuse_k427) WL_X(FID_Lang_fuse_k428) WL_X(FID_Lang_fuse_k429) WL_X(FID_Lang_fuse_k430) WL_X(FID_Lang_fuse_k431) WL_X(FID_Lang_fuse_k432) WL_X(FID_Lang_fuse_k433) WL_X(FID_Lang_fuse_k434) WL_X(FID_Lang_fuse_k435) WL_X(FID_Lang_fuse_k436) WL_X(FID_Lang_fuse_k437) WL_X(FID_Lang_fuse_k438) WL_X(FID_Lang_fuse_k439) WL_X(FID_Lang_fuse_k440) WL_X(FID_Lang_fuse_k441) WL_X(FID_Lang_fuse_k442) WL_X(FID_Lang_fuse_k443) WL_X(FID_Lang_fuse_k444) WL_X(FID_Lang_fuse_k445) WL_X(FID_Lang_ref_err) WL_X(FID_Lang_ref_err_k452) WL_X(FID_Lang_lookup) WL_X(FID_Lang_lookup_k460) WL_X(FID_Lang_lookup_k461) WL_X(FID_Lang_to_f) WL_X(FID_Lang_to_f_k464) WL_X(FID_Lang_to_f_k465) WL_X(FID_Lang_to_f_k466) WL_X(FID_Lang_to_f_k467) WL_X(FID_Lang_to_f_k468) WL_X(FID_Lang_to_f_k469) WL_X(FID_Lang_to_f_k470) WL_X(FID_Lang_to_f_k471) WL_X(FID_Lang_to_f_k472) WL_X(FID_Lang_to_f_k473) WL_X(FID_answer) WL_X(FID_answer_k478) WL_X(FID_answer_c479) WL_X(FID_Telomare_plan) WL_X(FID_Telomare_plan_k481) WL_X(FID_Telomare_compile) WL_X(FID_Telomare_compile_k483) WL_X(FID_Telomare_compile_k484) WL_X(FID_Telomare_compile_k485) WL_X(FID_Telomare_compile_k486) WL_X(FID_Telomare_compile_k487) WL_X(FID_Telomare_compile_k488) WL_X(FID_Telomare_compile_k489) WL_X(FID_Telomare_compile_k490) WL_X(FID_Telomare_compile_k491) WL_X(FID_Telomare_compile_k492) WL_X(FID_Telomare_compile_k493) WL_X(FID_String_append) WL_X(FID_String_append_k496) WL_X(FID_Lang_tokens) WL_X(FID_Lang_tokens_k499) WL_X(FID_Lang_parse) WL_X(FID_Lang_parse_k501) WL_X(FID_Lang_parse_k502) WL_X(FID_Lang_parse_k503) WL_X(FID_Lang_parse_k504) WL_X(FID_report) WL_X(FID_report_c506) WL_X(FID_report_k507) WL_X(FID_report_c508) WL_X(FID_report_c509) WL_X(FID_report_k510) WL_X(FID_Lang_program) WL_X(FID_Lang_program_k512) WL_X(FID_Telomare_of) WL_X(FID_Telomare_of_k514) WL_X(FID_Telomare_of_k515) WL_X(FID_Telomare_of_k516) WL_X(FID_Telomare_of_k517) WL_X(FID_Telomare_of_k518) WL_X(FID_Telomare_of_k519) WL_X(FID_Telomare_of_k520) WL_X(FID_Telomare_of_k521) WL_X(FID_Lang_cat_rev) WL_X(FID_Lang_cat_rev_k533) WL_X(FID_IO_pure) WL_X(FID_Lang_parse_text) WL_X(FID_Lang_parse_text_k542) WL_X(FID_slurp) WL_X(FID_slurp_c561) WL_X(FID_slurp_c562) WL_X(FID_slurp_k563) WL_X(FID_slurp_c564) WL_X(FID_slurp_c565) WL_X(FID_slurp_c566) WL_X(FID_slurp_k567) WL_X(FID_slurp_c568) WL_X(FID_slurp_c569) WL_X(FID_slurp_c570) WL_X(FID_slurp_k571) WL_X(FID_slurp_c572) WL_X(FID_slurp_c573) WL_X(FID_slurp_c574) WL_X(FID_IO_pass_c578) WL_X(FID_IO_pass_c579) WL_X(FID_usage_c583) WL_X(FID_usage_c584) WL_X(FID_usage_c585) WL_X(FID_usage_c586) WL_X(FID_usage_c587) WL_X(FID_usage_c588) WL_X(FID_usage_c589) WL_X(FID_usage_c590) WL_X(FID_usage_c591) WL_X(FID_IO_try_c593) WL_X(FID_IO_try_c594) WL_X(FID_IO_bind) WL_X(FID_IO_bind_c652) WL_X(FID_IO_bind_k653) WL_X(FID_main) WL_X(FID_main_c655) WL_X(FID_main_c656) WL_X(FID_main_c657) WL_X(FID_main_c658) WL_X(FID_main_c659) WL_X(FID_main_c660) WL_X(FID_main_k661) WL_X(FID_main_c662) WL_X(FID_main_c663) WL_X(FID_main_k664) WL_X(FID_main_k665) WL_X(FID_main_k666) WL_X(FID_main_k667) WL_X(FID_main_k668) WL_X(FID_main_c669) WL_X(FID_main_c670) WL_X(FID_main_k671) WL_X(FID_main_c672) WL_X(FID_main_c673) WL_X(FID_main_c674) WL_X(FID_main_k675) WL_X(FID_main_k676) WL_X(FID_main_c677) WL_X(FID_main_c678) WL_X(FID_main_c679) WL_X(FID_IO_args) WL_X(FID_IO_print_err) WL_X(FID_File_open) WL_X(FID_File_read) WL_X(FID_File_close) WL_X(FID_IO_print) WL_X(FID_Gpu_Gpu_run) WL_X(FID_IO_emit) WL_X(FID_Clo_apply) WL_X(FID_EXIT)
 #define MAIN_FID FID_main
 #define MAIN_PURE 0
 #define BLK_SHR 0
@@ -1846,7 +1883,116 @@ static u32 root_take(DEV u64* H, THR Term* v) {
 
 CONSTV u64 STAT_IMG[] = { 48ull, term_pak(CID_SNil, 0), 41ull, term_pak(CID_SNil, 0), 48ull, term_ctr(CID_SCon, STAT_OFF + 2), 32ull, term_ctr(CID_SCon, STAT_OFF + 4), 44ull, term_ctr(CID_SCon, STAT_OFF + 6), 40ull, term_pak(CID_SNil, 0), 32ull, term_pak(CID_SNil, 0), 44ull, term_ctr(CID_SCon, STAT_OFF + 12), term_pak(CID____Spec_Atom, 0), term_pak(CID_Telomare_PEnd, 0), 58ull, term_ctr(CID_SCon, STAT_OFF + 12), 48ull, term_ctr(CID_SCon, STAT_OFF + 18), 32ull, term_ctr(CID_SCon, STAT_OFF + 20), 115ull, term_ctr(CID_SCon, STAT_OFF + 22), 97ull, term_ctr(CID_SCon, STAT_OFF + 24), 32ull, term_ctr(CID_SCon, STAT_OFF + 26), 110ull, term_ctr(CID_SCon, STAT_OFF + 28), 101ull, term_ctr(CID_SCon, STAT_OFF + 30), 107ull, term_ctr(CID_SCon, STAT_OFF + 32), 97ull, term_ctr(CID_SCon, STAT_OFF + 34), 116ull, term_ctr(CID_SCon, STAT_OFF + 36), 32ull, term_ctr(CID_SCon, STAT_OFF + 38), 44ull, term_ctr(CID_SCon, STAT_OFF + 40), 109ull, term_ctr(CID_SCon, STAT_OFF + 42), 117ull, term_ctr(CID_SCon, STAT_OFF + 44), 116ull, term_ctr(CID_SCon, STAT_OFF + 46), 97ull, term_ctr(CID_SCon, STAT_OFF + 48), 100ull, term_ctr(CID_SCon, STAT_OFF + 50), 32ull, term_ctr(CID_SCon, STAT_OFF + 52), 97ull, term_ctr(CID_SCon, STAT_OFF + 54), 32ull, term_ctr(CID_SCon, STAT_OFF + 56), 116ull, term_ctr(CID_SCon, STAT_OFF + 58), 111ull, term_ctr(CID_SCon, STAT_OFF + 60), 110ull, term_ctr(CID_SCon, STAT_OFF + 62), 32ull, term_ctr(CID_SCon, STAT_OFF + 64), 58ull, term_ctr(CID_SCon, STAT_OFF + 66), 101ull, term_ctr(CID_SCon, STAT_OFF + 68), 114ull, term_ctr(CID_SCon, STAT_OFF + 70), 97ull, term_ctr(CID_SCon, STAT_OFF + 72), 109ull, term_ctr(CID_SCon, STAT_OFF + 74), 111ull, term_ctr(CID_SCon, STAT_OFF + 76), 108ull, term_ctr(CID_SCon, STAT_OFF + 78), 101ull, term_ctr(CID_SCon, STAT_OFF + 80), 116ull, term_ctr(CID_SCon, STAT_OFF + 82), term_pak(CID_Telomare_Zap, 0), 114ull, term_pak(CID_SNil, 0), 105ull, term_ctr(CID_SCon, STAT_OFF + 87), 97ull, term_ctr(CID_SCon, STAT_OFF + 89), 112ull, term_ctr(CID_SCon, STAT_OFF + 91), 32ull, term_ctr(CID_SCon, STAT_OFF + 93), 97ull, term_ctr(CID_SCon, STAT_OFF + 95), 32ull, term_ctr(CID_SCon, STAT_OFF + 97), 114ull, term_ctr(CID_SCon, STAT_OFF + 99), 111ull, term_ctr(CID_SCon, STAT_OFF + 101), 102ull, term_ctr(CID_SCon, STAT_OFF + 103), 32ull, term_ctr(CID_SCon, STAT_OFF + 105), 111ull, term_ctr(CID_SCon, STAT_OFF + 107), 119ull, term_ctr(CID_SCon, STAT_OFF + 109), 116ull, term_ctr(CID_SCon, STAT_OFF + 111), 32ull, term_ctr(CID_SCon, STAT_OFF + 113), 114ull, term_ctr(CID_SCon, STAT_OFF + 115), 111ull, term_ctr(CID_SCon, STAT_OFF + 117), 32ull, term_ctr(CID_SCon, STAT_OFF + 119), 44ull, term_ctr(CID_SCon, STAT_OFF + 121), 116ull, term_ctr(CID_SCon, STAT_OFF + 123), 114ull, term_ctr(CID_SCon, STAT_OFF + 125), 97ull, term_ctr(CID_SCon, STAT_OFF + 127), 112ull, term_ctr(CID_SCon, STAT_OFF + 129), 32ull, term_ctr(CID_SCon, STAT_OFF + 131), 101ull, term_ctr(CID_SCon, STAT_OFF + 133), 110ull, term_ctr(CID_SCon, STAT_OFF + 135), 111ull, term_ctr(CID_SCon, STAT_OFF + 137), 32ull, term_ctr(CID_SCon, STAT_OFF + 139), 115ull, term_ctr(CID_SCon, STAT_OFF + 141), 101ull, term_ctr(CID_SCon, STAT_OFF + 143), 107ull, term_ctr(CID_SCon, STAT_OFF + 145), 97ull, term_ctr(CID_SCon, STAT_OFF + 147), 116ull, term_ctr(CID_SCon, STAT_OFF + 149), 32ull, term_ctr(CID_SCon, STAT_OFF + 151), 41ull, term_ctr(CID_SCon, STAT_OFF + 153), 32ull, term_ctr(CID_SCon, STAT_OFF + 155), 40ull, term_ctr(CID_SCon, STAT_OFF + 157), 100ull, term_pak(CID_SNil, 0), 101ull, term_ctr(CID_SCon, STAT_OFF + 161), 110ull, term_ctr(CID_SCon, STAT_OFF + 163), 101ull, term_ctr(CID_SCon, STAT_OFF + 165), 112ull, term_ctr(CID_SCon, STAT_OFF + 167), 111ull, term_ctr(CID_SCon, STAT_OFF + 169), 32ull, term_ctr(CID_SCon, STAT_OFF + 171), 116ull, term_ctr(CID_SCon, STAT_OFF + 173), 111ull, term_ctr(CID_SCon, STAT_OFF + 175), 110ull, term_ctr(CID_SCon, STAT_OFF + 177), 32ull, term_ctr(CID_SCon, STAT_OFF + 179), 115ull, term_ctr(CID_SCon, STAT_OFF + 181), 97ull, term_ctr(CID_SCon, STAT_OFF + 183), 119ull, term_ctr(CID_SCon, STAT_OFF + 185), 32ull, term_ctr(CID_SCon, STAT_OFF + 187), 116ull, term_ctr(CID_SCon, STAT_OFF + 189), 97ull, term_ctr(CID_SCon, STAT_OFF + 191), 104ull, term_ctr(CID_SCon, STAT_OFF + 193), 116ull, term_ctr(CID_SCon, STAT_OFF + 195), 32ull, term_ctr(CID_SCon, STAT_OFF + 197), 100ull, term_ctr(CID_SCon, STAT_OFF + 199), 101ull, term_ctr(CID_SCon, STAT_OFF + 201), 115ull, term_ctr(CID_SCon, STAT_OFF + 203), 111ull, term_ctr(CID_SCon, STAT_OFF + 205), 108ull, term_ctr(CID_SCon, STAT_OFF + 207), 99ull, term_ctr(CID_SCon, STAT_OFF + 209), 32ull, term_ctr(CID_SCon, STAT_OFF + 211), 116ull, term_ctr(CID_SCon, STAT_OFF + 213), 101ull, term_ctr(CID_SCon, STAT_OFF + 215), 107ull, term_ctr(CID_SCon, STAT_OFF + 217), 99ull, term_ctr(CID_SCon, STAT_OFF + 219), 97ull, term_ctr(CID_SCon, STAT_OFF + 221), 114ull, term_ctr(CID_SCon, STAT_OFF + 223), 98ull, term_ctr(CID_SCon, STAT_OFF + 225), 32ull, term_ctr(CID_SCon, STAT_OFF + 227), 97ull, term_ctr(CID_SCon, STAT_OFF + 229), 116ull, term_pak(CID_SNil, 0), 114ull, term_ctr(CID_SCon, STAT_OFF + 233), 97ull, term_ctr(CID_SCon, STAT_OFF + 235), 112ull, term_ctr(CID_SCon, STAT_OFF + 237), 32ull, term_ctr(CID_SCon, STAT_OFF + 239), 101ull, term_ctr(CID_SCon, STAT_OFF + 241), 110ull, term_ctr(CID_SCon, STAT_OFF + 243), 111ull, term_ctr(CID_SCon, STAT_OFF + 245), 32ull, term_ctr(CID_SCon, STAT_OFF + 247), 115ull, term_ctr(CID_SCon, STAT_OFF + 249), 101ull, term_ctr(CID_SCon, STAT_OFF + 251), 107ull, term_ctr(CID_SCon, STAT_OFF + 253), 97ull, term_ctr(CID_SCon, STAT_OFF + 255), 116ull, term_ctr(CID_SCon, STAT_OFF + 257), 32ull, term_ctr(CID_SCon, STAT_OFF + 259), 41ull, term_ctr(CID_SCon, STAT_OFF + 261), 32ull, term_ctr(CID_SCon, STAT_OFF + 263), 40ull, term_ctr(CID_SCon, STAT_OFF + 265), 101ull, term_ctr(CID_SCon, STAT_OFF + 267), 99ull, term_ctr(CID_SCon, STAT_OFF + 269), 105ull, term_ctr(CID_SCon, STAT_OFF + 271), 119ull, term_ctr(CID_SCon, STAT_OFF + 273), 116ull, term_ctr(CID_SCon, STAT_OFF + 275), 101ull, term_ctr(CID_SCon, STAT_OFF + 2), 115ull, term_ctr(CID_SCon, STAT_OFF + 279), 108ull, term_ctr(CID_SCon, STAT_OFF + 281), 101ull, term_ctr(CID_SCon, STAT_OFF + 283), 32ull, term_ctr(CID_SCon, STAT_OFF + 285), 44ull, term_ctr(CID_SCon, STAT_OFF + 287), 110ull, term_ctr(CID_SCon, STAT_OFF + 289), 101ull, term_ctr(CID_SCon, STAT_OFF + 291), 104ull, term_ctr(CID_SCon, STAT_OFF + 293), 116ull, term_ctr(CID_SCon, STAT_OFF + 295), 32ull, term_ctr(CID_SCon, STAT_OFF + 297), 44ull, term_ctr(CID_SCon, STAT_OFF + 299), 116ull, term_ctr(CID_SCon, STAT_OFF + 301), 115ull, term_ctr(CID_SCon, STAT_OFF + 303), 101ull, term_ctr(CID_SCon, STAT_OFF + 305), 116ull, term_ctr(CID_SCon, STAT_OFF + 307), 40ull, term_ctr(CID_SCon, STAT_OFF + 309), 102ull, term_ctr(CID_SCon, STAT_OFF + 311), 105ull, term_ctr(CID_SCon, STAT_OFF + 313), 32ull, term_ctr(CID_SCon, STAT_OFF + 315), 58ull, term_ctr(CID_SCon, STAT_OFF + 317), 115ull, term_ctr(CID_SCon, STAT_OFF + 319), 116ull, term_ctr(CID_SCon, STAT_OFF + 321), 114ull, term_ctr(CID_SCon, STAT_OFF + 323), 97ull, term_ctr(CID_SCon, STAT_OFF + 325), 112ull, term_ctr(CID_SCon, STAT_OFF + 327), 32ull, term_ctr(CID_SCon, STAT_OFF + 329), 101ull, term_ctr(CID_SCon, STAT_OFF + 331), 101ull, term_ctr(CID_SCon, STAT_OFF + 333), 114ull, term_ctr(CID_SCon, STAT_OFF + 335), 104ull, term_ctr(CID_SCon, STAT_OFF + 337), 116ull, term_ctr(CID_SCon, STAT_OFF + 339), 32ull, term_ctr(CID_SCon, STAT_OFF + 341), 115ull, term_ctr(CID_SCon, STAT_OFF + 343), 101ull, term_ctr(CID_SCon, STAT_OFF + 345), 107ull, term_ctr(CID_SCon, STAT_OFF + 347), 97ull, term_ctr(CID_SCon, STAT_OFF + 349), 116ull, term_ctr(CID_SCon, STAT_OFF + 351), 32ull, term_ctr(CID_SCon, STAT_OFF + 353), 41ull, term_ctr(CID_SCon, STAT_OFF + 355), 32ull, term_ctr(CID_SCon, STAT_OFF + 357), 40ull, term_ctr(CID_SCon, STAT_OFF + 359), 102ull, term_ctr(CID_SCon, STAT_OFF + 361), 105ull, term_ctr(CID_SCon, STAT_OFF + 363), 34ull, term_pak(CID_SNil, 0), 35ull, term_pak(CID_SNil, 0), 101ull, term_ctr(CID_SCon, STAT_OFF + 18), 109ull, term_ctr(CID_SCon, STAT_OFF + 371), 97ull, term_ctr(CID_SCon, STAT_OFF + 373), 110ull, term_ctr(CID_SCon, STAT_OFF + 375), 32ull, term_ctr(CID_SCon, STAT_OFF + 377), 110ull, term_ctr(CID_SCon, STAT_OFF + 379), 119ull, term_ctr(CID_SCon, STAT_OFF + 381), 111ull, term_ctr(CID_SCon, STAT_OFF + 383), 110ull, term_ctr(CID_SCon, STAT_OFF + 385), 107ull, term_ctr(CID_SCon, STAT_OFF + 387), 110ull, term_ctr(CID_SCon, STAT_OFF + 389), 117ull, term_ctr(CID_SCon, STAT_OFF + 391), 102ull, term_ctr(CID_SCon, STAT_OFF + 2), 40ull, term_ctr(CID_SCon, STAT_OFF + 395), 101ull, term_ctr(CID_SCon, STAT_OFF + 397), 99ull, term_ctr(CID_SCon, STAT_OFF + 399), 105ull, term_ctr(CID_SCon, STAT_OFF + 401), 119ull, term_ctr(CID_SCon, STAT_OFF + 403), 116ull, term_ctr(CID_SCon, STAT_OFF + 405), 32ull, term_ctr(CID_SCon, STAT_OFF + 407), 44ull, term_ctr(CID_SCon, STAT_OFF + 409), 41ull, term_ctr(CID_SCon, STAT_OFF + 411), 101ull, term_ctr(CID_SCon, STAT_OFF + 413), 115ull, term_ctr(CID_SCon, STAT_OFF + 415), 108ull, term_ctr(CID_SCon, STAT_OFF + 417), 101ull, term_ctr(CID_SCon, STAT_OFF + 419), 32ull, term_ctr(CID_SCon, STAT_OFF + 421), 44ull, term_ctr(CID_SCon, STAT_OFF + 423), 110ull, term_ctr(CID_SCon, STAT_OFF + 425), 101ull, term_ctr(CID_SCon, STAT_OFF + 427), 104ull, term_ctr(CID_SCon, STAT_OFF + 429), 116ull, term_ctr(CID_SCon, STAT_OFF + 431), 32ull, term_ctr(CID_SCon, STAT_OFF + 433), 44ull, term_ctr(CID_SCon, STAT_OFF + 435), 116ull, term_ctr(CID_SCon, STAT_OFF + 437), 115ull, term_ctr(CID_SCon, STAT_OFF + 439), 101ull, term_ctr(CID_SCon, STAT_OFF + 441), 116ull, term_ctr(CID_SCon, STAT_OFF + 443), 40ull, term_ctr(CID_SCon, STAT_OFF + 445), 102ull, term_ctr(CID_SCon, STAT_OFF + 447), 105ull, term_ctr(CID_SCon, STAT_OFF + 449), 32ull, term_ctr(CID_SCon, STAT_OFF + 451), 58ull, term_ctr(CID_SCon, STAT_OFF + 453), 115ull, term_ctr(CID_SCon, STAT_OFF + 455), 116ull, term_ctr(CID_SCon, STAT_OFF + 457), 101ull, term_ctr(CID_SCon, STAT_OFF + 459), 107ull, term_ctr(CID_SCon, STAT_OFF + 461), 99ull, term_ctr(CID_SCon, STAT_OFF + 463), 97ull, term_ctr(CID_SCon, STAT_OFF + 465), 114ull, term_ctr(CID_SCon, STAT_OFF + 467), 98ull, term_ctr(CID_SCon, STAT_OFF + 469), 32ull, term_ctr(CID_SCon, STAT_OFF + 471), 101ull, term_ctr(CID_SCon, STAT_OFF + 473), 107ull, term_ctr(CID_SCon, STAT_OFF + 475), 97ull, term_ctr(CID_SCon, STAT_OFF + 477), 116ull, term_ctr(CID_SCon, STAT_OFF + 479), 32ull, term_ctr(CID_SCon, STAT_OFF + 481), 101ull, term_ctr(CID_SCon, STAT_OFF + 483), 99ull, term_ctr(CID_SCon, STAT_OFF + 485), 105ull, term_ctr(CID_SCon, STAT_OFF + 487), 119ull, term_ctr(CID_SCon, STAT_OFF + 489), 116ull, term_ctr(CID_SCon, STAT_OFF + 491), 32ull, term_ctr(CID_SCon, STAT_OFF + 493), 100ull, term_ctr(CID_SCon, STAT_OFF + 495), 110ull, term_ctr(CID_SCon, STAT_OFF + 497), 97ull, term_ctr(CID_SCon, STAT_OFF + 499), 32ull, term_ctr(CID_SCon, STAT_OFF + 501), 102ull, term_ctr(CID_SCon, STAT_OFF + 503), 105ull, term_ctr(CID_SCon, STAT_OFF + 505), 115ull, term_ctr(CID_SCon, STAT_OFF + 163), 111ull, term_ctr(CID_SCon, STAT_OFF + 509), 108ull, term_ctr(CID_SCon, STAT_OFF + 511), 99ull, term_ctr(CID_SCon, STAT_OFF + 513), 32ull, term_ctr(CID_SCon, STAT_OFF + 515), 116ull, term_ctr(CID_SCon, STAT_OFF + 517), 111ull, term_ctr(CID_SCon, STAT_OFF + 519), 110ull, term_ctr(CID_SCon, STAT_OFF + 521), 32ull, term_ctr(CID_SCon, STAT_OFF + 523), 115ull, term_ctr(CID_SCon, STAT_OFF + 525), 105ull, term_ctr(CID_SCon, STAT_OFF + 527), 32ull, term_ctr(CID_SCon, STAT_OFF + 529), 116ull, term_ctr(CID_SCon, STAT_OFF + 531), 101ull, term_ctr(CID_SCon, STAT_OFF + 533), 107ull, term_ctr(CID_SCon, STAT_OFF + 535), 99ull, term_ctr(CID_SCon, STAT_OFF + 537), 97ull, term_ctr(CID_SCon, STAT_OFF + 539), 114ull, term_ctr(CID_SCon, STAT_OFF + 541), 98ull, term_ctr(CID_SCon, STAT_OFF + 543), 32ull, term_ctr(CID_SCon, STAT_OFF + 545), 97ull, term_ctr(CID_SCon, STAT_OFF + 547), 114ull, term_ctr(CID_SCon, STAT_OFF + 371), 101ull, term_ctr(CID_SCon, STAT_OFF + 551), 104ull, term_ctr(CID_SCon, STAT_OFF + 553), 32ull, term_ctr(CID_SCon, STAT_OFF + 555), 103ull, term_ctr(CID_SCon, STAT_OFF + 557), 110ull, term_ctr(CID_SCon, STAT_OFF + 559), 105ull, term_ctr(CID_SCon, STAT_OFF + 561), 110ull, term_ctr(CID_SCon, STAT_OFF + 563), 97ull, term_ctr(CID_SCon, STAT_OFF + 565), 101ull, term_ctr(CID_SCon, STAT_OFF + 567), 109ull, term_ctr(CID_SCon, STAT_OFF + 569), 32ull, term_ctr(CID_SCon, STAT_OFF + 571), 111ull, term_ctr(CID_SCon, STAT_OFF + 573), 110ull, term_ctr(CID_SCon, STAT_OFF + 575), 32ull, term_ctr(CID_SCon, STAT_OFF + 577), 104ull, term_ctr(CID_SCon, STAT_OFF + 579), 116ull, term_ctr(CID_SCon, STAT_OFF + 581), 105ull, term_ctr(CID_SCon, STAT_OFF + 583), 119ull, term_ctr(CID_SCon, STAT_OFF + 585), 32ull, term_ctr(CID_SCon, STAT_OFF + 587), 114ull, term_ctr(CID_SCon, STAT_OFF + 589), 101ull, term_ctr(CID_SCon, STAT_OFF + 591), 116ull, term_ctr(CID_SCon, STAT_OFF + 593), 99ull, term_ctr(CID_SCon, STAT_OFF + 595), 97ull, term_ctr(CID_SCon, STAT_OFF + 597), 114ull, term_ctr(CID_SCon, STAT_OFF + 599), 97ull, term_ctr(CID_SCon, STAT_OFF + 601), 104ull, term_ctr(CID_SCon, STAT_OFF + 603), 99ull, term_ctr(CID_SCon, STAT_OFF + 605), 32ull, term_ctr(CID_SCon, STAT_OFF + 607), 97ull, term_ctr(CID_SCon, STAT_OFF + 609), 97ull, term_ctr(CID_SCon, STAT_OFF + 551), 109ull, term_ctr(CID_SCon, STAT_OFF + 613), 111ull, term_ctr(CID_SCon, STAT_OFF + 615), 108ull, term_ctr(CID_SCon, STAT_OFF + 617), 101ull, term_ctr(CID_SCon, STAT_OFF + 619), 116ull, term_ctr(CID_SCon, STAT_OFF + 621), 110ull, term_pak(CID_SNil, 0), 105ull, term_ctr(CID_SCon, STAT_OFF + 625), 97ull, term_ctr(CID_SCon, STAT_OFF + 627), 109ull, term_ctr(CID_SCon, STAT_OFF + 629), 100ull, term_ctr(CID_SCon, STAT_OFF + 627), 116ull, term_ctr(CID_SCon, STAT_OFF + 633), 115ull, term_ctr(CID_SCon, STAT_OFF + 635), 47ull, term_ctr(CID_SCon, STAT_OFF + 637), 118ull, term_ctr(CID_SCon, STAT_OFF + 639), 101ull, term_ctr(CID_SCon, STAT_OFF + 641), 100ull, term_ctr(CID_SCon, STAT_OFF + 643), 47ull, term_ctr(CID_SCon, STAT_OFF + 645), 69ull, term_pak(CID_SNil, 0), 76ull, term_ctr(CID_SCon, STAT_OFF + 649), 73ull, term_ctr(CID_SCon, STAT_OFF + 651), 70ull, term_ctr(CID_SCon, STAT_OFF + 653), 32ull, term_ctr(CID_SCon, STAT_OFF + 655), 93ull, term_ctr(CID_SCon, STAT_OFF + 657), 116ull, term_ctr(CID_SCon, STAT_OFF + 659), 120ull, term_ctr(CID_SCon, STAT_OFF + 661), 101ull, term_ctr(CID_SCon, STAT_OFF + 663), 116ull, term_ctr(CID_SCon, STAT_OFF + 665), 91ull, term_ctr(CID_SCon, STAT_OFF + 667), 32ull, term_ctr(CID_SCon, STAT_OFF + 669), 93ull, term_ctr(CID_SCon, STAT_OFF + 671), 117ull, term_ctr(CID_SCon, STAT_OFF + 673), 112ull, term_ctr(CID_SCon, STAT_OFF + 675), 103ull, term_ctr(CID_SCon, STAT_OFF + 677), 124ull, term_ctr(CID_SCon, STAT_OFF + 679), 121ull, term_ctr(CID_SCon, STAT_OFF + 681), 110ull, term_ctr(CID_SCon, STAT_OFF + 683), 97ull, term_ctr(CID_SCon, STAT_OFF + 685), 109ull, term_ctr(CID_SCon, STAT_OFF + 687), 124ull, term_ctr(CID_SCon, STAT_OFF + 689), 101ull, term_ctr(CID_SCon, STAT_OFF + 691), 110ull, term_ctr(CID_SCon, STAT_OFF + 693), 111ull, term_ctr(CID_SCon, STAT_OFF + 695), 91ull, term_ctr(CID_SCon, STAT_OFF + 697), 32ull, term_ctr(CID_SCon, STAT_OFF + 699), 101ull, term_ctr(CID_SCon, STAT_OFF + 701), 114ull, term_ctr(CID_SCon, STAT_OFF + 703), 97ull, term_ctr(CID_SCon, STAT_OFF + 705), 109ull, term_ctr(CID_SCon, STAT_OFF + 707), 111ull, term_ctr(CID_SCon, STAT_OFF + 709), 108ull, term_ctr(CID_SCon, STAT_OFF + 711), 101ull, term_ctr(CID_SCon, STAT_OFF + 713), 116ull, term_ctr(CID_SCon, STAT_OFF + 715), 32ull, term_ctr(CID_SCon, STAT_OFF + 717), 58ull, term_ctr(CID_SCon, STAT_OFF + 719), 101ull, term_ctr(CID_SCon, STAT_OFF + 721), 103ull, term_ctr(CID_SCon, STAT_OFF + 723), 97ull, term_ctr(CID_SCon, STAT_OFF + 725), 115ull, term_ctr(CID_SCon, STAT_OFF + 727), 117ull, term_ctr(CID_SCon, STAT_OFF + 729), 117ull, term_ctr(CID_SCon, STAT_OFF + 233), 111ull, term_ctr(CID_SCon, STAT_OFF + 733), 32ull, term_ctr(CID_SCon, STAT_OFF + 735), 115ull, term_ctr(CID_SCon, STAT_OFF + 737), 114ull, term_ctr(CID_SCon, STAT_OFF + 739), 101ull, term_ctr(CID_SCon, STAT_OFF + 741), 119ull, term_ctr(CID_SCon, STAT_OFF + 743), 115ull, term_ctr(CID_SCon, STAT_OFF + 745), 110ull, term_ctr(CID_SCon, STAT_OFF + 747), 97ull, term_ctr(CID_SCon, STAT_OFF + 749), 32ull, term_ctr(CID_SCon, STAT_OFF + 751), 110ull, term_ctr(CID_SCon, STAT_OFF + 753), 119ull, term_ctr(CID_SCon, STAT_OFF + 755), 111ull, term_ctr(CID_SCon, STAT_OFF + 757), 104ull, term_ctr(CID_SCon, STAT_OFF + 759), 115ull, term_ctr(CID_SCon, STAT_OFF + 761), 32ull, term_ctr(CID_SCon, STAT_OFF + 763), 44ull, term_ctr(CID_SCon, STAT_OFF + 765), 110ull, term_ctr(CID_SCon, STAT_OFF + 767), 105ull, term_ctr(CID_SCon, STAT_OFF + 769), 32ull, term_ctr(CID_SCon, STAT_OFF + 771), 115ull, term_ctr(CID_SCon, STAT_OFF + 773), 101ull, term_ctr(CID_SCon, STAT_OFF + 775), 110ull, term_ctr(CID_SCon, STAT_OFF + 777), 105ull, term_ctr(CID_SCon, STAT_OFF + 779), 108ull, term_ctr(CID_SCon, STAT_OFF + 781), 32ull, term_ctr(CID_SCon, STAT_OFF + 783), 58ull, term_ctr(CID_SCon, STAT_OFF + 785), 110ull, term_ctr(CID_SCon, STAT_OFF + 787), 111ull, term_ctr(CID_SCon, STAT_OFF + 789), 105ull, term_ctr(CID_SCon, STAT_OFF + 791), 115ull, term_ctr(CID_SCon, STAT_OFF + 793), 115ull, term_ctr(CID_SCon, STAT_OFF + 795), 101ull, term_ctr(CID_SCon, STAT_OFF + 797), 115ull, term_ctr(CID_SCon, STAT_OFF + 799), 32ull, term_ctr(CID_SCon, STAT_OFF + 801), 97ull, term_ctr(CID_SCon, STAT_OFF + 803), 32ull, term_ctr(CID_SCon, STAT_OFF + 805), 115ull, term_ctr(CID_SCon, STAT_OFF + 807), 97ull, term_ctr(CID_SCon, STAT_OFF + 809), 32ull, term_ctr(CID_SCon, STAT_OFF + 811), 69ull, term_ctr(CID_SCon, STAT_OFF + 813), 76ull, term_ctr(CID_SCon, STAT_OFF + 815), 73ull, term_ctr(CID_SCon, STAT_OFF + 817), 70ull, term_ctr(CID_SCon, STAT_OFF + 819), 32ull, term_ctr(CID_SCon, STAT_OFF + 821), 110ull, term_ctr(CID_SCon, STAT_OFF + 823), 105ull, term_ctr(CID_SCon, STAT_OFF + 825), 32ull, term_ctr(CID_SCon, STAT_OFF + 827), 109ull, term_ctr(CID_SCon, STAT_OFF + 829), 97ull, term_ctr(CID_SCon, STAT_OFF + 831), 114ull, term_ctr(CID_SCon, STAT_OFF + 833), 103ull, term_ctr(CID_SCon, STAT_OFF + 835), 111ull, term_ctr(CID_SCon, STAT_OFF + 837), 114ull, term_ctr(CID_SCon, STAT_OFF + 839), 112ull, term_ctr(CID_SCon, STAT_OFF + 841), 32ull, term_ctr(CID_SCon, STAT_OFF + 843), 101ull, term_ctr(CID_SCon, STAT_OFF + 845), 104ull, term_ctr(CID_SCon, STAT_OFF + 847), 116ull, term_ctr(CID_SCon, STAT_OFF + 849), 32ull, term_ctr(CID_SCon, STAT_OFF + 851), 115ull, term_ctr(CID_SCon, STAT_OFF + 853), 110ull, term_ctr(CID_SCon, STAT_OFF + 855), 117ull, term_ctr(CID_SCon, STAT_OFF + 857), 114ull, term_ctr(CID_SCon, STAT_OFF + 859), 32ull, term_ctr(CID_SCon, STAT_OFF + 861), 32ull, term_ctr(CID_SCon, STAT_OFF + 863), 85ull, term_pak(CID_SNil, 0), 80ull, term_ctr(CID_SCon, STAT_OFF + 867), 71ull, term_ctr(CID_SCon, STAT_OFF + 869), 32ull, term_ctr(CID_SCon, STAT_OFF + 871), 101ull, term_ctr(CID_SCon, STAT_OFF + 873), 104ull, term_ctr(CID_SCon, STAT_OFF + 875), 116ull, term_ctr(CID_SCon, STAT_OFF + 877), 32ull, term_ctr(CID_SCon, STAT_OFF + 879), 58ull, term_ctr(CID_SCon, STAT_OFF + 881), 117ull, term_ctr(CID_SCon, STAT_OFF + 883), 112ull, term_ctr(CID_SCon, STAT_OFF + 885), 103ull, term_ctr(CID_SCon, STAT_OFF + 887), 32ull, term_ctr(CID_SCon, STAT_OFF + 889), 32ull, term_ctr(CID_SCon, STAT_OFF + 891), 32ull, term_ctr(CID_SCon, STAT_OFF + 893), 101ull, term_ctr(CID_SCon, STAT_OFF + 895), 114ull, term_ctr(CID_SCon, STAT_OFF + 897), 111ull, term_ctr(CID_SCon, STAT_OFF + 899), 99ull, term_ctr(CID_SCon, STAT_OFF + 901), 32ull, term_ctr(CID_SCon, STAT_OFF + 903), 121ull, term_ctr(CID_SCon, STAT_OFF + 905), 114ull, term_ctr(CID_SCon, STAT_OFF + 907), 101ull, term_ctr(CID_SCon, STAT_OFF + 909), 118ull, term_ctr(CID_SCon, STAT_OFF + 911), 101ull, term_ctr(CID_SCon, STAT_OFF + 913), 32ull, term_ctr(CID_SCon, STAT_OFF + 915), 58ull, term_ctr(CID_SCon, STAT_OFF + 917), 121ull, term_ctr(CID_SCon, STAT_OFF + 919), 110ull, term_ctr(CID_SCon, STAT_OFF + 921), 97ull, term_ctr(CID_SCon, STAT_OFF + 923), 109ull, term_ctr(CID_SCon, STAT_OFF + 925), 32ull, term_ctr(CID_SCon, STAT_OFF + 927), 32ull, term_ctr(CID_SCon, STAT_OFF + 929), 32ull, term_ctr(CID_SCon, STAT_OFF + 931), 41ull, term_ctr(CID_SCon, STAT_OFF + 933), 116ull, term_ctr(CID_SCon, STAT_OFF + 935), 108ull, term_ctr(CID_SCon, STAT_OFF + 937), 117ull, term_ctr(CID_SCon, STAT_OFF + 939), 97ull, term_ctr(CID_SCon, STAT_OFF + 941), 102ull, term_ctr(CID_SCon, STAT_OFF + 943), 101ull, term_ctr(CID_SCon, STAT_OFF + 945), 100ull, term_ctr(CID_SCon, STAT_OFF + 947), 40ull, term_ctr(CID_SCon, STAT_OFF + 949), 32ull, term_ctr(CID_SCon, STAT_OFF + 951), 101ull, term_ctr(CID_SCon, STAT_OFF + 953), 114ull, term_ctr(CID_SCon, STAT_OFF + 955), 111ull, term_ctr(CID_SCon, STAT_OFF + 957), 99ull, term_ctr(CID_SCon, STAT_OFF + 959), 32ull, term_ctr(CID_SCon, STAT_OFF + 961), 101ull, term_ctr(CID_SCon, STAT_OFF + 963), 110ull, term_ctr(CID_SCon, STAT_OFF + 965), 111ull, term_ctr(CID_SCon, STAT_OFF + 967), 32ull, term_ctr(CID_SCon, STAT_OFF + 969), 58ull, term_ctr(CID_SCon, STAT_OFF + 971), 101ull, term_ctr(CID_SCon, STAT_OFF + 973), 110ull, term_ctr(CID_SCon, STAT_OFF + 975), 111ull, term_ctr(CID_SCon, STAT_OFF + 977), 32ull, term_ctr(CID_SCon, STAT_OFF + 979), 32ull, term_ctr(CID_SCon, STAT_OFF + 981), 97ull, term_pak(CID_SNil, 0), 116ull, term_ctr(CID_SCon, STAT_OFF + 985), 97ull, term_ctr(CID_SCon, STAT_OFF + 987), 100ull, term_ctr(CID_SCon, STAT_OFF + 989), 32ull, term_ctr(CID_SCon, STAT_OFF + 991), 116ull, term_ctr(CID_SCon, STAT_OFF + 993), 111ull, term_ctr(CID_SCon, STAT_OFF + 995), 110ull, term_ctr(CID_SCon, STAT_OFF + 997), 32ull, term_ctr(CID_SCon, STAT_OFF + 999), 44ull, term_ctr(CID_SCon, STAT_OFF + 1001), 116ull, term_ctr(CID_SCon, STAT_OFF + 1003), 120ull, term_ctr(CID_SCon, STAT_OFF + 1005), 101ull, term_ctr(CID_SCon, STAT_OFF + 1007), 116ull, term_ctr(CID_SCon, STAT_OFF + 1009), 32ull, term_ctr(CID_SCon, STAT_OFF + 1011), 101ull, term_ctr(CID_SCon, STAT_OFF + 1013), 114ull, term_ctr(CID_SCon, STAT_OFF + 1015), 97ull, term_ctr(CID_SCon, STAT_OFF + 1017), 32ull, term_ctr(CID_SCon, STAT_OFF + 1019), 115ull, term_ctr(CID_SCon, STAT_OFF + 1021), 114ull, term_ctr(CID_SCon, STAT_OFF + 1023), 101ull, term_ctr(CID_SCon, STAT_OFF + 1025), 119ull, term_ctr(CID_SCon, STAT_OFF + 1027), 115ull, term_ctr(CID_SCon, STAT_OFF + 1029), 110ull, term_ctr(CID_SCon, STAT_OFF + 1031), 97ull, term_ctr(CID_SCon, STAT_OFF + 1033), 32ull, term_ctr(CID_SCon, STAT_OFF + 1035), 100ull, term_ctr(CID_SCon, STAT_OFF + 1037), 110ull, term_ctr(CID_SCon, STAT_OFF + 1039), 97ull, term_ctr(CID_SCon, STAT_OFF + 1041), 32ull, term_ctr(CID_SCon, STAT_OFF + 1043), 115ull, term_ctr(CID_SCon, STAT_OFF + 1045), 101ull, term_ctr(CID_SCon, STAT_OFF + 1047), 110ull, term_ctr(CID_SCon, STAT_OFF + 1049), 105ull, term_ctr(CID_SCon, STAT_OFF + 1051), 108ull, term_ctr(CID_SCon, STAT_OFF + 1053), 32ull, term_ctr(CID_SCon, STAT_OFF + 1055), 58ull, term_ctr(CID_SCon, STAT_OFF + 1057), 116ull, term_ctr(CID_SCon, STAT_OFF + 1059), 120ull, term_ctr(CID_SCon, STAT_OFF + 1061), 101ull, term_ctr(CID_SCon, STAT_OFF + 1063), 116ull, term_ctr(CID_SCon, STAT_OFF + 1065), 32ull, term_ctr(CID_SCon, STAT_OFF + 1067), 32ull, term_ctr(CID_SCon, STAT_OFF + 1069) };
 
-INLINE Term spin_0(Env e, THR Term* o, u32 r0, u32 r1) {
+INLINE Term spin_2(Env e, THR Term* o, u32 r0, u32 r1, u32 r2) {
+  u32 wpoll = 0;
+  u32 _c_1 = r0;
+  u32 _a_1 = r1;
+  u32 _b_1 = r2;
+  WL_SPIN
+    if (_c_1 == 0) {
+      o[0] = _b_1;
+    } else {
+      o[0] = _a_1;
+    }
+  break;
+  }
+  return 1;
+}
+
+INLINE Term spin_1(Env e, THR Term* o, u32 r0, u32 r1) {
+  u32 wpoll = 0;
+  u32 _a_0 = r0;
+  u32 _b_0 = r1;
+  WL_SPIN
+    u32 _x_0 = ((_a_0 >> 0) & 1);
+    u32 _x_1 = ((_a_0 >> 1) & 1);
+    u32 _x_2 = ((_a_0 >> 2) & 1);
+    u32 _x_3 = ((_a_0 >> 3) & 1);
+    u32 _x_4 = ((_a_0 >> 4) & 1);
+    u32 _x_5 = ((_a_0 >> 5) & 1);
+    u32 _x_6 = ((_a_0 >> 6) & 1);
+    u32 _x_7 = ((_a_0 >> 7) & 1);
+    u32 _x_8 = ((_a_0 >> 8) & 1);
+    u32 _x_9 = ((_a_0 >> 9) & 1);
+    u32 _x_10 = ((_a_0 >> 10) & 1);
+    u32 _x_11 = ((_a_0 >> 11) & 1);
+    u32 _x_12 = ((_a_0 >> 12) & 1);
+    u32 _x_13 = ((_a_0 >> 13) & 1);
+    u32 _x_14 = ((_a_0 >> 14) & 1);
+    u32 _x_15 = ((_a_0 >> 15) & 1);
+    u32 _x_16 = ((_a_0 >> 16) & 1);
+    u32 _x_17 = ((_a_0 >> 17) & 1);
+    u32 _x_18 = ((_a_0 >> 18) & 1);
+    u32 _x_19 = ((_a_0 >> 19) & 1);
+    u32 _x_20 = ((_a_0 >> 20) & 1);
+    u32 _x_21 = ((_a_0 >> 21) & 1);
+    u32 _x_22 = ((_a_0 >> 22) & 1);
+    u32 _x_23 = ((_a_0 >> 23) & 1);
+    u32 _x_24 = ((_a_0 >> 24) & 1);
+    u32 _x_25 = ((_a_0 >> 25) & 1);
+    u32 _x_26 = ((_a_0 >> 26) & 1);
+    u32 _x_27 = ((_a_0 >> 27) & 1);
+    u32 _x_28 = ((_a_0 >> 28) & 1);
+    u32 _x_29 = ((_a_0 >> 29) & 1);
+    u32 _x_30 = ((_a_0 >> 30) & 1);
+    u32 _x_31 = ((_a_0 >> 31) & 1);
+    u32 _y_0 = ((_b_0 >> 0) & 1);
+    u32 _y_1 = ((_b_0 >> 1) & 1);
+    u32 _y_2 = ((_b_0 >> 2) & 1);
+    u32 _y_3 = ((_b_0 >> 3) & 1);
+    u32 _y_4 = ((_b_0 >> 4) & 1);
+    u32 _y_5 = ((_b_0 >> 5) & 1);
+    u32 _y_6 = ((_b_0 >> 6) & 1);
+    u32 _y_7 = ((_b_0 >> 7) & 1);
+    u32 _y_8 = ((_b_0 >> 8) & 1);
+    u32 _y_9 = ((_b_0 >> 9) & 1);
+    u32 _y_10 = ((_b_0 >> 10) & 1);
+    u32 _y_11 = ((_b_0 >> 11) & 1);
+    u32 _y_12 = ((_b_0 >> 12) & 1);
+    u32 _y_13 = ((_b_0 >> 13) & 1);
+    u32 _y_14 = ((_b_0 >> 14) & 1);
+    u32 _y_15 = ((_b_0 >> 15) & 1);
+    u32 _y_16 = ((_b_0 >> 16) & 1);
+    u32 _y_17 = ((_b_0 >> 17) & 1);
+    u32 _y_18 = ((_b_0 >> 18) & 1);
+    u32 _y_19 = ((_b_0 >> 19) & 1);
+    u32 _y_20 = ((_b_0 >> 20) & 1);
+    u32 _y_21 = ((_b_0 >> 21) & 1);
+    u32 _y_22 = ((_b_0 >> 22) & 1);
+    u32 _y_23 = ((_b_0 >> 23) & 1);
+    u32 _y_24 = ((_b_0 >> 24) & 1);
+    u32 _y_25 = ((_b_0 >> 25) & 1);
+    u32 _y_26 = ((_b_0 >> 26) & 1);
+    u32 _y_27 = ((_b_0 >> 27) & 1);
+    u32 _y_28 = ((_b_0 >> 28) & 1);
+    u32 _y_29 = ((_b_0 >> 29) & 1);
+    u32 _y_30 = ((_b_0 >> 30) & 1);
+    u32 _y_31 = ((_b_0 >> 31) & 1);
+    Term _o_0[1];
+    if (spin_2(e, _o_0, U32_BIN((((u64)_x_0 << 0) | ((u64)_x_1 << 1) | ((u64)_x_2 << 2) | ((u64)_x_3 << 3) | ((u64)_x_4 << 4) | ((u64)_x_5 << 5) | ((u64)_x_6 << 6) | ((u64)_x_7 << 7) | ((u64)_x_8 << 8) | ((u64)_x_9 << 9) | ((u64)_x_10 << 10) | ((u64)_x_11 << 11) | ((u64)_x_12 << 12) | ((u64)_x_13 << 13) | ((u64)_x_14 << 14) | ((u64)_x_15 << 15) | ((u64)_x_16 << 16) | ((u64)_x_17 << 17) | ((u64)_x_18 << 18) | ((u64)_x_19 << 19) | ((u64)_x_20 << 20) | ((u64)_x_21 << 21) | ((u64)_x_22 << 22) | ((u64)_x_23 << 23) | ((u64)_x_24 << 24) | ((u64)_x_25 << 25) | ((u64)_x_26 << 26) | ((u64)_x_27 << 27) | ((u64)_x_28 << 28) | ((u64)_x_29 << 29) | ((u64)_x_30 << 30) | ((u64)_x_31 << 31)), <, (((u64)_y_0 << 0) | ((u64)_y_1 << 1) | ((u64)_y_2 << 2) | ((u64)_y_3 << 3) | ((u64)_y_4 << 4) | ((u64)_y_5 << 5) | ((u64)_y_6 << 6) | ((u64)_y_7 << 7) | ((u64)_y_8 << 8) | ((u64)_y_9 << 9) | ((u64)_y_10 << 10) | ((u64)_y_11 << 11) | ((u64)_y_12 << 12) | ((u64)_y_13 << 13) | ((u64)_y_14 << 14) | ((u64)_y_15 << 15) | ((u64)_y_16 << 16) | ((u64)_y_17 << 17) | ((u64)_y_18 << 18) | ((u64)_y_19 << 19) | ((u64)_y_20 << 20) | ((u64)_y_21 << 21) | ((u64)_y_22 << 22) | ((u64)_y_23 << 23) | ((u64)_y_24 << 24) | ((u64)_y_25 << 25) | ((u64)_y_26 << 26) | ((u64)_y_27 << 27) | ((u64)_y_28 << 28) | ((u64)_y_29 << 29) | ((u64)_y_30 << 30) | ((u64)_y_31 << 31))), (((u64)_x_0 << 0) | ((u64)_x_1 << 1) | ((u64)_x_2 << 2) | ((u64)_x_3 << 3) | ((u64)_x_4 << 4) | ((u64)_x_5 << 5) | ((u64)_x_6 << 6) | ((u64)_x_7 << 7) | ((u64)_x_8 << 8) | ((u64)_x_9 << 9) | ((u64)_x_10 << 10) | ((u64)_x_11 << 11) | ((u64)_x_12 << 12) | ((u64)_x_13 << 13) | ((u64)_x_14 << 14) | ((u64)_x_15 << 15) | ((u64)_x_16 << 16) | ((u64)_x_17 << 17) | ((u64)_x_18 << 18) | ((u64)_x_19 << 19) | ((u64)_x_20 << 20) | ((u64)_x_21 << 21) | ((u64)_x_22 << 22) | ((u64)_x_23 << 23) | ((u64)_x_24 << 24) | ((u64)_x_25 << 25) | ((u64)_x_26 << 26) | ((u64)_x_27 << 27) | ((u64)_x_28 << 28) | ((u64)_x_29 << 29) | ((u64)_x_30 << 30) | ((u64)_x_31 << 31)), (((u64)_y_0 << 0) | ((u64)_y_1 << 1) | ((u64)_y_2 << 2) | ((u64)_y_3 << 3) | ((u64)_y_4 << 4) | ((u64)_y_5 << 5) | ((u64)_y_6 << 6) | ((u64)_y_7 << 7) | ((u64)_y_8 << 8) | ((u64)_y_9 << 9) | ((u64)_y_10 << 10) | ((u64)_y_11 << 11) | ((u64)_y_12 << 12) | ((u64)_y_13 << 13) | ((u64)_y_14 << 14) | ((u64)_y_15 << 15) | ((u64)_y_16 << 16) | ((u64)_y_17 << 17) | ((u64)_y_18 << 18) | ((u64)_y_19 << 19) | ((u64)_y_20 << 20) | ((u64)_y_21 << 21) | ((u64)_y_22 << 22) | ((u64)_y_23 << 23) | ((u64)_y_24 << 24) | ((u64)_y_25 << 25) | ((u64)_y_26 << 26) | ((u64)_y_27 << 27) | ((u64)_y_28 << 28) | ((u64)_y_29 << 29) | ((u64)_y_30 << 30) | ((u64)_y_31 << 31))) == 0) {
+      return 0;
+    }
+    o[0] = (u32)_o_0[0];
+  break;
+  }
+  return 1;
+}
+
+INLINE Term spin_0(Env e, THR Term* o, u32 r0) {
+  u32 wpoll = 0;
+  u32 _n_0 = r0;
+  WL_SPIN
+    Term _o_1[1];
+    if (spin_1(e, _o_1, 1073741824ull, _n_0) == 0) {
+      return 0;
+    }
+    o[0] = (u32)_o_1[0];
+  break;
+  }
+  return 1;
+}
+
+INLINE Term spin_3(Env e, THR Term* o, u32 r0, u32 r1) {
   u32 wpoll = 0;
   u32 _a_0 = r0;
   u32 _b_0 = r1;
@@ -1861,7 +2007,7 @@ INLINE Term spin_0(Env e, THR Term* o, u32 r0, u32 r1) {
   return 1;
 }
 
-INLINE Term spin_1(Env e, THR Term* o, Term r0, Term r1) {
+INLINE Term spin_4(Env e, THR Term* o, Term r0, Term r1) {
   u32 wpoll = 0;
   Term _n_0 = r0;
   Term _acc_0 = r1;
@@ -1877,14 +2023,14 @@ INLINE Term spin_1(Env e, THR Term* o, Term r0, Term r1) {
       r1 = term_ctr(CID____Spec_Pair, _nd_1);
       _n_0 = r0;
       _acc_0 = r1;
-      WL_AGAIN(spin_1);
+      WL_AGAIN(spin_4);
     }
   break;
   }
   return 1;
 }
 
-INLINE Term spin_2(Env e, THR Term* o, Term r0) {
+INLINE Term spin_5(Env e, THR Term* o, Term r0) {
   u32 wpoll = 0;
   Term _rs_1 = r0;
   WL_SPIN
@@ -1904,7 +2050,7 @@ INLINE Term spin_2(Env e, THR Term* o, Term r0) {
   return 1;
 }
 
-INLINE Term spin_3(Env e, THR Term* o, Term r0) {
+INLINE Term spin_6(Env e, THR Term* o, Term r0) {
   u32 wpoll = 0;
   Term _rs_2 = r0;
   WL_SPIN
@@ -1924,7 +2070,7 @@ INLINE Term spin_3(Env e, THR Term* o, Term r0) {
   return 1;
 }
 
-INLINE Term spin_4(Env e, THR Term* o, Term r0) {
+INLINE Term spin_7(Env e, THR Term* o, Term r0) {
   u32 wpoll = 0;
   Term _vs_1 = r0;
   WL_SPIN
@@ -1959,7 +2105,7 @@ INLINE Term spin_4(Env e, THR Term* o, Term r0) {
   return 1;
 }
 
-INLINE Term spin_5(Env e, THR Term* o, u32 r0, Term r1, Term r2) {
+INLINE Term spin_8(Env e, THR Term* o, u32 r0, Term r1, Term r2) {
   u32 wpoll = 0;
   u32 _found_0 = r0;
   Term _found_1 = r1;
@@ -1992,7 +2138,7 @@ INLINE Term spin_5(Env e, THR Term* o, u32 r0, Term r1, Term r2) {
   return 1;
 }
 
-INLINE Term spin_6(Env e, THR Term* o, Term r0) {
+INLINE Term spin_9(Env e, THR Term* o, Term r0) {
   u32 wpoll = 0;
   Term _errs_0 = r0;
   WL_SPIN
@@ -2013,7 +2159,7 @@ INLINE Term spin_6(Env e, THR Term* o, Term r0) {
   return 1;
 }
 
-INLINE Term spin_7(Env e, THR Term* o, Term r0, u32 r1) {
+INLINE Term spin_10(Env e, THR Term* o, Term r0, u32 r1) {
   u32 wpoll = 0;
   Term _d_1 = r0;
   u32 _k_0 = r1;
@@ -2030,7 +2176,7 @@ INLINE Term spin_7(Env e, THR Term* o, Term r0, u32 r1) {
         r1 = U32_BIN(_k_0, +, 1ull);
         _d_1 = r0;
         _k_0 = r1;
-        WL_AGAIN(spin_7);
+        WL_AGAIN(spin_10);
       } else {
         o[0] = 0;
         o[1] = 0;
@@ -2041,7 +2187,7 @@ INLINE Term spin_7(Env e, THR Term* o, Term r0, u32 r1) {
   return 1;
 }
 
-INLINE Term spin_8(Env e, THR Term* o, u32 r0, u32 r1, u32 r2, Term r3) {
+INLINE Term spin_11(Env e, THR Term* o, u32 r0, u32 r1, u32 r2, Term r3) {
   u32 wpoll = 0;
   u32 _h_2 = r0;
   u32 _h_3 = r1;
@@ -2069,7 +2215,7 @@ INLINE Term spin_8(Env e, THR Term* o, u32 r0, u32 r1, u32 r2, Term r3) {
   return 1;
 }
 
-INLINE Term spin_9(Env e, THR Term* o, Term r0, Term r1, Term r2, Term r3) {
+INLINE Term spin_12(Env e, THR Term* o, Term r0, Term r1, Term r2, Term r3) {
   u32 wpoll = 0;
   Term _n_0 = r0;
   Term _ws_0 = r1;
@@ -2080,7 +2226,7 @@ INLINE Term spin_9(Env e, THR Term* o, Term r0, Term r1, Term r2, Term r3) {
       term_sink(e, _ws_0);
       term_sink(e, _rs_1);
       Term _o_0[1];
-      if (spin_2(e, _o_0, _vs_0) == 0) {
+      if (spin_5(e, _o_0, _vs_0) == 0) {
         return 0;
       }
       o[0] = _o_0[0];
@@ -2089,7 +2235,7 @@ INLINE Term spin_9(Env e, THR Term* o, Term r0, Term r1, Term r2, Term r3) {
       if (term_aux(_ws_0) == CID_Nil) {
         term_sink(e, _rs_1);
         Term _o_1[1];
-        if (spin_2(e, _o_1, _vs_0) == 0) {
+        if (spin_5(e, _o_1, _vs_0) == 0) {
           return 0;
         }
         o[0] = _o_1[0];
@@ -2122,13 +2268,13 @@ INLINE Term spin_9(Env e, THR Term* o, Term r0, Term r1, Term r2, Term r3) {
             Term _v_0 = 0;
             _rs_1 = term_keep(e, _rs_1, 1);
             Term _o_4[1];
-            if (spin_3(e, _o_4, _rs_1) == 0) {
+            if (spin_6(e, _o_4, _rs_1) == 0) {
               return 0;
             }
             _v_0 = _o_4[0];
             Term _v_1 = 0;
             Term _o_5[1];
-            if (spin_2(e, _o_5, _rs_1) == 0) {
+            if (spin_5(e, _o_5, _rs_1) == 0) {
               return 0;
             }
             _v_1 = _o_5[0];
@@ -2144,7 +2290,7 @@ INLINE Term spin_9(Env e, THR Term* o, Term r0, Term r1, Term r2, Term r3) {
             _ws_0 = r1;
             _rs_1 = r2;
             _vs_0 = r3;
-            WL_AGAIN(spin_9);
+            WL_AGAIN(spin_12);
           } else if (term_aux(_o_3) == CID_Gpu_JPair) {
             Term _fb_4[2];
             u64 _sp_4 = ctr_take(e, _o_3, 2, _fb_4);
@@ -2171,7 +2317,7 @@ INLINE Term spin_9(Env e, THR Term* o, Term r0, Term r1, Term r2, Term r3) {
             _ws_0 = r1;
             _rs_1 = r2;
             _vs_0 = r3;
-            WL_AGAIN(spin_9);
+            WL_AGAIN(spin_12);
           } else {
             Term _fb_5[1];
             u64 _sp_5 = ctr_take(e, _o_3, 1, _fb_5);
@@ -2188,12 +2334,12 @@ INLINE Term spin_9(Env e, THR Term* o, Term r0, Term r1, Term r2, Term r3) {
             _ws_0 = r1;
             _rs_1 = r2;
             _vs_0 = r3;
-            WL_AGAIN(spin_9);
+            WL_AGAIN(spin_12);
           }
         } else {
           Term _v_2 = 0;
           Term _o_6[1];
-          if (spin_4(e, _o_6, _vs_0) == 0) {
+          if (spin_7(e, _o_6, _vs_0) == 0) {
             return 0;
           }
           _v_2 = _o_6[0];
@@ -2206,7 +2352,7 @@ INLINE Term spin_9(Env e, THR Term* o, Term r0, Term r1, Term r2, Term r3) {
           _ws_0 = r1;
           _rs_1 = r2;
           _vs_0 = r3;
-          WL_AGAIN(spin_9);
+          WL_AGAIN(spin_12);
         }
       }
     }
@@ -2215,23 +2361,7 @@ INLINE Term spin_9(Env e, THR Term* o, Term r0, Term r1, Term r2, Term r3) {
   return 1;
 }
 
-INLINE Term spin_10(Env e, THR Term* o, u32 r0, u32 r1, u32 r2) {
-  u32 wpoll = 0;
-  u32 _c_0 = r0;
-  u32 _a_1 = r1;
-  u32 _b_1 = r2;
-  WL_SPIN
-    if (_c_0 == 0) {
-      o[0] = _b_1;
-    } else {
-      o[0] = _a_1;
-    }
-  break;
-  }
-  return 1;
-}
-
-INLINE Term spin_12(Env e, THR Term* o, Term r0) {
+INLINE Term spin_14(Env e, THR Term* o, Term r0) {
   u32 wpoll = 0;
   Term _d_2 = r0;
   WL_SPIN
@@ -2251,7 +2381,7 @@ INLINE Term spin_12(Env e, THR Term* o, Term r0) {
   return 1;
 }
 
-INLINE Term spin_13(Env e, THR Term* o, Term r0) {
+INLINE Term spin_15(Env e, THR Term* o, Term r0) {
   u32 wpoll = 0;
   Term _d_3 = r0;
   WL_SPIN
@@ -2271,7 +2401,7 @@ INLINE Term spin_13(Env e, THR Term* o, Term r0) {
   return 1;
 }
 
-INLINE Term spin_11(Env e, THR Term* o, Term r0, Term r1) {
+INLINE Term spin_13(Env e, THR Term* o, Term r0, Term r1) {
   u32 wpoll = 0;
   Term _p_0 = r0;
   Term _d_1 = r1;
@@ -2283,7 +2413,7 @@ INLINE Term spin_11(Env e, THR Term* o, Term r0, Term r1) {
       Term _f_4 = e.mem[_sp_2 + 0];
       Term _v_1 = 0;
       Term _o_0[1];
-      if (spin_12(e, _o_0, _d_1) == 0) {
+      if (spin_14(e, _o_0, _d_1) == 0) {
         return 0;
       }
       _v_1 = _o_0[0];
@@ -2291,13 +2421,13 @@ INLINE Term spin_11(Env e, THR Term* o, Term r0, Term r1) {
       r1 = _v_1;
       _p_0 = r0;
       _d_1 = r1;
-      WL_AGAIN(spin_11);
+      WL_AGAIN(spin_13);
     } else {
       u64 _sp_4 = term_peek(e.mem, _p_0);
       Term _f_7 = e.mem[_sp_4 + 0];
       Term _v_2 = 0;
       Term _o_1[1];
-      if (spin_13(e, _o_1, _d_1) == 0) {
+      if (spin_15(e, _o_1, _d_1) == 0) {
         return 0;
       }
       _v_2 = _o_1[0];
@@ -2305,14 +2435,14 @@ INLINE Term spin_11(Env e, THR Term* o, Term r0, Term r1) {
       r1 = _v_2;
       _p_0 = r0;
       _d_1 = r1;
-      WL_AGAIN(spin_11);
+      WL_AGAIN(spin_13);
     }
   break;
   }
   return 1;
 }
 
-INLINE Term spin_14(Env e, THR Term* o, Term r0, Term r1) {
+INLINE Term spin_16(Env e, THR Term* o, Term r0, Term r1) {
   u32 wpoll = 0;
   Term _p_1 = r0;
   Term _d_6 = r1;
@@ -2339,7 +2469,7 @@ INLINE Term spin_14(Env e, THR Term* o, Term r0, Term r1) {
         r1 = _f_70;
         _p_1 = r0;
         _d_6 = r1;
-        WL_AGAIN(spin_14);
+        WL_AGAIN(spin_16);
       }
     } else {
       u64 _sp_28 = term_peek(e.mem, _p_1);
@@ -2354,7 +2484,7 @@ INLINE Term spin_14(Env e, THR Term* o, Term r0, Term r1) {
         r1 = _f_74;
         _p_1 = r0;
         _d_6 = r1;
-        WL_AGAIN(spin_14);
+        WL_AGAIN(spin_16);
       }
     }
   break;
@@ -2362,7 +2492,7 @@ INLINE Term spin_14(Env e, THR Term* o, Term r0, Term r1) {
   return 1;
 }
 
-INLINE Term spin_15(Env e, THR Term* o, Term r0) {
+INLINE Term spin_17(Env e, THR Term* o, Term r0) {
   u32 wpoll = 0;
   Term _d_5 = r0;
   WL_SPIN
@@ -2383,86 +2513,7 @@ INLINE Term spin_15(Env e, THR Term* o, Term r0) {
   return 1;
 }
 
-INLINE Term spin_16(Env e, THR Term* o, u32 r0, u32 r1) {
-  u32 wpoll = 0;
-  u32 _a_1 = r0;
-  u32 _b_0 = r1;
-  WL_SPIN
-    u32 _x_0 = ((_a_1 >> 0) & 1);
-    u32 _x_1 = ((_a_1 >> 1) & 1);
-    u32 _x_2 = ((_a_1 >> 2) & 1);
-    u32 _x_3 = ((_a_1 >> 3) & 1);
-    u32 _x_4 = ((_a_1 >> 4) & 1);
-    u32 _x_5 = ((_a_1 >> 5) & 1);
-    u32 _x_6 = ((_a_1 >> 6) & 1);
-    u32 _x_7 = ((_a_1 >> 7) & 1);
-    u32 _x_8 = ((_a_1 >> 8) & 1);
-    u32 _x_9 = ((_a_1 >> 9) & 1);
-    u32 _x_10 = ((_a_1 >> 10) & 1);
-    u32 _x_11 = ((_a_1 >> 11) & 1);
-    u32 _x_12 = ((_a_1 >> 12) & 1);
-    u32 _x_13 = ((_a_1 >> 13) & 1);
-    u32 _x_14 = ((_a_1 >> 14) & 1);
-    u32 _x_15 = ((_a_1 >> 15) & 1);
-    u32 _x_16 = ((_a_1 >> 16) & 1);
-    u32 _x_17 = ((_a_1 >> 17) & 1);
-    u32 _x_18 = ((_a_1 >> 18) & 1);
-    u32 _x_19 = ((_a_1 >> 19) & 1);
-    u32 _x_20 = ((_a_1 >> 20) & 1);
-    u32 _x_21 = ((_a_1 >> 21) & 1);
-    u32 _x_22 = ((_a_1 >> 22) & 1);
-    u32 _x_23 = ((_a_1 >> 23) & 1);
-    u32 _x_24 = ((_a_1 >> 24) & 1);
-    u32 _x_25 = ((_a_1 >> 25) & 1);
-    u32 _x_26 = ((_a_1 >> 26) & 1);
-    u32 _x_27 = ((_a_1 >> 27) & 1);
-    u32 _x_28 = ((_a_1 >> 28) & 1);
-    u32 _x_29 = ((_a_1 >> 29) & 1);
-    u32 _x_30 = ((_a_1 >> 30) & 1);
-    u32 _x_31 = ((_a_1 >> 31) & 1);
-    u32 _y_0 = ((_b_0 >> 0) & 1);
-    u32 _y_1 = ((_b_0 >> 1) & 1);
-    u32 _y_2 = ((_b_0 >> 2) & 1);
-    u32 _y_3 = ((_b_0 >> 3) & 1);
-    u32 _y_4 = ((_b_0 >> 4) & 1);
-    u32 _y_5 = ((_b_0 >> 5) & 1);
-    u32 _y_6 = ((_b_0 >> 6) & 1);
-    u32 _y_7 = ((_b_0 >> 7) & 1);
-    u32 _y_8 = ((_b_0 >> 8) & 1);
-    u32 _y_9 = ((_b_0 >> 9) & 1);
-    u32 _y_10 = ((_b_0 >> 10) & 1);
-    u32 _y_11 = ((_b_0 >> 11) & 1);
-    u32 _y_12 = ((_b_0 >> 12) & 1);
-    u32 _y_13 = ((_b_0 >> 13) & 1);
-    u32 _y_14 = ((_b_0 >> 14) & 1);
-    u32 _y_15 = ((_b_0 >> 15) & 1);
-    u32 _y_16 = ((_b_0 >> 16) & 1);
-    u32 _y_17 = ((_b_0 >> 17) & 1);
-    u32 _y_18 = ((_b_0 >> 18) & 1);
-    u32 _y_19 = ((_b_0 >> 19) & 1);
-    u32 _y_20 = ((_b_0 >> 20) & 1);
-    u32 _y_21 = ((_b_0 >> 21) & 1);
-    u32 _y_22 = ((_b_0 >> 22) & 1);
-    u32 _y_23 = ((_b_0 >> 23) & 1);
-    u32 _y_24 = ((_b_0 >> 24) & 1);
-    u32 _y_25 = ((_b_0 >> 25) & 1);
-    u32 _y_26 = ((_b_0 >> 26) & 1);
-    u32 _y_27 = ((_b_0 >> 27) & 1);
-    u32 _y_28 = ((_b_0 >> 28) & 1);
-    u32 _y_29 = ((_b_0 >> 29) & 1);
-    u32 _y_30 = ((_b_0 >> 30) & 1);
-    u32 _y_31 = ((_b_0 >> 31) & 1);
-    Term _o_0[1];
-    if (spin_10(e, _o_0, U32_BIN((((u64)_x_0 << 0) | ((u64)_x_1 << 1) | ((u64)_x_2 << 2) | ((u64)_x_3 << 3) | ((u64)_x_4 << 4) | ((u64)_x_5 << 5) | ((u64)_x_6 << 6) | ((u64)_x_7 << 7) | ((u64)_x_8 << 8) | ((u64)_x_9 << 9) | ((u64)_x_10 << 10) | ((u64)_x_11 << 11) | ((u64)_x_12 << 12) | ((u64)_x_13 << 13) | ((u64)_x_14 << 14) | ((u64)_x_15 << 15) | ((u64)_x_16 << 16) | ((u64)_x_17 << 17) | ((u64)_x_18 << 18) | ((u64)_x_19 << 19) | ((u64)_x_20 << 20) | ((u64)_x_21 << 21) | ((u64)_x_22 << 22) | ((u64)_x_23 << 23) | ((u64)_x_24 << 24) | ((u64)_x_25 << 25) | ((u64)_x_26 << 26) | ((u64)_x_27 << 27) | ((u64)_x_28 << 28) | ((u64)_x_29 << 29) | ((u64)_x_30 << 30) | ((u64)_x_31 << 31)), <, (((u64)_y_0 << 0) | ((u64)_y_1 << 1) | ((u64)_y_2 << 2) | ((u64)_y_3 << 3) | ((u64)_y_4 << 4) | ((u64)_y_5 << 5) | ((u64)_y_6 << 6) | ((u64)_y_7 << 7) | ((u64)_y_8 << 8) | ((u64)_y_9 << 9) | ((u64)_y_10 << 10) | ((u64)_y_11 << 11) | ((u64)_y_12 << 12) | ((u64)_y_13 << 13) | ((u64)_y_14 << 14) | ((u64)_y_15 << 15) | ((u64)_y_16 << 16) | ((u64)_y_17 << 17) | ((u64)_y_18 << 18) | ((u64)_y_19 << 19) | ((u64)_y_20 << 20) | ((u64)_y_21 << 21) | ((u64)_y_22 << 22) | ((u64)_y_23 << 23) | ((u64)_y_24 << 24) | ((u64)_y_25 << 25) | ((u64)_y_26 << 26) | ((u64)_y_27 << 27) | ((u64)_y_28 << 28) | ((u64)_y_29 << 29) | ((u64)_y_30 << 30) | ((u64)_y_31 << 31))), (((u64)_x_0 << 0) | ((u64)_x_1 << 1) | ((u64)_x_2 << 2) | ((u64)_x_3 << 3) | ((u64)_x_4 << 4) | ((u64)_x_5 << 5) | ((u64)_x_6 << 6) | ((u64)_x_7 << 7) | ((u64)_x_8 << 8) | ((u64)_x_9 << 9) | ((u64)_x_10 << 10) | ((u64)_x_11 << 11) | ((u64)_x_12 << 12) | ((u64)_x_13 << 13) | ((u64)_x_14 << 14) | ((u64)_x_15 << 15) | ((u64)_x_16 << 16) | ((u64)_x_17 << 17) | ((u64)_x_18 << 18) | ((u64)_x_19 << 19) | ((u64)_x_20 << 20) | ((u64)_x_21 << 21) | ((u64)_x_22 << 22) | ((u64)_x_23 << 23) | ((u64)_x_24 << 24) | ((u64)_x_25 << 25) | ((u64)_x_26 << 26) | ((u64)_x_27 << 27) | ((u64)_x_28 << 28) | ((u64)_x_29 << 29) | ((u64)_x_30 << 30) | ((u64)_x_31 << 31)), (((u64)_y_0 << 0) | ((u64)_y_1 << 1) | ((u64)_y_2 << 2) | ((u64)_y_3 << 3) | ((u64)_y_4 << 4) | ((u64)_y_5 << 5) | ((u64)_y_6 << 6) | ((u64)_y_7 << 7) | ((u64)_y_8 << 8) | ((u64)_y_9 << 9) | ((u64)_y_10 << 10) | ((u64)_y_11 << 11) | ((u64)_y_12 << 12) | ((u64)_y_13 << 13) | ((u64)_y_14 << 14) | ((u64)_y_15 << 15) | ((u64)_y_16 << 16) | ((u64)_y_17 << 17) | ((u64)_y_18 << 18) | ((u64)_y_19 << 19) | ((u64)_y_20 << 20) | ((u64)_y_21 << 21) | ((u64)_y_22 << 22) | ((u64)_y_23 << 23) | ((u64)_y_24 << 24) | ((u64)_y_25 << 25) | ((u64)_y_26 << 26) | ((u64)_y_27 << 27) | ((u64)_y_28 << 28) | ((u64)_y_29 << 29) | ((u64)_y_30 << 30) | ((u64)_y_31 << 31))) == 0) {
-      return 0;
-    }
-    o[0] = (u32)_o_0[0];
-  break;
-  }
-  return 1;
-}
-
-INLINE Term spin_17(Env e, THR Term* o, Term r0, Term r1) {
+INLINE Term spin_18(Env e, THR Term* o, Term r0, Term r1) {
   u32 wpoll = 0;
   Term _a_1 = r0;
   Term _b_1 = r1;
@@ -2487,7 +2538,7 @@ INLINE Term spin_17(Env e, THR Term* o, Term r0, Term r1) {
   return 1;
 }
 
-INLINE Term spin_18(Env e, THR Term* o, Term r0, Term r1) {
+INLINE Term spin_19(Env e, THR Term* o, Term r0, Term r1) {
   u32 wpoll = 0;
   Term _r_0 = r0;
   Term _x_1 = r1;
@@ -2520,7 +2571,7 @@ INLINE Term spin_18(Env e, THR Term* o, Term r0, Term r1) {
   return 1;
 }
 
-DFAR Term spin_19(Env e, THR Term* o, Term r0) {
+DFAR Term spin_20(Env e, THR Term* o, Term r0) {
   u32 wpoll = 0;
   Term _s_1 = r0;
   WL_SPIN
@@ -3475,7 +3526,7 @@ DFAR Term spin_19(Env e, THR Term* o, Term r0) {
   return 1;
 }
 
-INLINE Term spin_20(Env e, THR Term* o, u32 r0, Term r1) {
+INLINE Term spin_21(Env e, THR Term* o, u32 r0, Term r1) {
   u32 wpoll = 0;
   u32 _k_0 = r0;
   Term _s_2 = r1;
@@ -3525,7 +3576,7 @@ INLINE Term spin_20(Env e, THR Term* o, u32 r0, Term r1) {
   return 1;
 }
 
-INLINE Term spin_21(Env e, THR Term* o, u32 r0, Term r1, u32 r2, Term r3) {
+INLINE Term spin_22(Env e, THR Term* o, u32 r0, Term r1, u32 r2, Term r3) {
   u32 wpoll = 0;
   u32 _acc_2 = r0;
   Term _acc_3 = r1;
@@ -3627,7 +3678,7 @@ INLINE Term spin_21(Env e, THR Term* o, u32 r0, Term r1, u32 r2, Term r3) {
   return 1;
 }
 
-INLINE Term spin_22(Env e, THR Term* o, u32 r0, Term r1, Term r2, u32 r3) {
+INLINE Term spin_23(Env e, THR Term* o, u32 r0, Term r1, Term r2, u32 r3) {
   u32 wpoll = 0;
   u32 _c_0 = r0;
   Term _x_0 = r1;
@@ -3645,7 +3696,7 @@ INLINE Term spin_22(Env e, THR Term* o, u32 r0, Term r1, Term r2, u32 r3) {
   return 1;
 }
 
-INLINE Term spin_23(Env e, THR Term* o, Term r0, Term r1) {
+INLINE Term spin_24(Env e, THR Term* o, Term r0, Term r1) {
   u32 wpoll = 0;
   Term _r_0 = r0;
   Term _f_0 = r1;
@@ -3808,7 +3859,7 @@ INLINE Term spin_23(Env e, THR Term* o, Term r0, Term r1) {
   return 1;
 }
 
-INLINE Term spin_24(Env e, THR Term* o, Term r0, Term r1) {
+INLINE Term spin_25(Env e, THR Term* o, Term r0, Term r1) {
   u32 wpoll = 0;
   Term _r_0 = r0;
   Term _m_2 = r1;
@@ -3846,22 +3897,12 @@ INLINE Term spin_24(Env e, THR Term* o, Term r0, Term r1) {
   return 1;
 }
 
-INLINE Term spin_25(Env e, THR Term* o, u32 r0) {
-  u32 wpoll = 0;
-  u32 _n_0 = r0;
-  WL_SPIN
-    o[0] = U32_BIN(256ull, <=, _n_0);
-  break;
-  }
-  return 1;
-}
-
 INLINE Term spin_26(Env e, THR Term* o, u32 r0) {
   u32 wpoll = 0;
   u32 _a_2 = r0;
   WL_SPIN
     Term _o_0[1];
-    if (spin_16(e, _o_0, 65536ull, U32_BIN(_a_2, *, 2ull)) == 0) {
+    if (spin_1(e, _o_0, 65536ull, U32_BIN(_a_2, *, 2ull)) == 0) {
       return 0;
     }
     o[0] = (u32)_o_0[0];
@@ -3919,7 +3960,7 @@ INLINE Term spin_28(Env e, THR Term* o, u32 r0, u32 r1) {
   u32 _b_2 = r1;
   WL_SPIN
     Term _o_0[1];
-    if (spin_16(e, _o_0, 65536ull, U32_BIN(_a_2, +, _b_2)) == 0) {
+    if (spin_1(e, _o_0, 65536ull, U32_BIN(_a_2, +, _b_2)) == 0) {
       return 0;
     }
     o[0] = (u32)_o_0[0];
@@ -3953,7 +3994,7 @@ INLINE Term spin_30(Env e, THR Term* o, u32 r0, u32 r1, Term r2, Term r3) {
         o[0] = term_ctr(CID_Telomare_PFork, _nd_0);
       } else {
         Term _o_5[1];
-        if (spin_17(e, _o_5, _a_3, _b_3) == 0) {
+        if (spin_18(e, _o_5, _a_3, _b_3) == 0) {
           return 0;
         }
         o[0] = _o_5[0];
@@ -3961,13 +4002,13 @@ INLINE Term spin_30(Env e, THR Term* o, u32 r0, u32 r1, Term r2, Term r3) {
     } else {
       if (_hq_0 == 1) {
         Term _o_6[1];
-        if (spin_17(e, _o_6, _a_3, _b_3) == 0) {
+        if (spin_18(e, _o_6, _a_3, _b_3) == 0) {
           return 0;
         }
         o[0] = _o_6[0];
       } else {
         Term _o_7[1];
-        if (spin_17(e, _o_7, _a_3, _b_3) == 0) {
+        if (spin_18(e, _o_7, _a_3, _b_3) == 0) {
           return 0;
         }
         o[0] = _o_7[0];
@@ -4054,7 +4095,7 @@ INLINE Term spin_34(Env e, THR Term* o, Term r0, Term r1) {
       Term _f_2 = _fb_2[0];
       Term _v_0 = 0;
       Term _o_1[1];
-      if (spin_18(e, _o_1, _f_2, _x_0) == 0) {
+      if (spin_19(e, _o_1, _f_2, _x_0) == 0) {
         return 0;
       }
       _v_0 = _o_1[0];
@@ -4067,7 +4108,7 @@ INLINE Term spin_34(Env e, THR Term* o, Term r0, Term r1) {
       Term _f_3 = _fb_3[0];
       Term _v_1 = 0;
       Term _o_2[1];
-      if (spin_18(e, _o_2, _f_3, _x_0) == 0) {
+      if (spin_19(e, _o_2, _f_3, _x_0) == 0) {
         return 0;
       }
       _v_1 = _o_2[0];
@@ -4140,12 +4181,12 @@ INLINE Term spin_38(Env e, THR Term* o, Term r0) {
   WL_SPIN
     u32 _v_3 = 0;
     Term _o_2[1];
-    if (spin_19(e, _o_2, _s_1) == 0) {
+    if (spin_20(e, _o_2, _s_1) == 0) {
       return 0;
     }
     _v_3 = (u32)_o_2[0];
     Term _o_3[2];
-    if (spin_20(e, _o_3, _v_3, _s_1) == 0) {
+    if (spin_21(e, _o_3, _v_3, _s_1) == 0) {
       return 0;
     }
     o[0] = (u32)_o_3[0];
@@ -4312,7 +4353,7 @@ INLINE Term spin_47(Env e, THR Term* o, u32 r0, Term r1, u32 r2, Term r3) {
     _v_2 = (u32)_o_5[0];
     Term _v_3 = 0;
     Term _o_6[1];
-    if (spin_17(e, _o_6, _a_3, _b_1) == 0) {
+    if (spin_18(e, _o_6, _a_3, _b_1) == 0) {
       return 0;
     }
     _v_3 = _o_6[0];
@@ -6023,7 +6064,7 @@ DFAR Term spin_71(Env e, THR Term* o, Term r0, Term r1) {
     Term _v_1 = 0;
     _f_16 = term_keep(e, _f_16, 1);
     Term _o_0[2];
-    if (spin_21(e, _o_0, 0, 0, U32_BIN(_sh_0, &, 1ull), _f_16) == 0) {
+    if (spin_22(e, _o_0, 0, 0, U32_BIN(_sh_0, &, 1ull), _f_16) == 0) {
       return 0;
     }
     _v_0 = (u32)_o_0[0];
@@ -6034,7 +6075,7 @@ DFAR Term spin_71(Env e, THR Term* o, Term r0, Term r1) {
     Term _v_3 = 0;
     _f_16 = term_keep(e, _f_16, 1);
     Term _o_1[2];
-    if (spin_21(e, _o_1, _v_0, _v_1, U32_BIN(_sh_1, &, 1ull), _f_16) == 0) {
+    if (spin_22(e, _o_1, _v_0, _v_1, U32_BIN(_sh_1, &, 1ull), _f_16) == 0) {
       return 0;
     }
     _v_2 = (u32)_o_1[0];
@@ -6045,7 +6086,7 @@ DFAR Term spin_71(Env e, THR Term* o, Term r0, Term r1) {
     Term _v_5 = 0;
     _f_16 = term_keep(e, _f_16, 1);
     Term _o_2[2];
-    if (spin_21(e, _o_2, _v_2, _v_3, U32_BIN(_sh_2, &, 1ull), _f_16) == 0) {
+    if (spin_22(e, _o_2, _v_2, _v_3, U32_BIN(_sh_2, &, 1ull), _f_16) == 0) {
       return 0;
     }
     _v_4 = (u32)_o_2[0];
@@ -6056,7 +6097,7 @@ DFAR Term spin_71(Env e, THR Term* o, Term r0, Term r1) {
     Term _v_7 = 0;
     _f_16 = term_keep(e, _f_16, 1);
     Term _o_3[2];
-    if (spin_21(e, _o_3, _v_4, _v_5, U32_BIN(_sh_3, &, 1ull), _f_16) == 0) {
+    if (spin_22(e, _o_3, _v_4, _v_5, U32_BIN(_sh_3, &, 1ull), _f_16) == 0) {
       return 0;
     }
     _v_6 = (u32)_o_3[0];
@@ -6067,7 +6108,7 @@ DFAR Term spin_71(Env e, THR Term* o, Term r0, Term r1) {
     Term _v_9 = 0;
     _f_16 = term_keep(e, _f_16, 1);
     Term _o_4[2];
-    if (spin_21(e, _o_4, _v_6, _v_7, U32_BIN(_sh_4, &, 1ull), _f_16) == 0) {
+    if (spin_22(e, _o_4, _v_6, _v_7, U32_BIN(_sh_4, &, 1ull), _f_16) == 0) {
       return 0;
     }
     _v_8 = (u32)_o_4[0];
@@ -6078,7 +6119,7 @@ DFAR Term spin_71(Env e, THR Term* o, Term r0, Term r1) {
     Term _v_11 = 0;
     _f_16 = term_keep(e, _f_16, 1);
     Term _o_5[2];
-    if (spin_21(e, _o_5, _v_8, _v_9, U32_BIN(_sh_5, &, 1ull), _f_16) == 0) {
+    if (spin_22(e, _o_5, _v_8, _v_9, U32_BIN(_sh_5, &, 1ull), _f_16) == 0) {
       return 0;
     }
     _v_10 = (u32)_o_5[0];
@@ -6089,7 +6130,7 @@ DFAR Term spin_71(Env e, THR Term* o, Term r0, Term r1) {
     Term _v_13 = 0;
     _f_16 = term_keep(e, _f_16, 1);
     Term _o_6[2];
-    if (spin_21(e, _o_6, _v_10, _v_11, U32_BIN(_sh_6, &, 1ull), _f_16) == 0) {
+    if (spin_22(e, _o_6, _v_10, _v_11, U32_BIN(_sh_6, &, 1ull), _f_16) == 0) {
       return 0;
     }
     _v_12 = (u32)_o_6[0];
@@ -6100,7 +6141,7 @@ DFAR Term spin_71(Env e, THR Term* o, Term r0, Term r1) {
     Term _v_15 = 0;
     _f_16 = term_keep(e, _f_16, 1);
     Term _o_7[2];
-    if (spin_21(e, _o_7, _v_12, _v_13, U32_BIN(_sh_7, &, 1ull), _f_16) == 0) {
+    if (spin_22(e, _o_7, _v_12, _v_13, U32_BIN(_sh_7, &, 1ull), _f_16) == 0) {
       return 0;
     }
     _v_14 = (u32)_o_7[0];
@@ -6111,7 +6152,7 @@ DFAR Term spin_71(Env e, THR Term* o, Term r0, Term r1) {
     Term _v_17 = 0;
     _f_16 = term_keep(e, _f_16, 1);
     Term _o_8[2];
-    if (spin_21(e, _o_8, _v_14, _v_15, U32_BIN(_sh_8, &, 1ull), _f_16) == 0) {
+    if (spin_22(e, _o_8, _v_14, _v_15, U32_BIN(_sh_8, &, 1ull), _f_16) == 0) {
       return 0;
     }
     _v_16 = (u32)_o_8[0];
@@ -6122,7 +6163,7 @@ DFAR Term spin_71(Env e, THR Term* o, Term r0, Term r1) {
     Term _v_19 = 0;
     _f_16 = term_keep(e, _f_16, 1);
     Term _o_9[2];
-    if (spin_21(e, _o_9, _v_16, _v_17, U32_BIN(_sh_9, &, 1ull), _f_16) == 0) {
+    if (spin_22(e, _o_9, _v_16, _v_17, U32_BIN(_sh_9, &, 1ull), _f_16) == 0) {
       return 0;
     }
     _v_18 = (u32)_o_9[0];
@@ -6133,7 +6174,7 @@ DFAR Term spin_71(Env e, THR Term* o, Term r0, Term r1) {
     Term _v_21 = 0;
     _f_16 = term_keep(e, _f_16, 1);
     Term _o_10[2];
-    if (spin_21(e, _o_10, _v_18, _v_19, U32_BIN(_sh_10, &, 1ull), _f_16) == 0) {
+    if (spin_22(e, _o_10, _v_18, _v_19, U32_BIN(_sh_10, &, 1ull), _f_16) == 0) {
       return 0;
     }
     _v_20 = (u32)_o_10[0];
@@ -6144,7 +6185,7 @@ DFAR Term spin_71(Env e, THR Term* o, Term r0, Term r1) {
     Term _v_23 = 0;
     _f_16 = term_keep(e, _f_16, 1);
     Term _o_11[2];
-    if (spin_21(e, _o_11, _v_20, _v_21, U32_BIN(_sh_11, &, 1ull), _f_16) == 0) {
+    if (spin_22(e, _o_11, _v_20, _v_21, U32_BIN(_sh_11, &, 1ull), _f_16) == 0) {
       return 0;
     }
     _v_22 = (u32)_o_11[0];
@@ -6155,7 +6196,7 @@ DFAR Term spin_71(Env e, THR Term* o, Term r0, Term r1) {
     Term _v_25 = 0;
     _f_16 = term_keep(e, _f_16, 1);
     Term _o_12[2];
-    if (spin_21(e, _o_12, _v_22, _v_23, U32_BIN(_sh_12, &, 1ull), _f_16) == 0) {
+    if (spin_22(e, _o_12, _v_22, _v_23, U32_BIN(_sh_12, &, 1ull), _f_16) == 0) {
       return 0;
     }
     _v_24 = (u32)_o_12[0];
@@ -6166,7 +6207,7 @@ DFAR Term spin_71(Env e, THR Term* o, Term r0, Term r1) {
     Term _v_27 = 0;
     _f_16 = term_keep(e, _f_16, 1);
     Term _o_13[2];
-    if (spin_21(e, _o_13, _v_24, _v_25, U32_BIN(_sh_13, &, 1ull), _f_16) == 0) {
+    if (spin_22(e, _o_13, _v_24, _v_25, U32_BIN(_sh_13, &, 1ull), _f_16) == 0) {
       return 0;
     }
     _v_26 = (u32)_o_13[0];
@@ -6177,7 +6218,7 @@ DFAR Term spin_71(Env e, THR Term* o, Term r0, Term r1) {
     Term _v_29 = 0;
     _f_16 = term_keep(e, _f_16, 1);
     Term _o_14[2];
-    if (spin_21(e, _o_14, _v_26, _v_27, U32_BIN(_sh_14, &, 1ull), _f_16) == 0) {
+    if (spin_22(e, _o_14, _v_26, _v_27, U32_BIN(_sh_14, &, 1ull), _f_16) == 0) {
       return 0;
     }
     _v_28 = (u32)_o_14[0];
@@ -6188,7 +6229,7 @@ DFAR Term spin_71(Env e, THR Term* o, Term r0, Term r1) {
     Term _v_31 = 0;
     _f_16 = term_keep(e, _f_16, 1);
     Term _o_15[2];
-    if (spin_21(e, _o_15, _v_28, _v_29, U32_BIN(_sh_15, &, 1ull), _f_16) == 0) {
+    if (spin_22(e, _o_15, _v_28, _v_29, U32_BIN(_sh_15, &, 1ull), _f_16) == 0) {
       return 0;
     }
     _v_30 = (u32)_o_15[0];
@@ -6199,7 +6240,7 @@ DFAR Term spin_71(Env e, THR Term* o, Term r0, Term r1) {
     Term _v_33 = 0;
     _f_16 = term_keep(e, _f_16, 1);
     Term _o_16[2];
-    if (spin_21(e, _o_16, _v_30, _v_31, U32_BIN(_sh_16, &, 1ull), _f_16) == 0) {
+    if (spin_22(e, _o_16, _v_30, _v_31, U32_BIN(_sh_16, &, 1ull), _f_16) == 0) {
       return 0;
     }
     _v_32 = (u32)_o_16[0];
@@ -6210,7 +6251,7 @@ DFAR Term spin_71(Env e, THR Term* o, Term r0, Term r1) {
     Term _v_35 = 0;
     _f_16 = term_keep(e, _f_16, 1);
     Term _o_17[2];
-    if (spin_21(e, _o_17, _v_32, _v_33, U32_BIN(_sh_17, &, 1ull), _f_16) == 0) {
+    if (spin_22(e, _o_17, _v_32, _v_33, U32_BIN(_sh_17, &, 1ull), _f_16) == 0) {
       return 0;
     }
     _v_34 = (u32)_o_17[0];
@@ -6221,7 +6262,7 @@ DFAR Term spin_71(Env e, THR Term* o, Term r0, Term r1) {
     Term _v_37 = 0;
     _f_16 = term_keep(e, _f_16, 1);
     Term _o_18[2];
-    if (spin_21(e, _o_18, _v_34, _v_35, U32_BIN(_sh_18, &, 1ull), _f_16) == 0) {
+    if (spin_22(e, _o_18, _v_34, _v_35, U32_BIN(_sh_18, &, 1ull), _f_16) == 0) {
       return 0;
     }
     _v_36 = (u32)_o_18[0];
@@ -6232,7 +6273,7 @@ DFAR Term spin_71(Env e, THR Term* o, Term r0, Term r1) {
     Term _v_39 = 0;
     _f_16 = term_keep(e, _f_16, 1);
     Term _o_19[2];
-    if (spin_21(e, _o_19, _v_36, _v_37, U32_BIN(_sh_19, &, 1ull), _f_16) == 0) {
+    if (spin_22(e, _o_19, _v_36, _v_37, U32_BIN(_sh_19, &, 1ull), _f_16) == 0) {
       return 0;
     }
     _v_38 = (u32)_o_19[0];
@@ -6243,7 +6284,7 @@ DFAR Term spin_71(Env e, THR Term* o, Term r0, Term r1) {
     Term _v_41 = 0;
     _f_16 = term_keep(e, _f_16, 1);
     Term _o_20[2];
-    if (spin_21(e, _o_20, _v_38, _v_39, U32_BIN(_sh_20, &, 1ull), _f_16) == 0) {
+    if (spin_22(e, _o_20, _v_38, _v_39, U32_BIN(_sh_20, &, 1ull), _f_16) == 0) {
       return 0;
     }
     _v_40 = (u32)_o_20[0];
@@ -6254,7 +6295,7 @@ DFAR Term spin_71(Env e, THR Term* o, Term r0, Term r1) {
     Term _v_43 = 0;
     _f_16 = term_keep(e, _f_16, 1);
     Term _o_21[2];
-    if (spin_21(e, _o_21, _v_40, _v_41, U32_BIN(_sh_21, &, 1ull), _f_16) == 0) {
+    if (spin_22(e, _o_21, _v_40, _v_41, U32_BIN(_sh_21, &, 1ull), _f_16) == 0) {
       return 0;
     }
     _v_42 = (u32)_o_21[0];
@@ -6265,7 +6306,7 @@ DFAR Term spin_71(Env e, THR Term* o, Term r0, Term r1) {
     Term _v_45 = 0;
     _f_16 = term_keep(e, _f_16, 1);
     Term _o_22[2];
-    if (spin_21(e, _o_22, _v_42, _v_43, U32_BIN(_sh_22, &, 1ull), _f_16) == 0) {
+    if (spin_22(e, _o_22, _v_42, _v_43, U32_BIN(_sh_22, &, 1ull), _f_16) == 0) {
       return 0;
     }
     _v_44 = (u32)_o_22[0];
@@ -6276,7 +6317,7 @@ DFAR Term spin_71(Env e, THR Term* o, Term r0, Term r1) {
     Term _v_47 = 0;
     _f_16 = term_keep(e, _f_16, 1);
     Term _o_23[2];
-    if (spin_21(e, _o_23, _v_44, _v_45, U32_BIN(_sh_23, &, 1ull), _f_16) == 0) {
+    if (spin_22(e, _o_23, _v_44, _v_45, U32_BIN(_sh_23, &, 1ull), _f_16) == 0) {
       return 0;
     }
     _v_46 = (u32)_o_23[0];
@@ -6287,7 +6328,7 @@ DFAR Term spin_71(Env e, THR Term* o, Term r0, Term r1) {
     Term _v_49 = 0;
     _f_16 = term_keep(e, _f_16, 1);
     Term _o_24[2];
-    if (spin_21(e, _o_24, _v_46, _v_47, U32_BIN(_sh_24, &, 1ull), _f_16) == 0) {
+    if (spin_22(e, _o_24, _v_46, _v_47, U32_BIN(_sh_24, &, 1ull), _f_16) == 0) {
       return 0;
     }
     _v_48 = (u32)_o_24[0];
@@ -6298,7 +6339,7 @@ DFAR Term spin_71(Env e, THR Term* o, Term r0, Term r1) {
     Term _v_51 = 0;
     _f_16 = term_keep(e, _f_16, 1);
     Term _o_25[2];
-    if (spin_21(e, _o_25, _v_48, _v_49, U32_BIN(_sh_25, &, 1ull), _f_16) == 0) {
+    if (spin_22(e, _o_25, _v_48, _v_49, U32_BIN(_sh_25, &, 1ull), _f_16) == 0) {
       return 0;
     }
     _v_50 = (u32)_o_25[0];
@@ -6309,7 +6350,7 @@ DFAR Term spin_71(Env e, THR Term* o, Term r0, Term r1) {
     Term _v_53 = 0;
     _f_16 = term_keep(e, _f_16, 1);
     Term _o_26[2];
-    if (spin_21(e, _o_26, _v_50, _v_51, U32_BIN(_sh_26, &, 1ull), _f_16) == 0) {
+    if (spin_22(e, _o_26, _v_50, _v_51, U32_BIN(_sh_26, &, 1ull), _f_16) == 0) {
       return 0;
     }
     _v_52 = (u32)_o_26[0];
@@ -6320,7 +6361,7 @@ DFAR Term spin_71(Env e, THR Term* o, Term r0, Term r1) {
     Term _v_55 = 0;
     _f_16 = term_keep(e, _f_16, 1);
     Term _o_27[2];
-    if (spin_21(e, _o_27, _v_52, _v_53, U32_BIN(_sh_27, &, 1ull), _f_16) == 0) {
+    if (spin_22(e, _o_27, _v_52, _v_53, U32_BIN(_sh_27, &, 1ull), _f_16) == 0) {
       return 0;
     }
     _v_54 = (u32)_o_27[0];
@@ -6331,7 +6372,7 @@ DFAR Term spin_71(Env e, THR Term* o, Term r0, Term r1) {
     Term _v_57 = 0;
     _f_16 = term_keep(e, _f_16, 1);
     Term _o_28[2];
-    if (spin_21(e, _o_28, _v_54, _v_55, U32_BIN(_sh_28, &, 1ull), _f_16) == 0) {
+    if (spin_22(e, _o_28, _v_54, _v_55, U32_BIN(_sh_28, &, 1ull), _f_16) == 0) {
       return 0;
     }
     _v_56 = (u32)_o_28[0];
@@ -6342,7 +6383,7 @@ DFAR Term spin_71(Env e, THR Term* o, Term r0, Term r1) {
     Term _v_59 = 0;
     _f_16 = term_keep(e, _f_16, 1);
     Term _o_29[2];
-    if (spin_21(e, _o_29, _v_56, _v_57, U32_BIN(_sh_29, &, 1ull), _f_16) == 0) {
+    if (spin_22(e, _o_29, _v_56, _v_57, U32_BIN(_sh_29, &, 1ull), _f_16) == 0) {
       return 0;
     }
     _v_58 = (u32)_o_29[0];
@@ -6353,7 +6394,7 @@ DFAR Term spin_71(Env e, THR Term* o, Term r0, Term r1) {
     Term _v_61 = 0;
     _f_16 = term_keep(e, _f_16, 1);
     Term _o_30[2];
-    if (spin_21(e, _o_30, _v_58, _v_59, U32_BIN(_sh_30, &, 1ull), _f_16) == 0) {
+    if (spin_22(e, _o_30, _v_58, _v_59, U32_BIN(_sh_30, &, 1ull), _f_16) == 0) {
       return 0;
     }
     _v_60 = (u32)_o_30[0];
@@ -6363,7 +6404,7 @@ DFAR Term spin_71(Env e, THR Term* o, Term r0, Term r1) {
     u32 _v_62 = 0;
     Term _v_63 = 0;
     Term _o_31[2];
-    if (spin_21(e, _o_31, _v_60, _v_61, U32_BIN(_sh_31, &, 1ull), _f_16) == 0) {
+    if (spin_22(e, _o_31, _v_60, _v_61, U32_BIN(_sh_31, &, 1ull), _f_16) == 0) {
       return 0;
     }
     _v_62 = (u32)_o_31[0];
@@ -39856,12 +39897,12 @@ INLINE Term spin_91(Env e, THR Term* o, u32 r0, Term r1, Term r2) {
     if (_r_0 == 1) {
       u64 _nd_1 = heap_alloc(e, cls_fit(1));
       e.mem[_nd_1 + 0] = _r_1;
-      o[0] = term_clo(FID_IO_pass_c532, _nd_1);
+      o[0] = term_clo(FID_IO_pass_c578, _nd_1);
     } else {
       u64 _nd_2 = heap_alloc(e, cls_fit(2));
       e.mem[_nd_2 + 0] = _r_1;
       e.mem[_nd_2 + 1] = _r_2;
-      o[0] = term_clo(FID_IO_pass_c533, _nd_2);
+      o[0] = term_clo(FID_IO_pass_c579, _nd_2);
     }
   break;
   }
@@ -40786,7 +40827,7 @@ INLINE Term spin_93(Env e, THR Term* o, u32 r0, u32 r1, Term r2, u32 r3, Term r4
 INLINE Term spin_94(Env e, THR Term* o) {
   u32 wpoll = 0;
   WL_SPIN
-    o[0] = term_clo(FID_usage_c537, 0);
+    o[0] = term_clo(FID_usage_c583, 0);
   break;
   }
   return 1;
@@ -40798,7 +40839,7 @@ INLINE Term spin_95(Env e, THR Term* o, Term r0) {
   WL_SPIN
     u64 _nd_7 = heap_alloc(e, cls_fit(1));
     e.mem[_nd_7 + 0] = _act_0;
-    o[0] = term_clo(FID_IO_try_c547, _nd_7);
+    o[0] = term_clo(FID_IO_try_c593, _nd_7);
   break;
   }
   return 1;
@@ -40895,6 +40936,156 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 // and its parameters the stack; any other segment's parameters ride r0..
 
 #if !DEVICE
+  WL_CASE(FID_Gpu_sz)
+    Term _d_0 = r0;
+    u32 _stop_0 = r1;
+    u32 _n_0 = r2;
+    u32 _lim_0 = r3;
+    WL_OPEN
+    WL_SPIN
+    if (term_aux(_d_0) == CID____Spec_Atom) {
+      r0 = _n_0;
+      WL_RETN(1);
+    } else {
+      u64 _sp_0 = term_peek(e.mem, _d_0);
+      Term _f_0 = e.mem[_sp_0 + 0];
+      Term _f_1 = e.mem[_sp_0 + 1];
+      if (_stop_0 == 1) {
+        r0 = _n_0;
+        WL_RETN(1);
+      } else {
+        if (seq) {
+          WL_ROOM(3);
+          STK(0) = _f_1;
+          STK(1) = _lim_0;
+          STK(2) = FID_Gpu_sz_k1;
+          WL_PUSHN(3);
+        } else {
+          u64 _t_0 = task_node(e, FID_Gpu_sz_k1, WL_CONT, WL_IDX, 1);
+          e.mem[_t_0 + 0] = _f_1;
+          e.mem[_t_0 + 1] = _lim_0;
+          WL_CONT = term_tsk(FID_Gpu_sz_k1, _t_0);
+          WL_IDX = 2;
+        }
+        r0 = _f_0;
+        r1 = U32_BIN(_lim_0, <=, _n_0);
+        r2 = U32_BIN(_n_0, +, 1ull);
+        r3 = _lim_0;
+        _d_0 = r0;
+        _stop_0 = r1;
+        _n_0 = r2;
+        _lim_0 = r3;
+        WL_AGAIN(FID_Gpu_sz);
+      }
+    }
+    WL_SPUN
+  }}
+#endif
+
+#if !DEVICE
+  WL_CASE(FID_Gpu_sz_k1)
+    WL_POPN(2);
+    Term _f_2 = STK(0);
+    u32 _lim_1 = STK(1);
+    u32 _m_0 = r0;
+    WL_OPEN
+    if (!DEVICE && !seq && fid_nofk(FID_Gpu_sz)) {
+      u64 _t_1 = task_node(e, FID_Gpu_sz, WL_CONT, WL_IDX, 0);
+      e.mem[_t_1 + 0] = _f_2;
+      e.mem[_t_1 + 1] = U32_BIN(_lim_1, <=, _m_0);
+      e.mem[_t_1 + 2] = _m_0;
+      e.mem[_t_1 + 3] = _lim_1;
+      return term_tsk(FID_Gpu_sz, _t_1);
+    }
+    r0 = _f_2;
+    r1 = U32_BIN(_lim_1, <=, _m_0);
+    r2 = _m_0;
+    r3 = _lim_1;
+    WL_JMP(FID_Gpu_sz);
+  }}
+#endif
+
+#if !DEVICE
+  WL_CASE(FID_Gpu_insize)
+    Term _t_0 = r0;
+    u32 _n_0 = r1;
+    u32 _lim_0 = r2;
+    WL_OPEN
+    WL_SPIN
+    if (term_aux(_t_0) == CID_Gpu_JLeaf) {
+      u64 _sp_0 = term_peek(e.mem, _t_0);
+      Term _f_0 = e.mem[_sp_0 + 0];
+      Term _f_1 = e.mem[_sp_0 + 1];
+      u32 _f_2 = e.mem[_sp_0 + 2];
+      if (!DEVICE && !seq && fid_nofk(FID_Gpu_sz)) {
+        u64 _t_1 = task_node(e, FID_Gpu_sz, WL_CONT, WL_IDX, 0);
+        e.mem[_t_1 + 0] = _f_1;
+        e.mem[_t_1 + 1] = U32_BIN(_lim_0, <=, _n_0);
+        e.mem[_t_1 + 2] = _n_0;
+        e.mem[_t_1 + 3] = _lim_0;
+        return term_tsk(FID_Gpu_sz, _t_1);
+      }
+      r0 = _f_1;
+      r1 = U32_BIN(_lim_0, <=, _n_0);
+      r2 = _n_0;
+      r3 = _lim_0;
+      WL_JMP(FID_Gpu_sz);
+    } else if (term_aux(_t_0) == CID_Gpu_JPair) {
+      u64 _sp_1 = term_peek(e.mem, _t_0);
+      Term _f_3 = e.mem[_sp_1 + 0];
+      Term _f_4 = e.mem[_sp_1 + 1];
+      if (seq) {
+        WL_ROOM(3);
+        STK(0) = _f_3;
+        STK(1) = _lim_0;
+        STK(2) = FID_Gpu_insize_k4;
+        WL_PUSHN(3);
+      } else {
+        u64 _t_2 = task_node(e, FID_Gpu_insize_k4, WL_CONT, WL_IDX, 1);
+        e.mem[_t_2 + 0] = _f_3;
+        e.mem[_t_2 + 1] = _lim_0;
+        WL_CONT = term_tsk(FID_Gpu_insize_k4, _t_2);
+        WL_IDX = 2;
+      }
+      r0 = _f_4;
+      r1 = _n_0;
+      r2 = _lim_0;
+      _t_0 = r0;
+      _n_0 = r1;
+      _lim_0 = r2;
+      WL_AGAIN(FID_Gpu_insize);
+    } else {
+      u64 _sp_2 = term_peek(e.mem, _t_0);
+      Term _f_6 = e.mem[_sp_2 + 0];
+      r0 = _n_0;
+      WL_RETN(1);
+    }
+    WL_SPUN
+  }}
+#endif
+
+#if !DEVICE
+  WL_CASE(FID_Gpu_insize_k4)
+    WL_POPN(2);
+    Term _f_5 = STK(0);
+    u32 _lim_1 = STK(1);
+    u32 _h_0 = r0;
+    WL_OPEN
+    if (!DEVICE && !seq && fid_nofk(FID_Gpu_insize)) {
+      u64 _t_3 = task_node(e, FID_Gpu_insize, WL_CONT, WL_IDX, 0);
+      e.mem[_t_3 + 0] = _f_5;
+      e.mem[_t_3 + 1] = _h_0;
+      e.mem[_t_3 + 2] = _lim_1;
+      return term_tsk(FID_Gpu_insize, _t_3);
+    }
+    r0 = _f_5;
+    r1 = _h_0;
+    r2 = _lim_1;
+    WL_JMP(FID_Gpu_insize);
+  }}
+#endif
+
+#if !DEVICE
   WL_CASE(FID_U32_show_go)
     Term _f_0 = r0;
     u32 _n_0 = r1;
@@ -40930,6 +41121,760 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
+  WL_CASE(FID_Gpu_est)
+    Term _c_0 = r0;
+    WL_OPEN
+    WL_SPIN
+    if (term_aux(_c_0) == CID_Telomare_Zap) {
+      r0 = 1ull;
+      WL_RETN(1);
+    } else if (term_aux(_c_0) == CID_Telomare_Get) {
+      u64 _sp_0 = term_peek(e.mem, _c_0);
+      Term _f_0 = e.mem[_sp_0 + 0];
+      r0 = 1ull;
+      WL_RETN(1);
+    } else if (term_aux(_c_0) == CID_Telomare_On) {
+      u64 _sp_1 = term_peek(e.mem, _c_0);
+      Term _f_1 = e.mem[_sp_1 + 0];
+      Term _f_2 = e.mem[_sp_1 + 1];
+      if (seq) {
+        WL_ROOM(1);
+        STK(0) = FID_Gpu_est_k10;
+        WL_PUSHN(1);
+      } else {
+        u64 _t_0 = task_node(e, FID_Gpu_est_k10, WL_CONT, WL_IDX, 1);
+        WL_CONT = term_tsk(FID_Gpu_est_k10, _t_0);
+        WL_IDX = 0;
+      }
+      r0 = _f_2;
+      _c_0 = r0;
+      WL_AGAIN(FID_Gpu_est);
+    } else if (term_aux(_c_0) == CID_Telomare_Seq) {
+      u64 _sp_2 = term_peek(e.mem, _c_0);
+      Term _f_3 = e.mem[_sp_2 + 0];
+      Term _f_4 = e.mem[_sp_2 + 1];
+      if (seq) {
+        WL_ROOM(2);
+        STK(0) = _f_4;
+        STK(1) = FID_Gpu_est_k11;
+        WL_PUSHN(2);
+      } else {
+        u64 _t_1 = task_node(e, FID_Gpu_est_k11, WL_CONT, WL_IDX, 1);
+        e.mem[_t_1 + 0] = _f_4;
+        WL_CONT = term_tsk(FID_Gpu_est_k11, _t_1);
+        WL_IDX = 1;
+      }
+      r0 = _f_3;
+      _c_0 = r0;
+      WL_AGAIN(FID_Gpu_est);
+    } else if (term_aux(_c_0) == CID_Telomare_Dup) {
+      u64 _sp_3 = term_peek(e.mem, _c_0);
+      Term _f_6 = e.mem[_sp_3 + 0];
+      Term _f_7 = e.mem[_sp_3 + 1];
+      if (seq) {
+        WL_ROOM(2);
+        STK(0) = _f_7;
+        STK(1) = FID_Gpu_est_k13;
+        WL_PUSHN(2);
+      } else {
+        u64 _t_4 = task_node(e, FID_Gpu_est_k13, WL_CONT, WL_IDX, 1);
+        e.mem[_t_4 + 0] = _f_7;
+        WL_CONT = term_tsk(FID_Gpu_est_k13, _t_4);
+        WL_IDX = 1;
+      }
+      r0 = _f_6;
+      _c_0 = r0;
+      WL_AGAIN(FID_Gpu_est);
+    } else if (term_aux(_c_0) == CID_Telomare_Par) {
+      u64 _sp_4 = term_peek(e.mem, _c_0);
+      Term _f_9 = e.mem[_sp_4 + 0];
+      Term _f_10 = e.mem[_sp_4 + 1];
+      if (seq) {
+        WL_ROOM(2);
+        STK(0) = _f_10;
+        STK(1) = FID_Gpu_est_k15;
+        WL_PUSHN(2);
+      } else {
+        u64 _t_7 = task_node(e, FID_Gpu_est_k15, WL_CONT, WL_IDX, 1);
+        e.mem[_t_7 + 0] = _f_10;
+        WL_CONT = term_tsk(FID_Gpu_est_k15, _t_7);
+        WL_IDX = 1;
+      }
+      r0 = _f_9;
+      _c_0 = r0;
+      WL_AGAIN(FID_Gpu_est);
+    } else if (term_aux(_c_0) == CID_Telomare_Swp) {
+      u64 _sp_5 = term_peek(e.mem, _c_0);
+      Term _f_12 = e.mem[_sp_5 + 0];
+      Term _f_13 = e.mem[_sp_5 + 1];
+      if (seq) {
+        WL_ROOM(2);
+        STK(0) = _f_13;
+        STK(1) = FID_Gpu_est_k17;
+        WL_PUSHN(2);
+      } else {
+        u64 _t_10 = task_node(e, FID_Gpu_est_k17, WL_CONT, WL_IDX, 1);
+        e.mem[_t_10 + 0] = _f_13;
+        WL_CONT = term_tsk(FID_Gpu_est_k17, _t_10);
+        WL_IDX = 1;
+      }
+      r0 = _f_12;
+      _c_0 = r0;
+      WL_AGAIN(FID_Gpu_est);
+    } else if (term_aux(_c_0) == CID_Telomare_KR) {
+      u64 _sp_6 = term_peek(e.mem, _c_0);
+      Term _f_15 = e.mem[_sp_6 + 0];
+      if (seq) {
+        WL_ROOM(1);
+        STK(0) = FID_Gpu_est_k19;
+        WL_PUSHN(1);
+      } else {
+        u64 _t_13 = task_node(e, FID_Gpu_est_k19, WL_CONT, WL_IDX, 1);
+        WL_CONT = term_tsk(FID_Gpu_est_k19, _t_13);
+        WL_IDX = 0;
+      }
+      r0 = _f_15;
+      _c_0 = r0;
+      WL_AGAIN(FID_Gpu_est);
+    } else if (term_aux(_c_0) == CID_Telomare_KL) {
+      u64 _sp_7 = term_peek(e.mem, _c_0);
+      Term _f_16 = e.mem[_sp_7 + 0];
+      if (seq) {
+        WL_ROOM(1);
+        STK(0) = FID_Gpu_est_k20;
+        WL_PUSHN(1);
+      } else {
+        u64 _t_14 = task_node(e, FID_Gpu_est_k20, WL_CONT, WL_IDX, 1);
+        WL_CONT = term_tsk(FID_Gpu_est_k20, _t_14);
+        WL_IDX = 0;
+      }
+      r0 = _f_16;
+      _c_0 = r0;
+      WL_AGAIN(FID_Gpu_est);
+    } else if (term_aux(_c_0) == CID_Telomare_Sel) {
+      u64 _sp_8 = term_peek(e.mem, _c_0);
+      Term _f_17 = e.mem[_sp_8 + 0];
+      Term _f_18 = e.mem[_sp_8 + 1];
+      if (seq) {
+        WL_ROOM(1);
+        STK(0) = FID_Gpu_est_k21;
+        WL_PUSHN(1);
+      } else {
+        u64 _t_15 = task_node(e, FID_Gpu_est_k21, WL_CONT, WL_IDX, 1);
+        WL_CONT = term_tsk(FID_Gpu_est_k21, _t_15);
+        WL_IDX = 0;
+      }
+      r0 = _f_18;
+      _c_0 = r0;
+      WL_AGAIN(FID_Gpu_est);
+    } else if (term_aux(_c_0) == CID_Telomare_Tst) {
+      u64 _sp_9 = term_peek(e.mem, _c_0);
+      Term _f_19 = e.mem[_sp_9 + 0];
+      Term _f_20 = e.mem[_sp_9 + 1];
+      if (seq) {
+        WL_ROOM(2);
+        STK(0) = _f_20;
+        STK(1) = FID_Gpu_est_k22;
+        WL_PUSHN(2);
+      } else {
+        u64 _t_16 = task_node(e, FID_Gpu_est_k22, WL_CONT, WL_IDX, 1);
+        e.mem[_t_16 + 0] = _f_20;
+        WL_CONT = term_tsk(FID_Gpu_est_k22, _t_16);
+        WL_IDX = 1;
+      }
+      r0 = _f_19;
+      _c_0 = r0;
+      WL_AGAIN(FID_Gpu_est);
+    } else if (term_aux(_c_0) == CID_Telomare_Alt) {
+      u64 _sp_10 = term_peek(e.mem, _c_0);
+      Term _f_22 = e.mem[_sp_10 + 0];
+      Term _f_23 = e.mem[_sp_10 + 1];
+      if (seq) {
+        WL_ROOM(2);
+        STK(0) = _f_23;
+        STK(1) = FID_Gpu_est_k24;
+        WL_PUSHN(2);
+      } else {
+        u64 _t_19 = task_node(e, FID_Gpu_est_k24, WL_CONT, WL_IDX, 1);
+        e.mem[_t_19 + 0] = _f_23;
+        WL_CONT = term_tsk(FID_Gpu_est_k24, _t_19);
+        WL_IDX = 1;
+      }
+      r0 = _f_22;
+      _c_0 = r0;
+      WL_AGAIN(FID_Gpu_est);
+    } else if (term_aux(_c_0) == CID_Telomare_Opt) {
+      u64 _sp_11 = term_peek(e.mem, _c_0);
+      Term _f_25 = e.mem[_sp_11 + 0];
+      if (seq) {
+        WL_ROOM(1);
+        STK(0) = FID_Gpu_est_k26;
+        WL_PUSHN(1);
+      } else {
+        u64 _t_22 = task_node(e, FID_Gpu_est_k26, WL_CONT, WL_IDX, 1);
+        WL_CONT = term_tsk(FID_Gpu_est_k26, _t_22);
+        WL_IDX = 0;
+      }
+      r0 = _f_25;
+      _c_0 = r0;
+      WL_AGAIN(FID_Gpu_est);
+    } else if (term_aux(_c_0) == CID_Telomare_Opn) {
+      u64 _sp_12 = term_peek(e.mem, _c_0);
+      Term _f_26 = e.mem[_sp_12 + 0];
+      if (seq) {
+        WL_ROOM(1);
+        STK(0) = FID_Gpu_est_k27;
+        WL_PUSHN(1);
+      } else {
+        u64 _t_23 = task_node(e, FID_Gpu_est_k27, WL_CONT, WL_IDX, 1);
+        WL_CONT = term_tsk(FID_Gpu_est_k27, _t_23);
+        WL_IDX = 0;
+      }
+      r0 = _f_26;
+      _c_0 = r0;
+      WL_AGAIN(FID_Gpu_est);
+    } else if (term_aux(_c_0) == CID_Telomare_Rep) {
+      u64 _sp_13 = term_peek(e.mem, _c_0);
+      Term _f_27 = e.mem[_sp_13 + 0];
+      if (seq) {
+        WL_ROOM(1);
+        STK(0) = FID_Gpu_est_k28;
+        WL_PUSHN(1);
+      } else {
+        u64 _t_24 = task_node(e, FID_Gpu_est_k28, WL_CONT, WL_IDX, 1);
+        WL_CONT = term_tsk(FID_Gpu_est_k28, _t_24);
+        WL_IDX = 0;
+      }
+      r0 = _f_27;
+      _c_0 = r0;
+      WL_AGAIN(FID_Gpu_est);
+    } else if (term_aux(_c_0) == CID_Telomare_TwW) {
+      u64 _sp_14 = term_peek(e.mem, _c_0);
+      Term _f_28 = e.mem[_sp_14 + 0];
+      Term _f_29 = e.mem[_sp_14 + 1];
+      if (seq) {
+        WL_ROOM(1);
+        STK(0) = FID_Gpu_est_k29;
+        WL_PUSHN(1);
+      } else {
+        u64 _t_25 = task_node(e, FID_Gpu_est_k29, WL_CONT, WL_IDX, 1);
+        WL_CONT = term_tsk(FID_Gpu_est_k29, _t_25);
+        WL_IDX = 0;
+      }
+      r0 = _f_29;
+      _c_0 = r0;
+      WL_AGAIN(FID_Gpu_est);
+    } else if (term_aux(_c_0) == CID_Telomare_TwU) {
+      u64 _sp_15 = term_peek(e.mem, _c_0);
+      Term _f_30 = e.mem[_sp_15 + 0];
+      Term _f_31 = e.mem[_sp_15 + 1];
+      if (seq) {
+        WL_ROOM(1);
+        STK(0) = FID_Gpu_est_k30;
+        WL_PUSHN(1);
+      } else {
+        u64 _t_26 = task_node(e, FID_Gpu_est_k30, WL_CONT, WL_IDX, 1);
+        WL_CONT = term_tsk(FID_Gpu_est_k30, _t_26);
+        WL_IDX = 0;
+      }
+      r0 = _f_31;
+      _c_0 = r0;
+      WL_AGAIN(FID_Gpu_est);
+    } else if (term_aux(_c_0) == CID_Telomare_TwGW) {
+      u64 _sp_16 = term_peek(e.mem, _c_0);
+      Term _f_32 = e.mem[_sp_16 + 0];
+      Term _f_33 = e.mem[_sp_16 + 1];
+      if (seq) {
+        WL_ROOM(2);
+        STK(0) = _f_33;
+        STK(1) = FID_Gpu_est_k31;
+        WL_PUSHN(2);
+      } else {
+        u64 _t_27 = task_node(e, FID_Gpu_est_k31, WL_CONT, WL_IDX, 1);
+        e.mem[_t_27 + 0] = _f_33;
+        WL_CONT = term_tsk(FID_Gpu_est_k31, _t_27);
+        WL_IDX = 1;
+      }
+      r0 = _f_32;
+      _c_0 = r0;
+      WL_AGAIN(FID_Gpu_est);
+    } else {
+      u64 _sp_17 = term_peek(e.mem, _c_0);
+      Term _f_35 = e.mem[_sp_17 + 0];
+      Term _f_36 = e.mem[_sp_17 + 1];
+      if (seq) {
+        WL_ROOM(2);
+        STK(0) = _f_36;
+        STK(1) = FID_Gpu_est_k33;
+        WL_PUSHN(2);
+      } else {
+        u64 _t_30 = task_node(e, FID_Gpu_est_k33, WL_CONT, WL_IDX, 1);
+        e.mem[_t_30 + 0] = _f_36;
+        WL_CONT = term_tsk(FID_Gpu_est_k33, _t_30);
+        WL_IDX = 1;
+      }
+      r0 = _f_35;
+      _c_0 = r0;
+      WL_AGAIN(FID_Gpu_est);
+    }
+    WL_SPUN
+  }}
+#endif
+
+#if !DEVICE
+  WL_CASE(FID_Gpu_est_k10)
+    u32 _h_0 = r0;
+    WL_OPEN
+    Term _o_2[1];
+    if (spin_0(e, _o_2, U32_BIN(1ull, +, _h_0)) == 0) {
+      return 0;
+    }
+    r0 = (u32)_o_2[0];
+    WL_RETN(1);
+  }}
+#endif
+
+#if !DEVICE
+  WL_CASE(FID_Gpu_est_k11)
+    WL_POPN(1);
+    Term _f_5 = STK(0);
+    u32 _h_1 = r0;
+    WL_OPEN
+    if (seq) {
+      WL_ROOM(2);
+      STK(0) = _h_1;
+      STK(1) = FID_Gpu_est_k12;
+      WL_PUSHN(2);
+    } else {
+      u64 _t_2 = task_node(e, FID_Gpu_est_k12, WL_CONT, WL_IDX, 1);
+      e.mem[_t_2 + 0] = _h_1;
+      WL_CONT = term_tsk(FID_Gpu_est_k12, _t_2);
+      WL_IDX = 1;
+    }
+    if (!DEVICE && !seq && fid_nofk(FID_Gpu_est)) {
+      u64 _t_3 = task_node(e, FID_Gpu_est, WL_CONT, WL_IDX, 0);
+      e.mem[_t_3 + 0] = _f_5;
+      return term_tsk(FID_Gpu_est, _t_3);
+    }
+    r0 = _f_5;
+    WL_JMP(FID_Gpu_est);
+  }}
+#endif
+
+#if !DEVICE
+  WL_CASE(FID_Gpu_est_k12)
+    WL_POPN(1);
+    u32 _h_3 = STK(0);
+    u32 _h_2 = r0;
+    WL_OPEN
+    Term _o_3[1];
+    if (spin_0(e, _o_3, U32_BIN(_h_3, +, _h_2)) == 0) {
+      return 0;
+    }
+    r0 = (u32)_o_3[0];
+    WL_RETN(1);
+  }}
+#endif
+
+#if !DEVICE
+  WL_CASE(FID_Gpu_est_k13)
+    WL_POPN(1);
+    Term _f_8 = STK(0);
+    u32 _h_4 = r0;
+    WL_OPEN
+    if (seq) {
+      WL_ROOM(2);
+      STK(0) = _h_4;
+      STK(1) = FID_Gpu_est_k14;
+      WL_PUSHN(2);
+    } else {
+      u64 _t_5 = task_node(e, FID_Gpu_est_k14, WL_CONT, WL_IDX, 1);
+      e.mem[_t_5 + 0] = _h_4;
+      WL_CONT = term_tsk(FID_Gpu_est_k14, _t_5);
+      WL_IDX = 1;
+    }
+    if (!DEVICE && !seq && fid_nofk(FID_Gpu_est)) {
+      u64 _t_6 = task_node(e, FID_Gpu_est, WL_CONT, WL_IDX, 0);
+      e.mem[_t_6 + 0] = _f_8;
+      return term_tsk(FID_Gpu_est, _t_6);
+    }
+    r0 = _f_8;
+    WL_JMP(FID_Gpu_est);
+  }}
+#endif
+
+#if !DEVICE
+  WL_CASE(FID_Gpu_est_k14)
+    WL_POPN(1);
+    u32 _h_6 = STK(0);
+    u32 _h_5 = r0;
+    WL_OPEN
+    Term _o_4[1];
+    if (spin_0(e, _o_4, U32_BIN(U32_BIN(1ull, +, _h_6), +, _h_5)) == 0) {
+      return 0;
+    }
+    r0 = (u32)_o_4[0];
+    WL_RETN(1);
+  }}
+#endif
+
+#if !DEVICE
+  WL_CASE(FID_Gpu_est_k15)
+    WL_POPN(1);
+    Term _f_11 = STK(0);
+    u32 _h_7 = r0;
+    WL_OPEN
+    if (seq) {
+      WL_ROOM(2);
+      STK(0) = _h_7;
+      STK(1) = FID_Gpu_est_k16;
+      WL_PUSHN(2);
+    } else {
+      u64 _t_8 = task_node(e, FID_Gpu_est_k16, WL_CONT, WL_IDX, 1);
+      e.mem[_t_8 + 0] = _h_7;
+      WL_CONT = term_tsk(FID_Gpu_est_k16, _t_8);
+      WL_IDX = 1;
+    }
+    if (!DEVICE && !seq && fid_nofk(FID_Gpu_est)) {
+      u64 _t_9 = task_node(e, FID_Gpu_est, WL_CONT, WL_IDX, 0);
+      e.mem[_t_9 + 0] = _f_11;
+      return term_tsk(FID_Gpu_est, _t_9);
+    }
+    r0 = _f_11;
+    WL_JMP(FID_Gpu_est);
+  }}
+#endif
+
+#if !DEVICE
+  WL_CASE(FID_Gpu_est_k16)
+    WL_POPN(1);
+    u32 _h_9 = STK(0);
+    u32 _h_8 = r0;
+    WL_OPEN
+    Term _o_5[1];
+    if (spin_0(e, _o_5, U32_BIN(U32_BIN(1ull, +, _h_9), +, _h_8)) == 0) {
+      return 0;
+    }
+    r0 = (u32)_o_5[0];
+    WL_RETN(1);
+  }}
+#endif
+
+#if !DEVICE
+  WL_CASE(FID_Gpu_est_k17)
+    WL_POPN(1);
+    Term _f_14 = STK(0);
+    u32 _h_10 = r0;
+    WL_OPEN
+    if (seq) {
+      WL_ROOM(2);
+      STK(0) = _h_10;
+      STK(1) = FID_Gpu_est_k18;
+      WL_PUSHN(2);
+    } else {
+      u64 _t_11 = task_node(e, FID_Gpu_est_k18, WL_CONT, WL_IDX, 1);
+      e.mem[_t_11 + 0] = _h_10;
+      WL_CONT = term_tsk(FID_Gpu_est_k18, _t_11);
+      WL_IDX = 1;
+    }
+    if (!DEVICE && !seq && fid_nofk(FID_Gpu_est)) {
+      u64 _t_12 = task_node(e, FID_Gpu_est, WL_CONT, WL_IDX, 0);
+      e.mem[_t_12 + 0] = _f_14;
+      return term_tsk(FID_Gpu_est, _t_12);
+    }
+    r0 = _f_14;
+    WL_JMP(FID_Gpu_est);
+  }}
+#endif
+
+#if !DEVICE
+  WL_CASE(FID_Gpu_est_k18)
+    WL_POPN(1);
+    u32 _h_12 = STK(0);
+    u32 _h_11 = r0;
+    WL_OPEN
+    Term _o_6[1];
+    if (spin_0(e, _o_6, U32_BIN(U32_BIN(1ull, +, _h_12), +, _h_11)) == 0) {
+      return 0;
+    }
+    r0 = (u32)_o_6[0];
+    WL_RETN(1);
+  }}
+#endif
+
+#if !DEVICE
+  WL_CASE(FID_Gpu_est_k19)
+    u32 _h_13 = r0;
+    WL_OPEN
+    Term _o_7[1];
+    if (spin_0(e, _o_7, U32_BIN(1ull, +, _h_13)) == 0) {
+      return 0;
+    }
+    r0 = (u32)_o_7[0];
+    WL_RETN(1);
+  }}
+#endif
+
+#if !DEVICE
+  WL_CASE(FID_Gpu_est_k20)
+    u32 _h_14 = r0;
+    WL_OPEN
+    Term _o_8[1];
+    if (spin_0(e, _o_8, U32_BIN(1ull, +, _h_14)) == 0) {
+      return 0;
+    }
+    r0 = (u32)_o_8[0];
+    WL_RETN(1);
+  }}
+#endif
+
+#if !DEVICE
+  WL_CASE(FID_Gpu_est_k21)
+    u32 _h_15 = r0;
+    WL_OPEN
+    Term _o_9[1];
+    if (spin_0(e, _o_9, U32_BIN(1ull, +, _h_15)) == 0) {
+      return 0;
+    }
+    r0 = (u32)_o_9[0];
+    WL_RETN(1);
+  }}
+#endif
+
+#if !DEVICE
+  WL_CASE(FID_Gpu_est_k22)
+    WL_POPN(1);
+    Term _f_21 = STK(0);
+    u32 _h_16 = r0;
+    WL_OPEN
+    if (seq) {
+      WL_ROOM(2);
+      STK(0) = _h_16;
+      STK(1) = FID_Gpu_est_k23;
+      WL_PUSHN(2);
+    } else {
+      u64 _t_17 = task_node(e, FID_Gpu_est_k23, WL_CONT, WL_IDX, 1);
+      e.mem[_t_17 + 0] = _h_16;
+      WL_CONT = term_tsk(FID_Gpu_est_k23, _t_17);
+      WL_IDX = 1;
+    }
+    if (!DEVICE && !seq && fid_nofk(FID_Gpu_est)) {
+      u64 _t_18 = task_node(e, FID_Gpu_est, WL_CONT, WL_IDX, 0);
+      e.mem[_t_18 + 0] = _f_21;
+      return term_tsk(FID_Gpu_est, _t_18);
+    }
+    r0 = _f_21;
+    WL_JMP(FID_Gpu_est);
+  }}
+#endif
+
+#if !DEVICE
+  WL_CASE(FID_Gpu_est_k23)
+    WL_POPN(1);
+    u32 _h_18 = STK(0);
+    u32 _h_17 = r0;
+    WL_OPEN
+    Term _o_10[1];
+    if (spin_0(e, _o_10, U32_BIN(_h_18, +, _h_17)) == 0) {
+      return 0;
+    }
+    r0 = (u32)_o_10[0];
+    WL_RETN(1);
+  }}
+#endif
+
+#if !DEVICE
+  WL_CASE(FID_Gpu_est_k24)
+    WL_POPN(1);
+    Term _f_24 = STK(0);
+    u32 _h_19 = r0;
+    WL_OPEN
+    if (seq) {
+      WL_ROOM(2);
+      STK(0) = _h_19;
+      STK(1) = FID_Gpu_est_k25;
+      WL_PUSHN(2);
+    } else {
+      u64 _t_20 = task_node(e, FID_Gpu_est_k25, WL_CONT, WL_IDX, 1);
+      e.mem[_t_20 + 0] = _h_19;
+      WL_CONT = term_tsk(FID_Gpu_est_k25, _t_20);
+      WL_IDX = 1;
+    }
+    if (!DEVICE && !seq && fid_nofk(FID_Gpu_est)) {
+      u64 _t_21 = task_node(e, FID_Gpu_est, WL_CONT, WL_IDX, 0);
+      e.mem[_t_21 + 0] = _f_24;
+      return term_tsk(FID_Gpu_est, _t_21);
+    }
+    r0 = _f_24;
+    WL_JMP(FID_Gpu_est);
+  }}
+#endif
+
+#if !DEVICE
+  WL_CASE(FID_Gpu_est_k25)
+    WL_POPN(1);
+    u32 _h_21 = STK(0);
+    u32 _h_20 = r0;
+    WL_OPEN
+    Term _o_11[1];
+    if (spin_0(e, _o_11, U32_BIN(_h_21, +, _h_20)) == 0) {
+      return 0;
+    }
+    r0 = (u32)_o_11[0];
+    WL_RETN(1);
+  }}
+#endif
+
+#if !DEVICE
+  WL_CASE(FID_Gpu_est_k26)
+    u32 _h_22 = r0;
+    WL_OPEN
+    Term _o_12[1];
+    if (spin_0(e, _o_12, U32_BIN(1ull, +, _h_22)) == 0) {
+      return 0;
+    }
+    r0 = (u32)_o_12[0];
+    WL_RETN(1);
+  }}
+#endif
+
+#if !DEVICE
+  WL_CASE(FID_Gpu_est_k27)
+    u32 _h_23 = r0;
+    WL_OPEN
+    Term _o_13[1];
+    if (spin_0(e, _o_13, U32_BIN(1ull, +, _h_23)) == 0) {
+      return 0;
+    }
+    r0 = (u32)_o_13[0];
+    WL_RETN(1);
+  }}
+#endif
+
+#if !DEVICE
+  WL_CASE(FID_Gpu_est_k28)
+    u32 _h_24 = r0;
+    WL_OPEN
+    Term _o_14[1];
+    if (spin_0(e, _o_14, U32_BIN(2ull, *, _h_24)) == 0) {
+      return 0;
+    }
+    r0 = (u32)_o_14[0];
+    WL_RETN(1);
+  }}
+#endif
+
+#if !DEVICE
+  WL_CASE(FID_Gpu_est_k29)
+    u32 _h_25 = r0;
+    WL_OPEN
+    Term _o_15[1];
+    if (spin_0(e, _o_15, U32_BIN(2ull, *, _h_25)) == 0) {
+      return 0;
+    }
+    r0 = (u32)_o_15[0];
+    WL_RETN(1);
+  }}
+#endif
+
+#if !DEVICE
+  WL_CASE(FID_Gpu_est_k30)
+    u32 _h_26 = r0;
+    WL_OPEN
+    Term _o_16[1];
+    if (spin_0(e, _o_16, U32_BIN(2ull, *, _h_26)) == 0) {
+      return 0;
+    }
+    r0 = (u32)_o_16[0];
+    WL_RETN(1);
+  }}
+#endif
+
+#if !DEVICE
+  WL_CASE(FID_Gpu_est_k31)
+    WL_POPN(1);
+    Term _f_34 = STK(0);
+    u32 _h_27 = r0;
+    WL_OPEN
+    if (seq) {
+      WL_ROOM(2);
+      STK(0) = _h_27;
+      STK(1) = FID_Gpu_est_k32;
+      WL_PUSHN(2);
+    } else {
+      u64 _t_28 = task_node(e, FID_Gpu_est_k32, WL_CONT, WL_IDX, 1);
+      e.mem[_t_28 + 0] = _h_27;
+      WL_CONT = term_tsk(FID_Gpu_est_k32, _t_28);
+      WL_IDX = 1;
+    }
+    if (!DEVICE && !seq && fid_nofk(FID_Gpu_est)) {
+      u64 _t_29 = task_node(e, FID_Gpu_est, WL_CONT, WL_IDX, 0);
+      e.mem[_t_29 + 0] = _f_34;
+      return term_tsk(FID_Gpu_est, _t_29);
+    }
+    r0 = _f_34;
+    WL_JMP(FID_Gpu_est);
+  }}
+#endif
+
+#if !DEVICE
+  WL_CASE(FID_Gpu_est_k32)
+    WL_POPN(1);
+    u32 _h_29 = STK(0);
+    u32 _h_28 = r0;
+    WL_OPEN
+    Term _o_17[1];
+    if (spin_0(e, _o_17, U32_BIN(2ull, *, U32_BIN(_h_29, +, _h_28))) == 0) {
+      return 0;
+    }
+    r0 = (u32)_o_17[0];
+    WL_RETN(1);
+  }}
+#endif
+
+#if !DEVICE
+  WL_CASE(FID_Gpu_est_k33)
+    WL_POPN(1);
+    Term _f_37 = STK(0);
+    u32 _h_30 = r0;
+    WL_OPEN
+    if (seq) {
+      WL_ROOM(2);
+      STK(0) = _h_30;
+      STK(1) = FID_Gpu_est_k34;
+      WL_PUSHN(2);
+    } else {
+      u64 _t_31 = task_node(e, FID_Gpu_est_k34, WL_CONT, WL_IDX, 1);
+      e.mem[_t_31 + 0] = _h_30;
+      WL_CONT = term_tsk(FID_Gpu_est_k34, _t_31);
+      WL_IDX = 1;
+    }
+    if (!DEVICE && !seq && fid_nofk(FID_Gpu_est)) {
+      u64 _t_32 = task_node(e, FID_Gpu_est, WL_CONT, WL_IDX, 0);
+      e.mem[_t_32 + 0] = _f_37;
+      return term_tsk(FID_Gpu_est, _t_32);
+    }
+    r0 = _f_37;
+    WL_JMP(FID_Gpu_est);
+  }}
+#endif
+
+#if !DEVICE
+  WL_CASE(FID_Gpu_est_k34)
+    WL_POPN(1);
+    u32 _h_32 = STK(0);
+    u32 _h_31 = r0;
+    WL_OPEN
+    Term _o_18[1];
+    if (spin_0(e, _o_18, U32_BIN(2ull, *, U32_BIN(_h_32, +, _h_31))) == 0) {
+      return 0;
+    }
+    r0 = (u32)_o_18[0];
+    WL_RETN(1);
+  }}
+#endif
+
+#if !DEVICE
   WL_CASE(FID_Lang_is_lit)
     Term _e_0 = r0;
     WL_OPEN
@@ -40955,12 +41900,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       if (seq) {
         WL_ROOM(2);
         STK(0) = _f_1;
-        STK(1) = FID_Lang_is_lit_k7;
+        STK(1) = FID_Lang_is_lit_k42;
         WL_PUSHN(2);
       } else {
-        u64 _t_0 = task_node(e, FID_Lang_is_lit_k7, WL_CONT, WL_IDX, 1);
+        u64 _t_0 = task_node(e, FID_Lang_is_lit_k42, WL_CONT, WL_IDX, 1);
         e.mem[_t_0 + 0] = _f_1;
-        WL_CONT = term_tsk(FID_Lang_is_lit_k7, _t_0);
+        WL_CONT = term_tsk(FID_Lang_is_lit_k42, _t_0);
         WL_IDX = 1;
       }
       r0 = _f_0;
@@ -41035,7 +41980,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_is_lit_k7)
+  WL_CASE(FID_Lang_is_lit_k42)
     WL_POPN(1);
     Term _f_2 = STK(0);
     u32 _h_0 = r0;
@@ -41043,12 +41988,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (seq) {
       WL_ROOM(2);
       STK(0) = _h_0;
-      STK(1) = FID_Lang_is_lit_k8;
+      STK(1) = FID_Lang_is_lit_k43;
       WL_PUSHN(2);
     } else {
-      u64 _t_1 = task_node(e, FID_Lang_is_lit_k8, WL_CONT, WL_IDX, 1);
+      u64 _t_1 = task_node(e, FID_Lang_is_lit_k43, WL_CONT, WL_IDX, 1);
       e.mem[_t_1 + 0] = _h_0;
-      WL_CONT = term_tsk(FID_Lang_is_lit_k8, _t_1);
+      WL_CONT = term_tsk(FID_Lang_is_lit_k43, _t_1);
       WL_IDX = 1;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Lang_is_lit)) {
@@ -41062,13 +42007,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_is_lit_k8)
+  WL_CASE(FID_Lang_is_lit_k43)
     WL_POPN(1);
     u32 _h_2 = STK(0);
     u32 _h_1 = r0;
     WL_OPEN
     Term _o_0[1];
-    if (spin_0(e, _o_0, _h_2, _h_1) == 0) {
+    if (spin_3(e, _o_0, _h_2, _h_1) == 0) {
       return 0;
     }
     r0 = (u32)_o_0[0];
@@ -41100,12 +42045,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       if (seq) {
         WL_ROOM(2);
         STK(0) = _f_1;
-        STK(1) = FID_Lang_to_d_k11;
+        STK(1) = FID_Lang_to_d_k46;
         WL_PUSHN(2);
       } else {
-        u64 _t_0 = task_node(e, FID_Lang_to_d_k11, WL_CONT, WL_IDX, 1);
+        u64 _t_0 = task_node(e, FID_Lang_to_d_k46, WL_CONT, WL_IDX, 1);
         e.mem[_t_0 + 0] = _f_1;
-        WL_CONT = term_tsk(FID_Lang_to_d_k11, _t_0);
+        WL_CONT = term_tsk(FID_Lang_to_d_k46, _t_0);
         WL_IDX = 1;
       }
       r0 = _f_0;
@@ -41145,7 +42090,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       u64 _sp_6 = term_peek(e.mem, _e_0);
       Term _f_13 = e.mem[_sp_6 + 0];
       Term _o_0[1];
-      if (spin_1(e, _o_0, _f_13, term_pak(CID____Spec_Atom, 0)) == 0) {
+      if (spin_4(e, _o_0, _f_13, term_pak(CID____Spec_Atom, 0)) == 0) {
         return 0;
       }
       r0 = _o_0[0];
@@ -41166,7 +42111,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_to_d_k11)
+  WL_CASE(FID_Lang_to_d_k46)
     WL_POPN(1);
     Term _f_2 = STK(0);
     Term _h_0 = r0;
@@ -41174,12 +42119,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (seq) {
       WL_ROOM(2);
       STK(0) = _h_0;
-      STK(1) = FID_Lang_to_d_k12;
+      STK(1) = FID_Lang_to_d_k47;
       WL_PUSHN(2);
     } else {
-      u64 _t_1 = task_node(e, FID_Lang_to_d_k12, WL_CONT, WL_IDX, 1);
+      u64 _t_1 = task_node(e, FID_Lang_to_d_k47, WL_CONT, WL_IDX, 1);
       e.mem[_t_1 + 0] = _h_0;
-      WL_CONT = term_tsk(FID_Lang_to_d_k12, _t_1);
+      WL_CONT = term_tsk(FID_Lang_to_d_k47, _t_1);
       WL_IDX = 1;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Lang_to_d)) {
@@ -41193,7 +42138,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_to_d_k12)
+  WL_CASE(FID_Lang_to_d_k47)
     WL_POPN(1);
     Term _h_2 = STK(0);
     Term _h_1 = r0;
@@ -41223,13 +42168,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         WL_ROOM(3);
         STK(0) = _p_0;
         STK(1) = _s_0;
-        STK(2) = FID_Lang_rep_str_k14;
+        STK(2) = FID_Lang_rep_str_k49;
         WL_PUSHN(3);
       } else {
-        u64 _t_0 = task_node(e, FID_Lang_rep_str_k14, WL_CONT, WL_IDX, 1);
+        u64 _t_0 = task_node(e, FID_Lang_rep_str_k49, WL_CONT, WL_IDX, 1);
         e.mem[_t_0 + 0] = _p_0;
         e.mem[_t_0 + 1] = _s_0;
-        WL_CONT = term_tsk(FID_Lang_rep_str_k14, _t_0);
+        WL_CONT = term_tsk(FID_Lang_rep_str_k49, _t_0);
         WL_IDX = 2;
       }
       if (!DEVICE && !seq && fid_nofk(FID_String_append)) {
@@ -41246,7 +42191,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_rep_str_k14)
+  WL_CASE(FID_Lang_rep_str_k49)
     WL_POPN(2);
     Term _p_1 = STK(0);
     Term _s_1 = STK(1);
@@ -41291,6 +42236,98 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
+  WL_CASE(FID_Gpu_work)
+    Term _t_0 = r0;
+    u32 _n_0 = r1;
+    WL_OPEN
+    WL_SPIN
+    if (term_aux(_t_0) == CID_Gpu_JLeaf) {
+      u64 _sp_0 = term_peek(e.mem, _t_0);
+      Term _f_0 = e.mem[_sp_0 + 0];
+      Term _f_1 = e.mem[_sp_0 + 1];
+      u32 _f_2 = e.mem[_sp_0 + 2];
+      if (seq) {
+        WL_ROOM(2);
+        STK(0) = _n_0;
+        STK(1) = FID_Gpu_work_k54;
+        WL_PUSHN(2);
+      } else {
+        u64 _t_1 = task_node(e, FID_Gpu_work_k54, WL_CONT, WL_IDX, 1);
+        e.mem[_t_1 + 0] = _n_0;
+        WL_CONT = term_tsk(FID_Gpu_work_k54, _t_1);
+        WL_IDX = 1;
+      }
+      if (!DEVICE && !seq && fid_nofk(FID_Gpu_est)) {
+        u64 _t_2 = task_node(e, FID_Gpu_est, WL_CONT, WL_IDX, 0);
+        e.mem[_t_2 + 0] = _f_0;
+        return term_tsk(FID_Gpu_est, _t_2);
+      }
+      r0 = _f_0;
+      WL_JMP(FID_Gpu_est);
+    } else if (term_aux(_t_0) == CID_Gpu_JPair) {
+      u64 _sp_1 = term_peek(e.mem, _t_0);
+      Term _f_3 = e.mem[_sp_1 + 0];
+      Term _f_4 = e.mem[_sp_1 + 1];
+      if (seq) {
+        WL_ROOM(2);
+        STK(0) = _f_3;
+        STK(1) = FID_Gpu_work_k55;
+        WL_PUSHN(2);
+      } else {
+        u64 _t_3 = task_node(e, FID_Gpu_work_k55, WL_CONT, WL_IDX, 1);
+        e.mem[_t_3 + 0] = _f_3;
+        WL_CONT = term_tsk(FID_Gpu_work_k55, _t_3);
+        WL_IDX = 1;
+      }
+      r0 = _f_4;
+      r1 = _n_0;
+      _t_0 = r0;
+      _n_0 = r1;
+      WL_AGAIN(FID_Gpu_work);
+    } else {
+      u64 _sp_2 = term_peek(e.mem, _t_0);
+      Term _f_6 = e.mem[_sp_2 + 0];
+      r0 = _n_0;
+      WL_RETN(1);
+    }
+    WL_SPUN
+  }}
+#endif
+
+#if !DEVICE
+  WL_CASE(FID_Gpu_work_k54)
+    WL_POPN(1);
+    u32 _n_1 = STK(0);
+    u32 _h_0 = r0;
+    WL_OPEN
+    Term _o_0[1];
+    if (spin_0(e, _o_0, U32_BIN(_n_1, +, _h_0)) == 0) {
+      return 0;
+    }
+    r0 = (u32)_o_0[0];
+    WL_RETN(1);
+  }}
+#endif
+
+#if !DEVICE
+  WL_CASE(FID_Gpu_work_k55)
+    WL_POPN(1);
+    Term _f_5 = STK(0);
+    u32 _h_1 = r0;
+    WL_OPEN
+    if (!DEVICE && !seq && fid_nofk(FID_Gpu_work)) {
+      u64 _t_4 = task_node(e, FID_Gpu_work, WL_CONT, WL_IDX, 0);
+      e.mem[_t_4 + 0] = _f_5;
+      e.mem[_t_4 + 1] = _h_1;
+      return term_tsk(FID_Gpu_work, _t_4);
+    }
+    r0 = _f_5;
+    r1 = _h_1;
+    WL_JMP(FID_Gpu_work);
+  }}
+#endif
+
+#if !DEVICE
   WL_CASE(FID_Gpu_forms)
     Term _t_0 = r0;
     WL_OPEN
@@ -41309,12 +42346,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       if (seq) {
         WL_ROOM(2);
         STK(0) = _f_4;
-        STK(1) = FID_Gpu_forms_k19;
+        STK(1) = FID_Gpu_forms_k59;
         WL_PUSHN(2);
       } else {
-        u64 _t_1 = task_node(e, FID_Gpu_forms_k19, WL_CONT, WL_IDX, 1);
+        u64 _t_1 = task_node(e, FID_Gpu_forms_k59, WL_CONT, WL_IDX, 1);
         e.mem[_t_1 + 0] = _f_4;
-        WL_CONT = term_tsk(FID_Gpu_forms_k19, _t_1);
+        WL_CONT = term_tsk(FID_Gpu_forms_k59, _t_1);
         WL_IDX = 1;
       }
       r0 = _f_3;
@@ -41331,7 +42368,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_forms_k19)
+  WL_CASE(FID_Gpu_forms_k59)
     WL_POPN(1);
     Term _f_5 = STK(0);
     Term _h_0 = r0;
@@ -41339,12 +42376,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (seq) {
       WL_ROOM(2);
       STK(0) = _h_0;
-      STK(1) = FID_Gpu_forms_k20;
+      STK(1) = FID_Gpu_forms_k60;
       WL_PUSHN(2);
     } else {
-      u64 _t_2 = task_node(e, FID_Gpu_forms_k20, WL_CONT, WL_IDX, 1);
+      u64 _t_2 = task_node(e, FID_Gpu_forms_k60, WL_CONT, WL_IDX, 1);
       e.mem[_t_2 + 0] = _h_0;
-      WL_CONT = term_tsk(FID_Gpu_forms_k20, _t_2);
+      WL_CONT = term_tsk(FID_Gpu_forms_k60, _t_2);
       WL_IDX = 1;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Gpu_forms)) {
@@ -41358,7 +42395,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_forms_k20)
+  WL_CASE(FID_Gpu_forms_k60)
     WL_POPN(1);
     Term _h_2 = STK(0);
     Term _h_1 = r0;
@@ -41379,12 +42416,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       if (seq) {
         WL_ROOM(2);
         STK(0) = _acc_0;
-        STK(1) = FID_Lang_show_go_k28;
+        STK(1) = FID_Lang_show_go_k68;
         WL_PUSHN(2);
       } else {
-        u64 _t_0 = task_node(e, FID_Lang_show_go_k28, WL_CONT, WL_IDX, 1);
+        u64 _t_0 = task_node(e, FID_Lang_show_go_k68, WL_CONT, WL_IDX, 1);
         e.mem[_t_0 + 0] = _acc_0;
-        WL_CONT = term_tsk(FID_Lang_show_go_k28, _t_0);
+        WL_CONT = term_tsk(FID_Lang_show_go_k68, _t_0);
         WL_IDX = 1;
       }
       if (!DEVICE && !seq && fid_nofk(FID_U32_show)) {
@@ -41416,15 +42453,15 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
           STK(1) = _f_1;
           STK(2) = _k_0;
           STK(3) = _acc_0;
-          STK(4) = FID_Lang_show_go_k29;
+          STK(4) = FID_Lang_show_go_k69;
           WL_PUSHN(5);
         } else {
-          u64 _t_2 = task_node(e, FID_Lang_show_go_k29, WL_CONT, WL_IDX, 1);
+          u64 _t_2 = task_node(e, FID_Lang_show_go_k69, WL_CONT, WL_IDX, 1);
           e.mem[_t_2 + 0] = _f_0;
           e.mem[_t_2 + 1] = _f_1;
           e.mem[_t_2 + 2] = _k_0;
           e.mem[_t_2 + 3] = _acc_0;
-          WL_CONT = term_tsk(FID_Lang_show_go_k29, _t_2);
+          WL_CONT = term_tsk(FID_Lang_show_go_k69, _t_2);
           WL_IDX = 4;
         }
         if (!DEVICE && !seq && fid_nofk(FID_Lang_rep_str)) {
@@ -41445,7 +42482,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_show_go_k28)
+  WL_CASE(FID_Lang_show_go_k68)
     WL_POPN(1);
     Term _acc_1 = STK(0);
     Term _h_0 = r0;
@@ -41459,7 +42496,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_show_go_k29)
+  WL_CASE(FID_Lang_show_go_k69)
     WL_POPN(4);
     Term _f_2 = STK(0);
     Term _f_3 = STK(1);
@@ -41473,15 +42510,15 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       STK(1) = _f_3;
       STK(2) = _k_1;
       STK(3) = _acc_2;
-      STK(4) = FID_Lang_show_go_k30;
+      STK(4) = FID_Lang_show_go_k70;
       WL_PUSHN(5);
     } else {
-      u64 _t_4 = task_node(e, FID_Lang_show_go_k30, WL_CONT, WL_IDX, 1);
+      u64 _t_4 = task_node(e, FID_Lang_show_go_k70, WL_CONT, WL_IDX, 1);
       e.mem[_t_4 + 0] = _f_2;
       e.mem[_t_4 + 1] = _f_3;
       e.mem[_t_4 + 2] = _k_1;
       e.mem[_t_4 + 3] = _acc_2;
-      WL_CONT = term_tsk(FID_Lang_show_go_k30, _t_4);
+      WL_CONT = term_tsk(FID_Lang_show_go_k70, _t_4);
       WL_IDX = 4;
     }
     if (!DEVICE && !seq && fid_nofk(FID_String_append)) {
@@ -41497,7 +42534,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_show_go_k30)
+  WL_CASE(FID_Lang_show_go_k70)
     WL_POPN(4);
     Term _f_4 = STK(0);
     Term _f_5 = STK(1);
@@ -41511,15 +42548,15 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       STK(1) = _f_5;
       STK(2) = _acc_3;
       STK(3) = _h_2;
-      STK(4) = FID_Lang_show_go_k31;
+      STK(4) = FID_Lang_show_go_k71;
       WL_PUSHN(5);
     } else {
-      u64 _t_6 = task_node(e, FID_Lang_show_go_k31, WL_CONT, WL_IDX, 1);
+      u64 _t_6 = task_node(e, FID_Lang_show_go_k71, WL_CONT, WL_IDX, 1);
       e.mem[_t_6 + 0] = _f_4;
       e.mem[_t_6 + 1] = _f_5;
       e.mem[_t_6 + 2] = _acc_3;
       e.mem[_t_6 + 3] = _h_2;
-      WL_CONT = term_tsk(FID_Lang_show_go_k31, _t_6);
+      WL_CONT = term_tsk(FID_Lang_show_go_k71, _t_6);
       WL_IDX = 4;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Lang_rep_str)) {
@@ -41537,7 +42574,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_show_go_k31)
+  WL_CASE(FID_Lang_show_go_k71)
     WL_POPN(4);
     Term _f_6 = STK(0);
     Term _f_7 = STK(1);
@@ -41552,13 +42589,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       WL_ROOM(3);
       STK(0) = _f_7;
       STK(1) = _h_4;
-      STK(2) = FID_Lang_show_go_k32;
+      STK(2) = FID_Lang_show_go_k72;
       WL_PUSHN(3);
     } else {
-      u64 _t_8 = task_node(e, FID_Lang_show_go_k32, WL_CONT, WL_IDX, 1);
+      u64 _t_8 = task_node(e, FID_Lang_show_go_k72, WL_CONT, WL_IDX, 1);
       e.mem[_t_8 + 0] = _f_7;
       e.mem[_t_8 + 1] = _h_4;
-      WL_CONT = term_tsk(FID_Lang_show_go_k32, _t_8);
+      WL_CONT = term_tsk(FID_Lang_show_go_k72, _t_8);
       WL_IDX = 2;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Lang_show_go)) {
@@ -41576,7 +42613,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_show_go_k32)
+  WL_CASE(FID_Lang_show_go_k72)
     WL_POPN(2);
     Term _f_8 = STK(0);
     Term _h_6 = STK(1);
@@ -41588,12 +42625,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (seq) {
       WL_ROOM(2);
       STK(0) = _h_6;
-      STK(1) = FID_Lang_show_go_k33;
+      STK(1) = FID_Lang_show_go_k73;
       WL_PUSHN(2);
     } else {
-      u64 _t_10 = task_node(e, FID_Lang_show_go_k33, WL_CONT, WL_IDX, 1);
+      u64 _t_10 = task_node(e, FID_Lang_show_go_k73, WL_CONT, WL_IDX, 1);
       e.mem[_t_10 + 0] = _h_6;
-      WL_CONT = term_tsk(FID_Lang_show_go_k33, _t_10);
+      WL_CONT = term_tsk(FID_Lang_show_go_k73, _t_10);
       WL_IDX = 1;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Lang_show_go)) {
@@ -41611,7 +42648,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_show_go_k33)
+  WL_CASE(FID_Lang_show_go_k73)
     WL_POPN(1);
     Term _h_8 = STK(0);
     Term _h_7 = r0;
@@ -41640,12 +42677,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       if (seq) {
         WL_ROOM(2);
         STK(0) = _f_0;
-        STK(1) = FID_Lang_text_of_k35;
+        STK(1) = FID_Lang_text_of_k75;
         WL_PUSHN(2);
       } else {
-        u64 _t_0 = task_node(e, FID_Lang_text_of_k35, WL_CONT, WL_IDX, 1);
+        u64 _t_0 = task_node(e, FID_Lang_text_of_k75, WL_CONT, WL_IDX, 1);
         e.mem[_t_0 + 0] = _f_0;
-        WL_CONT = term_tsk(FID_Lang_text_of_k35, _t_0);
+        WL_CONT = term_tsk(FID_Lang_text_of_k75, _t_0);
         WL_IDX = 1;
       }
       r0 = _f_1;
@@ -41657,7 +42694,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_text_of_k35)
+  WL_CASE(FID_Lang_text_of_k75)
     WL_POPN(1);
     Term _f_2 = STK(0);
     u32 _h_0 = r0;
@@ -41666,18 +42703,79 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     u32 _v_0 = 0;
     u32 _v_1 = 0;
     Term _o_0[2];
-    if (spin_7(e, _o_0, _f_2, 0ull) == 0) {
+    if (spin_10(e, _o_0, _f_2, 0ull) == 0) {
       return 0;
     }
     _v_0 = (u32)_o_0[0];
     _v_1 = (u32)_o_0[1];
     Term _o_1[2];
-    if (spin_8(e, _o_1, _v_0, _v_1, _h_0, _h_1) == 0) {
+    if (spin_11(e, _o_1, _v_0, _v_1, _h_0, _h_1) == 0) {
       return 0;
     }
     r0 = (u32)_o_1[0];
     r1 = _o_1[1];
     WL_RETN(2);
+  }}
+#endif
+
+#if !DEVICE
+  WL_CASE(FID_Gpu_width)
+    Term _t_0 = r0;
+    u32 _n_0 = r1;
+    WL_OPEN
+    WL_SPIN
+    if (term_aux(_t_0) == CID_Gpu_JLeaf) {
+      u64 _sp_0 = term_peek(e.mem, _t_0);
+      Term _f_0 = e.mem[_sp_0 + 0];
+      Term _f_1 = e.mem[_sp_0 + 1];
+      u32 _f_2 = e.mem[_sp_0 + 2];
+      r0 = U32_BIN(_n_0, +, 1ull);
+      WL_RETN(1);
+    } else if (term_aux(_t_0) == CID_Gpu_JPair) {
+      u64 _sp_1 = term_peek(e.mem, _t_0);
+      Term _f_3 = e.mem[_sp_1 + 0];
+      Term _f_4 = e.mem[_sp_1 + 1];
+      if (seq) {
+        WL_ROOM(2);
+        STK(0) = _f_3;
+        STK(1) = FID_Gpu_width_k78;
+        WL_PUSHN(2);
+      } else {
+        u64 _t_1 = task_node(e, FID_Gpu_width_k78, WL_CONT, WL_IDX, 1);
+        e.mem[_t_1 + 0] = _f_3;
+        WL_CONT = term_tsk(FID_Gpu_width_k78, _t_1);
+        WL_IDX = 1;
+      }
+      r0 = _f_4;
+      r1 = _n_0;
+      _t_0 = r0;
+      _n_0 = r1;
+      WL_AGAIN(FID_Gpu_width);
+    } else {
+      u64 _sp_2 = term_peek(e.mem, _t_0);
+      Term _f_6 = e.mem[_sp_2 + 0];
+      r0 = _n_0;
+      WL_RETN(1);
+    }
+    WL_SPUN
+  }}
+#endif
+
+#if !DEVICE
+  WL_CASE(FID_Gpu_width_k78)
+    WL_POPN(1);
+    Term _f_5 = STK(0);
+    u32 _h_0 = r0;
+    WL_OPEN
+    if (!DEVICE && !seq && fid_nofk(FID_Gpu_width)) {
+      u64 _t_2 = task_node(e, FID_Gpu_width, WL_CONT, WL_IDX, 0);
+      e.mem[_t_2 + 0] = _f_5;
+      e.mem[_t_2 + 1] = _h_0;
+      return term_tsk(FID_Gpu_width, _t_2);
+    }
+    r0 = _f_5;
+    r1 = _h_0;
+    WL_JMP(FID_Gpu_width);
   }}
 #endif
 
@@ -41719,14 +42817,14 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         STK(0) = _f_1;
         STK(1) = _f_2;
         STK(2) = _t_0;
-        STK(3) = FID_Gpu_answer_k38;
+        STK(3) = FID_Gpu_answer_k83;
         WL_PUSHN(4);
       } else {
-        u64 _t_2 = task_node(e, FID_Gpu_answer_k38, WL_CONT, WL_IDX, 1);
+        u64 _t_2 = task_node(e, FID_Gpu_answer_k83, WL_CONT, WL_IDX, 1);
         e.mem[_t_2 + 0] = _f_1;
         e.mem[_t_2 + 1] = _f_2;
         e.mem[_t_2 + 2] = _t_0;
-        WL_CONT = term_tsk(FID_Gpu_answer_k38, _t_2);
+        WL_CONT = term_tsk(FID_Gpu_answer_k83, _t_2);
         WL_IDX = 3;
       }
       if (!DEVICE && !seq && fid_nofk(FID_Gpu_forms)) {
@@ -41741,7 +42839,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_answer_k38)
+  WL_CASE(FID_Gpu_answer_k83)
     WL_POPN(3);
     Term _f_3 = STK(0);
     Term _f_4 = STK(1);
@@ -41757,7 +42855,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     e.mem[_nd_2 + 0] = rfc_seal(e, _f_3);
     e.mem[_nd_2 + 1] = rfc_seal(e, _f_4);
     Term _o_7[1];
-    if (spin_9(e, _o_7, nat_mul(e, 3ull, _h_0), term_ctr(CID_Con, _nd_1), term_ctr(CID_Con, _nd_2), term_pak(CID_Nil, 0)) == 0) {
+    if (spin_12(e, _o_7, nat_mul(e, 3ull, _h_0), term_ctr(CID_Con, _nd_1), term_ctr(CID_Con, _nd_2), term_pak(CID_Nil, 0)) == 0) {
       return 0;
     }
     r0 = _o_7[0];
@@ -41795,12 +42893,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       if (seq) {
         WL_ROOM(2);
         STK(0) = _f_3;
-        STK(1) = FID_Gpu_flat_k40;
+        STK(1) = FID_Gpu_flat_k85;
         WL_PUSHN(2);
       } else {
-        u64 _t_1 = task_node(e, FID_Gpu_flat_k40, WL_CONT, WL_IDX, 1);
+        u64 _t_1 = task_node(e, FID_Gpu_flat_k85, WL_CONT, WL_IDX, 1);
         e.mem[_t_1 + 0] = _f_3;
-        WL_CONT = term_tsk(FID_Gpu_flat_k40, _t_1);
+        WL_CONT = term_tsk(FID_Gpu_flat_k85, _t_1);
         WL_IDX = 1;
       }
       r0 = _f_4;
@@ -41822,7 +42920,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_flat_k40)
+  WL_CASE(FID_Gpu_flat_k85)
     WL_POPN(1);
     Term _f_5 = STK(0);
     Term _h_0 = r0;
@@ -41845,11 +42943,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     WL_OPEN
     if (seq) {
       WL_ROOM(1);
-      STK(0) = FID_Lang_read_line_k47;
+      STK(0) = FID_Lang_read_line_k92;
       WL_PUSHN(1);
     } else {
-      u64 _t_0 = task_node(e, FID_Lang_read_line_k47, WL_CONT, WL_IDX, 1);
-      WL_CONT = term_tsk(FID_Lang_read_line_k47, _t_0);
+      u64 _t_0 = task_node(e, FID_Lang_read_line_k92, WL_CONT, WL_IDX, 1);
+      WL_CONT = term_tsk(FID_Lang_read_line_k92, _t_0);
       WL_IDX = 0;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Lang_parse_text)) {
@@ -41863,13 +42961,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_read_line_k47)
+  WL_CASE(FID_Lang_read_line_k92)
     Term _h_0 = r0;
     Term _h_1 = r1;
     WL_OPEN
     Term _v_0 = 0;
     Term _o_0[1];
-    if (spin_5(e, _o_0, 0, 0, _h_0) == 0) {
+    if (spin_8(e, _o_0, 0, 0, _h_0) == 0) {
       return 0;
     }
     _v_0 = _o_0[0];
@@ -41877,13 +42975,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       WL_ROOM(3);
       STK(0) = _h_1;
       STK(1) = _v_0;
-      STK(2) = FID_Lang_read_line_k48;
+      STK(2) = FID_Lang_read_line_k93;
       WL_PUSHN(3);
     } else {
-      u64 _t_2 = task_node(e, FID_Lang_read_line_k48, WL_CONT, WL_IDX, 1);
+      u64 _t_2 = task_node(e, FID_Lang_read_line_k93, WL_CONT, WL_IDX, 1);
       e.mem[_t_2 + 0] = _h_1;
       e.mem[_t_2 + 1] = _v_0;
-      WL_CONT = term_tsk(FID_Lang_read_line_k48, _t_2);
+      WL_CONT = term_tsk(FID_Lang_read_line_k93, _t_2);
       WL_IDX = 2;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Lang_to_d)) {
@@ -41897,7 +42995,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_read_line_k48)
+  WL_CASE(FID_Lang_read_line_k93)
     WL_POPN(2);
     Term _h_3 = STK(0);
     Term _v_1 = STK(1);
@@ -41907,13 +43005,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       WL_ROOM(3);
       STK(0) = _h_3;
       STK(1) = _h_2;
-      STK(2) = FID_Lang_read_line_k49;
+      STK(2) = FID_Lang_read_line_k94;
       WL_PUSHN(3);
     } else {
-      u64 _t_4 = task_node(e, FID_Lang_read_line_k49, WL_CONT, WL_IDX, 1);
+      u64 _t_4 = task_node(e, FID_Lang_read_line_k94, WL_CONT, WL_IDX, 1);
       e.mem[_t_4 + 0] = _h_3;
       e.mem[_t_4 + 1] = _h_2;
-      WL_CONT = term_tsk(FID_Lang_read_line_k49, _t_4);
+      WL_CONT = term_tsk(FID_Lang_read_line_k94, _t_4);
       WL_IDX = 2;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Lang_is_lit)) {
@@ -41927,7 +43025,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_read_line_k49)
+  WL_CASE(FID_Lang_read_line_k94)
     WL_POPN(2);
     Term _h_5 = STK(0);
     Term _h_6 = STK(1);
@@ -41936,12 +43034,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     u32 _v_2 = 0;
     u32 _v_3 = 0;
     Term _o_1[1];
-    if (spin_6(e, _o_1, _h_5) == 0) {
+    if (spin_9(e, _o_1, _h_5) == 0) {
       return 0;
     }
     _v_3 = (u32)_o_1[0];
     Term _o_2[1];
-    if (spin_0(e, _o_2, _v_3, _h_4) == 0) {
+    if (spin_3(e, _o_2, _v_3, _h_4) == 0) {
       return 0;
     }
     _v_2 = (u32)_o_2[0];
@@ -41966,12 +43064,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       if (seq) {
         WL_ROOM(2);
         STK(0) = _f_0;
-        STK(1) = FID_Lang_d_str_k51;
+        STK(1) = FID_Lang_d_str_k96;
         WL_PUSHN(2);
       } else {
-        u64 _t_0 = task_node(e, FID_Lang_d_str_k51, WL_CONT, WL_IDX, 1);
+        u64 _t_0 = task_node(e, FID_Lang_d_str_k96, WL_CONT, WL_IDX, 1);
         e.mem[_t_0 + 0] = _f_0;
-        WL_CONT = term_tsk(FID_Lang_d_str_k51, _t_0);
+        WL_CONT = term_tsk(FID_Lang_d_str_k96, _t_0);
         WL_IDX = 1;
       }
       r0 = _f_1;
@@ -41983,14 +43081,14 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_d_str_k51)
+  WL_CASE(FID_Lang_d_str_k96)
     WL_POPN(1);
     u32 _f_2 = STK(0);
     Term _h_0 = r0;
     WL_OPEN
     Term _v_0 = 0;
     Term _o_0[1];
-    if (spin_1(e, _o_0, ((u64)_f_2), term_pak(CID____Spec_Atom, 0)) == 0) {
+    if (spin_4(e, _o_0, ((u64)_f_2), term_pak(CID____Spec_Atom, 0)) == 0) {
       return 0;
     }
     _v_0 = _o_0[0];
@@ -42008,11 +43106,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     WL_OPEN
     if (seq) {
       WL_ROOM(1);
-      STK(0) = FID_Lang_show_k54;
+      STK(0) = FID_Lang_show_k99;
       WL_PUSHN(1);
     } else {
-      u64 _t_0 = task_node(e, FID_Lang_show_k54, WL_CONT, WL_IDX, 1);
-      WL_CONT = term_tsk(FID_Lang_show_k54, _t_0);
+      u64 _t_0 = task_node(e, FID_Lang_show_k99, WL_CONT, WL_IDX, 1);
+      WL_CONT = term_tsk(FID_Lang_show_k99, _t_0);
       WL_IDX = 0;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Lang_show_go)) {
@@ -42030,7 +43128,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_show_k54)
+  WL_CASE(FID_Lang_show_k99)
     Term _h_0 = r0;
     WL_OPEN
     if (!DEVICE && !seq && fid_nofk(FID_Lang_cat_rev)) {
@@ -42046,63 +43144,114 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_width)
+  WL_CASE(FID_Gpu_wide)
     Term _t_0 = r0;
-    u32 _n_0 = r1;
     WL_OPEN
-    WL_SPIN
-    if (term_aux(_t_0) == CID_Gpu_JLeaf) {
-      u64 _sp_0 = term_peek(e.mem, _t_0);
-      Term _f_0 = e.mem[_sp_0 + 0];
-      Term _f_1 = e.mem[_sp_0 + 1];
-      u32 _f_2 = e.mem[_sp_0 + 2];
-      r0 = U32_BIN(_n_0, +, 1ull);
-      WL_RETN(1);
-    } else if (term_aux(_t_0) == CID_Gpu_JPair) {
-      u64 _sp_1 = term_peek(e.mem, _t_0);
-      Term _f_3 = e.mem[_sp_1 + 0];
-      Term _f_4 = e.mem[_sp_1 + 1];
-      if (seq) {
-        WL_ROOM(2);
-        STK(0) = _f_3;
-        STK(1) = FID_Gpu_width_k58;
-        WL_PUSHN(2);
-      } else {
-        u64 _t_1 = task_node(e, FID_Gpu_width_k58, WL_CONT, WL_IDX, 1);
-        e.mem[_t_1 + 0] = _f_3;
-        WL_CONT = term_tsk(FID_Gpu_width_k58, _t_1);
-        WL_IDX = 1;
-      }
-      r0 = _f_4;
-      r1 = _n_0;
-      _t_0 = r0;
-      _n_0 = r1;
-      WL_AGAIN(FID_Gpu_width);
+    if (seq) {
+      WL_ROOM(2);
+      STK(0) = _t_0;
+      STK(1) = FID_Gpu_wide_k103;
+      WL_PUSHN(2);
     } else {
-      u64 _sp_2 = term_peek(e.mem, _t_0);
-      Term _f_6 = e.mem[_sp_2 + 0];
-      r0 = _n_0;
-      WL_RETN(1);
+      u64 _t_1 = task_node(e, FID_Gpu_wide_k103, WL_CONT, WL_IDX, 1);
+      e.mem[_t_1 + 0] = _t_0;
+      WL_CONT = term_tsk(FID_Gpu_wide_k103, _t_1);
+      WL_IDX = 1;
     }
-    WL_SPUN
+    if (!DEVICE && !seq && fid_nofk(FID_Gpu_width)) {
+      u64 _t_2 = task_node(e, FID_Gpu_width, WL_CONT, WL_IDX, 0);
+      e.mem[_t_2 + 0] = _t_0;
+      e.mem[_t_2 + 1] = 0ull;
+      return term_tsk(FID_Gpu_width, _t_2);
+    }
+    r0 = _t_0;
+    r1 = 0ull;
+    WL_JMP(FID_Gpu_width);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_width_k58)
+  WL_CASE(FID_Gpu_wide_k103)
     WL_POPN(1);
-    Term _f_5 = STK(0);
+    Term _t_3 = STK(0);
     u32 _h_0 = r0;
     WL_OPEN
-    if (!DEVICE && !seq && fid_nofk(FID_Gpu_width)) {
-      u64 _t_2 = task_node(e, FID_Gpu_width, WL_CONT, WL_IDX, 0);
-      e.mem[_t_2 + 0] = _f_5;
-      e.mem[_t_2 + 1] = _h_0;
-      return term_tsk(FID_Gpu_width, _t_2);
+    u32 _s_0 = U32_BIN(2048ull, <=, _h_0);
+    if (_s_0 == 1) {
+      if (seq) {
+        WL_ROOM(2);
+        STK(0) = _t_3;
+        STK(1) = FID_Gpu_wide_k104;
+        WL_PUSHN(2);
+      } else {
+        u64 _t_4 = task_node(e, FID_Gpu_wide_k104, WL_CONT, WL_IDX, 1);
+        e.mem[_t_4 + 0] = _t_3;
+        WL_CONT = term_tsk(FID_Gpu_wide_k104, _t_4);
+        WL_IDX = 1;
+      }
+      if (!DEVICE && !seq && fid_nofk(FID_Gpu_work)) {
+        u64 _t_5 = task_node(e, FID_Gpu_work, WL_CONT, WL_IDX, 0);
+        e.mem[_t_5 + 0] = _t_3;
+        e.mem[_t_5 + 1] = 0ull;
+        return term_tsk(FID_Gpu_work, _t_5);
+      }
+      r0 = _t_3;
+      r1 = 0ull;
+      WL_JMP(FID_Gpu_work);
+    } else {
+      r0 = 0;
+      WL_RETN(1);
     }
-    r0 = _f_5;
-    r1 = _h_0;
-    WL_JMP(FID_Gpu_width);
+  }}
+#endif
+
+#if !DEVICE
+  WL_CASE(FID_Gpu_wide_k104)
+    WL_POPN(1);
+    Term _t_6 = STK(0);
+    u32 _h_1 = r0;
+    WL_OPEN
+    u32 _s_1 = U32_BIN(268435456ull, <=, _h_1);
+    if (_s_1 == 1) {
+      Term _a_0 = 64ull;
+      if (seq) {
+        WL_ROOM(2);
+        STK(0) = _h_1;
+        STK(1) = FID_Gpu_wide_k105;
+        WL_PUSHN(2);
+      } else {
+        u64 _t_7 = task_node(e, FID_Gpu_wide_k105, WL_CONT, WL_IDX, 1);
+        e.mem[_t_7 + 0] = _h_1;
+        WL_CONT = term_tsk(FID_Gpu_wide_k105, _t_7);
+        WL_IDX = 1;
+      }
+      if (!DEVICE && !seq && fid_nofk(FID_Gpu_insize)) {
+        u64 _t_8 = task_node(e, FID_Gpu_insize, WL_CONT, WL_IDX, 0);
+        e.mem[_t_8 + 0] = _t_6;
+        e.mem[_t_8 + 1] = 0ull;
+        e.mem[_t_8 + 2] = ((u32)(_a_0) == 0 ? 0 : (u64)U32_QUO((u32)(_h_1), (u32)(_a_0)));
+        return term_tsk(FID_Gpu_insize, _t_8);
+      }
+      r0 = _t_6;
+      r1 = 0ull;
+      r2 = ((u32)(_a_0) == 0 ? 0 : (u64)U32_QUO((u32)(_h_1), (u32)(_a_0)));
+      WL_JMP(FID_Gpu_insize);
+    } else {
+      r0 = 0;
+      WL_RETN(1);
+    }
+  }}
+#endif
+
+#if !DEVICE
+  WL_CASE(FID_Gpu_wide_k105)
+    WL_POPN(1);
+    u32 _h_3 = STK(0);
+    u32 _h_2 = r0;
+    WL_OPEN
+    Term _a_1 = 64ull;
+    r0 = U32_BIN(_h_2, <=, ((u32)(_a_1) == 0 ? 0 : (u64)U32_QUO((u32)(_h_3), (u32)(_a_1))));
+    WL_RETN(1);
   }}
 #endif
 
@@ -42124,7 +43273,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         Term _f_3 = e.mem[_sp_1 + 0];
         Term _v_0 = 0;
         Term _o_2[1];
-        if (spin_11(e, _o_2, _f_1, _d_0) == 0) {
+        if (spin_13(e, _o_2, _f_1, _d_0) == 0) {
           return 0;
         }
         term_sink(e, _f_1);
@@ -42166,14 +43315,14 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
           STK(0) = _f_11;
           STK(1) = _f_13;
           STK(2) = _d_0;
-          STK(3) = FID_Gpu_collect_k69;
+          STK(3) = FID_Gpu_collect_k115;
           WL_PUSHN(4);
         } else {
-          u64 _t_0 = task_node(e, FID_Gpu_collect_k69, WL_CONT, WL_IDX, 1);
+          u64 _t_0 = task_node(e, FID_Gpu_collect_k115, WL_CONT, WL_IDX, 1);
           e.mem[_t_0 + 0] = _f_11;
           e.mem[_t_0 + 1] = _f_13;
           e.mem[_t_0 + 2] = _d_0;
-          WL_CONT = term_tsk(FID_Gpu_collect_k69, _t_0);
+          WL_CONT = term_tsk(FID_Gpu_collect_k115, _t_0);
           WL_IDX = 3;
         }
         r0 = _f_10;
@@ -42196,14 +43345,14 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
           STK(0) = _f_11;
           STK(1) = _f_17;
           STK(2) = _d_0;
-          STK(3) = FID_Gpu_collect_k71;
+          STK(3) = FID_Gpu_collect_k117;
           WL_PUSHN(4);
         } else {
-          u64 _t_3 = task_node(e, FID_Gpu_collect_k71, WL_CONT, WL_IDX, 1);
+          u64 _t_3 = task_node(e, FID_Gpu_collect_k117, WL_CONT, WL_IDX, 1);
           e.mem[_t_3 + 0] = _f_11;
           e.mem[_t_3 + 1] = _f_17;
           e.mem[_t_3 + 2] = _d_0;
-          WL_CONT = term_tsk(FID_Gpu_collect_k71, _t_3);
+          WL_CONT = term_tsk(FID_Gpu_collect_k117, _t_3);
           WL_IDX = 3;
         }
         r0 = _f_10;
@@ -42241,13 +43390,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
             WL_ROOM(3);
             STK(0) = _f_21;
             STK(1) = _f_23;
-            STK(2) = FID_Gpu_collect_k73;
+            STK(2) = FID_Gpu_collect_k119;
             WL_PUSHN(3);
           } else {
-            u64 _t_6 = task_node(e, FID_Gpu_collect_k73, WL_CONT, WL_IDX, 1);
+            u64 _t_6 = task_node(e, FID_Gpu_collect_k119, WL_CONT, WL_IDX, 1);
             e.mem[_t_6 + 0] = _f_21;
             e.mem[_t_6 + 1] = _f_23;
-            WL_CONT = term_tsk(FID_Gpu_collect_k73, _t_6);
+            WL_CONT = term_tsk(FID_Gpu_collect_k119, _t_6);
             WL_IDX = 2;
           }
           r0 = _f_20;
@@ -42271,14 +43420,14 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
             STK(0) = _f_21;
             STK(1) = _f_23;
             STK(2) = _f_27;
-            STK(3) = FID_Gpu_collect_k75;
+            STK(3) = FID_Gpu_collect_k121;
             WL_PUSHN(4);
           } else {
-            u64 _t_9 = task_node(e, FID_Gpu_collect_k75, WL_CONT, WL_IDX, 1);
+            u64 _t_9 = task_node(e, FID_Gpu_collect_k121, WL_CONT, WL_IDX, 1);
             e.mem[_t_9 + 0] = _f_21;
             e.mem[_t_9 + 1] = _f_23;
             e.mem[_t_9 + 2] = _f_27;
-            WL_CONT = term_tsk(FID_Gpu_collect_k75, _t_9);
+            WL_CONT = term_tsk(FID_Gpu_collect_k121, _t_9);
             WL_IDX = 3;
           }
           r0 = _f_20;
@@ -42301,13 +43450,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
             WL_ROOM(3);
             STK(0) = _f_21;
             STK(1) = _f_32;
-            STK(2) = FID_Gpu_collect_k77;
+            STK(2) = FID_Gpu_collect_k123;
             WL_PUSHN(3);
           } else {
-            u64 _t_12 = task_node(e, FID_Gpu_collect_k77, WL_CONT, WL_IDX, 1);
+            u64 _t_12 = task_node(e, FID_Gpu_collect_k123, WL_CONT, WL_IDX, 1);
             e.mem[_t_12 + 0] = _f_21;
             e.mem[_t_12 + 1] = _f_32;
-            WL_CONT = term_tsk(FID_Gpu_collect_k77, _t_12);
+            WL_CONT = term_tsk(FID_Gpu_collect_k123, _t_12);
             WL_IDX = 2;
           }
           r0 = _f_20;
@@ -42331,14 +43480,14 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
             STK(0) = _f_21;
             STK(1) = _f_32;
             STK(2) = _f_36;
-            STK(3) = FID_Gpu_collect_k79;
+            STK(3) = FID_Gpu_collect_k125;
             WL_PUSHN(4);
           } else {
-            u64 _t_15 = task_node(e, FID_Gpu_collect_k79, WL_CONT, WL_IDX, 1);
+            u64 _t_15 = task_node(e, FID_Gpu_collect_k125, WL_CONT, WL_IDX, 1);
             e.mem[_t_15 + 0] = _f_21;
             e.mem[_t_15 + 1] = _f_32;
             e.mem[_t_15 + 2] = _f_36;
-            WL_CONT = term_tsk(FID_Gpu_collect_k79, _t_15);
+            WL_CONT = term_tsk(FID_Gpu_collect_k125, _t_15);
             WL_IDX = 3;
           }
           r0 = _f_20;
@@ -42377,13 +43526,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
             WL_ROOM(3);
             STK(0) = _f_41;
             STK(1) = _f_43;
-            STK(2) = FID_Gpu_collect_k81;
+            STK(2) = FID_Gpu_collect_k127;
             WL_PUSHN(3);
           } else {
-            u64 _t_18 = task_node(e, FID_Gpu_collect_k81, WL_CONT, WL_IDX, 1);
+            u64 _t_18 = task_node(e, FID_Gpu_collect_k127, WL_CONT, WL_IDX, 1);
             e.mem[_t_18 + 0] = _f_41;
             e.mem[_t_18 + 1] = _f_43;
-            WL_CONT = term_tsk(FID_Gpu_collect_k81, _t_18);
+            WL_CONT = term_tsk(FID_Gpu_collect_k127, _t_18);
             WL_IDX = 2;
           }
           r0 = _f_40;
@@ -42407,14 +43556,14 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
             STK(0) = _f_41;
             STK(1) = _f_43;
             STK(2) = _f_46;
-            STK(3) = FID_Gpu_collect_k83;
+            STK(3) = FID_Gpu_collect_k129;
             WL_PUSHN(4);
           } else {
-            u64 _t_21 = task_node(e, FID_Gpu_collect_k83, WL_CONT, WL_IDX, 1);
+            u64 _t_21 = task_node(e, FID_Gpu_collect_k129, WL_CONT, WL_IDX, 1);
             e.mem[_t_21 + 0] = _f_41;
             e.mem[_t_21 + 1] = _f_43;
             e.mem[_t_21 + 2] = _f_46;
-            WL_CONT = term_tsk(FID_Gpu_collect_k83, _t_21);
+            WL_CONT = term_tsk(FID_Gpu_collect_k129, _t_21);
             WL_IDX = 3;
           }
           r0 = _f_40;
@@ -42437,13 +43586,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
             WL_ROOM(3);
             STK(0) = _f_41;
             STK(1) = _f_52;
-            STK(2) = FID_Gpu_collect_k85;
+            STK(2) = FID_Gpu_collect_k131;
             WL_PUSHN(3);
           } else {
-            u64 _t_24 = task_node(e, FID_Gpu_collect_k85, WL_CONT, WL_IDX, 1);
+            u64 _t_24 = task_node(e, FID_Gpu_collect_k131, WL_CONT, WL_IDX, 1);
             e.mem[_t_24 + 0] = _f_41;
             e.mem[_t_24 + 1] = _f_52;
-            WL_CONT = term_tsk(FID_Gpu_collect_k85, _t_24);
+            WL_CONT = term_tsk(FID_Gpu_collect_k131, _t_24);
             WL_IDX = 2;
           }
           r0 = _f_40;
@@ -42467,14 +43616,14 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
             STK(0) = _f_41;
             STK(1) = _f_52;
             STK(2) = _f_55;
-            STK(3) = FID_Gpu_collect_k87;
+            STK(3) = FID_Gpu_collect_k133;
             WL_PUSHN(4);
           } else {
-            u64 _t_27 = task_node(e, FID_Gpu_collect_k87, WL_CONT, WL_IDX, 1);
+            u64 _t_27 = task_node(e, FID_Gpu_collect_k133, WL_CONT, WL_IDX, 1);
             e.mem[_t_27 + 0] = _f_41;
             e.mem[_t_27 + 1] = _f_52;
             e.mem[_t_27 + 2] = _f_55;
-            WL_CONT = term_tsk(FID_Gpu_collect_k87, _t_27);
+            WL_CONT = term_tsk(FID_Gpu_collect_k133, _t_27);
             WL_IDX = 3;
           }
           r0 = _f_40;
@@ -42508,11 +43657,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         spare_free(e, cls_fit(1), _sp_19);
         if (seq) {
           WL_ROOM(1);
-          STK(0) = FID_Gpu_collect_k89;
+          STK(0) = FID_Gpu_collect_k135;
           WL_PUSHN(1);
         } else {
-          u64 _t_30 = task_node(e, FID_Gpu_collect_k89, WL_CONT, WL_IDX, 1);
-          WL_CONT = term_tsk(FID_Gpu_collect_k89, _t_30);
+          u64 _t_30 = task_node(e, FID_Gpu_collect_k135, WL_CONT, WL_IDX, 1);
+          WL_CONT = term_tsk(FID_Gpu_collect_k135, _t_30);
           WL_IDX = 0;
         }
         r0 = _f_60;
@@ -42544,11 +43693,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         spare_free(e, cls_fit(1), _sp_21);
         if (seq) {
           WL_ROOM(1);
-          STK(0) = FID_Gpu_collect_k90;
+          STK(0) = FID_Gpu_collect_k136;
           WL_PUSHN(1);
         } else {
-          u64 _t_31 = task_node(e, FID_Gpu_collect_k90, WL_CONT, WL_IDX, 1);
-          WL_CONT = term_tsk(FID_Gpu_collect_k90, _t_31);
+          u64 _t_31 = task_node(e, FID_Gpu_collect_k136, WL_CONT, WL_IDX, 1);
+          WL_CONT = term_tsk(FID_Gpu_collect_k136, _t_31);
           WL_IDX = 0;
         }
         r0 = _f_62;
@@ -42580,7 +43729,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         Term _f_66 = e.mem[_sp_24 + 0];
         u32 _v_3 = 0;
         Term _o_3[1];
-        if (spin_14(e, _o_3, _f_64, _d_0) == 0) {
+        if (spin_16(e, _o_3, _f_64, _d_0) == 0) {
           return 0;
         }
         term_sink(e, _f_64);
@@ -42734,7 +43883,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_collect_k69)
+  WL_CASE(FID_Gpu_collect_k115)
     WL_POPN(3);
     Term _f_14 = STK(0);
     Term _f_15 = STK(1);
@@ -42744,12 +43893,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (seq) {
       WL_ROOM(2);
       STK(0) = _h_0;
-      STK(1) = FID_Gpu_collect_k70;
+      STK(1) = FID_Gpu_collect_k116;
       WL_PUSHN(2);
     } else {
-      u64 _t_1 = task_node(e, FID_Gpu_collect_k70, WL_CONT, WL_IDX, 1);
+      u64 _t_1 = task_node(e, FID_Gpu_collect_k116, WL_CONT, WL_IDX, 1);
       e.mem[_t_1 + 0] = _h_0;
-      WL_CONT = term_tsk(FID_Gpu_collect_k70, _t_1);
+      WL_CONT = term_tsk(FID_Gpu_collect_k116, _t_1);
       WL_IDX = 1;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Gpu_collect)) {
@@ -42769,7 +43918,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_collect_k70)
+  WL_CASE(FID_Gpu_collect_k116)
     WL_POPN(1);
     Term _h_2 = STK(0);
     Term _h_1 = r0;
@@ -42783,7 +43932,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_collect_k71)
+  WL_CASE(FID_Gpu_collect_k117)
     WL_POPN(3);
     Term _f_18 = STK(0);
     Term _f_19 = STK(1);
@@ -42793,12 +43942,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (seq) {
       WL_ROOM(2);
       STK(0) = _h_3;
-      STK(1) = FID_Gpu_collect_k72;
+      STK(1) = FID_Gpu_collect_k118;
       WL_PUSHN(2);
     } else {
-      u64 _t_4 = task_node(e, FID_Gpu_collect_k72, WL_CONT, WL_IDX, 1);
+      u64 _t_4 = task_node(e, FID_Gpu_collect_k118, WL_CONT, WL_IDX, 1);
       e.mem[_t_4 + 0] = _h_3;
-      WL_CONT = term_tsk(FID_Gpu_collect_k72, _t_4);
+      WL_CONT = term_tsk(FID_Gpu_collect_k118, _t_4);
       WL_IDX = 1;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Gpu_collect)) {
@@ -42818,7 +43967,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_collect_k72)
+  WL_CASE(FID_Gpu_collect_k118)
     WL_POPN(1);
     Term _h_5 = STK(0);
     Term _h_4 = r0;
@@ -42832,7 +43981,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_collect_k73)
+  WL_CASE(FID_Gpu_collect_k119)
     WL_POPN(2);
     Term _f_24 = STK(0);
     Term _f_25 = STK(1);
@@ -42841,12 +43990,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (seq) {
       WL_ROOM(2);
       STK(0) = _h_6;
-      STK(1) = FID_Gpu_collect_k74;
+      STK(1) = FID_Gpu_collect_k120;
       WL_PUSHN(2);
     } else {
-      u64 _t_7 = task_node(e, FID_Gpu_collect_k74, WL_CONT, WL_IDX, 1);
+      u64 _t_7 = task_node(e, FID_Gpu_collect_k120, WL_CONT, WL_IDX, 1);
       e.mem[_t_7 + 0] = _h_6;
-      WL_CONT = term_tsk(FID_Gpu_collect_k74, _t_7);
+      WL_CONT = term_tsk(FID_Gpu_collect_k120, _t_7);
       WL_IDX = 1;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Gpu_collect)) {
@@ -42866,7 +44015,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_collect_k74)
+  WL_CASE(FID_Gpu_collect_k120)
     WL_POPN(1);
     Term _h_8 = STK(0);
     Term _h_7 = r0;
@@ -42880,7 +44029,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_collect_k75)
+  WL_CASE(FID_Gpu_collect_k121)
     WL_POPN(3);
     Term _f_28 = STK(0);
     Term _f_29 = STK(1);
@@ -42890,12 +44039,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (seq) {
       WL_ROOM(2);
       STK(0) = _h_9;
-      STK(1) = FID_Gpu_collect_k76;
+      STK(1) = FID_Gpu_collect_k122;
       WL_PUSHN(2);
     } else {
-      u64 _t_10 = task_node(e, FID_Gpu_collect_k76, WL_CONT, WL_IDX, 1);
+      u64 _t_10 = task_node(e, FID_Gpu_collect_k122, WL_CONT, WL_IDX, 1);
       e.mem[_t_10 + 0] = _h_9;
-      WL_CONT = term_tsk(FID_Gpu_collect_k76, _t_10);
+      WL_CONT = term_tsk(FID_Gpu_collect_k122, _t_10);
       WL_IDX = 1;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Gpu_collect)) {
@@ -42915,7 +44064,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_collect_k76)
+  WL_CASE(FID_Gpu_collect_k122)
     WL_POPN(1);
     Term _h_11 = STK(0);
     Term _h_10 = r0;
@@ -42929,7 +44078,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_collect_k77)
+  WL_CASE(FID_Gpu_collect_k123)
     WL_POPN(2);
     Term _f_33 = STK(0);
     Term _f_34 = STK(1);
@@ -42938,12 +44087,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (seq) {
       WL_ROOM(2);
       STK(0) = _h_12;
-      STK(1) = FID_Gpu_collect_k78;
+      STK(1) = FID_Gpu_collect_k124;
       WL_PUSHN(2);
     } else {
-      u64 _t_13 = task_node(e, FID_Gpu_collect_k78, WL_CONT, WL_IDX, 1);
+      u64 _t_13 = task_node(e, FID_Gpu_collect_k124, WL_CONT, WL_IDX, 1);
       e.mem[_t_13 + 0] = _h_12;
-      WL_CONT = term_tsk(FID_Gpu_collect_k78, _t_13);
+      WL_CONT = term_tsk(FID_Gpu_collect_k124, _t_13);
       WL_IDX = 1;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Gpu_collect)) {
@@ -42963,7 +44112,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_collect_k78)
+  WL_CASE(FID_Gpu_collect_k124)
     WL_POPN(1);
     Term _h_14 = STK(0);
     Term _h_13 = r0;
@@ -42977,7 +44126,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_collect_k79)
+  WL_CASE(FID_Gpu_collect_k125)
     WL_POPN(3);
     Term _f_37 = STK(0);
     Term _f_38 = STK(1);
@@ -42987,12 +44136,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (seq) {
       WL_ROOM(2);
       STK(0) = _h_15;
-      STK(1) = FID_Gpu_collect_k80;
+      STK(1) = FID_Gpu_collect_k126;
       WL_PUSHN(2);
     } else {
-      u64 _t_16 = task_node(e, FID_Gpu_collect_k80, WL_CONT, WL_IDX, 1);
+      u64 _t_16 = task_node(e, FID_Gpu_collect_k126, WL_CONT, WL_IDX, 1);
       e.mem[_t_16 + 0] = _h_15;
-      WL_CONT = term_tsk(FID_Gpu_collect_k80, _t_16);
+      WL_CONT = term_tsk(FID_Gpu_collect_k126, _t_16);
       WL_IDX = 1;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Gpu_collect)) {
@@ -43012,7 +44161,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_collect_k80)
+  WL_CASE(FID_Gpu_collect_k126)
     WL_POPN(1);
     Term _h_17 = STK(0);
     Term _h_16 = r0;
@@ -43026,7 +44175,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_collect_k81)
+  WL_CASE(FID_Gpu_collect_k127)
     WL_POPN(2);
     Term _f_44 = STK(0);
     Term _f_45 = STK(1);
@@ -43035,12 +44184,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (seq) {
       WL_ROOM(2);
       STK(0) = _h_18;
-      STK(1) = FID_Gpu_collect_k82;
+      STK(1) = FID_Gpu_collect_k128;
       WL_PUSHN(2);
     } else {
-      u64 _t_19 = task_node(e, FID_Gpu_collect_k82, WL_CONT, WL_IDX, 1);
+      u64 _t_19 = task_node(e, FID_Gpu_collect_k128, WL_CONT, WL_IDX, 1);
       e.mem[_t_19 + 0] = _h_18;
-      WL_CONT = term_tsk(FID_Gpu_collect_k82, _t_19);
+      WL_CONT = term_tsk(FID_Gpu_collect_k128, _t_19);
       WL_IDX = 1;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Gpu_collect)) {
@@ -43060,7 +44209,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_collect_k82)
+  WL_CASE(FID_Gpu_collect_k128)
     WL_POPN(1);
     Term _h_20 = STK(0);
     Term _h_19 = r0;
@@ -43074,7 +44223,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_collect_k83)
+  WL_CASE(FID_Gpu_collect_k129)
     WL_POPN(3);
     Term _f_48 = STK(0);
     Term _f_49 = STK(1);
@@ -43084,12 +44233,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (seq) {
       WL_ROOM(2);
       STK(0) = _h_21;
-      STK(1) = FID_Gpu_collect_k84;
+      STK(1) = FID_Gpu_collect_k130;
       WL_PUSHN(2);
     } else {
-      u64 _t_22 = task_node(e, FID_Gpu_collect_k84, WL_CONT, WL_IDX, 1);
+      u64 _t_22 = task_node(e, FID_Gpu_collect_k130, WL_CONT, WL_IDX, 1);
       e.mem[_t_22 + 0] = _h_21;
-      WL_CONT = term_tsk(FID_Gpu_collect_k84, _t_22);
+      WL_CONT = term_tsk(FID_Gpu_collect_k130, _t_22);
       WL_IDX = 1;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Gpu_collect)) {
@@ -43109,7 +44258,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_collect_k84)
+  WL_CASE(FID_Gpu_collect_k130)
     WL_POPN(1);
     Term _h_23 = STK(0);
     Term _h_22 = r0;
@@ -43123,7 +44272,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_collect_k85)
+  WL_CASE(FID_Gpu_collect_k131)
     WL_POPN(2);
     Term _f_53 = STK(0);
     Term _f_54 = STK(1);
@@ -43132,12 +44281,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (seq) {
       WL_ROOM(2);
       STK(0) = _h_24;
-      STK(1) = FID_Gpu_collect_k86;
+      STK(1) = FID_Gpu_collect_k132;
       WL_PUSHN(2);
     } else {
-      u64 _t_25 = task_node(e, FID_Gpu_collect_k86, WL_CONT, WL_IDX, 1);
+      u64 _t_25 = task_node(e, FID_Gpu_collect_k132, WL_CONT, WL_IDX, 1);
       e.mem[_t_25 + 0] = _h_24;
-      WL_CONT = term_tsk(FID_Gpu_collect_k86, _t_25);
+      WL_CONT = term_tsk(FID_Gpu_collect_k132, _t_25);
       WL_IDX = 1;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Gpu_collect)) {
@@ -43157,7 +44306,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_collect_k86)
+  WL_CASE(FID_Gpu_collect_k132)
     WL_POPN(1);
     Term _h_26 = STK(0);
     Term _h_25 = r0;
@@ -43171,7 +44320,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_collect_k87)
+  WL_CASE(FID_Gpu_collect_k133)
     WL_POPN(3);
     Term _f_57 = STK(0);
     Term _f_58 = STK(1);
@@ -43181,12 +44330,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (seq) {
       WL_ROOM(2);
       STK(0) = _h_27;
-      STK(1) = FID_Gpu_collect_k88;
+      STK(1) = FID_Gpu_collect_k134;
       WL_PUSHN(2);
     } else {
-      u64 _t_28 = task_node(e, FID_Gpu_collect_k88, WL_CONT, WL_IDX, 1);
+      u64 _t_28 = task_node(e, FID_Gpu_collect_k134, WL_CONT, WL_IDX, 1);
       e.mem[_t_28 + 0] = _h_27;
-      WL_CONT = term_tsk(FID_Gpu_collect_k88, _t_28);
+      WL_CONT = term_tsk(FID_Gpu_collect_k134, _t_28);
       WL_IDX = 1;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Gpu_collect)) {
@@ -43206,7 +44355,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_collect_k88)
+  WL_CASE(FID_Gpu_collect_k134)
     WL_POPN(1);
     Term _h_29 = STK(0);
     Term _h_28 = r0;
@@ -43220,7 +44369,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_collect_k89)
+  WL_CASE(FID_Gpu_collect_k135)
     Term _h_30 = r0;
     WL_OPEN
     u64 _nd_18 = heap_alloc(e, cls_fit(2));
@@ -43232,7 +44381,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_collect_k90)
+  WL_CASE(FID_Gpu_collect_k136)
     Term _h_31 = r0;
     WL_OPEN
     u64 _nd_21 = heap_alloc(e, cls_fit(2));
@@ -43259,7 +44408,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       u64 _sp_0 = term_peek(e.mem, _f_0);
       Term _f_1 = e.mem[_sp_0 + 0];
       Term _o_0[1];
-      if (spin_11(e, _o_0, _f_1, _d_0) == 0) {
+      if (spin_13(e, _o_0, _f_1, _d_0) == 0) {
         return 0;
       }
       r0 = _o_0[0];
@@ -43273,7 +44422,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         Term _f_4 = e.mem[_sp_2 + 0];
         Term _v_0 = 0;
         Term _o_1[1];
-        if (spin_11(e, _o_1, _f_2, _d_0) == 0) {
+        if (spin_13(e, _o_1, _f_2, _d_0) == 0) {
           return 0;
         }
         _v_0 = _o_1[0];
@@ -43289,7 +44438,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       } else {
         Term _v_1 = 0;
         Term _o_2[1];
-        if (spin_11(e, _o_2, _f_2, _d_0) == 0) {
+        if (spin_13(e, _o_2, _f_2, _d_0) == 0) {
           return 0;
         }
         _v_1 = _o_2[0];
@@ -43317,13 +44466,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
           WL_ROOM(3);
           STK(0) = _f_6;
           STK(1) = _f_8;
-          STK(2) = FID_Telomare_pexec_k94;
+          STK(2) = FID_Telomare_pexec_k140;
           WL_PUSHN(3);
         } else {
-          u64 _t_1 = task_node(e, FID_Telomare_pexec_k94, WL_CONT, WL_IDX, 1);
+          u64 _t_1 = task_node(e, FID_Telomare_pexec_k140, WL_CONT, WL_IDX, 1);
           e.mem[_t_1 + 0] = _f_6;
           e.mem[_t_1 + 1] = _f_8;
-          WL_CONT = term_tsk(FID_Telomare_pexec_k94, _t_1);
+          WL_CONT = term_tsk(FID_Telomare_pexec_k140, _t_1);
           WL_IDX = 2;
         }
         r0 = _f_5;
@@ -43339,12 +44488,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         if (seq) {
           WL_ROOM(2);
           STK(0) = _f_6;
-          STK(1) = FID_Telomare_pexec_k95;
+          STK(1) = FID_Telomare_pexec_k141;
           WL_PUSHN(2);
         } else {
-          u64 _t_3 = task_node(e, FID_Telomare_pexec_k95, WL_CONT, WL_IDX, 1);
+          u64 _t_3 = task_node(e, FID_Telomare_pexec_k141, WL_CONT, WL_IDX, 1);
           e.mem[_t_3 + 0] = _f_6;
-          WL_CONT = term_tsk(FID_Telomare_pexec_k95, _t_3);
+          WL_CONT = term_tsk(FID_Telomare_pexec_k141, _t_3);
           WL_IDX = 1;
         }
         if (!DEVICE && !seq && fid_nofk(FID_Telomare_exec)) {
@@ -43373,14 +44522,14 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
           STK(0) = _f_13;
           STK(1) = _f_15;
           STK(2) = _d_0;
-          STK(3) = FID_Telomare_pexec_k96;
+          STK(3) = FID_Telomare_pexec_k142;
           WL_PUSHN(4);
         } else {
-          u64 _t_6 = task_node(e, FID_Telomare_pexec_k96, WL_CONT, WL_IDX, 1);
+          u64 _t_6 = task_node(e, FID_Telomare_pexec_k142, WL_CONT, WL_IDX, 1);
           e.mem[_t_6 + 0] = _f_13;
           e.mem[_t_6 + 1] = _f_15;
           e.mem[_t_6 + 2] = _d_0;
-          WL_CONT = term_tsk(FID_Telomare_pexec_k96, _t_6);
+          WL_CONT = term_tsk(FID_Telomare_pexec_k142, _t_6);
           WL_IDX = 3;
         }
         r0 = _f_12;
@@ -43398,27 +44547,27 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         Term _f_19 = e.mem[_sp_7 + 1];
         if (!seq) {
           _d_0 = term_keep(e, _d_0, 1);
-          u64 _t_9 = task_node(e, FID_Telomare_pexec_j98, WL_CONT, WL_IDX, 2);
-          u64 _t_10 = task_node(e, FID_Telomare_pexec, term_tsk(FID_Telomare_pexec_j98, _t_9), 0, 0);
+          u64 _t_9 = task_node(e, FID_Telomare_pexec_j144, WL_CONT, WL_IDX, 2);
+          u64 _t_10 = task_node(e, FID_Telomare_pexec, term_tsk(FID_Telomare_pexec_j144, _t_9), 0, 0);
           e.mem[_t_10 + 0] = _f_12;
           e.mem[_t_10 + 1] = _f_18;
           e.mem[_t_10 + 2] = _d_0;
           e.mem[_t_10 + 3] = 0;
           e.mem[_t_9 + 0] = term_tsk(FID_Telomare_pexec, _t_10);
-          u64 _t_11 = task_node(e, FID_Telomare_pexec, term_tsk(FID_Telomare_pexec_j98, _t_9), 1, 0);
+          u64 _t_11 = task_node(e, FID_Telomare_pexec, term_tsk(FID_Telomare_pexec_j144, _t_9), 1, 0);
           e.mem[_t_11 + 0] = _f_13;
           e.mem[_t_11 + 1] = _f_19;
           e.mem[_t_11 + 2] = _d_0;
           e.mem[_t_11 + 3] = 0;
           e.mem[_t_9 + 1] = term_tsk(FID_Telomare_pexec, _t_11);
-          return term_tsk(FID_Telomare_pexec_j98, _t_9);
+          return term_tsk(FID_Telomare_pexec_j144, _t_9);
         }
         _d_0 = term_keep(e, _d_0, 1);
         WL_ROOM(4);
         STK(0) = _f_13;
         STK(1) = _f_19;
         STK(2) = _d_0;
-        STK(3) = FID_Telomare_pexec_k98;
+        STK(3) = FID_Telomare_pexec_k144;
         WL_PUSHN(4);
         r0 = _f_12;
         r1 = _f_18;
@@ -43435,13 +44584,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
           WL_ROOM(3);
           STK(0) = _f_13;
           STK(1) = _d_0;
-          STK(2) = FID_Telomare_pexec_k101;
+          STK(2) = FID_Telomare_pexec_k147;
           WL_PUSHN(3);
         } else {
-          u64 _t_14 = task_node(e, FID_Telomare_pexec_k101, WL_CONT, WL_IDX, 1);
+          u64 _t_14 = task_node(e, FID_Telomare_pexec_k147, WL_CONT, WL_IDX, 1);
           e.mem[_t_14 + 0] = _f_13;
           e.mem[_t_14 + 1] = _d_0;
-          WL_CONT = term_tsk(FID_Telomare_pexec_k101, _t_14);
+          WL_CONT = term_tsk(FID_Telomare_pexec_k147, _t_14);
           WL_IDX = 2;
         }
         if (!DEVICE && !seq && fid_nofk(FID_Telomare_exec)) {
@@ -43469,13 +44618,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
             WL_ROOM(3);
             STK(0) = _f_24;
             STK(1) = _f_26;
-            STK(2) = FID_Telomare_pexec_k103;
+            STK(2) = FID_Telomare_pexec_k149;
             WL_PUSHN(3);
           } else {
-            u64 _t_18 = task_node(e, FID_Telomare_pexec_k103, WL_CONT, WL_IDX, 1);
+            u64 _t_18 = task_node(e, FID_Telomare_pexec_k149, WL_CONT, WL_IDX, 1);
             e.mem[_t_18 + 0] = _f_24;
             e.mem[_t_18 + 1] = _f_26;
-            WL_CONT = term_tsk(FID_Telomare_pexec_k103, _t_18);
+            WL_CONT = term_tsk(FID_Telomare_pexec_k149, _t_18);
             WL_IDX = 2;
           }
           r0 = _f_23;
@@ -43498,14 +44647,14 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
             STK(0) = _f_24;
             STK(1) = _f_26;
             STK(2) = _f_30;
-            STK(3) = FID_Telomare_pexec_k105;
+            STK(3) = FID_Telomare_pexec_k151;
             WL_PUSHN(4);
           } else {
-            u64 _t_21 = task_node(e, FID_Telomare_pexec_k105, WL_CONT, WL_IDX, 1);
+            u64 _t_21 = task_node(e, FID_Telomare_pexec_k151, WL_CONT, WL_IDX, 1);
             e.mem[_t_21 + 0] = _f_24;
             e.mem[_t_21 + 1] = _f_26;
             e.mem[_t_21 + 2] = _f_30;
-            WL_CONT = term_tsk(FID_Telomare_pexec_k105, _t_21);
+            WL_CONT = term_tsk(FID_Telomare_pexec_k151, _t_21);
             WL_IDX = 3;
           }
           r0 = _f_23;
@@ -43524,25 +44673,25 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         Term _f_35 = e.mem[_sp_11 + 1];
         if (term_aux(_d_0) == CID____Spec_Atom) {
           if (!seq) {
-            u64 _t_24 = task_node(e, FID_Telomare_pexec_j107, WL_CONT, WL_IDX, 2);
-            u64 _t_25 = task_node(e, FID_Telomare_pexec, term_tsk(FID_Telomare_pexec_j107, _t_24), 0, 0);
+            u64 _t_24 = task_node(e, FID_Telomare_pexec_j153, WL_CONT, WL_IDX, 2);
+            u64 _t_25 = task_node(e, FID_Telomare_pexec, term_tsk(FID_Telomare_pexec_j153, _t_24), 0, 0);
             e.mem[_t_25 + 0] = _f_23;
             e.mem[_t_25 + 1] = _f_34;
             e.mem[_t_25 + 2] = term_pak(CID____Spec_Atom, 0);
             e.mem[_t_25 + 3] = 0;
             e.mem[_t_24 + 0] = term_tsk(FID_Telomare_pexec, _t_25);
-            u64 _t_26 = task_node(e, FID_Telomare_pexec, term_tsk(FID_Telomare_pexec_j107, _t_24), 1, 0);
+            u64 _t_26 = task_node(e, FID_Telomare_pexec, term_tsk(FID_Telomare_pexec_j153, _t_24), 1, 0);
             e.mem[_t_26 + 0] = _f_24;
             e.mem[_t_26 + 1] = _f_35;
             e.mem[_t_26 + 2] = term_pak(CID____Spec_Atom, 0);
             e.mem[_t_26 + 3] = 0;
             e.mem[_t_24 + 1] = term_tsk(FID_Telomare_pexec, _t_26);
-            return term_tsk(FID_Telomare_pexec_j107, _t_24);
+            return term_tsk(FID_Telomare_pexec_j153, _t_24);
           }
           WL_ROOM(3);
           STK(0) = _f_24;
           STK(1) = _f_35;
-          STK(2) = FID_Telomare_pexec_k107;
+          STK(2) = FID_Telomare_pexec_k153;
           WL_PUSHN(3);
           r0 = _f_23;
           r1 = _f_34;
@@ -43560,26 +44709,26 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
           Term _f_39 = _fb_1[1];
           spare_free(e, cls_fit(2), _sp_12);
           if (!seq) {
-            u64 _t_29 = task_node(e, FID_Telomare_pexec_j110, WL_CONT, WL_IDX, 2);
-            u64 _t_30 = task_node(e, FID_Telomare_pexec, term_tsk(FID_Telomare_pexec_j110, _t_29), 0, 0);
+            u64 _t_29 = task_node(e, FID_Telomare_pexec_j156, WL_CONT, WL_IDX, 2);
+            u64 _t_30 = task_node(e, FID_Telomare_pexec, term_tsk(FID_Telomare_pexec_j156, _t_29), 0, 0);
             e.mem[_t_30 + 0] = _f_23;
             e.mem[_t_30 + 1] = _f_34;
             e.mem[_t_30 + 2] = _f_38;
             e.mem[_t_30 + 3] = 0;
             e.mem[_t_29 + 0] = term_tsk(FID_Telomare_pexec, _t_30);
-            u64 _t_31 = task_node(e, FID_Telomare_pexec, term_tsk(FID_Telomare_pexec_j110, _t_29), 1, 0);
+            u64 _t_31 = task_node(e, FID_Telomare_pexec, term_tsk(FID_Telomare_pexec_j156, _t_29), 1, 0);
             e.mem[_t_31 + 0] = _f_24;
             e.mem[_t_31 + 1] = _f_35;
             e.mem[_t_31 + 2] = _f_39;
             e.mem[_t_31 + 3] = 0;
             e.mem[_t_29 + 1] = term_tsk(FID_Telomare_pexec, _t_31);
-            return term_tsk(FID_Telomare_pexec_j110, _t_29);
+            return term_tsk(FID_Telomare_pexec_j156, _t_29);
           }
           WL_ROOM(4);
           STK(0) = _f_24;
           STK(1) = _f_35;
           STK(2) = _f_39;
-          STK(3) = FID_Telomare_pexec_k110;
+          STK(3) = FID_Telomare_pexec_k156;
           WL_PUSHN(4);
           r0 = _f_23;
           r1 = _f_34;
@@ -43596,12 +44745,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
           if (seq) {
             WL_ROOM(2);
             STK(0) = _f_24;
-            STK(1) = FID_Telomare_pexec_k113;
+            STK(1) = FID_Telomare_pexec_k159;
             WL_PUSHN(2);
           } else {
-            u64 _t_34 = task_node(e, FID_Telomare_pexec_k113, WL_CONT, WL_IDX, 1);
+            u64 _t_34 = task_node(e, FID_Telomare_pexec_k159, WL_CONT, WL_IDX, 1);
             e.mem[_t_34 + 0] = _f_24;
-            WL_CONT = term_tsk(FID_Telomare_pexec_k113, _t_34);
+            WL_CONT = term_tsk(FID_Telomare_pexec_k159, _t_34);
             WL_IDX = 1;
           }
           if (!DEVICE && !seq && fid_nofk(FID_Telomare_exec)) {
@@ -43625,13 +44774,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
             WL_ROOM(3);
             STK(0) = _f_24;
             STK(1) = _f_45;
-            STK(2) = FID_Telomare_pexec_k115;
+            STK(2) = FID_Telomare_pexec_k161;
             WL_PUSHN(3);
           } else {
-            u64 _t_38 = task_node(e, FID_Telomare_pexec_k115, WL_CONT, WL_IDX, 1);
+            u64 _t_38 = task_node(e, FID_Telomare_pexec_k161, WL_CONT, WL_IDX, 1);
             e.mem[_t_38 + 0] = _f_24;
             e.mem[_t_38 + 1] = _f_45;
-            WL_CONT = term_tsk(FID_Telomare_pexec_k115, _t_38);
+            WL_CONT = term_tsk(FID_Telomare_pexec_k161, _t_38);
             WL_IDX = 2;
           }
           if (!DEVICE && !seq && fid_nofk(FID_Telomare_exec)) {
@@ -43660,13 +44809,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
             WL_ROOM(3);
             STK(0) = _f_49;
             STK(1) = _f_51;
-            STK(2) = FID_Telomare_pexec_k117;
+            STK(2) = FID_Telomare_pexec_k163;
             WL_PUSHN(3);
           } else {
-            u64 _t_42 = task_node(e, FID_Telomare_pexec_k117, WL_CONT, WL_IDX, 1);
+            u64 _t_42 = task_node(e, FID_Telomare_pexec_k163, WL_CONT, WL_IDX, 1);
             e.mem[_t_42 + 0] = _f_49;
             e.mem[_t_42 + 1] = _f_51;
-            WL_CONT = term_tsk(FID_Telomare_pexec_k117, _t_42);
+            WL_CONT = term_tsk(FID_Telomare_pexec_k163, _t_42);
             WL_IDX = 2;
           }
           r0 = _f_48;
@@ -43689,14 +44838,14 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
             STK(0) = _f_49;
             STK(1) = _f_51;
             STK(2) = _f_54;
-            STK(3) = FID_Telomare_pexec_k119;
+            STK(3) = FID_Telomare_pexec_k165;
             WL_PUSHN(4);
           } else {
-            u64 _t_45 = task_node(e, FID_Telomare_pexec_k119, WL_CONT, WL_IDX, 1);
+            u64 _t_45 = task_node(e, FID_Telomare_pexec_k165, WL_CONT, WL_IDX, 1);
             e.mem[_t_45 + 0] = _f_49;
             e.mem[_t_45 + 1] = _f_51;
             e.mem[_t_45 + 2] = _f_54;
-            WL_CONT = term_tsk(FID_Telomare_pexec_k119, _t_45);
+            WL_CONT = term_tsk(FID_Telomare_pexec_k165, _t_45);
             WL_IDX = 3;
           }
           r0 = _f_48;
@@ -43715,25 +44864,25 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         Term _f_60 = e.mem[_sp_17 + 1];
         if (term_aux(_d_0) == CID____Spec_Atom) {
           if (!seq) {
-            u64 _t_48 = task_node(e, FID_Telomare_pexec_j121, WL_CONT, WL_IDX, 2);
-            u64 _t_49 = task_node(e, FID_Telomare_pexec, term_tsk(FID_Telomare_pexec_j121, _t_48), 0, 0);
+            u64 _t_48 = task_node(e, FID_Telomare_pexec_j167, WL_CONT, WL_IDX, 2);
+            u64 _t_49 = task_node(e, FID_Telomare_pexec, term_tsk(FID_Telomare_pexec_j167, _t_48), 0, 0);
             e.mem[_t_49 + 0] = _f_48;
             e.mem[_t_49 + 1] = _f_59;
             e.mem[_t_49 + 2] = term_pak(CID____Spec_Atom, 0);
             e.mem[_t_49 + 3] = 0;
             e.mem[_t_48 + 0] = term_tsk(FID_Telomare_pexec, _t_49);
-            u64 _t_50 = task_node(e, FID_Telomare_pexec, term_tsk(FID_Telomare_pexec_j121, _t_48), 1, 0);
+            u64 _t_50 = task_node(e, FID_Telomare_pexec, term_tsk(FID_Telomare_pexec_j167, _t_48), 1, 0);
             e.mem[_t_50 + 0] = _f_49;
             e.mem[_t_50 + 1] = _f_60;
             e.mem[_t_50 + 2] = term_pak(CID____Spec_Atom, 0);
             e.mem[_t_50 + 3] = 0;
             e.mem[_t_48 + 1] = term_tsk(FID_Telomare_pexec, _t_50);
-            return term_tsk(FID_Telomare_pexec_j121, _t_48);
+            return term_tsk(FID_Telomare_pexec_j167, _t_48);
           }
           WL_ROOM(3);
           STK(0) = _f_49;
           STK(1) = _f_60;
-          STK(2) = FID_Telomare_pexec_k121;
+          STK(2) = FID_Telomare_pexec_k167;
           WL_PUSHN(3);
           r0 = _f_48;
           r1 = _f_59;
@@ -43751,26 +44900,26 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
           Term _f_64 = _fb_4[1];
           spare_free(e, cls_fit(2), _sp_18);
           if (!seq) {
-            u64 _t_53 = task_node(e, FID_Telomare_pexec_j124, WL_CONT, WL_IDX, 2);
-            u64 _t_54 = task_node(e, FID_Telomare_pexec, term_tsk(FID_Telomare_pexec_j124, _t_53), 0, 0);
+            u64 _t_53 = task_node(e, FID_Telomare_pexec_j170, WL_CONT, WL_IDX, 2);
+            u64 _t_54 = task_node(e, FID_Telomare_pexec, term_tsk(FID_Telomare_pexec_j170, _t_53), 0, 0);
             e.mem[_t_54 + 0] = _f_48;
             e.mem[_t_54 + 1] = _f_59;
             e.mem[_t_54 + 2] = _f_64;
             e.mem[_t_54 + 3] = 0;
             e.mem[_t_53 + 0] = term_tsk(FID_Telomare_pexec, _t_54);
-            u64 _t_55 = task_node(e, FID_Telomare_pexec, term_tsk(FID_Telomare_pexec_j124, _t_53), 1, 0);
+            u64 _t_55 = task_node(e, FID_Telomare_pexec, term_tsk(FID_Telomare_pexec_j170, _t_53), 1, 0);
             e.mem[_t_55 + 0] = _f_49;
             e.mem[_t_55 + 1] = _f_60;
             e.mem[_t_55 + 2] = _f_63;
             e.mem[_t_55 + 3] = 0;
             e.mem[_t_53 + 1] = term_tsk(FID_Telomare_pexec, _t_55);
-            return term_tsk(FID_Telomare_pexec_j124, _t_53);
+            return term_tsk(FID_Telomare_pexec_j170, _t_53);
           }
           WL_ROOM(4);
           STK(0) = _f_49;
           STK(1) = _f_60;
           STK(2) = _f_63;
-          STK(3) = FID_Telomare_pexec_k124;
+          STK(3) = FID_Telomare_pexec_k170;
           WL_PUSHN(4);
           r0 = _f_48;
           r1 = _f_59;
@@ -43787,12 +44936,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
           if (seq) {
             WL_ROOM(2);
             STK(0) = _f_49;
-            STK(1) = FID_Telomare_pexec_k127;
+            STK(1) = FID_Telomare_pexec_k173;
             WL_PUSHN(2);
           } else {
-            u64 _t_58 = task_node(e, FID_Telomare_pexec_k127, WL_CONT, WL_IDX, 1);
+            u64 _t_58 = task_node(e, FID_Telomare_pexec_k173, WL_CONT, WL_IDX, 1);
             e.mem[_t_58 + 0] = _f_49;
-            WL_CONT = term_tsk(FID_Telomare_pexec_k127, _t_58);
+            WL_CONT = term_tsk(FID_Telomare_pexec_k173, _t_58);
             WL_IDX = 1;
           }
           if (!DEVICE && !seq && fid_nofk(FID_Telomare_exec)) {
@@ -43816,13 +44965,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
             WL_ROOM(3);
             STK(0) = _f_49;
             STK(1) = _f_69;
-            STK(2) = FID_Telomare_pexec_k129;
+            STK(2) = FID_Telomare_pexec_k175;
             WL_PUSHN(3);
           } else {
-            u64 _t_62 = task_node(e, FID_Telomare_pexec_k129, WL_CONT, WL_IDX, 1);
+            u64 _t_62 = task_node(e, FID_Telomare_pexec_k175, WL_CONT, WL_IDX, 1);
             e.mem[_t_62 + 0] = _f_49;
             e.mem[_t_62 + 1] = _f_69;
-            WL_CONT = term_tsk(FID_Telomare_pexec_k129, _t_62);
+            WL_CONT = term_tsk(FID_Telomare_pexec_k175, _t_62);
             WL_IDX = 2;
           }
           if (!DEVICE && !seq && fid_nofk(FID_Telomare_exec)) {
@@ -43846,11 +44995,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         Term _f_74 = e.mem[_sp_21 + 0];
         if (seq) {
           WL_ROOM(1);
-          STK(0) = FID_Telomare_pexec_k131;
+          STK(0) = FID_Telomare_pexec_k177;
           WL_PUSHN(1);
         } else {
-          u64 _t_66 = task_node(e, FID_Telomare_pexec_k131, WL_CONT, WL_IDX, 1);
-          WL_CONT = term_tsk(FID_Telomare_pexec_k131, _t_66);
+          u64 _t_66 = task_node(e, FID_Telomare_pexec_k177, WL_CONT, WL_IDX, 1);
+          WL_CONT = term_tsk(FID_Telomare_pexec_k177, _t_66);
           WL_IDX = 0;
         }
         r0 = _f_73;
@@ -43865,11 +45014,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       } else {
         if (seq) {
           WL_ROOM(1);
-          STK(0) = FID_Telomare_pexec_k132;
+          STK(0) = FID_Telomare_pexec_k178;
           WL_PUSHN(1);
         } else {
-          u64 _t_67 = task_node(e, FID_Telomare_pexec_k132, WL_CONT, WL_IDX, 1);
-          WL_CONT = term_tsk(FID_Telomare_pexec_k132, _t_67);
+          u64 _t_67 = task_node(e, FID_Telomare_pexec_k178, WL_CONT, WL_IDX, 1);
+          WL_CONT = term_tsk(FID_Telomare_pexec_k178, _t_67);
           WL_IDX = 0;
         }
         if (!DEVICE && !seq && fid_nofk(FID_Telomare_exec)) {
@@ -43892,11 +45041,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         Term _f_76 = e.mem[_sp_23 + 0];
         if (seq) {
           WL_ROOM(1);
-          STK(0) = FID_Telomare_pexec_k133;
+          STK(0) = FID_Telomare_pexec_k179;
           WL_PUSHN(1);
         } else {
-          u64 _t_69 = task_node(e, FID_Telomare_pexec_k133, WL_CONT, WL_IDX, 1);
-          WL_CONT = term_tsk(FID_Telomare_pexec_k133, _t_69);
+          u64 _t_69 = task_node(e, FID_Telomare_pexec_k179, WL_CONT, WL_IDX, 1);
+          WL_CONT = term_tsk(FID_Telomare_pexec_k179, _t_69);
           WL_IDX = 0;
         }
         r0 = _f_75;
@@ -43911,11 +45060,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       } else {
         if (seq) {
           WL_ROOM(1);
-          STK(0) = FID_Telomare_pexec_k134;
+          STK(0) = FID_Telomare_pexec_k180;
           WL_PUSHN(1);
         } else {
-          u64 _t_70 = task_node(e, FID_Telomare_pexec_k134, WL_CONT, WL_IDX, 1);
-          WL_CONT = term_tsk(FID_Telomare_pexec_k134, _t_70);
+          u64 _t_70 = task_node(e, FID_Telomare_pexec_k180, WL_CONT, WL_IDX, 1);
+          WL_CONT = term_tsk(FID_Telomare_pexec_k180, _t_70);
           WL_IDX = 0;
         }
         if (!DEVICE && !seq && fid_nofk(FID_Telomare_exec)) {
@@ -43939,7 +45088,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         Term _f_79 = e.mem[_sp_25 + 0];
         u32 _v_12 = 0;
         Term _o_3[1];
-        if (spin_14(e, _o_3, _f_77, _d_0) == 0) {
+        if (spin_16(e, _o_3, _f_77, _d_0) == 0) {
           return 0;
         }
         _v_12 = (u32)_o_3[0];
@@ -43955,7 +45104,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       } else {
         u32 _v_13 = 0;
         Term _o_4[1];
-        if (spin_14(e, _o_4, _f_77, _d_0) == 0) {
+        if (spin_16(e, _o_4, _f_77, _d_0) == 0) {
           return 0;
         }
         _v_13 = (u32)_o_4[0];
@@ -43984,14 +45133,14 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
           STK(0) = _f_81;
           STK(1) = _f_82;
           STK(2) = _d_0;
-          STK(3) = FID_Telomare_pexec_k135;
+          STK(3) = FID_Telomare_pexec_k181;
           WL_PUSHN(4);
         } else {
-          u64 _t_73 = task_node(e, FID_Telomare_pexec_k135, WL_CONT, WL_IDX, 1);
+          u64 _t_73 = task_node(e, FID_Telomare_pexec_k181, WL_CONT, WL_IDX, 1);
           e.mem[_t_73 + 0] = _f_81;
           e.mem[_t_73 + 1] = _f_82;
           e.mem[_t_73 + 2] = _d_0;
-          WL_CONT = term_tsk(FID_Telomare_pexec_k135, _t_73);
+          WL_CONT = term_tsk(FID_Telomare_pexec_k181, _t_73);
           WL_IDX = 3;
         }
         if (!DEVICE && !seq && fid_nofk(FID_Telomare_exec)) {
@@ -44011,13 +45160,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
           WL_ROOM(3);
           STK(0) = _f_81;
           STK(1) = _d_0;
-          STK(2) = FID_Telomare_pexec_k136;
+          STK(2) = FID_Telomare_pexec_k182;
           WL_PUSHN(3);
         } else {
-          u64 _t_76 = task_node(e, FID_Telomare_pexec_k136, WL_CONT, WL_IDX, 1);
+          u64 _t_76 = task_node(e, FID_Telomare_pexec_k182, WL_CONT, WL_IDX, 1);
           e.mem[_t_76 + 0] = _f_81;
           e.mem[_t_76 + 1] = _d_0;
-          WL_CONT = term_tsk(FID_Telomare_pexec_k136, _t_76);
+          WL_CONT = term_tsk(FID_Telomare_pexec_k182, _t_76);
           WL_IDX = 2;
         }
         if (!DEVICE && !seq && fid_nofk(FID_Telomare_exec)) {
@@ -44174,13 +45323,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
           WL_ROOM(3);
           STK(0) = _f_96;
           STK(1) = _f_97;
-          STK(2) = FID_Telomare_pexec_k137;
+          STK(2) = FID_Telomare_pexec_k183;
           WL_PUSHN(3);
         } else {
-          u64 _t_83 = task_node(e, FID_Telomare_pexec_k137, WL_CONT, WL_IDX, 1);
+          u64 _t_83 = task_node(e, FID_Telomare_pexec_k183, WL_CONT, WL_IDX, 1);
           e.mem[_t_83 + 0] = _f_96;
           e.mem[_t_83 + 1] = _f_97;
-          WL_CONT = term_tsk(FID_Telomare_pexec_k137, _t_83);
+          WL_CONT = term_tsk(FID_Telomare_pexec_k183, _t_83);
           WL_IDX = 2;
         }
         r0 = _f_96;
@@ -44196,12 +45345,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         if (seq) {
           WL_ROOM(2);
           STK(0) = _f_96;
-          STK(1) = FID_Telomare_pexec_k138;
+          STK(1) = FID_Telomare_pexec_k184;
           WL_PUSHN(2);
         } else {
-          u64 _t_85 = task_node(e, FID_Telomare_pexec_k138, WL_CONT, WL_IDX, 1);
+          u64 _t_85 = task_node(e, FID_Telomare_pexec_k184, WL_CONT, WL_IDX, 1);
           e.mem[_t_85 + 0] = _f_96;
-          WL_CONT = term_tsk(FID_Telomare_pexec_k138, _t_85);
+          WL_CONT = term_tsk(FID_Telomare_pexec_k184, _t_85);
           WL_IDX = 1;
         }
         if (!DEVICE && !seq && fid_nofk(FID_Telomare_exec)) {
@@ -44224,13 +45373,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         WL_ROOM(3);
         STK(0) = _f_101;
         STK(1) = _f_102;
-        STK(2) = FID_Telomare_pexec_k139;
+        STK(2) = FID_Telomare_pexec_k185;
         WL_PUSHN(3);
       } else {
-        u64 _t_88 = task_node(e, FID_Telomare_pexec_k139, WL_CONT, WL_IDX, 1);
+        u64 _t_88 = task_node(e, FID_Telomare_pexec_k185, WL_CONT, WL_IDX, 1);
         e.mem[_t_88 + 0] = _f_101;
         e.mem[_t_88 + 1] = _f_102;
-        WL_CONT = term_tsk(FID_Telomare_pexec_k139, _t_88);
+        WL_CONT = term_tsk(FID_Telomare_pexec_k185, _t_88);
         WL_IDX = 2;
       }
       if (!DEVICE && !seq && fid_nofk(FID_Telomare_exec)) {
@@ -44252,13 +45401,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         WL_ROOM(3);
         STK(0) = _f_105;
         STK(1) = _f_106;
-        STK(2) = FID_Telomare_pexec_k140;
+        STK(2) = FID_Telomare_pexec_k186;
         WL_PUSHN(3);
       } else {
-        u64 _t_91 = task_node(e, FID_Telomare_pexec_k140, WL_CONT, WL_IDX, 1);
+        u64 _t_91 = task_node(e, FID_Telomare_pexec_k186, WL_CONT, WL_IDX, 1);
         e.mem[_t_91 + 0] = _f_105;
         e.mem[_t_91 + 1] = _f_106;
-        WL_CONT = term_tsk(FID_Telomare_pexec_k140, _t_91);
+        WL_CONT = term_tsk(FID_Telomare_pexec_k186, _t_91);
         WL_IDX = 2;
       }
       if (!DEVICE && !seq && fid_nofk(FID_Telomare_exec)) {
@@ -44280,13 +45429,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         WL_ROOM(3);
         STK(0) = _f_109;
         STK(1) = _f_110;
-        STK(2) = FID_Telomare_pexec_k141;
+        STK(2) = FID_Telomare_pexec_k187;
         WL_PUSHN(3);
       } else {
-        u64 _t_94 = task_node(e, FID_Telomare_pexec_k141, WL_CONT, WL_IDX, 1);
+        u64 _t_94 = task_node(e, FID_Telomare_pexec_k187, WL_CONT, WL_IDX, 1);
         e.mem[_t_94 + 0] = _f_109;
         e.mem[_t_94 + 1] = _f_110;
-        WL_CONT = term_tsk(FID_Telomare_pexec_k141, _t_94);
+        WL_CONT = term_tsk(FID_Telomare_pexec_k187, _t_94);
         WL_IDX = 2;
       }
       if (!DEVICE && !seq && fid_nofk(FID_Telomare_exec)) {
@@ -44308,13 +45457,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         WL_ROOM(3);
         STK(0) = _f_114;
         STK(1) = _f_115;
-        STK(2) = FID_Telomare_pexec_k143;
+        STK(2) = FID_Telomare_pexec_k189;
         WL_PUSHN(3);
       } else {
-        u64 _t_99 = task_node(e, FID_Telomare_pexec_k143, WL_CONT, WL_IDX, 1);
+        u64 _t_99 = task_node(e, FID_Telomare_pexec_k189, WL_CONT, WL_IDX, 1);
         e.mem[_t_99 + 0] = _f_114;
         e.mem[_t_99 + 1] = _f_115;
-        WL_CONT = term_tsk(FID_Telomare_pexec_k143, _t_99);
+        WL_CONT = term_tsk(FID_Telomare_pexec_k189, _t_99);
         WL_IDX = 2;
       }
       if (!DEVICE && !seq && fid_nofk(FID_Telomare_exec)) {
@@ -44334,7 +45483,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_k94)
+  WL_CASE(FID_Telomare_pexec_k140)
     WL_POPN(2);
     Term _f_9 = STK(0);
     Term _f_10 = STK(1);
@@ -44357,7 +45506,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_k95)
+  WL_CASE(FID_Telomare_pexec_k141)
     WL_POPN(1);
     Term _f_11 = STK(0);
     Term _h_1 = r0;
@@ -44377,7 +45526,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_k96)
+  WL_CASE(FID_Telomare_pexec_k142)
     WL_POPN(3);
     Term _f_16 = STK(0);
     Term _f_17 = STK(1);
@@ -44387,12 +45536,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (seq) {
       WL_ROOM(2);
       STK(0) = _h_2;
-      STK(1) = FID_Telomare_pexec_k97;
+      STK(1) = FID_Telomare_pexec_k143;
       WL_PUSHN(2);
     } else {
-      u64 _t_7 = task_node(e, FID_Telomare_pexec_k97, WL_CONT, WL_IDX, 1);
+      u64 _t_7 = task_node(e, FID_Telomare_pexec_k143, WL_CONT, WL_IDX, 1);
       e.mem[_t_7 + 0] = _h_2;
-      WL_CONT = term_tsk(FID_Telomare_pexec_k97, _t_7);
+      WL_CONT = term_tsk(FID_Telomare_pexec_k143, _t_7);
       WL_IDX = 1;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Telomare_pexec)) {
@@ -44412,7 +45561,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_k97)
+  WL_CASE(FID_Telomare_pexec_k143)
     WL_POPN(1);
     Term _h_4 = STK(0);
     Term _h_3 = r0;
@@ -44426,7 +45575,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_k98)
+  WL_CASE(FID_Telomare_pexec_k144)
     Term _f_20 = STK(-3);
     Term _f_21 = STK(-2);
     Term _d_2 = STK(-1);
@@ -44434,7 +45583,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     WL_OPEN
     WL_ROOM(2);
     STK(0) = _u_0;
-    STK(1) = FID_Telomare_pexec_k99;
+    STK(1) = FID_Telomare_pexec_k145;
     WL_PUSHN(2);
     if (!DEVICE && !seq && fid_nofk(FID_Telomare_pexec)) {
       u64 _t_12 = task_node(e, FID_Telomare_pexec, WL_CONT, WL_IDX, 0);
@@ -44453,25 +45602,25 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_k99)
+  WL_CASE(FID_Telomare_pexec_k145)
     WL_POPN(4);
     Term _u_1 = STK(3);
     Term _v_2 = r0;
     WL_OPEN
-    if (!DEVICE && !seq && fid_nofk(FID_Telomare_pexec_j98)) {
-      u64 _t_13 = task_node(e, FID_Telomare_pexec_j98, WL_CONT, WL_IDX, 0);
+    if (!DEVICE && !seq && fid_nofk(FID_Telomare_pexec_j144)) {
+      u64 _t_13 = task_node(e, FID_Telomare_pexec_j144, WL_CONT, WL_IDX, 0);
       e.mem[_t_13 + 0] = _u_1;
       e.mem[_t_13 + 1] = _v_2;
-      return term_tsk(FID_Telomare_pexec_j98, _t_13);
+      return term_tsk(FID_Telomare_pexec_j144, _t_13);
     }
     r0 = _u_1;
     r1 = _v_2;
-    WL_JMP(FID_Telomare_pexec_j98);
+    WL_JMP(FID_Telomare_pexec_j144);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_j98)
+  WL_CASE(FID_Telomare_pexec_j144)
     Term _u_2 = r0;
     Term _v_3 = r1;
     WL_OPEN
@@ -44484,7 +45633,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_k101)
+  WL_CASE(FID_Telomare_pexec_k147)
     WL_POPN(2);
     Term _f_22 = STK(0);
     Term _d_3 = STK(1);
@@ -44493,12 +45642,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (seq) {
       WL_ROOM(2);
       STK(0) = _h_5;
-      STK(1) = FID_Telomare_pexec_k102;
+      STK(1) = FID_Telomare_pexec_k148;
       WL_PUSHN(2);
     } else {
-      u64 _t_16 = task_node(e, FID_Telomare_pexec_k102, WL_CONT, WL_IDX, 1);
+      u64 _t_16 = task_node(e, FID_Telomare_pexec_k148, WL_CONT, WL_IDX, 1);
       e.mem[_t_16 + 0] = _h_5;
-      WL_CONT = term_tsk(FID_Telomare_pexec_k102, _t_16);
+      WL_CONT = term_tsk(FID_Telomare_pexec_k148, _t_16);
       WL_IDX = 1;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Telomare_exec)) {
@@ -44516,7 +45665,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_k102)
+  WL_CASE(FID_Telomare_pexec_k148)
     WL_POPN(1);
     Term _h_7 = STK(0);
     Term _h_6 = r0;
@@ -44530,7 +45679,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_k103)
+  WL_CASE(FID_Telomare_pexec_k149)
     WL_POPN(2);
     Term _f_27 = STK(0);
     Term _f_28 = STK(1);
@@ -44539,12 +45688,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (seq) {
       WL_ROOM(2);
       STK(0) = _h_8;
-      STK(1) = FID_Telomare_pexec_k104;
+      STK(1) = FID_Telomare_pexec_k150;
       WL_PUSHN(2);
     } else {
-      u64 _t_19 = task_node(e, FID_Telomare_pexec_k104, WL_CONT, WL_IDX, 1);
+      u64 _t_19 = task_node(e, FID_Telomare_pexec_k150, WL_CONT, WL_IDX, 1);
       e.mem[_t_19 + 0] = _h_8;
-      WL_CONT = term_tsk(FID_Telomare_pexec_k104, _t_19);
+      WL_CONT = term_tsk(FID_Telomare_pexec_k150, _t_19);
       WL_IDX = 1;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Telomare_pexec)) {
@@ -44564,7 +45713,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_k104)
+  WL_CASE(FID_Telomare_pexec_k150)
     WL_POPN(1);
     Term _h_10 = STK(0);
     Term _h_9 = r0;
@@ -44578,7 +45727,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_k105)
+  WL_CASE(FID_Telomare_pexec_k151)
     WL_POPN(3);
     Term _f_31 = STK(0);
     Term _f_32 = STK(1);
@@ -44588,12 +45737,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (seq) {
       WL_ROOM(2);
       STK(0) = _h_11;
-      STK(1) = FID_Telomare_pexec_k106;
+      STK(1) = FID_Telomare_pexec_k152;
       WL_PUSHN(2);
     } else {
-      u64 _t_22 = task_node(e, FID_Telomare_pexec_k106, WL_CONT, WL_IDX, 1);
+      u64 _t_22 = task_node(e, FID_Telomare_pexec_k152, WL_CONT, WL_IDX, 1);
       e.mem[_t_22 + 0] = _h_11;
-      WL_CONT = term_tsk(FID_Telomare_pexec_k106, _t_22);
+      WL_CONT = term_tsk(FID_Telomare_pexec_k152, _t_22);
       WL_IDX = 1;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Telomare_pexec)) {
@@ -44613,7 +45762,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_k106)
+  WL_CASE(FID_Telomare_pexec_k152)
     WL_POPN(1);
     Term _h_13 = STK(0);
     Term _h_12 = r0;
@@ -44627,14 +45776,14 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_k107)
+  WL_CASE(FID_Telomare_pexec_k153)
     Term _f_36 = STK(-2);
     Term _f_37 = STK(-1);
     Term _u_3 = r0;
     WL_OPEN
     WL_ROOM(2);
     STK(0) = _u_3;
-    STK(1) = FID_Telomare_pexec_k108;
+    STK(1) = FID_Telomare_pexec_k154;
     WL_PUSHN(2);
     if (!DEVICE && !seq && fid_nofk(FID_Telomare_pexec)) {
       u64 _t_27 = task_node(e, FID_Telomare_pexec, WL_CONT, WL_IDX, 0);
@@ -44653,25 +45802,25 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_k108)
+  WL_CASE(FID_Telomare_pexec_k154)
     WL_POPN(3);
     Term _u_4 = STK(2);
     Term _v_4 = r0;
     WL_OPEN
-    if (!DEVICE && !seq && fid_nofk(FID_Telomare_pexec_j107)) {
-      u64 _t_28 = task_node(e, FID_Telomare_pexec_j107, WL_CONT, WL_IDX, 0);
+    if (!DEVICE && !seq && fid_nofk(FID_Telomare_pexec_j153)) {
+      u64 _t_28 = task_node(e, FID_Telomare_pexec_j153, WL_CONT, WL_IDX, 0);
       e.mem[_t_28 + 0] = _u_4;
       e.mem[_t_28 + 1] = _v_4;
-      return term_tsk(FID_Telomare_pexec_j107, _t_28);
+      return term_tsk(FID_Telomare_pexec_j153, _t_28);
     }
     r0 = _u_4;
     r1 = _v_4;
-    WL_JMP(FID_Telomare_pexec_j107);
+    WL_JMP(FID_Telomare_pexec_j153);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_j107)
+  WL_CASE(FID_Telomare_pexec_j153)
     Term _u_5 = r0;
     Term _v_5 = r1;
     WL_OPEN
@@ -44684,7 +45833,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_k110)
+  WL_CASE(FID_Telomare_pexec_k156)
     Term _f_40 = STK(-3);
     Term _f_41 = STK(-2);
     Term _f_42 = STK(-1);
@@ -44692,7 +45841,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     WL_OPEN
     WL_ROOM(2);
     STK(0) = _u_6;
-    STK(1) = FID_Telomare_pexec_k111;
+    STK(1) = FID_Telomare_pexec_k157;
     WL_PUSHN(2);
     if (!DEVICE && !seq && fid_nofk(FID_Telomare_pexec)) {
       u64 _t_32 = task_node(e, FID_Telomare_pexec, WL_CONT, WL_IDX, 0);
@@ -44711,25 +45860,25 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_k111)
+  WL_CASE(FID_Telomare_pexec_k157)
     WL_POPN(4);
     Term _u_7 = STK(3);
     Term _v_6 = r0;
     WL_OPEN
-    if (!DEVICE && !seq && fid_nofk(FID_Telomare_pexec_j110)) {
-      u64 _t_33 = task_node(e, FID_Telomare_pexec_j110, WL_CONT, WL_IDX, 0);
+    if (!DEVICE && !seq && fid_nofk(FID_Telomare_pexec_j156)) {
+      u64 _t_33 = task_node(e, FID_Telomare_pexec_j156, WL_CONT, WL_IDX, 0);
       e.mem[_t_33 + 0] = _u_7;
       e.mem[_t_33 + 1] = _v_6;
-      return term_tsk(FID_Telomare_pexec_j110, _t_33);
+      return term_tsk(FID_Telomare_pexec_j156, _t_33);
     }
     r0 = _u_7;
     r1 = _v_6;
-    WL_JMP(FID_Telomare_pexec_j110);
+    WL_JMP(FID_Telomare_pexec_j156);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_j110)
+  WL_CASE(FID_Telomare_pexec_j156)
     Term _u_8 = r0;
     Term _v_7 = r1;
     WL_OPEN
@@ -44742,7 +45891,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_k113)
+  WL_CASE(FID_Telomare_pexec_k159)
     WL_POPN(1);
     Term _f_43 = STK(0);
     Term _h_14 = r0;
@@ -44750,12 +45899,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (seq) {
       WL_ROOM(2);
       STK(0) = _h_14;
-      STK(1) = FID_Telomare_pexec_k114;
+      STK(1) = FID_Telomare_pexec_k160;
       WL_PUSHN(2);
     } else {
-      u64 _t_36 = task_node(e, FID_Telomare_pexec_k114, WL_CONT, WL_IDX, 1);
+      u64 _t_36 = task_node(e, FID_Telomare_pexec_k160, WL_CONT, WL_IDX, 1);
       e.mem[_t_36 + 0] = _h_14;
-      WL_CONT = term_tsk(FID_Telomare_pexec_k114, _t_36);
+      WL_CONT = term_tsk(FID_Telomare_pexec_k160, _t_36);
       WL_IDX = 1;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Telomare_exec)) {
@@ -44773,7 +45922,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_k114)
+  WL_CASE(FID_Telomare_pexec_k160)
     WL_POPN(1);
     Term _h_16 = STK(0);
     Term _h_15 = r0;
@@ -44787,7 +45936,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_k115)
+  WL_CASE(FID_Telomare_pexec_k161)
     WL_POPN(2);
     Term _f_46 = STK(0);
     Term _f_47 = STK(1);
@@ -44796,12 +45945,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (seq) {
       WL_ROOM(2);
       STK(0) = _h_17;
-      STK(1) = FID_Telomare_pexec_k116;
+      STK(1) = FID_Telomare_pexec_k162;
       WL_PUSHN(2);
     } else {
-      u64 _t_40 = task_node(e, FID_Telomare_pexec_k116, WL_CONT, WL_IDX, 1);
+      u64 _t_40 = task_node(e, FID_Telomare_pexec_k162, WL_CONT, WL_IDX, 1);
       e.mem[_t_40 + 0] = _h_17;
-      WL_CONT = term_tsk(FID_Telomare_pexec_k116, _t_40);
+      WL_CONT = term_tsk(FID_Telomare_pexec_k162, _t_40);
       WL_IDX = 1;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Telomare_exec)) {
@@ -44819,7 +45968,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_k116)
+  WL_CASE(FID_Telomare_pexec_k162)
     WL_POPN(1);
     Term _h_19 = STK(0);
     Term _h_18 = r0;
@@ -44833,7 +45982,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_k117)
+  WL_CASE(FID_Telomare_pexec_k163)
     WL_POPN(2);
     Term _f_52 = STK(0);
     Term _f_53 = STK(1);
@@ -44842,12 +45991,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (seq) {
       WL_ROOM(2);
       STK(0) = _h_20;
-      STK(1) = FID_Telomare_pexec_k118;
+      STK(1) = FID_Telomare_pexec_k164;
       WL_PUSHN(2);
     } else {
-      u64 _t_43 = task_node(e, FID_Telomare_pexec_k118, WL_CONT, WL_IDX, 1);
+      u64 _t_43 = task_node(e, FID_Telomare_pexec_k164, WL_CONT, WL_IDX, 1);
       e.mem[_t_43 + 0] = _h_20;
-      WL_CONT = term_tsk(FID_Telomare_pexec_k118, _t_43);
+      WL_CONT = term_tsk(FID_Telomare_pexec_k164, _t_43);
       WL_IDX = 1;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Telomare_pexec)) {
@@ -44867,7 +46016,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_k118)
+  WL_CASE(FID_Telomare_pexec_k164)
     WL_POPN(1);
     Term _h_22 = STK(0);
     Term _h_21 = r0;
@@ -44881,7 +46030,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_k119)
+  WL_CASE(FID_Telomare_pexec_k165)
     WL_POPN(3);
     Term _f_56 = STK(0);
     Term _f_57 = STK(1);
@@ -44891,12 +46040,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (seq) {
       WL_ROOM(2);
       STK(0) = _h_23;
-      STK(1) = FID_Telomare_pexec_k120;
+      STK(1) = FID_Telomare_pexec_k166;
       WL_PUSHN(2);
     } else {
-      u64 _t_46 = task_node(e, FID_Telomare_pexec_k120, WL_CONT, WL_IDX, 1);
+      u64 _t_46 = task_node(e, FID_Telomare_pexec_k166, WL_CONT, WL_IDX, 1);
       e.mem[_t_46 + 0] = _h_23;
-      WL_CONT = term_tsk(FID_Telomare_pexec_k120, _t_46);
+      WL_CONT = term_tsk(FID_Telomare_pexec_k166, _t_46);
       WL_IDX = 1;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Telomare_pexec)) {
@@ -44916,7 +46065,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_k120)
+  WL_CASE(FID_Telomare_pexec_k166)
     WL_POPN(1);
     Term _h_25 = STK(0);
     Term _h_24 = r0;
@@ -44930,14 +46079,14 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_k121)
+  WL_CASE(FID_Telomare_pexec_k167)
     Term _f_61 = STK(-2);
     Term _f_62 = STK(-1);
     Term _u_9 = r0;
     WL_OPEN
     WL_ROOM(2);
     STK(0) = _u_9;
-    STK(1) = FID_Telomare_pexec_k122;
+    STK(1) = FID_Telomare_pexec_k168;
     WL_PUSHN(2);
     if (!DEVICE && !seq && fid_nofk(FID_Telomare_pexec)) {
       u64 _t_51 = task_node(e, FID_Telomare_pexec, WL_CONT, WL_IDX, 0);
@@ -44956,25 +46105,25 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_k122)
+  WL_CASE(FID_Telomare_pexec_k168)
     WL_POPN(3);
     Term _u_10 = STK(2);
     Term _v_8 = r0;
     WL_OPEN
-    if (!DEVICE && !seq && fid_nofk(FID_Telomare_pexec_j121)) {
-      u64 _t_52 = task_node(e, FID_Telomare_pexec_j121, WL_CONT, WL_IDX, 0);
+    if (!DEVICE && !seq && fid_nofk(FID_Telomare_pexec_j167)) {
+      u64 _t_52 = task_node(e, FID_Telomare_pexec_j167, WL_CONT, WL_IDX, 0);
       e.mem[_t_52 + 0] = _u_10;
       e.mem[_t_52 + 1] = _v_8;
-      return term_tsk(FID_Telomare_pexec_j121, _t_52);
+      return term_tsk(FID_Telomare_pexec_j167, _t_52);
     }
     r0 = _u_10;
     r1 = _v_8;
-    WL_JMP(FID_Telomare_pexec_j121);
+    WL_JMP(FID_Telomare_pexec_j167);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_j121)
+  WL_CASE(FID_Telomare_pexec_j167)
     Term _u_11 = r0;
     Term _v_9 = r1;
     WL_OPEN
@@ -44987,7 +46136,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_k124)
+  WL_CASE(FID_Telomare_pexec_k170)
     Term _f_65 = STK(-3);
     Term _f_66 = STK(-2);
     Term _f_67 = STK(-1);
@@ -44995,7 +46144,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     WL_OPEN
     WL_ROOM(2);
     STK(0) = _u_12;
-    STK(1) = FID_Telomare_pexec_k125;
+    STK(1) = FID_Telomare_pexec_k171;
     WL_PUSHN(2);
     if (!DEVICE && !seq && fid_nofk(FID_Telomare_pexec)) {
       u64 _t_56 = task_node(e, FID_Telomare_pexec, WL_CONT, WL_IDX, 0);
@@ -45014,25 +46163,25 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_k125)
+  WL_CASE(FID_Telomare_pexec_k171)
     WL_POPN(4);
     Term _u_13 = STK(3);
     Term _v_10 = r0;
     WL_OPEN
-    if (!DEVICE && !seq && fid_nofk(FID_Telomare_pexec_j124)) {
-      u64 _t_57 = task_node(e, FID_Telomare_pexec_j124, WL_CONT, WL_IDX, 0);
+    if (!DEVICE && !seq && fid_nofk(FID_Telomare_pexec_j170)) {
+      u64 _t_57 = task_node(e, FID_Telomare_pexec_j170, WL_CONT, WL_IDX, 0);
       e.mem[_t_57 + 0] = _u_13;
       e.mem[_t_57 + 1] = _v_10;
-      return term_tsk(FID_Telomare_pexec_j124, _t_57);
+      return term_tsk(FID_Telomare_pexec_j170, _t_57);
     }
     r0 = _u_13;
     r1 = _v_10;
-    WL_JMP(FID_Telomare_pexec_j124);
+    WL_JMP(FID_Telomare_pexec_j170);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_j124)
+  WL_CASE(FID_Telomare_pexec_j170)
     Term _u_14 = r0;
     Term _v_11 = r1;
     WL_OPEN
@@ -45045,7 +46194,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_k127)
+  WL_CASE(FID_Telomare_pexec_k173)
     WL_POPN(1);
     Term _f_68 = STK(0);
     Term _h_26 = r0;
@@ -45053,12 +46202,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (seq) {
       WL_ROOM(2);
       STK(0) = _h_26;
-      STK(1) = FID_Telomare_pexec_k128;
+      STK(1) = FID_Telomare_pexec_k174;
       WL_PUSHN(2);
     } else {
-      u64 _t_60 = task_node(e, FID_Telomare_pexec_k128, WL_CONT, WL_IDX, 1);
+      u64 _t_60 = task_node(e, FID_Telomare_pexec_k174, WL_CONT, WL_IDX, 1);
       e.mem[_t_60 + 0] = _h_26;
-      WL_CONT = term_tsk(FID_Telomare_pexec_k128, _t_60);
+      WL_CONT = term_tsk(FID_Telomare_pexec_k174, _t_60);
       WL_IDX = 1;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Telomare_exec)) {
@@ -45076,7 +46225,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_k128)
+  WL_CASE(FID_Telomare_pexec_k174)
     WL_POPN(1);
     Term _h_28 = STK(0);
     Term _h_27 = r0;
@@ -45090,7 +46239,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_k129)
+  WL_CASE(FID_Telomare_pexec_k175)
     WL_POPN(2);
     Term _f_71 = STK(0);
     Term _f_72 = STK(1);
@@ -45099,12 +46248,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (seq) {
       WL_ROOM(2);
       STK(0) = _h_29;
-      STK(1) = FID_Telomare_pexec_k130;
+      STK(1) = FID_Telomare_pexec_k176;
       WL_PUSHN(2);
     } else {
-      u64 _t_64 = task_node(e, FID_Telomare_pexec_k130, WL_CONT, WL_IDX, 1);
+      u64 _t_64 = task_node(e, FID_Telomare_pexec_k176, WL_CONT, WL_IDX, 1);
       e.mem[_t_64 + 0] = _h_29;
-      WL_CONT = term_tsk(FID_Telomare_pexec_k130, _t_64);
+      WL_CONT = term_tsk(FID_Telomare_pexec_k176, _t_64);
       WL_IDX = 1;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Telomare_exec)) {
@@ -45122,7 +46271,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_k130)
+  WL_CASE(FID_Telomare_pexec_k176)
     WL_POPN(1);
     Term _h_31 = STK(0);
     Term _h_30 = r0;
@@ -45136,7 +46285,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_k131)
+  WL_CASE(FID_Telomare_pexec_k177)
     Term _h_32 = r0;
     WL_OPEN
     u64 _nd_15 = heap_alloc(e, cls_fit(2));
@@ -45148,7 +46297,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_k132)
+  WL_CASE(FID_Telomare_pexec_k178)
     Term _h_33 = r0;
     WL_OPEN
     u64 _nd_16 = heap_alloc(e, cls_fit(2));
@@ -45160,7 +46309,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_k133)
+  WL_CASE(FID_Telomare_pexec_k179)
     Term _h_34 = r0;
     WL_OPEN
     u64 _nd_17 = heap_alloc(e, cls_fit(2));
@@ -45172,7 +46321,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_k134)
+  WL_CASE(FID_Telomare_pexec_k180)
     Term _h_35 = r0;
     WL_OPEN
     u64 _nd_18 = heap_alloc(e, cls_fit(2));
@@ -45184,7 +46333,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_k135)
+  WL_CASE(FID_Telomare_pexec_k181)
     WL_POPN(3);
     Term _f_83 = STK(0);
     Term _f_84 = STK(1);
@@ -45193,7 +46342,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     WL_OPEN
     u32 _v_14 = 0;
     Term _o_5[1];
-    if (spin_15(e, _o_5, _h_36) == 0) {
+    if (spin_17(e, _o_5, _h_36) == 0) {
       return 0;
     }
     _v_14 = (u32)_o_5[0];
@@ -45214,7 +46363,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_k136)
+  WL_CASE(FID_Telomare_pexec_k182)
     WL_POPN(2);
     Term _f_87 = STK(0);
     Term _d_6 = STK(1);
@@ -45222,7 +46371,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     WL_OPEN
     u32 _v_15 = 0;
     Term _o_6[1];
-    if (spin_15(e, _o_6, _h_37) == 0) {
+    if (spin_17(e, _o_6, _h_37) == 0) {
       return 0;
     }
     _v_15 = (u32)_o_6[0];
@@ -45241,7 +46390,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_k137)
+  WL_CASE(FID_Telomare_pexec_k183)
     WL_POPN(2);
     Term _f_98 = STK(0);
     Term _f_99 = STK(1);
@@ -45264,7 +46413,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_k138)
+  WL_CASE(FID_Telomare_pexec_k184)
     WL_POPN(1);
     Term _f_100 = STK(0);
     Term _h_39 = r0;
@@ -45284,7 +46433,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_k139)
+  WL_CASE(FID_Telomare_pexec_k185)
     WL_POPN(2);
     Term _f_103 = STK(0);
     Term _f_104 = STK(1);
@@ -45292,7 +46441,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     WL_OPEN
     u32 _v_16 = 0;
     Term _o_7[1];
-    if (spin_14(e, _o_7, _f_103, _d1_0) == 0) {
+    if (spin_16(e, _o_7, _f_103, _d1_0) == 0) {
       return 0;
     }
     _v_16 = (u32)_o_7[0];
@@ -45311,7 +46460,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_k140)
+  WL_CASE(FID_Telomare_pexec_k186)
     WL_POPN(2);
     Term _f_107 = STK(0);
     Term _f_108 = STK(1);
@@ -45319,7 +46468,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     WL_OPEN
     u32 _v_17 = 0;
     Term _o_8[1];
-    if (spin_14(e, _o_8, _f_107, _d1_1) == 0) {
+    if (spin_16(e, _o_8, _f_107, _d1_1) == 0) {
       return 0;
     }
     _v_17 = (u32)_o_8[0];
@@ -45338,7 +46487,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_k141)
+  WL_CASE(FID_Telomare_pexec_k187)
     WL_POPN(2);
     Term _f_111 = STK(0);
     Term _f_112 = STK(1);
@@ -45349,13 +46498,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       WL_ROOM(3);
       STK(0) = _f_112;
       STK(1) = _d1_2;
-      STK(2) = FID_Telomare_pexec_k142;
+      STK(2) = FID_Telomare_pexec_k188;
       WL_PUSHN(3);
     } else {
-      u64 _t_96 = task_node(e, FID_Telomare_pexec_k142, WL_CONT, WL_IDX, 1);
+      u64 _t_96 = task_node(e, FID_Telomare_pexec_k188, WL_CONT, WL_IDX, 1);
       e.mem[_t_96 + 0] = _f_112;
       e.mem[_t_96 + 1] = _d1_2;
-      WL_CONT = term_tsk(FID_Telomare_pexec_k142, _t_96);
+      WL_CONT = term_tsk(FID_Telomare_pexec_k188, _t_96);
       WL_IDX = 2;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Telomare_exec)) {
@@ -45373,7 +46522,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_k142)
+  WL_CASE(FID_Telomare_pexec_k188)
     WL_POPN(2);
     Term _f_113 = STK(0);
     Term _d1_3 = STK(1);
@@ -45381,7 +46530,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     WL_OPEN
     u32 _v_18 = 0;
     Term _o_9[1];
-    if (spin_15(e, _o_9, _h_40) == 0) {
+    if (spin_17(e, _o_9, _h_40) == 0) {
       return 0;
     }
     _v_18 = (u32)_o_9[0];
@@ -45400,7 +46549,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_k143)
+  WL_CASE(FID_Telomare_pexec_k189)
     WL_POPN(2);
     Term _f_116 = STK(0);
     Term _f_117 = STK(1);
@@ -45411,13 +46560,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       WL_ROOM(3);
       STK(0) = _f_117;
       STK(1) = _d1_4;
-      STK(2) = FID_Telomare_pexec_k144;
+      STK(2) = FID_Telomare_pexec_k190;
       WL_PUSHN(3);
     } else {
-      u64 _t_101 = task_node(e, FID_Telomare_pexec_k144, WL_CONT, WL_IDX, 1);
+      u64 _t_101 = task_node(e, FID_Telomare_pexec_k190, WL_CONT, WL_IDX, 1);
       e.mem[_t_101 + 0] = _f_117;
       e.mem[_t_101 + 1] = _d1_4;
-      WL_CONT = term_tsk(FID_Telomare_pexec_k144, _t_101);
+      WL_CONT = term_tsk(FID_Telomare_pexec_k190, _t_101);
       WL_IDX = 2;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Telomare_exec)) {
@@ -45435,7 +46584,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_pexec_k144)
+  WL_CASE(FID_Telomare_pexec_k190)
     WL_POPN(2);
     Term _f_118 = STK(0);
     Term _d1_5 = STK(1);
@@ -45443,7 +46592,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     WL_OPEN
     u32 _v_19 = 0;
     Term _o_10[1];
-    if (spin_15(e, _o_10, _h_41) == 0) {
+    if (spin_17(e, _o_10, _h_41) == 0) {
       return 0;
     }
     _v_19 = (u32)_o_10[0];
@@ -45477,11 +46626,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       spare_free(e, cls_fit(1), _sp_0);
       if (seq) {
         WL_ROOM(1);
-        STK(0) = FID_Telomare_cat_k155;
+        STK(0) = FID_Telomare_cat_k201;
         WL_PUSHN(1);
       } else {
-        u64 _t_0 = task_node(e, FID_Telomare_cat_k155, WL_CONT, WL_IDX, 1);
-        WL_CONT = term_tsk(FID_Telomare_cat_k155, _t_0);
+        u64 _t_0 = task_node(e, FID_Telomare_cat_k201, WL_CONT, WL_IDX, 1);
+        WL_CONT = term_tsk(FID_Telomare_cat_k201, _t_0);
         WL_IDX = 0;
       }
       r0 = _f_0;
@@ -45496,11 +46645,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       spare_free(e, cls_fit(1), _sp_1);
       if (seq) {
         WL_ROOM(1);
-        STK(0) = FID_Telomare_cat_k156;
+        STK(0) = FID_Telomare_cat_k202;
         WL_PUSHN(1);
       } else {
-        u64 _t_1 = task_node(e, FID_Telomare_cat_k156, WL_CONT, WL_IDX, 1);
-        WL_CONT = term_tsk(FID_Telomare_cat_k156, _t_1);
+        u64 _t_1 = task_node(e, FID_Telomare_cat_k202, WL_CONT, WL_IDX, 1);
+        WL_CONT = term_tsk(FID_Telomare_cat_k202, _t_1);
         WL_IDX = 0;
       }
       r0 = _f_1;
@@ -45514,7 +46663,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_cat_k155)
+  WL_CASE(FID_Telomare_cat_k201)
     Term _h_0 = r0;
     WL_OPEN
     u64 _nd_0 = heap_alloc(e, cls_fit(1));
@@ -45525,7 +46674,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_cat_k156)
+  WL_CASE(FID_Telomare_cat_k202)
     Term _h_1 = r0;
     WL_OPEN
     u64 _nd_1 = heap_alloc(e, cls_fit(1));
@@ -45543,16 +46692,16 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     WL_OPEN
     if (_x_1 == 1) {
       term_sink(e, _s_0);
-      r0 = term_clo(FID_warn_c169, 0);
+      r0 = term_clo(FID_warn_c215, 0);
       WL_RETN(1);
     } else {
       if (seq) {
         WL_ROOM(1);
-        STK(0) = FID_warn_k170;
+        STK(0) = FID_warn_k216;
         WL_PUSHN(1);
       } else {
-        u64 _t_1 = task_node(e, FID_warn_k170, WL_CONT, WL_IDX, 1);
-        WL_CONT = term_tsk(FID_warn_k170, _t_1);
+        u64 _t_1 = task_node(e, FID_warn_k216, WL_CONT, WL_IDX, 1);
+        WL_CONT = term_tsk(FID_warn_k216, _t_1);
         WL_IDX = 0;
       }
       if (!DEVICE && !seq && fid_nofk(FID_String_append)) {
@@ -45569,7 +46718,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_warn_c169)
+  WL_CASE(FID_warn_c215)
     Term _x_2 = r0;
     WL_OPEN
     if (!DEVICE && !seq && fid_nofk(FID_IO_pure)) {
@@ -45585,7 +46734,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_warn_k170)
+  WL_CASE(FID_warn_k216)
     Term _h_0 = r0;
     WL_OPEN
     u64 _nd_0 = heap_alloc(e, cls_fit(1));
@@ -45605,11 +46754,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (_cfg_1 == 1) {
       if (seq) {
         WL_ROOM(1);
-        STK(0) = FID_input_k172;
+        STK(0) = FID_input_k218;
         WL_PUSHN(1);
       } else {
-        u64 _t_0 = task_node(e, FID_input_k172, WL_CONT, WL_IDX, 1);
-        WL_CONT = term_tsk(FID_input_k172, _t_0);
+        u64 _t_0 = task_node(e, FID_input_k218, WL_CONT, WL_IDX, 1);
+        WL_CONT = term_tsk(FID_input_k218, _t_0);
         WL_IDX = 0;
       }
       if (!DEVICE && !seq && fid_nofk(FID_Lang_d_str)) {
@@ -45664,7 +46813,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_input_k172)
+  WL_CASE(FID_input_k218)
     Term _h_0 = r0;
     WL_OPEN
     r0 = _h_0;
@@ -45762,10 +46911,10 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
           STK(29) = _15_28;
           STK(30) = _15_29;
           STK(31) = _15_30;
-          STK(32) = FID_cut_k174;
+          STK(32) = FID_cut_k220;
           WL_PUSHN(33);
         } else {
-          u64 _t_0 = task_node(e, FID_cut_k174, WL_CONT, WL_IDX, 1);
+          u64 _t_0 = task_node(e, FID_cut_k220, WL_CONT, WL_IDX, 1);
           e.mem[_t_0 + 0] = _14_0;
           e.mem[_t_0 + 1] = _15_0;
           e.mem[_t_0 + 2] = _15_1;
@@ -45798,7 +46947,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
           e.mem[_t_0 + 29] = _15_28;
           e.mem[_t_0 + 30] = _15_29;
           e.mem[_t_0 + 31] = _15_30;
-          WL_CONT = term_tsk(FID_cut_k174, _t_0);
+          WL_CONT = term_tsk(FID_cut_k220, _t_0);
           WL_IDX = 32;
         }
         r0 = _f_1;
@@ -45811,7 +46960,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_cut_k174)
+  WL_CASE(FID_cut_k220)
     WL_POPN(32);
     u32 _14_1 = STK(0);
     u32 _15_31 = STK(1);
@@ -45850,7 +46999,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     u32 _h_2 = r2;
     WL_OPEN
     Term _o_0[3];
-    if (spin_22(e, _o_0, (((u64)_14_1 << 0) | ((u64)_15_31 << 1) | ((u64)_15_32 << 2) | ((u64)_15_33 << 3) | ((u64)_15_34 << 4) | ((u64)_15_35 << 5) | ((u64)_15_36 << 6) | ((u64)_15_37 << 7) | ((u64)_15_38 << 8) | ((u64)_15_39 << 9) | ((u64)_15_40 << 10) | ((u64)_15_41 << 11) | ((u64)_15_42 << 12) | ((u64)_15_43 << 13) | ((u64)_15_44 << 14) | ((u64)_15_45 << 15) | ((u64)_15_46 << 16) | ((u64)_15_47 << 17) | ((u64)_15_48 << 18) | ((u64)_15_49 << 19) | ((u64)_15_50 << 20) | ((u64)_15_51 << 21) | ((u64)_15_52 << 22) | ((u64)_15_53 << 23) | ((u64)_15_54 << 24) | ((u64)_15_55 << 25) | ((u64)_15_56 << 26) | ((u64)_15_57 << 27) | ((u64)_15_58 << 28) | ((u64)_15_59 << 29) | ((u64)_15_60 << 30) | ((u64)_15_61 << 31)), _h_0, _h_1, _h_2) == 0) {
+    if (spin_23(e, _o_0, (((u64)_14_1 << 0) | ((u64)_15_31 << 1) | ((u64)_15_32 << 2) | ((u64)_15_33 << 3) | ((u64)_15_34 << 4) | ((u64)_15_35 << 5) | ((u64)_15_36 << 6) | ((u64)_15_37 << 7) | ((u64)_15_38 << 8) | ((u64)_15_39 << 9) | ((u64)_15_40 << 10) | ((u64)_15_41 << 11) | ((u64)_15_42 << 12) | ((u64)_15_43 << 13) | ((u64)_15_44 << 14) | ((u64)_15_45 << 15) | ((u64)_15_46 << 16) | ((u64)_15_47 << 17) | ((u64)_15_48 << 18) | ((u64)_15_49 << 19) | ((u64)_15_50 << 20) | ((u64)_15_51 << 21) | ((u64)_15_52 << 22) | ((u64)_15_53 << 23) | ((u64)_15_54 << 24) | ((u64)_15_55 << 25) | ((u64)_15_56 << 26) | ((u64)_15_57 << 27) | ((u64)_15_58 << 28) | ((u64)_15_59 << 29) | ((u64)_15_60 << 30) | ((u64)_15_61 << 31)), _h_0, _h_1, _h_2) == 0) {
       return 0;
     }
     r0 = _o_0[0];
@@ -45871,12 +47020,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       if (seq) {
         WL_ROOM(2);
         STK(0) = _d_0;
-        STK(1) = FID_out_k176;
+        STK(1) = FID_out_k222;
         WL_PUSHN(2);
       } else {
-        u64 _t_0 = task_node(e, FID_out_k176, WL_CONT, WL_IDX, 1);
+        u64 _t_0 = task_node(e, FID_out_k222, WL_CONT, WL_IDX, 1);
         e.mem[_t_0 + 0] = _d_0;
-        WL_CONT = term_tsk(FID_out_k176, _t_0);
+        WL_CONT = term_tsk(FID_out_k222, _t_0);
         WL_IDX = 1;
       }
       if (!DEVICE && !seq && fid_nofk(FID_Lang_text_of)) {
@@ -45931,7 +47080,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_out_k176)
+  WL_CASE(FID_out_k222)
     WL_POPN(1);
     Term _d_1 = STK(0);
     u32 _h_0 = r0;
@@ -45961,12 +47110,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (seq) {
       WL_ROOM(2);
       STK(0) = _c_0;
-      STK(1) = FID_Telomare_go_k178;
+      STK(1) = FID_Telomare_go_k224;
       WL_PUSHN(2);
     } else {
-      u64 _t_0 = task_node(e, FID_Telomare_go_k178, WL_CONT, WL_IDX, 1);
+      u64 _t_0 = task_node(e, FID_Telomare_go_k224, WL_CONT, WL_IDX, 1);
       e.mem[_t_0 + 0] = _c_0;
-      WL_CONT = term_tsk(FID_Telomare_go_k178, _t_0);
+      WL_CONT = term_tsk(FID_Telomare_go_k224, _t_0);
       WL_IDX = 1;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Telomare_exec)) {
@@ -45984,13 +47133,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_go_k178)
+  WL_CASE(FID_Telomare_go_k224)
     WL_POPN(1);
     Term _c_1 = STK(0);
     Term _h_0 = r0;
     WL_OPEN
     Term _o_0[1];
-    if (spin_23(e, _o_0, _h_0, _c_1) == 0) {
+    if (spin_24(e, _o_0, _h_0, _c_1) == 0) {
       return 0;
     }
     r0 = _o_0[0];
@@ -46013,15 +47162,15 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       STK(1) = _m_0;
       STK(2) = _d_0;
       STK(3) = _c_0;
-      STK(4) = FID_Gpu_fork_k182;
+      STK(4) = FID_Gpu_fork_k228;
       WL_PUSHN(5);
     } else {
-      u64 _t_0 = task_node(e, FID_Gpu_fork_k182, WL_CONT, WL_IDX, 1);
+      u64 _t_0 = task_node(e, FID_Gpu_fork_k228, WL_CONT, WL_IDX, 1);
       e.mem[_t_0 + 0] = _f_0;
       e.mem[_t_0 + 1] = _m_0;
       e.mem[_t_0 + 2] = _d_0;
       e.mem[_t_0 + 3] = _c_0;
-      WL_CONT = term_tsk(FID_Gpu_fork_k182, _t_0);
+      WL_CONT = term_tsk(FID_Gpu_fork_k228, _t_0);
       WL_IDX = 4;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Gpu_collect)) {
@@ -46041,7 +47190,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_fork_k182)
+  WL_CASE(FID_Gpu_fork_k228)
     WL_POPN(4);
     Term _f_1 = STK(0);
     Term _m_1 = STK(1);
@@ -46056,32 +47205,30 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       STK(2) = _d_1;
       STK(3) = _c_1;
       STK(4) = _t_2;
-      STK(5) = FID_Gpu_fork_k183;
+      STK(5) = FID_Gpu_fork_k229;
       WL_PUSHN(6);
     } else {
-      u64 _t_3 = task_node(e, FID_Gpu_fork_k183, WL_CONT, WL_IDX, 1);
+      u64 _t_3 = task_node(e, FID_Gpu_fork_k229, WL_CONT, WL_IDX, 1);
       e.mem[_t_3 + 0] = _f_1;
       e.mem[_t_3 + 1] = _m_1;
       e.mem[_t_3 + 2] = _d_1;
       e.mem[_t_3 + 3] = _c_1;
       e.mem[_t_3 + 4] = _t_2;
-      WL_CONT = term_tsk(FID_Gpu_fork_k183, _t_3);
+      WL_CONT = term_tsk(FID_Gpu_fork_k229, _t_3);
       WL_IDX = 5;
     }
-    if (!DEVICE && !seq && fid_nofk(FID_Gpu_width)) {
-      u64 _t_4 = task_node(e, FID_Gpu_width, WL_CONT, WL_IDX, 0);
+    if (!DEVICE && !seq && fid_nofk(FID_Gpu_wide)) {
+      u64 _t_4 = task_node(e, FID_Gpu_wide, WL_CONT, WL_IDX, 0);
       e.mem[_t_4 + 0] = _t_2;
-      e.mem[_t_4 + 1] = 0ull;
-      return term_tsk(FID_Gpu_width, _t_4);
+      return term_tsk(FID_Gpu_wide, _t_4);
     }
     r0 = _t_2;
-    r1 = 0ull;
-    WL_JMP(FID_Gpu_width);
+    WL_JMP(FID_Gpu_wide);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_fork_k183)
+  WL_CASE(FID_Gpu_fork_k229)
     WL_POPN(5);
     Term _f_2 = STK(0);
     Term _m_2 = STK(1);
@@ -46090,21 +47237,15 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     Term _t_5 = STK(4);
     u32 _h_0 = r0;
     WL_OPEN
-    u32 _v_0 = 0;
-    Term _o_0[1];
-    if (spin_25(e, _o_0, _h_0) == 0) {
-      return 0;
-    }
-    _v_0 = (u32)_o_0[0];
-    if (_v_0 == 0) {
+    if (_h_0 == 0) {
       term_sink(e, _t_5);
       if (seq) {
         WL_ROOM(1);
-        STK(0) = FID_Gpu_fork_k184;
+        STK(0) = FID_Gpu_fork_k230;
         WL_PUSHN(1);
       } else {
-        u64 _t_6 = task_node(e, FID_Gpu_fork_k184, WL_CONT, WL_IDX, 1);
-        WL_CONT = term_tsk(FID_Gpu_fork_k184, _t_6);
+        u64 _t_6 = task_node(e, FID_Gpu_fork_k230, WL_CONT, WL_IDX, 1);
+        WL_CONT = term_tsk(FID_Gpu_fork_k230, _t_6);
         WL_IDX = 0;
       }
       if (!DEVICE && !seq && fid_nofk(FID_Gpu_cpu)) {
@@ -46129,16 +47270,16 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         STK(2) = _m_2;
         STK(3) = _d_2;
         STK(4) = _c_2;
-        STK(5) = FID_Gpu_fork_k186;
+        STK(5) = FID_Gpu_fork_k232;
         WL_PUSHN(6);
       } else {
-        u64 _t_9 = task_node(e, FID_Gpu_fork_k186, WL_CONT, WL_IDX, 1);
+        u64 _t_9 = task_node(e, FID_Gpu_fork_k232, WL_CONT, WL_IDX, 1);
         e.mem[_t_9 + 0] = _t_5;
         e.mem[_t_9 + 1] = _f_2;
         e.mem[_t_9 + 2] = _m_2;
         e.mem[_t_9 + 3] = _d_2;
         e.mem[_t_9 + 4] = _c_2;
-        WL_CONT = term_tsk(FID_Gpu_fork_k186, _t_9);
+        WL_CONT = term_tsk(FID_Gpu_fork_k232, _t_9);
         WL_IDX = 5;
       }
       if (!DEVICE && !seq && fid_nofk(FID_Gpu_flat)) {
@@ -46155,18 +47296,18 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_fork_k184)
+  WL_CASE(FID_Gpu_fork_k230)
     Term _h_1 = r0;
     WL_OPEN
     u64 _nd_0 = heap_alloc(e, cls_fit(1));
     e.mem[_nd_0 + 0] = _h_1;
-    r0 = term_clo(FID_Gpu_fork_c185, _nd_0);
+    r0 = term_clo(FID_Gpu_fork_c231, _nd_0);
     WL_RETN(1);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_fork_c185)
+  WL_CASE(FID_Gpu_fork_c231)
     Term _h_2 = r0;
     Term _x_0 = r1;
     WL_OPEN
@@ -46183,7 +47324,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_fork_k186)
+  WL_CASE(FID_Gpu_fork_k232)
     WL_POPN(5);
     Term _t_11 = STK(0);
     Term _f_3 = STK(1);
@@ -46199,13 +47340,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     e.mem[_nd_1 + 3] = _d_3;
     e.mem[_nd_1 + 4] = _c_3;
     e.mem[_nd_1 + 5] = _h_3;
-    r0 = term_clo(FID_Gpu_fork_c187, _nd_1);
+    r0 = term_clo(FID_Gpu_fork_c233, _nd_1);
     WL_RETN(1);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_fork_c187)
+  WL_CASE(FID_Gpu_fork_c233)
     Term _t_12 = r0;
     Term _f_4 = r1;
     Term _m_4 = r2;
@@ -46225,19 +47366,19 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (!DEVICE && !seq && fid_nofk(FID_IO_bind)) {
       u64 _t_17 = task_node(e, FID_IO_bind, WL_CONT, WL_IDX, 0);
       e.mem[_t_17 + 0] = term_clo(FID_Gpu_Gpu_run, _nd_2);
-      e.mem[_t_17 + 1] = term_clo(FID_Gpu_fork_c188, _nd_3);
+      e.mem[_t_17 + 1] = term_clo(FID_Gpu_fork_c234, _nd_3);
       e.mem[_t_17 + 2] = _x_1;
       return term_tsk(FID_IO_bind, _t_17);
     }
     r0 = term_clo(FID_Gpu_Gpu_run, _nd_2);
-    r1 = term_clo(FID_Gpu_fork_c188, _nd_3);
+    r1 = term_clo(FID_Gpu_fork_c234, _nd_3);
     r2 = _x_1;
     WL_JMP(FID_IO_bind);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_fork_c188)
+  WL_CASE(FID_Gpu_fork_c234)
     Term _t_13 = r0;
     Term _f_5 = r1;
     Term _m_5 = r2;
@@ -46247,11 +47388,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     WL_OPEN
     if (seq) {
       WL_ROOM(1);
-      STK(0) = FID_Gpu_fork_k189;
+      STK(0) = FID_Gpu_fork_k235;
       WL_PUSHN(1);
     } else {
-      u64 _t_14 = task_node(e, FID_Gpu_fork_k189, WL_CONT, WL_IDX, 1);
-      WL_CONT = term_tsk(FID_Gpu_fork_k189, _t_14);
+      u64 _t_14 = task_node(e, FID_Gpu_fork_k235, WL_CONT, WL_IDX, 1);
+      WL_CONT = term_tsk(FID_Gpu_fork_k235, _t_14);
       WL_IDX = 0;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Gpu_answer)) {
@@ -46275,18 +47416,18 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_fork_k189)
+  WL_CASE(FID_Gpu_fork_k235)
     Term _h_5 = r0;
     WL_OPEN
     u64 _nd_4 = heap_alloc(e, cls_fit(1));
     e.mem[_nd_4 + 0] = _h_5;
-    r0 = term_clo(FID_Gpu_fork_c190, _nd_4);
+    r0 = term_clo(FID_Gpu_fork_c236, _nd_4);
     WL_RETN(1);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_fork_c190)
+  WL_CASE(FID_Gpu_fork_c236)
     Term _h_6 = r0;
     Term _x_3 = r1;
     WL_OPEN
@@ -46317,7 +47458,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       u64 _sp_0 = term_peek(e.mem, _f_0);
       Term _f_1 = e.mem[_sp_0 + 0];
       Term _o_0[1];
-      if (spin_11(e, _o_0, _f_1, _d_0) == 0) {
+      if (spin_13(e, _o_0, _f_1, _d_0) == 0) {
         return 0;
       }
       r0 = _o_0[0];
@@ -46328,7 +47469,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       Term _f_3 = e.mem[_sp_1 + 1];
       Term _v_0 = 0;
       Term _o_1[1];
-      if (spin_11(e, _o_1, _f_2, _d_0) == 0) {
+      if (spin_13(e, _o_1, _f_2, _d_0) == 0) {
         return 0;
       }
       _v_0 = _o_1[0];
@@ -46346,12 +47487,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       if (seq) {
         WL_ROOM(2);
         STK(0) = _f_5;
-        STK(1) = FID_Telomare_exec_k194;
+        STK(1) = FID_Telomare_exec_k240;
         WL_PUSHN(2);
       } else {
-        u64 _t_0 = task_node(e, FID_Telomare_exec_k194, WL_CONT, WL_IDX, 1);
+        u64 _t_0 = task_node(e, FID_Telomare_exec_k240, WL_CONT, WL_IDX, 1);
         e.mem[_t_0 + 0] = _f_5;
-        WL_CONT = term_tsk(FID_Telomare_exec_k194, _t_0);
+        WL_CONT = term_tsk(FID_Telomare_exec_k240, _t_0);
         WL_IDX = 1;
       }
       r0 = _f_4;
@@ -46370,13 +47511,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         WL_ROOM(3);
         STK(0) = _f_8;
         STK(1) = _d_0;
-        STK(2) = FID_Telomare_exec_k195;
+        STK(2) = FID_Telomare_exec_k241;
         WL_PUSHN(3);
       } else {
-        u64 _t_2 = task_node(e, FID_Telomare_exec_k195, WL_CONT, WL_IDX, 1);
+        u64 _t_2 = task_node(e, FID_Telomare_exec_k241, WL_CONT, WL_IDX, 1);
         e.mem[_t_2 + 0] = _f_8;
         e.mem[_t_2 + 1] = _d_0;
-        WL_CONT = term_tsk(FID_Telomare_exec_k195, _t_2);
+        WL_CONT = term_tsk(FID_Telomare_exec_k241, _t_2);
         WL_IDX = 2;
       }
       r0 = _f_7;
@@ -46394,12 +47535,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         if (seq) {
           WL_ROOM(2);
           STK(0) = _f_11;
-          STK(1) = FID_Telomare_exec_k197;
+          STK(1) = FID_Telomare_exec_k243;
           WL_PUSHN(2);
         } else {
-          u64 _t_5 = task_node(e, FID_Telomare_exec_k197, WL_CONT, WL_IDX, 1);
+          u64 _t_5 = task_node(e, FID_Telomare_exec_k243, WL_CONT, WL_IDX, 1);
           e.mem[_t_5 + 0] = _f_11;
-          WL_CONT = term_tsk(FID_Telomare_exec_k197, _t_5);
+          WL_CONT = term_tsk(FID_Telomare_exec_k243, _t_5);
           WL_IDX = 1;
         }
         r0 = _f_10;
@@ -46419,13 +47560,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
           WL_ROOM(3);
           STK(0) = _f_11;
           STK(1) = _f_14;
-          STK(2) = FID_Telomare_exec_k199;
+          STK(2) = FID_Telomare_exec_k245;
           WL_PUSHN(3);
         } else {
-          u64 _t_8 = task_node(e, FID_Telomare_exec_k199, WL_CONT, WL_IDX, 1);
+          u64 _t_8 = task_node(e, FID_Telomare_exec_k245, WL_CONT, WL_IDX, 1);
           e.mem[_t_8 + 0] = _f_11;
           e.mem[_t_8 + 1] = _f_14;
-          WL_CONT = term_tsk(FID_Telomare_exec_k199, _t_8);
+          WL_CONT = term_tsk(FID_Telomare_exec_k245, _t_8);
           WL_IDX = 2;
         }
         r0 = _f_10;
@@ -46444,12 +47585,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         if (seq) {
           WL_ROOM(2);
           STK(0) = _f_18;
-          STK(1) = FID_Telomare_exec_k201;
+          STK(1) = FID_Telomare_exec_k247;
           WL_PUSHN(2);
         } else {
-          u64 _t_11 = task_node(e, FID_Telomare_exec_k201, WL_CONT, WL_IDX, 1);
+          u64 _t_11 = task_node(e, FID_Telomare_exec_k247, WL_CONT, WL_IDX, 1);
           e.mem[_t_11 + 0] = _f_18;
-          WL_CONT = term_tsk(FID_Telomare_exec_k201, _t_11);
+          WL_CONT = term_tsk(FID_Telomare_exec_k247, _t_11);
           WL_IDX = 1;
         }
         r0 = _f_17;
@@ -46469,13 +47610,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
           WL_ROOM(3);
           STK(0) = _f_18;
           STK(1) = _f_20;
-          STK(2) = FID_Telomare_exec_k203;
+          STK(2) = FID_Telomare_exec_k249;
           WL_PUSHN(3);
         } else {
-          u64 _t_14 = task_node(e, FID_Telomare_exec_k203, WL_CONT, WL_IDX, 1);
+          u64 _t_14 = task_node(e, FID_Telomare_exec_k249, WL_CONT, WL_IDX, 1);
           e.mem[_t_14 + 0] = _f_18;
           e.mem[_t_14 + 1] = _f_20;
-          WL_CONT = term_tsk(FID_Telomare_exec_k203, _t_14);
+          WL_CONT = term_tsk(FID_Telomare_exec_k249, _t_14);
           WL_IDX = 2;
         }
         r0 = _f_17;
@@ -46491,11 +47632,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       Term _f_24 = e.mem[_sp_8 + 0];
       if (seq) {
         WL_ROOM(1);
-        STK(0) = FID_Telomare_exec_k205;
+        STK(0) = FID_Telomare_exec_k251;
         WL_PUSHN(1);
       } else {
-        u64 _t_17 = task_node(e, FID_Telomare_exec_k205, WL_CONT, WL_IDX, 1);
-        WL_CONT = term_tsk(FID_Telomare_exec_k205, _t_17);
+        u64 _t_17 = task_node(e, FID_Telomare_exec_k251, WL_CONT, WL_IDX, 1);
+        WL_CONT = term_tsk(FID_Telomare_exec_k251, _t_17);
         WL_IDX = 0;
       }
       r0 = _f_24;
@@ -46510,11 +47651,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       Term _f_25 = e.mem[_sp_9 + 0];
       if (seq) {
         WL_ROOM(1);
-        STK(0) = FID_Telomare_exec_k206;
+        STK(0) = FID_Telomare_exec_k252;
         WL_PUSHN(1);
       } else {
-        u64 _t_18 = task_node(e, FID_Telomare_exec_k206, WL_CONT, WL_IDX, 1);
-        WL_CONT = term_tsk(FID_Telomare_exec_k206, _t_18);
+        u64 _t_18 = task_node(e, FID_Telomare_exec_k252, WL_CONT, WL_IDX, 1);
+        WL_CONT = term_tsk(FID_Telomare_exec_k252, _t_18);
         WL_IDX = 0;
       }
       r0 = _f_25;
@@ -46530,7 +47671,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       Term _f_27 = e.mem[_sp_10 + 1];
       u32 _v_1 = 0;
       Term _o_2[1];
-      if (spin_14(e, _o_2, _f_26, _d_0) == 0) {
+      if (spin_16(e, _o_2, _f_26, _d_0) == 0) {
         return 0;
       }
       _v_1 = (u32)_o_2[0];
@@ -46550,13 +47691,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         WL_ROOM(3);
         STK(0) = _f_29;
         STK(1) = _d_0;
-        STK(2) = FID_Telomare_exec_k207;
+        STK(2) = FID_Telomare_exec_k253;
         WL_PUSHN(3);
       } else {
-        u64 _t_19 = task_node(e, FID_Telomare_exec_k207, WL_CONT, WL_IDX, 1);
+        u64 _t_19 = task_node(e, FID_Telomare_exec_k253, WL_CONT, WL_IDX, 1);
         e.mem[_t_19 + 0] = _f_29;
         e.mem[_t_19 + 1] = _d_0;
-        WL_CONT = term_tsk(FID_Telomare_exec_k207, _t_19);
+        WL_CONT = term_tsk(FID_Telomare_exec_k253, _t_19);
         WL_IDX = 2;
       }
       r0 = _f_28;
@@ -46623,12 +47764,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       if (seq) {
         WL_ROOM(2);
         STK(0) = _f_35;
-        STK(1) = FID_Telomare_exec_k208;
+        STK(1) = FID_Telomare_exec_k254;
         WL_PUSHN(2);
       } else {
-        u64 _t_21 = task_node(e, FID_Telomare_exec_k208, WL_CONT, WL_IDX, 1);
+        u64 _t_21 = task_node(e, FID_Telomare_exec_k254, WL_CONT, WL_IDX, 1);
         e.mem[_t_21 + 0] = _f_35;
-        WL_CONT = term_tsk(FID_Telomare_exec_k208, _t_21);
+        WL_CONT = term_tsk(FID_Telomare_exec_k254, _t_21);
         WL_IDX = 1;
       }
       r0 = _f_35;
@@ -46646,13 +47787,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         WL_ROOM(3);
         STK(0) = _f_37;
         STK(1) = _f_38;
-        STK(2) = FID_Telomare_exec_k209;
+        STK(2) = FID_Telomare_exec_k255;
         WL_PUSHN(3);
       } else {
-        u64 _t_23 = task_node(e, FID_Telomare_exec_k209, WL_CONT, WL_IDX, 1);
+        u64 _t_23 = task_node(e, FID_Telomare_exec_k255, WL_CONT, WL_IDX, 1);
         e.mem[_t_23 + 0] = _f_37;
         e.mem[_t_23 + 1] = _f_38;
-        WL_CONT = term_tsk(FID_Telomare_exec_k209, _t_23);
+        WL_CONT = term_tsk(FID_Telomare_exec_k255, _t_23);
         WL_IDX = 2;
       }
       r0 = _f_38;
@@ -46670,13 +47811,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         WL_ROOM(3);
         STK(0) = _f_41;
         STK(1) = _f_42;
-        STK(2) = FID_Telomare_exec_k210;
+        STK(2) = FID_Telomare_exec_k256;
         WL_PUSHN(3);
       } else {
-        u64 _t_25 = task_node(e, FID_Telomare_exec_k210, WL_CONT, WL_IDX, 1);
+        u64 _t_25 = task_node(e, FID_Telomare_exec_k256, WL_CONT, WL_IDX, 1);
         e.mem[_t_25 + 0] = _f_41;
         e.mem[_t_25 + 1] = _f_42;
-        WL_CONT = term_tsk(FID_Telomare_exec_k210, _t_25);
+        WL_CONT = term_tsk(FID_Telomare_exec_k256, _t_25);
         WL_IDX = 2;
       }
       r0 = _f_42;
@@ -46694,13 +47835,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         WL_ROOM(3);
         STK(0) = _f_45;
         STK(1) = _f_46;
-        STK(2) = FID_Telomare_exec_k211;
+        STK(2) = FID_Telomare_exec_k257;
         WL_PUSHN(3);
       } else {
-        u64 _t_27 = task_node(e, FID_Telomare_exec_k211, WL_CONT, WL_IDX, 1);
+        u64 _t_27 = task_node(e, FID_Telomare_exec_k257, WL_CONT, WL_IDX, 1);
         e.mem[_t_27 + 0] = _f_45;
         e.mem[_t_27 + 1] = _f_46;
-        WL_CONT = term_tsk(FID_Telomare_exec_k211, _t_27);
+        WL_CONT = term_tsk(FID_Telomare_exec_k257, _t_27);
         WL_IDX = 2;
       }
       r0 = _f_46;
@@ -46718,13 +47859,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         WL_ROOM(3);
         STK(0) = _f_50;
         STK(1) = _f_51;
-        STK(2) = FID_Telomare_exec_k213;
+        STK(2) = FID_Telomare_exec_k259;
         WL_PUSHN(3);
       } else {
-        u64 _t_31 = task_node(e, FID_Telomare_exec_k213, WL_CONT, WL_IDX, 1);
+        u64 _t_31 = task_node(e, FID_Telomare_exec_k259, WL_CONT, WL_IDX, 1);
         e.mem[_t_31 + 0] = _f_50;
         e.mem[_t_31 + 1] = _f_51;
-        WL_CONT = term_tsk(FID_Telomare_exec_k213, _t_31);
+        WL_CONT = term_tsk(FID_Telomare_exec_k259, _t_31);
         WL_IDX = 2;
       }
       r0 = _f_51;
@@ -46740,7 +47881,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_exec_k194)
+  WL_CASE(FID_Telomare_exec_k240)
     WL_POPN(1);
     Term _f_6 = STK(0);
     Term _h_0 = r0;
@@ -46760,7 +47901,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_exec_k195)
+  WL_CASE(FID_Telomare_exec_k241)
     WL_POPN(2);
     Term _f_9 = STK(0);
     Term _d_1 = STK(1);
@@ -46769,12 +47910,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (seq) {
       WL_ROOM(2);
       STK(0) = _h_1;
-      STK(1) = FID_Telomare_exec_k196;
+      STK(1) = FID_Telomare_exec_k242;
       WL_PUSHN(2);
     } else {
-      u64 _t_3 = task_node(e, FID_Telomare_exec_k196, WL_CONT, WL_IDX, 1);
+      u64 _t_3 = task_node(e, FID_Telomare_exec_k242, WL_CONT, WL_IDX, 1);
       e.mem[_t_3 + 0] = _h_1;
-      WL_CONT = term_tsk(FID_Telomare_exec_k196, _t_3);
+      WL_CONT = term_tsk(FID_Telomare_exec_k242, _t_3);
       WL_IDX = 1;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Telomare_exec)) {
@@ -46792,7 +47933,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_exec_k196)
+  WL_CASE(FID_Telomare_exec_k242)
     WL_POPN(1);
     Term _h_3 = STK(0);
     Term _h_2 = r0;
@@ -46806,7 +47947,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_exec_k197)
+  WL_CASE(FID_Telomare_exec_k243)
     WL_POPN(1);
     Term _f_12 = STK(0);
     Term _h_4 = r0;
@@ -46814,12 +47955,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (seq) {
       WL_ROOM(2);
       STK(0) = _h_4;
-      STK(1) = FID_Telomare_exec_k198;
+      STK(1) = FID_Telomare_exec_k244;
       WL_PUSHN(2);
     } else {
-      u64 _t_6 = task_node(e, FID_Telomare_exec_k198, WL_CONT, WL_IDX, 1);
+      u64 _t_6 = task_node(e, FID_Telomare_exec_k244, WL_CONT, WL_IDX, 1);
       e.mem[_t_6 + 0] = _h_4;
-      WL_CONT = term_tsk(FID_Telomare_exec_k198, _t_6);
+      WL_CONT = term_tsk(FID_Telomare_exec_k244, _t_6);
       WL_IDX = 1;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Telomare_exec)) {
@@ -46837,7 +47978,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_exec_k198)
+  WL_CASE(FID_Telomare_exec_k244)
     WL_POPN(1);
     Term _h_6 = STK(0);
     Term _h_5 = r0;
@@ -46851,7 +47992,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_exec_k199)
+  WL_CASE(FID_Telomare_exec_k245)
     WL_POPN(2);
     Term _f_15 = STK(0);
     Term _f_16 = STK(1);
@@ -46860,12 +48001,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (seq) {
       WL_ROOM(2);
       STK(0) = _h_7;
-      STK(1) = FID_Telomare_exec_k200;
+      STK(1) = FID_Telomare_exec_k246;
       WL_PUSHN(2);
     } else {
-      u64 _t_9 = task_node(e, FID_Telomare_exec_k200, WL_CONT, WL_IDX, 1);
+      u64 _t_9 = task_node(e, FID_Telomare_exec_k246, WL_CONT, WL_IDX, 1);
       e.mem[_t_9 + 0] = _h_7;
-      WL_CONT = term_tsk(FID_Telomare_exec_k200, _t_9);
+      WL_CONT = term_tsk(FID_Telomare_exec_k246, _t_9);
       WL_IDX = 1;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Telomare_exec)) {
@@ -46883,7 +48024,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_exec_k200)
+  WL_CASE(FID_Telomare_exec_k246)
     WL_POPN(1);
     Term _h_9 = STK(0);
     Term _h_8 = r0;
@@ -46897,7 +48038,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_exec_k201)
+  WL_CASE(FID_Telomare_exec_k247)
     WL_POPN(1);
     Term _f_19 = STK(0);
     Term _h_10 = r0;
@@ -46905,12 +48046,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (seq) {
       WL_ROOM(2);
       STK(0) = _h_10;
-      STK(1) = FID_Telomare_exec_k202;
+      STK(1) = FID_Telomare_exec_k248;
       WL_PUSHN(2);
     } else {
-      u64 _t_12 = task_node(e, FID_Telomare_exec_k202, WL_CONT, WL_IDX, 1);
+      u64 _t_12 = task_node(e, FID_Telomare_exec_k248, WL_CONT, WL_IDX, 1);
       e.mem[_t_12 + 0] = _h_10;
-      WL_CONT = term_tsk(FID_Telomare_exec_k202, _t_12);
+      WL_CONT = term_tsk(FID_Telomare_exec_k248, _t_12);
       WL_IDX = 1;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Telomare_exec)) {
@@ -46928,7 +48069,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_exec_k202)
+  WL_CASE(FID_Telomare_exec_k248)
     WL_POPN(1);
     Term _h_12 = STK(0);
     Term _h_11 = r0;
@@ -46942,7 +48083,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_exec_k203)
+  WL_CASE(FID_Telomare_exec_k249)
     WL_POPN(2);
     Term _f_22 = STK(0);
     Term _f_23 = STK(1);
@@ -46951,12 +48092,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (seq) {
       WL_ROOM(2);
       STK(0) = _h_13;
-      STK(1) = FID_Telomare_exec_k204;
+      STK(1) = FID_Telomare_exec_k250;
       WL_PUSHN(2);
     } else {
-      u64 _t_15 = task_node(e, FID_Telomare_exec_k204, WL_CONT, WL_IDX, 1);
+      u64 _t_15 = task_node(e, FID_Telomare_exec_k250, WL_CONT, WL_IDX, 1);
       e.mem[_t_15 + 0] = _h_13;
-      WL_CONT = term_tsk(FID_Telomare_exec_k204, _t_15);
+      WL_CONT = term_tsk(FID_Telomare_exec_k250, _t_15);
       WL_IDX = 1;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Telomare_exec)) {
@@ -46974,7 +48115,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_exec_k204)
+  WL_CASE(FID_Telomare_exec_k250)
     WL_POPN(1);
     Term _h_15 = STK(0);
     Term _h_14 = r0;
@@ -46988,7 +48129,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_exec_k205)
+  WL_CASE(FID_Telomare_exec_k251)
     Term _h_16 = r0;
     WL_OPEN
     u64 _nd_5 = heap_alloc(e, cls_fit(2));
@@ -47000,7 +48141,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_exec_k206)
+  WL_CASE(FID_Telomare_exec_k252)
     Term _h_17 = r0;
     WL_OPEN
     u64 _nd_6 = heap_alloc(e, cls_fit(2));
@@ -47012,7 +48153,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_exec_k207)
+  WL_CASE(FID_Telomare_exec_k253)
     WL_POPN(2);
     Term _f_30 = STK(0);
     Term _d_2 = STK(1);
@@ -47020,7 +48161,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     WL_OPEN
     u32 _v_2 = 0;
     Term _o_3[1];
-    if (spin_15(e, _o_3, _h_18) == 0) {
+    if (spin_17(e, _o_3, _h_18) == 0) {
       return 0;
     }
     _v_2 = (u32)_o_3[0];
@@ -47039,7 +48180,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_exec_k208)
+  WL_CASE(FID_Telomare_exec_k254)
     WL_POPN(1);
     Term _f_36 = STK(0);
     Term _h_19 = r0;
@@ -47059,7 +48200,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_exec_k209)
+  WL_CASE(FID_Telomare_exec_k255)
     WL_POPN(2);
     Term _f_39 = STK(0);
     Term _f_40 = STK(1);
@@ -47067,7 +48208,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     WL_OPEN
     u32 _v_3 = 0;
     Term _o_4[1];
-    if (spin_14(e, _o_4, _f_39, _d1_0) == 0) {
+    if (spin_16(e, _o_4, _f_39, _d1_0) == 0) {
       return 0;
     }
     _v_3 = (u32)_o_4[0];
@@ -47086,7 +48227,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_exec_k210)
+  WL_CASE(FID_Telomare_exec_k256)
     WL_POPN(2);
     Term _f_43 = STK(0);
     Term _f_44 = STK(1);
@@ -47094,7 +48235,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     WL_OPEN
     u32 _v_4 = 0;
     Term _o_5[1];
-    if (spin_14(e, _o_5, _f_43, _d1_1) == 0) {
+    if (spin_16(e, _o_5, _f_43, _d1_1) == 0) {
       return 0;
     }
     _v_4 = (u32)_o_5[0];
@@ -47113,7 +48254,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_exec_k211)
+  WL_CASE(FID_Telomare_exec_k257)
     WL_POPN(2);
     Term _f_47 = STK(0);
     Term _f_48 = STK(1);
@@ -47124,13 +48265,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       WL_ROOM(3);
       STK(0) = _f_48;
       STK(1) = _d1_2;
-      STK(2) = FID_Telomare_exec_k212;
+      STK(2) = FID_Telomare_exec_k258;
       WL_PUSHN(3);
     } else {
-      u64 _t_28 = task_node(e, FID_Telomare_exec_k212, WL_CONT, WL_IDX, 1);
+      u64 _t_28 = task_node(e, FID_Telomare_exec_k258, WL_CONT, WL_IDX, 1);
       e.mem[_t_28 + 0] = _f_48;
       e.mem[_t_28 + 1] = _d1_2;
-      WL_CONT = term_tsk(FID_Telomare_exec_k212, _t_28);
+      WL_CONT = term_tsk(FID_Telomare_exec_k258, _t_28);
       WL_IDX = 2;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Telomare_exec)) {
@@ -47148,7 +48289,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_exec_k212)
+  WL_CASE(FID_Telomare_exec_k258)
     WL_POPN(2);
     Term _f_49 = STK(0);
     Term _d1_3 = STK(1);
@@ -47156,7 +48297,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     WL_OPEN
     u32 _v_5 = 0;
     Term _o_6[1];
-    if (spin_15(e, _o_6, _h_20) == 0) {
+    if (spin_17(e, _o_6, _h_20) == 0) {
       return 0;
     }
     _v_5 = (u32)_o_6[0];
@@ -47175,7 +48316,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_exec_k213)
+  WL_CASE(FID_Telomare_exec_k259)
     WL_POPN(2);
     Term _f_52 = STK(0);
     Term _f_53 = STK(1);
@@ -47186,13 +48327,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       WL_ROOM(3);
       STK(0) = _f_53;
       STK(1) = _d1_4;
-      STK(2) = FID_Telomare_exec_k214;
+      STK(2) = FID_Telomare_exec_k260;
       WL_PUSHN(3);
     } else {
-      u64 _t_32 = task_node(e, FID_Telomare_exec_k214, WL_CONT, WL_IDX, 1);
+      u64 _t_32 = task_node(e, FID_Telomare_exec_k260, WL_CONT, WL_IDX, 1);
       e.mem[_t_32 + 0] = _f_53;
       e.mem[_t_32 + 1] = _d1_4;
-      WL_CONT = term_tsk(FID_Telomare_exec_k214, _t_32);
+      WL_CONT = term_tsk(FID_Telomare_exec_k260, _t_32);
       WL_IDX = 2;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Telomare_exec)) {
@@ -47210,7 +48351,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_exec_k214)
+  WL_CASE(FID_Telomare_exec_k260)
     WL_POPN(2);
     Term _f_54 = STK(0);
     Term _d1_5 = STK(1);
@@ -47218,7 +48359,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     WL_OPEN
     u32 _v_6 = 0;
     Term _o_7[1];
-    if (spin_15(e, _o_7, _h_21) == 0) {
+    if (spin_17(e, _o_7, _h_21) == 0) {
       return 0;
     }
     _v_6 = (u32)_o_7[0];
@@ -47247,13 +48388,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       WL_ROOM(3);
       STK(0) = _f_0;
       STK(1) = _m_0;
-      STK(2) = FID_Gpu_cpu_k219;
+      STK(2) = FID_Gpu_cpu_k265;
       WL_PUSHN(3);
     } else {
-      u64 _t_0 = task_node(e, FID_Gpu_cpu_k219, WL_CONT, WL_IDX, 1);
+      u64 _t_0 = task_node(e, FID_Gpu_cpu_k265, WL_CONT, WL_IDX, 1);
       e.mem[_t_0 + 0] = _f_0;
       e.mem[_t_0 + 1] = _m_0;
-      WL_CONT = term_tsk(FID_Gpu_cpu_k219, _t_0);
+      WL_CONT = term_tsk(FID_Gpu_cpu_k265, _t_0);
       WL_IDX = 2;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Telomare_pexec)) {
@@ -47273,7 +48414,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_cpu_k219)
+  WL_CASE(FID_Gpu_cpu_k265)
     WL_POPN(2);
     Term _f_1 = STK(0);
     Term _m_1 = STK(1);
@@ -47281,12 +48422,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     WL_OPEN
     Term _v_0 = 0;
     Term _o_0[1];
-    if (spin_23(e, _o_0, _h_0, _f_1) == 0) {
+    if (spin_24(e, _o_0, _h_0, _f_1) == 0) {
       return 0;
     }
     _v_0 = _o_0[0];
     Term _o_1[1];
-    if (spin_24(e, _o_1, _v_0, _m_1) == 0) {
+    if (spin_25(e, _o_1, _v_0, _m_1) == 0) {
       return 0;
     }
     r0 = _o_1[0];
@@ -47330,13 +48471,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
           WL_ROOM(3);
           STK(0) = _f_2;
           STK(1) = _f_4;
-          STK(2) = FID_Lang_str_eq_k248;
+          STK(2) = FID_Lang_str_eq_k294;
           WL_PUSHN(3);
         } else {
-          u64 _t_0 = task_node(e, FID_Lang_str_eq_k248, WL_CONT, WL_IDX, 1);
+          u64 _t_0 = task_node(e, FID_Lang_str_eq_k294, WL_CONT, WL_IDX, 1);
           e.mem[_t_0 + 0] = _f_2;
           e.mem[_t_0 + 1] = _f_4;
-          WL_CONT = term_tsk(FID_Lang_str_eq_k248, _t_0);
+          WL_CONT = term_tsk(FID_Lang_str_eq_k294, _t_0);
           WL_IDX = 2;
         }
         r0 = _f_3;
@@ -47351,14 +48492,14 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_str_eq_k248)
+  WL_CASE(FID_Lang_str_eq_k294)
     WL_POPN(2);
     u32 _f_6 = STK(0);
     u32 _f_7 = STK(1);
     u32 _h_0 = r0;
     WL_OPEN
     Term _o_0[1];
-    if (spin_0(e, _o_0, U32_BIN(_f_6, ==, _f_7), _h_0) == 0) {
+    if (spin_3(e, _o_0, U32_BIN(_f_6, ==, _f_7), _h_0) == 0) {
       return 0;
     }
     r0 = (u32)_o_0[0];
@@ -47382,12 +48523,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       if (seq) {
         WL_ROOM(2);
         STK(0) = _f_1;
-        STK(1) = FID_Lang_f_str_k251;
+        STK(1) = FID_Lang_f_str_k297;
         WL_PUSHN(2);
       } else {
-        u64 _t_0 = task_node(e, FID_Lang_f_str_k251, WL_CONT, WL_IDX, 1);
+        u64 _t_0 = task_node(e, FID_Lang_f_str_k297, WL_CONT, WL_IDX, 1);
         e.mem[_t_0 + 0] = _f_1;
-        WL_CONT = term_tsk(FID_Lang_f_str_k251, _t_0);
+        WL_CONT = term_tsk(FID_Lang_f_str_k297, _t_0);
         WL_IDX = 1;
       }
       if (!DEVICE && !seq && fid_nofk(FID_Lang_f_num)) {
@@ -47402,7 +48543,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_f_str_k251)
+  WL_CASE(FID_Lang_f_str_k297)
     WL_POPN(1);
     Term _f_2 = STK(0);
     Term _h_0 = r0;
@@ -47410,12 +48551,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (seq) {
       WL_ROOM(2);
       STK(0) = _h_0;
-      STK(1) = FID_Lang_f_str_k252;
+      STK(1) = FID_Lang_f_str_k298;
       WL_PUSHN(2);
     } else {
-      u64 _t_2 = task_node(e, FID_Lang_f_str_k252, WL_CONT, WL_IDX, 1);
+      u64 _t_2 = task_node(e, FID_Lang_f_str_k298, WL_CONT, WL_IDX, 1);
       e.mem[_t_2 + 0] = _h_0;
-      WL_CONT = term_tsk(FID_Lang_f_str_k252, _t_2);
+      WL_CONT = term_tsk(FID_Lang_f_str_k298, _t_2);
       WL_IDX = 1;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Lang_f_str)) {
@@ -47429,7 +48570,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_f_str_k252)
+  WL_CASE(FID_Lang_f_str_k298)
     WL_POPN(1);
     Term _h_2 = STK(0);
     Term _h_1 = r0;
@@ -47454,11 +48595,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       Term _p_0 = (_n_0 - 1);
       if (seq) {
         WL_ROOM(1);
-        STK(0) = FID_Lang_f_num_k254;
+        STK(0) = FID_Lang_f_num_k300;
         WL_PUSHN(1);
       } else {
-        u64 _t_0 = task_node(e, FID_Lang_f_num_k254, WL_CONT, WL_IDX, 1);
-        WL_CONT = term_tsk(FID_Lang_f_num_k254, _t_0);
+        u64 _t_0 = task_node(e, FID_Lang_f_num_k300, WL_CONT, WL_IDX, 1);
+        WL_CONT = term_tsk(FID_Lang_f_num_k300, _t_0);
         WL_IDX = 0;
       }
       r0 = _p_0;
@@ -47470,7 +48611,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_f_num_k254)
+  WL_CASE(FID_Lang_f_num_k300)
     Term _h_0 = r0;
     WL_OPEN
     u64 _nd_0 = heap_alloc(e, cls_fit(2));
@@ -47494,11 +48635,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       Term _z_0 = (_k_0 - 1);
       if (seq) {
         WL_ROOM(1);
-        STK(0) = FID_Lang_f_pow_k256;
+        STK(0) = FID_Lang_f_pow_k302;
         WL_PUSHN(1);
       } else {
-        u64 _t_0 = task_node(e, FID_Lang_f_pow_k256, WL_CONT, WL_IDX, 1);
-        WL_CONT = term_tsk(FID_Lang_f_pow_k256, _t_0);
+        u64 _t_0 = task_node(e, FID_Lang_f_pow_k302, WL_CONT, WL_IDX, 1);
+        WL_CONT = term_tsk(FID_Lang_f_pow_k302, _t_0);
         WL_IDX = 0;
       }
       r0 = _f_0;
@@ -47512,7 +48653,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_f_pow_k256)
+  WL_CASE(FID_Lang_f_pow_k302)
     Term _h_0 = r0;
     WL_OPEN
     u64 _nd_0 = heap_alloc(e, cls_fit(1));
@@ -47592,10 +48733,10 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
               STK(4) = _cfg_0;
               STK(5) = _cfg_1;
               STK(6) = _cfg_2;
-              STK(7) = FID_loop_k263;
+              STK(7) = FID_loop_k309;
               WL_PUSHN(8);
             } else {
-              u64 _t_0 = task_node(e, FID_loop_k263, WL_CONT, WL_IDX, 1);
+              u64 _t_0 = task_node(e, FID_loop_k309, WL_CONT, WL_IDX, 1);
               e.mem[_t_0 + 0] = _io_0;
               e.mem[_t_0 + 1] = _io_1;
               e.mem[_t_0 + 2] = _io_2;
@@ -47603,7 +48744,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
               e.mem[_t_0 + 4] = _cfg_0;
               e.mem[_t_0 + 5] = _cfg_1;
               e.mem[_t_0 + 6] = _cfg_2;
-              WL_CONT = term_tsk(FID_loop_k263, _t_0);
+              WL_CONT = term_tsk(FID_loop_k309, _t_0);
               WL_IDX = 7;
             }
             if (!DEVICE && !seq && fid_nofk(FID_out)) {
@@ -47636,10 +48777,10 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
               STK(10) = _cfg_2;
               STK(11) = _co_0;
               STK(12) = _pl_0;
-              STK(13) = FID_loop_k266;
+              STK(13) = FID_loop_k312;
               WL_PUSHN(14);
             } else {
-              u64 _t_3 = task_node(e, FID_loop_k266, WL_CONT, WL_IDX, 1);
+              u64 _t_3 = task_node(e, FID_loop_k312, WL_CONT, WL_IDX, 1);
               e.mem[_t_3 + 0] = _z_0;
               e.mem[_t_3 + 1] = _f_1;
               e.mem[_t_3 + 2] = _io_0;
@@ -47653,7 +48794,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
               e.mem[_t_3 + 10] = _cfg_2;
               e.mem[_t_3 + 11] = _co_0;
               e.mem[_t_3 + 12] = _pl_0;
-              WL_CONT = term_tsk(FID_loop_k266, _t_3);
+              WL_CONT = term_tsk(FID_loop_k312, _t_3);
               WL_IDX = 13;
             }
             if (!DEVICE && !seq && fid_nofk(FID_out)) {
@@ -47688,10 +48829,10 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
             STK(9) = _cfg_2;
             STK(10) = _co_0;
             STK(11) = _pl_0;
-            STK(12) = FID_loop_k270;
+            STK(12) = FID_loop_k316;
             WL_PUSHN(13);
           } else {
-            u64 _t_9 = task_node(e, FID_loop_k270, WL_CONT, WL_IDX, 1);
+            u64 _t_9 = task_node(e, FID_loop_k316, WL_CONT, WL_IDX, 1);
             e.mem[_t_9 + 0] = _z_0;
             e.mem[_t_9 + 1] = _ph_1;
             e.mem[_t_9 + 2] = _ph_3;
@@ -47704,7 +48845,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
             e.mem[_t_9 + 9] = _cfg_2;
             e.mem[_t_9 + 10] = _co_0;
             e.mem[_t_9 + 11] = _pl_0;
-            WL_CONT = term_tsk(FID_loop_k270, _t_9);
+            WL_CONT = term_tsk(FID_loop_k316, _t_9);
             WL_IDX = 12;
           }
           if (!DEVICE && !seq && fid_nofk(FID_Lang_cat_rev)) {
@@ -47764,7 +48905,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
           e.mem[_nd_12 + 7] = _cfg_2;
           e.mem[_nd_12 + 8] = _co_0;
           e.mem[_nd_12 + 9] = _pl_0;
-          r0 = term_clo(FID_loop_c278, _nd_12);
+          r0 = term_clo(FID_loop_c324, _nd_12);
           WL_RETN(1);
         }
       } else if (_ph_0 == 2) {
@@ -47789,10 +48930,10 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
               STK(6) = _cfg_2;
               STK(7) = _co_0;
               STK(8) = _pl_0;
-              STK(9) = FID_loop_k280;
+              STK(9) = FID_loop_k326;
               WL_PUSHN(10);
             } else {
-              u64 _t_22 = task_node(e, FID_loop_k280, WL_CONT, WL_IDX, 1);
+              u64 _t_22 = task_node(e, FID_loop_k326, WL_CONT, WL_IDX, 1);
               e.mem[_t_22 + 0] = _z_0;
               e.mem[_t_22 + 1] = _ph_1;
               e.mem[_t_22 + 2] = _io_0;
@@ -47802,7 +48943,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
               e.mem[_t_22 + 6] = _cfg_2;
               e.mem[_t_22 + 7] = _co_0;
               e.mem[_t_22 + 8] = _pl_0;
-              WL_CONT = term_tsk(FID_loop_k280, _t_22);
+              WL_CONT = term_tsk(FID_loop_k326, _t_22);
               WL_IDX = 9;
             }
             if (!DEVICE && !seq && fid_nofk(FID_cut)) {
@@ -47824,10 +48965,10 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
               STK(5) = _cfg_2;
               STK(6) = _co_0;
               STK(7) = _pl_0;
-              STK(8) = FID_loop_k281;
+              STK(8) = FID_loop_k327;
               WL_PUSHN(9);
             } else {
-              u64 _t_25 = task_node(e, FID_loop_k281, WL_CONT, WL_IDX, 1);
+              u64 _t_25 = task_node(e, FID_loop_k327, WL_CONT, WL_IDX, 1);
               e.mem[_t_25 + 0] = _z_0;
               e.mem[_t_25 + 1] = _ph_1;
               e.mem[_t_25 + 2] = _io_0;
@@ -47836,7 +48977,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
               e.mem[_t_25 + 5] = _cfg_2;
               e.mem[_t_25 + 6] = _co_0;
               e.mem[_t_25 + 7] = _pl_0;
-              WL_CONT = term_tsk(FID_loop_k281, _t_25);
+              WL_CONT = term_tsk(FID_loop_k327, _t_25);
               WL_IDX = 8;
             }
             if (!DEVICE && !seq && fid_nofk(FID_Lang_cat_rev)) {
@@ -47862,10 +49003,10 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
             STK(5) = _cfg_2;
             STK(6) = _co_0;
             STK(7) = _pl_0;
-            STK(8) = FID_loop_k282;
+            STK(8) = FID_loop_k328;
             WL_PUSHN(9);
           } else {
-            u64 _t_28 = task_node(e, FID_loop_k282, WL_CONT, WL_IDX, 1);
+            u64 _t_28 = task_node(e, FID_loop_k328, WL_CONT, WL_IDX, 1);
             e.mem[_t_28 + 0] = _z_0;
             e.mem[_t_28 + 1] = _ph_1;
             e.mem[_t_28 + 2] = _io_0;
@@ -47874,7 +49015,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
             e.mem[_t_28 + 5] = _cfg_2;
             e.mem[_t_28 + 6] = _co_0;
             e.mem[_t_28 + 7] = _pl_0;
-            WL_CONT = term_tsk(FID_loop_k282, _t_28);
+            WL_CONT = term_tsk(FID_loop_k328, _t_28);
             WL_IDX = 8;
           }
           if (!DEVICE && !seq && fid_nofk(FID_Lang_cat_rev)) {
@@ -47926,10 +49067,10 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
             STK(9) = _co_0;
             STK(10) = _pl_0;
             STK(11) = _line_2;
-            STK(12) = FID_loop_k283;
+            STK(12) = FID_loop_k329;
             WL_PUSHN(13);
           } else {
-            u64 _t_31 = task_node(e, FID_loop_k283, WL_CONT, WL_IDX, 1);
+            u64 _t_31 = task_node(e, FID_loop_k329, WL_CONT, WL_IDX, 1);
             e.mem[_t_31 + 0] = _z_0;
             e.mem[_t_31 + 1] = _ph_1;
             e.mem[_t_31 + 2] = _io_0;
@@ -47942,7 +49083,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
             e.mem[_t_31 + 9] = _co_0;
             e.mem[_t_31 + 10] = _pl_0;
             e.mem[_t_31 + 11] = _line_2;
-            WL_CONT = term_tsk(FID_loop_k283, _t_31);
+            WL_CONT = term_tsk(FID_loop_k329, _t_31);
             WL_IDX = 12;
           }
           if (!DEVICE && !seq && fid_nofk(FID_input)) {
@@ -47965,7 +49106,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_loop_k263)
+  WL_CASE(FID_loop_k309)
     WL_POPN(7);
     Term _io_8 = STK(0);
     u32 _io_9 = STK(1);
@@ -47983,13 +49124,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     e.mem[_nd_1 + 2] = _io_10;
     e.mem[_nd_1 + 3] = _io_11;
     e.mem[_nd_1 + 4] = _h_0;
-    r0 = term_clo(FID_loop_c264, _nd_1);
+    r0 = term_clo(FID_loop_c310, _nd_1);
     WL_RETN(1);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_loop_c264)
+  WL_CASE(FID_loop_c310)
     Term _io_12 = r0;
     u32 _io_13 = r1;
     Term _io_14 = r2;
@@ -48007,19 +49148,19 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (!DEVICE && !seq && fid_nofk(FID_IO_bind)) {
       u64 _t_2 = task_node(e, FID_IO_bind, WL_CONT, WL_IDX, 0);
       e.mem[_t_2 + 0] = term_clo(FID_IO_print, _nd_2);
-      e.mem[_t_2 + 1] = term_clo(FID_loop_c265, _nd_3);
+      e.mem[_t_2 + 1] = term_clo(FID_loop_c311, _nd_3);
       e.mem[_t_2 + 2] = _x_0;
       return term_tsk(FID_IO_bind, _t_2);
     }
     r0 = term_clo(FID_IO_print, _nd_2);
-    r1 = term_clo(FID_loop_c265, _nd_3);
+    r1 = term_clo(FID_loop_c311, _nd_3);
     r2 = _x_0;
     WL_JMP(FID_IO_bind);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_loop_c265)
+  WL_CASE(FID_loop_c311)
     Term _io_16 = r0;
     u32 _io_17 = r1;
     Term _io_18 = r2;
@@ -48036,7 +49177,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_loop_k266)
+  WL_CASE(FID_loop_k312)
     WL_POPN(13);
     Term _z_1 = STK(0);
     Term _f_2 = STK(1);
@@ -48068,13 +49209,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     e.mem[_nd_4 + 11] = _co_1;
     e.mem[_nd_4 + 12] = _pl_1;
     e.mem[_nd_4 + 13] = _h_2;
-    r0 = term_clo(FID_loop_c267, _nd_4);
+    r0 = term_clo(FID_loop_c313, _nd_4);
     WL_RETN(1);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_loop_c267)
+  WL_CASE(FID_loop_c313)
     Term _z_2 = r0;
     Term _f_3 = r1;
     Term _io_24 = r2;
@@ -48110,19 +49251,19 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (!DEVICE && !seq && fid_nofk(FID_IO_bind)) {
       u64 _t_8 = task_node(e, FID_IO_bind, WL_CONT, WL_IDX, 0);
       e.mem[_t_8 + 0] = term_clo(FID_IO_print, _nd_5);
-      e.mem[_t_8 + 1] = term_clo(FID_loop_c268, _nd_6);
+      e.mem[_t_8 + 1] = term_clo(FID_loop_c314, _nd_6);
       e.mem[_t_8 + 2] = _x_2;
       return term_tsk(FID_IO_bind, _t_8);
     }
     r0 = term_clo(FID_IO_print, _nd_5);
-    r1 = term_clo(FID_loop_c268, _nd_6);
+    r1 = term_clo(FID_loop_c314, _nd_6);
     r2 = _x_2;
     WL_JMP(FID_IO_bind);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_loop_c268)
+  WL_CASE(FID_loop_c314)
     Term _z_3 = r0;
     Term _f_4 = r1;
     Term _io_28 = r2;
@@ -48152,10 +49293,10 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       STK(9) = _cfg_14;
       STK(10) = _co_3;
       STK(11) = _pl_3;
-      STK(12) = FID_loop_k269;
+      STK(12) = FID_loop_k315;
       WL_PUSHN(13);
     } else {
-      u64 _t_5 = task_node(e, FID_loop_k269, WL_CONT, WL_IDX, 1);
+      u64 _t_5 = task_node(e, FID_loop_k315, WL_CONT, WL_IDX, 1);
       e.mem[_t_5 + 0] = _z_3;
       e.mem[_t_5 + 1] = _f_4;
       e.mem[_t_5 + 2] = _io_28;
@@ -48168,7 +49309,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       e.mem[_t_5 + 9] = _cfg_14;
       e.mem[_t_5 + 10] = _co_3;
       e.mem[_t_5 + 11] = _pl_3;
-      WL_CONT = term_tsk(FID_loop_k269, _t_5);
+      WL_CONT = term_tsk(FID_loop_k315, _t_5);
       WL_IDX = 12;
     }
     if (!DEVICE && !seq && fid_nofk(FID_cut)) {
@@ -48182,7 +49323,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_loop_k269)
+  WL_CASE(FID_loop_k315)
     WL_POPN(12);
     Term _z_4 = STK(0);
     Term _f_5 = STK(1);
@@ -48243,7 +49384,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_loop_k270)
+  WL_CASE(FID_loop_k316)
     WL_POPN(12);
     Term _z_5 = STK(0);
     Term _ph_5 = STK(1);
@@ -48274,10 +49415,10 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       STK(10) = _co_5;
       STK(11) = _pl_5;
       STK(12) = _line_0;
-      STK(13) = FID_loop_k271;
+      STK(13) = FID_loop_k317;
       WL_PUSHN(14);
     } else {
-      u64 _t_11 = task_node(e, FID_loop_k271, WL_CONT, WL_IDX, 1);
+      u64 _t_11 = task_node(e, FID_loop_k317, WL_CONT, WL_IDX, 1);
       e.mem[_t_11 + 0] = _z_5;
       e.mem[_t_11 + 1] = _ph_5;
       e.mem[_t_11 + 2] = _ph_6;
@@ -48291,7 +49432,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       e.mem[_t_11 + 10] = _co_5;
       e.mem[_t_11 + 11] = _pl_5;
       e.mem[_t_11 + 12] = _line_0;
-      WL_CONT = term_tsk(FID_loop_k271, _t_11);
+      WL_CONT = term_tsk(FID_loop_k317, _t_11);
       WL_IDX = 13;
     }
     if (!DEVICE && !seq && fid_nofk(FID_input)) {
@@ -48311,7 +49452,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_loop_k271)
+  WL_CASE(FID_loop_k317)
     WL_POPN(13);
     Term _z_6 = STK(0);
     Term _ph_7 = STK(1);
@@ -48345,10 +49486,10 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       STK(11) = _pl_6;
       STK(12) = _x_4;
       STK(13) = _x_5;
-      STK(14) = FID_loop_k272;
+      STK(14) = FID_loop_k318;
       WL_PUSHN(15);
     } else {
-      u64 _t_13 = task_node(e, FID_loop_k272, WL_CONT, WL_IDX, 1);
+      u64 _t_13 = task_node(e, FID_loop_k318, WL_CONT, WL_IDX, 1);
       e.mem[_t_13 + 0] = _z_6;
       e.mem[_t_13 + 1] = _ph_7;
       e.mem[_t_13 + 2] = _ph_8;
@@ -48363,7 +49504,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       e.mem[_t_13 + 11] = _pl_6;
       e.mem[_t_13 + 12] = _x_4;
       e.mem[_t_13 + 13] = _x_5;
-      WL_CONT = term_tsk(FID_loop_k272, _t_13);
+      WL_CONT = term_tsk(FID_loop_k318, _t_13);
       WL_IDX = 14;
     }
     if (!DEVICE && !seq && fid_nofk(FID_warn)) {
@@ -48381,7 +49522,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_loop_k272)
+  WL_CASE(FID_loop_k318)
     WL_POPN(14);
     Term _z_7 = STK(0);
     Term _ph_9 = STK(1);
@@ -48415,13 +49556,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     e.mem[_nd_7 + 12] = _x_6;
     e.mem[_nd_7 + 13] = _x_7;
     e.mem[_nd_7 + 14] = _h_7;
-    r0 = term_clo(FID_loop_c273, _nd_7);
+    r0 = term_clo(FID_loop_c319, _nd_7);
     WL_RETN(1);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_loop_c273)
+  WL_CASE(FID_loop_c319)
     Term _z_8 = r0;
     Term _ph_11 = r1;
     Term _ph_12 = r2;
@@ -48457,19 +49598,19 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (!DEVICE && !seq && fid_nofk(FID_IO_bind)) {
       u64 _t_19 = task_node(e, FID_IO_bind, WL_CONT, WL_IDX, 0);
       e.mem[_t_19 + 0] = _h_8;
-      e.mem[_t_19 + 1] = term_clo(FID_loop_c274, _nd_8);
+      e.mem[_t_19 + 1] = term_clo(FID_loop_c320, _nd_8);
       e.mem[_t_19 + 2] = _x_8;
       return term_tsk(FID_IO_bind, _t_19);
     }
     r0 = _h_8;
-    r1 = term_clo(FID_loop_c274, _nd_8);
+    r1 = term_clo(FID_loop_c320, _nd_8);
     r2 = _x_8;
     WL_JMP(FID_IO_bind);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_loop_c274)
+  WL_CASE(FID_loop_c320)
     Term _z_9 = r0;
     Term _ph_13 = r1;
     Term _ph_14 = r2;
@@ -48510,10 +49651,10 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       STK(8) = _cfg_32;
       STK(9) = _co_9;
       STK(10) = _pl_9;
-      STK(11) = FID_loop_k275;
+      STK(11) = FID_loop_k321;
       WL_PUSHN(12);
     } else {
-      u64 _t_15 = task_node(e, FID_loop_k275, WL_CONT, WL_IDX, 1);
+      u64 _t_15 = task_node(e, FID_loop_k321, WL_CONT, WL_IDX, 1);
       e.mem[_t_15 + 0] = _z_9;
       e.mem[_t_15 + 1] = _ph_14;
       e.mem[_t_15 + 2] = _io_52;
@@ -48525,7 +49666,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       e.mem[_t_15 + 8] = _cfg_32;
       e.mem[_t_15 + 9] = _co_9;
       e.mem[_t_15 + 10] = _pl_9;
-      WL_CONT = term_tsk(FID_loop_k275, _t_15);
+      WL_CONT = term_tsk(FID_loop_k321, _t_15);
       WL_IDX = 11;
     }
     if (!DEVICE && !seq && fid_nofk(FID_answer)) {
@@ -48549,7 +49690,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_loop_k275)
+  WL_CASE(FID_loop_k321)
     WL_POPN(11);
     Term _z_10 = STK(0);
     Term _ph_15 = STK(1);
@@ -48577,13 +49718,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     e.mem[_nd_10 + 9] = _co_10;
     e.mem[_nd_10 + 10] = _pl_10;
     e.mem[_nd_10 + 11] = _h_9;
-    r0 = term_clo(FID_loop_c276, _nd_10);
+    r0 = term_clo(FID_loop_c322, _nd_10);
     WL_RETN(1);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_loop_c276)
+  WL_CASE(FID_loop_c322)
     Term _z_11 = r0;
     Term _ph_16 = r1;
     Term _io_60 = r2;
@@ -48613,19 +49754,19 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (!DEVICE && !seq && fid_nofk(FID_IO_bind)) {
       u64 _t_18 = task_node(e, FID_IO_bind, WL_CONT, WL_IDX, 0);
       e.mem[_t_18 + 0] = _h_10;
-      e.mem[_t_18 + 1] = term_clo(FID_loop_c277, _nd_11);
+      e.mem[_t_18 + 1] = term_clo(FID_loop_c323, _nd_11);
       e.mem[_t_18 + 2] = _x_16;
       return term_tsk(FID_IO_bind, _t_18);
     }
     r0 = _h_10;
-    r1 = term_clo(FID_loop_c277, _nd_11);
+    r1 = term_clo(FID_loop_c323, _nd_11);
     r2 = _x_16;
     WL_JMP(FID_IO_bind);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_loop_c277)
+  WL_CASE(FID_loop_c323)
     Term _z_12 = r0;
     Term _ph_17 = r1;
     Term _io_64 = r2;
@@ -48682,7 +49823,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_loop_c278)
+  WL_CASE(FID_loop_c324)
     Term _z_13 = r0;
     Term _ph_18 = r1;
     Term _ph_19 = r2;
@@ -48711,19 +49852,19 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (!DEVICE && !seq && fid_nofk(FID_IO_bind)) {
       u64 _t_21 = task_node(e, FID_IO_bind, WL_CONT, WL_IDX, 0);
       e.mem[_t_21 + 0] = term_clo(FID_File_read, _nd_13);
-      e.mem[_t_21 + 1] = term_clo(FID_loop_c279, _nd_14);
+      e.mem[_t_21 + 1] = term_clo(FID_loop_c325, _nd_14);
       e.mem[_t_21 + 2] = _x_18;
       return term_tsk(FID_IO_bind, _t_21);
     }
     r0 = term_clo(FID_File_read, _nd_13);
-    r1 = term_clo(FID_loop_c279, _nd_14);
+    r1 = term_clo(FID_loop_c325, _nd_14);
     r2 = _x_18;
     WL_JMP(FID_IO_bind);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_loop_c279)
+  WL_CASE(FID_loop_c325)
     Term _z_14 = r0;
     Term _ph_20 = r1;
     Term _ph_21 = r2;
@@ -48806,7 +49947,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_loop_k280)
+  WL_CASE(FID_loop_k326)
     WL_POPN(9);
     Term _z_15 = STK(0);
     Term _ph_22 = STK(1);
@@ -48876,7 +50017,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_loop_k281)
+  WL_CASE(FID_loop_k327)
     WL_POPN(8);
     Term _z_16 = STK(0);
     Term _ph_23 = STK(1);
@@ -48943,7 +50084,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_loop_k282)
+  WL_CASE(FID_loop_k328)
     WL_POPN(8);
     Term _z_17 = STK(0);
     Term _ph_24 = STK(1);
@@ -49010,7 +50151,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_loop_k283)
+  WL_CASE(FID_loop_k329)
     WL_POPN(12);
     Term _z_18 = STK(0);
     Term _ph_25 = STK(1);
@@ -49042,10 +50183,10 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       STK(10) = _pl_18;
       STK(11) = _x_20;
       STK(12) = _x_21;
-      STK(13) = FID_loop_k284;
+      STK(13) = FID_loop_k330;
       WL_PUSHN(14);
     } else {
-      u64 _t_33 = task_node(e, FID_loop_k284, WL_CONT, WL_IDX, 1);
+      u64 _t_33 = task_node(e, FID_loop_k330, WL_CONT, WL_IDX, 1);
       e.mem[_t_33 + 0] = _z_18;
       e.mem[_t_33 + 1] = _ph_25;
       e.mem[_t_33 + 2] = _io_72;
@@ -49059,7 +50200,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       e.mem[_t_33 + 10] = _pl_18;
       e.mem[_t_33 + 11] = _x_20;
       e.mem[_t_33 + 12] = _x_21;
-      WL_CONT = term_tsk(FID_loop_k284, _t_33);
+      WL_CONT = term_tsk(FID_loop_k330, _t_33);
       WL_IDX = 13;
     }
     if (!DEVICE && !seq && fid_nofk(FID_warn)) {
@@ -49077,7 +50218,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_loop_k284)
+  WL_CASE(FID_loop_k330)
     WL_POPN(13);
     Term _z_19 = STK(0);
     Term _ph_26 = STK(1);
@@ -49109,13 +50250,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     e.mem[_nd_18 + 11] = _x_22;
     e.mem[_nd_18 + 12] = _x_23;
     e.mem[_nd_18 + 13] = _h_16;
-    r0 = term_clo(FID_loop_c285, _nd_18);
+    r0 = term_clo(FID_loop_c331, _nd_18);
     WL_RETN(1);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_loop_c285)
+  WL_CASE(FID_loop_c331)
     Term _z_20 = r0;
     Term _ph_27 = r1;
     Term _io_80 = r2;
@@ -49149,19 +50290,19 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (!DEVICE && !seq && fid_nofk(FID_IO_bind)) {
       u64 _t_39 = task_node(e, FID_IO_bind, WL_CONT, WL_IDX, 0);
       e.mem[_t_39 + 0] = _h_17;
-      e.mem[_t_39 + 1] = term_clo(FID_loop_c286, _nd_19);
+      e.mem[_t_39 + 1] = term_clo(FID_loop_c332, _nd_19);
       e.mem[_t_39 + 2] = _x_24;
       return term_tsk(FID_IO_bind, _t_39);
     }
     r0 = _h_17;
-    r1 = term_clo(FID_loop_c286, _nd_19);
+    r1 = term_clo(FID_loop_c332, _nd_19);
     r2 = _x_24;
     WL_JMP(FID_IO_bind);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_loop_c286)
+  WL_CASE(FID_loop_c332)
     Term _z_21 = r0;
     Term _ph_28 = r1;
     Term _io_84 = r2;
@@ -49200,10 +50341,10 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       STK(7) = _cfg_68;
       STK(8) = _co_21;
       STK(9) = _pl_21;
-      STK(10) = FID_loop_k287;
+      STK(10) = FID_loop_k333;
       WL_PUSHN(11);
     } else {
-      u64 _t_35 = task_node(e, FID_loop_k287, WL_CONT, WL_IDX, 1);
+      u64 _t_35 = task_node(e, FID_loop_k333, WL_CONT, WL_IDX, 1);
       e.mem[_t_35 + 0] = _z_21;
       e.mem[_t_35 + 1] = _io_84;
       e.mem[_t_35 + 2] = _io_85;
@@ -49214,7 +50355,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       e.mem[_t_35 + 7] = _cfg_68;
       e.mem[_t_35 + 8] = _co_21;
       e.mem[_t_35 + 9] = _pl_21;
-      WL_CONT = term_tsk(FID_loop_k287, _t_35);
+      WL_CONT = term_tsk(FID_loop_k333, _t_35);
       WL_IDX = 10;
     }
     if (!DEVICE && !seq && fid_nofk(FID_answer)) {
@@ -49238,7 +50379,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_loop_k287)
+  WL_CASE(FID_loop_k333)
     WL_POPN(10);
     Term _z_22 = STK(0);
     Term _io_88 = STK(1);
@@ -49264,13 +50405,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     e.mem[_nd_21 + 8] = _co_22;
     e.mem[_nd_21 + 9] = _pl_22;
     e.mem[_nd_21 + 10] = _h_18;
-    r0 = term_clo(FID_loop_c288, _nd_21);
+    r0 = term_clo(FID_loop_c334, _nd_21);
     WL_RETN(1);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_loop_c288)
+  WL_CASE(FID_loop_c334)
     Term _z_23 = r0;
     Term _io_92 = r1;
     u32 _io_93 = r2;
@@ -49298,19 +50439,19 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (!DEVICE && !seq && fid_nofk(FID_IO_bind)) {
       u64 _t_38 = task_node(e, FID_IO_bind, WL_CONT, WL_IDX, 0);
       e.mem[_t_38 + 0] = _h_19;
-      e.mem[_t_38 + 1] = term_clo(FID_loop_c289, _nd_22);
+      e.mem[_t_38 + 1] = term_clo(FID_loop_c335, _nd_22);
       e.mem[_t_38 + 2] = _x_30;
       return term_tsk(FID_IO_bind, _t_38);
     }
     r0 = _h_19;
-    r1 = term_clo(FID_loop_c289, _nd_22);
+    r1 = term_clo(FID_loop_c335, _nd_22);
     r2 = _x_30;
     WL_JMP(FID_IO_bind);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_loop_c289)
+  WL_CASE(FID_loop_c335)
     Term _z_24 = r0;
     Term _io_96 = r1;
     u32 _io_97 = r2;
@@ -49377,13 +50518,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         WL_ROOM(3);
         STK(0) = _co_0;
         STK(1) = _pl_0;
-        STK(2) = FID_eval_k291;
+        STK(2) = FID_eval_k337;
         WL_PUSHN(3);
       } else {
-        u64 _t_0 = task_node(e, FID_eval_k291, WL_CONT, WL_IDX, 1);
+        u64 _t_0 = task_node(e, FID_eval_k337, WL_CONT, WL_IDX, 1);
         e.mem[_t_0 + 0] = _co_0;
         e.mem[_t_0 + 1] = _pl_0;
-        WL_CONT = term_tsk(FID_eval_k291, _t_0);
+        WL_CONT = term_tsk(FID_eval_k337, _t_0);
         WL_IDX = 2;
       }
       if (!DEVICE && !seq && fid_nofk(FID_Telomare_pexec)) {
@@ -49447,7 +50588,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_eval_k291)
+  WL_CASE(FID_eval_k337)
     WL_POPN(2);
     Term _co_1 = STK(0);
     Term _pl_1 = STK(1);
@@ -49455,12 +50596,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     WL_OPEN
     Term _v_0 = 0;
     Term _o_0[1];
-    if (spin_23(e, _o_0, _h_0, _co_1) == 0) {
+    if (spin_24(e, _o_0, _h_0, _co_1) == 0) {
       return 0;
     }
     _v_0 = _o_0[0];
     Term _o_1[1];
-    if (spin_24(e, _o_1, _v_0, _pl_1) == 0) {
+    if (spin_25(e, _o_1, _v_0, _pl_1) == 0) {
       return 0;
     }
     r0 = _o_1[0];
@@ -49492,13 +50633,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
           WL_ROOM(3);
           STK(0) = _f_2;
           STK(1) = _f_4;
-          STK(2) = FID_Gpu_drive_k293;
+          STK(2) = FID_Gpu_drive_k339;
           WL_PUSHN(3);
         } else {
-          u64 _t_0 = task_node(e, FID_Gpu_drive_k293, WL_CONT, WL_IDX, 1);
+          u64 _t_0 = task_node(e, FID_Gpu_drive_k339, WL_CONT, WL_IDX, 1);
           e.mem[_t_0 + 0] = _f_2;
           e.mem[_t_0 + 1] = _f_4;
-          WL_CONT = term_tsk(FID_Gpu_drive_k293, _t_0);
+          WL_CONT = term_tsk(FID_Gpu_drive_k339, _t_0);
           WL_IDX = 2;
         }
         r0 = _f_1;
@@ -49516,11 +50657,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         e.mem[_nd_2 + 1] = rfc_seal(e, _f_2);
         if (seq) {
           WL_ROOM(1);
-          STK(0) = FID_Gpu_drive_k296;
+          STK(0) = FID_Gpu_drive_k342;
           WL_PUSHN(1);
         } else {
-          u64 _t_3 = task_node(e, FID_Gpu_drive_k296, WL_CONT, WL_IDX, 1);
-          WL_CONT = term_tsk(FID_Gpu_drive_k296, _t_3);
+          u64 _t_3 = task_node(e, FID_Gpu_drive_k342, WL_CONT, WL_IDX, 1);
+          WL_CONT = term_tsk(FID_Gpu_drive_k342, _t_3);
           WL_IDX = 0;
         }
         if (!DEVICE && !seq && fid_nofk(FID_Gpu_cpu)) {
@@ -49553,13 +50694,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
           WL_ROOM(3);
           STK(0) = _f_11;
           STK(1) = _f_12;
-          STK(2) = FID_Gpu_drive_k298;
+          STK(2) = FID_Gpu_drive_k344;
           WL_PUSHN(3);
         } else {
-          u64 _t_6 = task_node(e, FID_Gpu_drive_k298, WL_CONT, WL_IDX, 1);
+          u64 _t_6 = task_node(e, FID_Gpu_drive_k344, WL_CONT, WL_IDX, 1);
           e.mem[_t_6 + 0] = _f_11;
           e.mem[_t_6 + 1] = _f_12;
-          WL_CONT = term_tsk(FID_Gpu_drive_k298, _t_6);
+          WL_CONT = term_tsk(FID_Gpu_drive_k344, _t_6);
           WL_IDX = 2;
         }
         r0 = _f_11;
@@ -49576,11 +50717,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         e.mem[_nd_6 + 0] = rfc_seal(e, _f_11);
         if (seq) {
           WL_ROOM(1);
-          STK(0) = FID_Gpu_drive_k301;
+          STK(0) = FID_Gpu_drive_k347;
           WL_PUSHN(1);
         } else {
-          u64 _t_9 = task_node(e, FID_Gpu_drive_k301, WL_CONT, WL_IDX, 1);
-          WL_CONT = term_tsk(FID_Gpu_drive_k301, _t_9);
+          u64 _t_9 = task_node(e, FID_Gpu_drive_k347, WL_CONT, WL_IDX, 1);
+          WL_CONT = term_tsk(FID_Gpu_drive_k347, _t_9);
           WL_IDX = 0;
         }
         if (!DEVICE && !seq && fid_nofk(FID_Gpu_cpu)) {
@@ -49608,7 +50749,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         Term _f_21 = _fb_5[0];
         Term _v_0 = 0;
         Term _o_0[1];
-        if (spin_11(e, _o_0, _f_19, _d_0) == 0) {
+        if (spin_13(e, _o_0, _f_19, _d_0) == 0) {
           return 0;
         }
         term_sink(e, _f_19);
@@ -49630,11 +50771,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         e.mem[_nd_8 + 1] = rfc_seal(e, _f_20);
         if (seq) {
           WL_ROOM(1);
-          STK(0) = FID_Gpu_drive_k303;
+          STK(0) = FID_Gpu_drive_k349;
           WL_PUSHN(1);
         } else {
-          u64 _t_12 = task_node(e, FID_Gpu_drive_k303, WL_CONT, WL_IDX, 1);
-          WL_CONT = term_tsk(FID_Gpu_drive_k303, _t_12);
+          u64 _t_12 = task_node(e, FID_Gpu_drive_k349, WL_CONT, WL_IDX, 1);
+          WL_CONT = term_tsk(FID_Gpu_drive_k349, _t_12);
           WL_IDX = 0;
         }
         if (!DEVICE && !seq && fid_nofk(FID_Gpu_cpu)) {
@@ -49669,15 +50810,15 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
           STK(1) = _f_23;
           STK(2) = _f_24;
           STK(3) = _d_0;
-          STK(4) = FID_Gpu_drive_k305;
+          STK(4) = FID_Gpu_drive_k351;
           WL_PUSHN(5);
         } else {
-          u64 _t_15 = task_node(e, FID_Gpu_drive_k305, WL_CONT, WL_IDX, 1);
+          u64 _t_15 = task_node(e, FID_Gpu_drive_k351, WL_CONT, WL_IDX, 1);
           e.mem[_t_15 + 0] = _f_22;
           e.mem[_t_15 + 1] = _f_23;
           e.mem[_t_15 + 2] = _f_24;
           e.mem[_t_15 + 3] = _d_0;
-          WL_CONT = term_tsk(FID_Gpu_drive_k305, _t_15);
+          WL_CONT = term_tsk(FID_Gpu_drive_k351, _t_15);
           WL_IDX = 4;
         }
         if (!DEVICE && !seq && fid_nofk(FID_Telomare_exec)) {
@@ -49697,11 +50838,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         e.mem[_nd_10 + 1] = rfc_seal(e, _f_23);
         if (seq) {
           WL_ROOM(1);
-          STK(0) = FID_Gpu_drive_k306;
+          STK(0) = FID_Gpu_drive_k352;
           WL_PUSHN(1);
         } else {
-          u64 _t_18 = task_node(e, FID_Gpu_drive_k306, WL_CONT, WL_IDX, 1);
-          WL_CONT = term_tsk(FID_Gpu_drive_k306, _t_18);
+          u64 _t_18 = task_node(e, FID_Gpu_drive_k352, WL_CONT, WL_IDX, 1);
+          WL_CONT = term_tsk(FID_Gpu_drive_k352, _t_18);
           WL_IDX = 0;
         }
         if (!DEVICE && !seq && fid_nofk(FID_Gpu_cpu)) {
@@ -49729,7 +50870,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         Term _f_30 = _fb_9[0];
         u32 _v_3 = 0;
         Term _o_3[1];
-        if (spin_14(e, _o_3, _f_28, _d_0) == 0) {
+        if (spin_16(e, _o_3, _f_28, _d_0) == 0) {
           return 0;
         }
         term_sink(e, _f_28);
@@ -49751,11 +50892,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         e.mem[_nd_12 + 1] = rfc_seal(e, _f_29);
         if (seq) {
           WL_ROOM(1);
-          STK(0) = FID_Gpu_drive_k308;
+          STK(0) = FID_Gpu_drive_k354;
           WL_PUSHN(1);
         } else {
-          u64 _t_21 = task_node(e, FID_Gpu_drive_k308, WL_CONT, WL_IDX, 1);
-          WL_CONT = term_tsk(FID_Gpu_drive_k308, _t_21);
+          u64 _t_21 = task_node(e, FID_Gpu_drive_k354, WL_CONT, WL_IDX, 1);
+          WL_CONT = term_tsk(FID_Gpu_drive_k354, _t_21);
           WL_IDX = 0;
         }
         if (!DEVICE && !seq && fid_nofk(FID_Gpu_cpu)) {
@@ -49817,11 +50958,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         e.mem[_nd_14 + 1] = rfc_seal(e, _f_32);
         if (seq) {
           WL_ROOM(1);
-          STK(0) = FID_Gpu_drive_k310;
+          STK(0) = FID_Gpu_drive_k356;
           WL_PUSHN(1);
         } else {
-          u64 _t_24 = task_node(e, FID_Gpu_drive_k310, WL_CONT, WL_IDX, 1);
-          WL_CONT = term_tsk(FID_Gpu_drive_k310, _t_24);
+          u64 _t_24 = task_node(e, FID_Gpu_drive_k356, WL_CONT, WL_IDX, 1);
+          WL_CONT = term_tsk(FID_Gpu_drive_k356, _t_24);
           WL_IDX = 0;
         }
         if (!DEVICE && !seq && fid_nofk(FID_Gpu_cpu)) {
@@ -49865,7 +51006,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
           e.mem[_nd_16 + 0] = _d_0;
           spare_free(e, cls_fit(1), _sp_13);
           spare_free(e, cls_fit(1), _sp_12);
-          r0 = term_clo(FID_Gpu_drive_c312, _nd_16);
+          r0 = term_clo(FID_Gpu_drive_c358, _nd_16);
           WL_RETN(1);
         }
       } else {
@@ -49873,11 +51014,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         e.mem[_nd_17 + 0] = rfc_seal(e, _f_35);
         if (seq) {
           WL_ROOM(1);
-          STK(0) = FID_Gpu_drive_k313;
+          STK(0) = FID_Gpu_drive_k359;
           WL_PUSHN(1);
         } else {
-          u64 _t_28 = task_node(e, FID_Gpu_drive_k313, WL_CONT, WL_IDX, 1);
-          WL_CONT = term_tsk(FID_Gpu_drive_k313, _t_28);
+          u64 _t_28 = task_node(e, FID_Gpu_drive_k359, WL_CONT, WL_IDX, 1);
+          WL_CONT = term_tsk(FID_Gpu_drive_k359, _t_28);
           WL_IDX = 0;
         }
         if (!DEVICE && !seq && fid_nofk(FID_Gpu_cpu)) {
@@ -49909,7 +51050,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
           e.mem[_nd_19 + 0] = _d_0;
           spare_free(e, cls_fit(1), _sp_15);
           spare_free(e, cls_fit(1), _sp_14);
-          r0 = term_clo(FID_Gpu_drive_c315, _nd_19);
+          r0 = term_clo(FID_Gpu_drive_c361, _nd_19);
           WL_RETN(1);
         } else {
           spare_free(e, cls_fit(1), _sp_15);
@@ -49929,11 +51070,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         e.mem[_nd_20 + 0] = rfc_seal(e, _f_37);
         if (seq) {
           WL_ROOM(1);
-          STK(0) = FID_Gpu_drive_k316;
+          STK(0) = FID_Gpu_drive_k362;
           WL_PUSHN(1);
         } else {
-          u64 _t_32 = task_node(e, FID_Gpu_drive_k316, WL_CONT, WL_IDX, 1);
-          WL_CONT = term_tsk(FID_Gpu_drive_k316, _t_32);
+          u64 _t_32 = task_node(e, FID_Gpu_drive_k362, WL_CONT, WL_IDX, 1);
+          WL_CONT = term_tsk(FID_Gpu_drive_k362, _t_32);
           WL_IDX = 0;
         }
         if (!DEVICE && !seq && fid_nofk(FID_Gpu_cpu)) {
@@ -49962,11 +51103,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         spare_free(e, cls_fit(1), _sp_16);
         if (seq) {
           WL_ROOM(1);
-          STK(0) = FID_Gpu_drive_k318;
+          STK(0) = FID_Gpu_drive_k364;
           WL_PUSHN(1);
         } else {
-          u64 _t_35 = task_node(e, FID_Gpu_drive_k318, WL_CONT, WL_IDX, 1);
-          WL_CONT = term_tsk(FID_Gpu_drive_k318, _t_35);
+          u64 _t_35 = task_node(e, FID_Gpu_drive_k364, WL_CONT, WL_IDX, 1);
+          WL_CONT = term_tsk(FID_Gpu_drive_k364, _t_35);
           WL_IDX = 0;
         }
         r0 = _f_39;
@@ -49983,11 +51124,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         e.mem[_nd_25 + 0] = rfc_seal(e, _f_39);
         if (seq) {
           WL_ROOM(1);
-          STK(0) = FID_Gpu_drive_k322;
+          STK(0) = FID_Gpu_drive_k368;
           WL_PUSHN(1);
         } else {
-          u64 _t_38 = task_node(e, FID_Gpu_drive_k322, WL_CONT, WL_IDX, 1);
-          WL_CONT = term_tsk(FID_Gpu_drive_k322, _t_38);
+          u64 _t_38 = task_node(e, FID_Gpu_drive_k368, WL_CONT, WL_IDX, 1);
+          WL_CONT = term_tsk(FID_Gpu_drive_k368, _t_38);
           WL_IDX = 0;
         }
         if (!DEVICE && !seq && fid_nofk(FID_Gpu_cpu)) {
@@ -50016,11 +51157,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         spare_free(e, cls_fit(1), _sp_18);
         if (seq) {
           WL_ROOM(1);
-          STK(0) = FID_Gpu_drive_k324;
+          STK(0) = FID_Gpu_drive_k370;
           WL_PUSHN(1);
         } else {
-          u64 _t_41 = task_node(e, FID_Gpu_drive_k324, WL_CONT, WL_IDX, 1);
-          WL_CONT = term_tsk(FID_Gpu_drive_k324, _t_41);
+          u64 _t_41 = task_node(e, FID_Gpu_drive_k370, WL_CONT, WL_IDX, 1);
+          WL_CONT = term_tsk(FID_Gpu_drive_k370, _t_41);
           WL_IDX = 0;
         }
         r0 = _f_41;
@@ -50037,11 +51178,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         e.mem[_nd_30 + 0] = rfc_seal(e, _f_41);
         if (seq) {
           WL_ROOM(1);
-          STK(0) = FID_Gpu_drive_k328;
+          STK(0) = FID_Gpu_drive_k374;
           WL_PUSHN(1);
         } else {
-          u64 _t_44 = task_node(e, FID_Gpu_drive_k328, WL_CONT, WL_IDX, 1);
-          WL_CONT = term_tsk(FID_Gpu_drive_k328, _t_44);
+          u64 _t_44 = task_node(e, FID_Gpu_drive_k374, WL_CONT, WL_IDX, 1);
+          WL_CONT = term_tsk(FID_Gpu_drive_k374, _t_44);
           WL_IDX = 0;
         }
         if (!DEVICE && !seq && fid_nofk(FID_Gpu_cpu)) {
@@ -50117,11 +51258,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         e.mem[_nd_36 + 1] = rfc_seal(e, _f_44);
         if (seq) {
           WL_ROOM(1);
-          STK(0) = FID_Gpu_drive_k330;
+          STK(0) = FID_Gpu_drive_k376;
           WL_PUSHN(1);
         } else {
-          u64 _t_49 = task_node(e, FID_Gpu_drive_k330, WL_CONT, WL_IDX, 1);
-          WL_CONT = term_tsk(FID_Gpu_drive_k330, _t_49);
+          u64 _t_49 = task_node(e, FID_Gpu_drive_k376, WL_CONT, WL_IDX, 1);
+          WL_CONT = term_tsk(FID_Gpu_drive_k376, _t_49);
           WL_IDX = 0;
         }
         if (!DEVICE && !seq && fid_nofk(FID_Gpu_cpu)) {
@@ -50197,11 +51338,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         e.mem[_nd_42 + 1] = rfc_seal(e, _f_50);
         if (seq) {
           WL_ROOM(1);
-          STK(0) = FID_Gpu_drive_k332;
+          STK(0) = FID_Gpu_drive_k378;
           WL_PUSHN(1);
         } else {
-          u64 _t_54 = task_node(e, FID_Gpu_drive_k332, WL_CONT, WL_IDX, 1);
-          WL_CONT = term_tsk(FID_Gpu_drive_k332, _t_54);
+          u64 _t_54 = task_node(e, FID_Gpu_drive_k378, WL_CONT, WL_IDX, 1);
+          WL_CONT = term_tsk(FID_Gpu_drive_k378, _t_54);
           WL_IDX = 0;
         }
         if (!DEVICE && !seq && fid_nofk(FID_Gpu_cpu)) {
@@ -50277,11 +51418,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         e.mem[_nd_48 + 1] = rfc_seal(e, _f_56);
         if (seq) {
           WL_ROOM(1);
-          STK(0) = FID_Gpu_drive_k334;
+          STK(0) = FID_Gpu_drive_k380;
           WL_PUSHN(1);
         } else {
-          u64 _t_59 = task_node(e, FID_Gpu_drive_k334, WL_CONT, WL_IDX, 1);
-          WL_CONT = term_tsk(FID_Gpu_drive_k334, _t_59);
+          u64 _t_59 = task_node(e, FID_Gpu_drive_k380, WL_CONT, WL_IDX, 1);
+          WL_CONT = term_tsk(FID_Gpu_drive_k380, _t_59);
           WL_IDX = 0;
         }
         if (!DEVICE && !seq && fid_nofk(FID_Gpu_cpu)) {
@@ -50301,11 +51442,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     } else {
       if (seq) {
         WL_ROOM(1);
-        STK(0) = FID_Gpu_drive_k336;
+        STK(0) = FID_Gpu_drive_k382;
         WL_PUSHN(1);
       } else {
-        u64 _t_62 = task_node(e, FID_Gpu_drive_k336, WL_CONT, WL_IDX, 1);
-        WL_CONT = term_tsk(FID_Gpu_drive_k336, _t_62);
+        u64 _t_62 = task_node(e, FID_Gpu_drive_k382, WL_CONT, WL_IDX, 1);
+        WL_CONT = term_tsk(FID_Gpu_drive_k382, _t_62);
         WL_IDX = 0;
       }
       if (!DEVICE && !seq && fid_nofk(FID_Gpu_cpu)) {
@@ -50327,7 +51468,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_drive_k293)
+  WL_CASE(FID_Gpu_drive_k339)
     WL_POPN(2);
     Term _f_5 = STK(0);
     Term _f_6 = STK(1);
@@ -50337,13 +51478,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     e.mem[_nd_0 + 0] = _f_5;
     e.mem[_nd_0 + 1] = _f_6;
     e.mem[_nd_0 + 2] = _h_0;
-    r0 = term_clo(FID_Gpu_drive_c294, _nd_0);
+    r0 = term_clo(FID_Gpu_drive_c340, _nd_0);
     WL_RETN(1);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_drive_c294)
+  WL_CASE(FID_Gpu_drive_c340)
     Term _f_7 = r0;
     Term _f_8 = r1;
     Term _h_1 = r2;
@@ -50355,19 +51496,19 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (!DEVICE && !seq && fid_nofk(FID_IO_bind)) {
       u64 _t_2 = task_node(e, FID_IO_bind, WL_CONT, WL_IDX, 0);
       e.mem[_t_2 + 0] = _h_1;
-      e.mem[_t_2 + 1] = term_clo(FID_Gpu_drive_c295, _nd_1);
+      e.mem[_t_2 + 1] = term_clo(FID_Gpu_drive_c341, _nd_1);
       e.mem[_t_2 + 2] = _x_0;
       return term_tsk(FID_IO_bind, _t_2);
     }
     r0 = _h_1;
-    r1 = term_clo(FID_Gpu_drive_c295, _nd_1);
+    r1 = term_clo(FID_Gpu_drive_c341, _nd_1);
     r2 = _x_0;
     WL_JMP(FID_IO_bind);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_drive_c295)
+  WL_CASE(FID_Gpu_drive_c341)
     Term _f_9 = r0;
     Term _f_10 = r1;
     Term _x_1 = r2;
@@ -50389,18 +51530,18 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_drive_k296)
+  WL_CASE(FID_Gpu_drive_k342)
     Term _h_2 = r0;
     WL_OPEN
     u64 _nd_3 = heap_alloc(e, cls_fit(1));
     e.mem[_nd_3 + 0] = _h_2;
-    r0 = term_clo(FID_Gpu_drive_c297, _nd_3);
+    r0 = term_clo(FID_Gpu_drive_c343, _nd_3);
     WL_RETN(1);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_drive_c297)
+  WL_CASE(FID_Gpu_drive_c343)
     Term _h_3 = r0;
     Term _x_2 = r1;
     WL_OPEN
@@ -50417,7 +51558,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_drive_k298)
+  WL_CASE(FID_Gpu_drive_k344)
     WL_POPN(2);
     Term _f_13 = STK(0);
     Term _f_14 = STK(1);
@@ -50427,13 +51568,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     e.mem[_nd_4 + 0] = _f_13;
     e.mem[_nd_4 + 1] = _f_14;
     e.mem[_nd_4 + 2] = _h_4;
-    r0 = term_clo(FID_Gpu_drive_c299, _nd_4);
+    r0 = term_clo(FID_Gpu_drive_c345, _nd_4);
     WL_RETN(1);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_drive_c299)
+  WL_CASE(FID_Gpu_drive_c345)
     Term _f_15 = r0;
     Term _f_16 = r1;
     Term _h_5 = r2;
@@ -50445,19 +51586,19 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (!DEVICE && !seq && fid_nofk(FID_IO_bind)) {
       u64 _t_8 = task_node(e, FID_IO_bind, WL_CONT, WL_IDX, 0);
       e.mem[_t_8 + 0] = _h_5;
-      e.mem[_t_8 + 1] = term_clo(FID_Gpu_drive_c300, _nd_5);
+      e.mem[_t_8 + 1] = term_clo(FID_Gpu_drive_c346, _nd_5);
       e.mem[_t_8 + 2] = _x_3;
       return term_tsk(FID_IO_bind, _t_8);
     }
     r0 = _h_5;
-    r1 = term_clo(FID_Gpu_drive_c300, _nd_5);
+    r1 = term_clo(FID_Gpu_drive_c346, _nd_5);
     r2 = _x_3;
     WL_JMP(FID_IO_bind);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_drive_c300)
+  WL_CASE(FID_Gpu_drive_c346)
     Term _f_17 = r0;
     Term _f_18 = r1;
     Term _x_4 = r2;
@@ -50479,18 +51620,18 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_drive_k301)
+  WL_CASE(FID_Gpu_drive_k347)
     Term _h_6 = r0;
     WL_OPEN
     u64 _nd_7 = heap_alloc(e, cls_fit(1));
     e.mem[_nd_7 + 0] = _h_6;
-    r0 = term_clo(FID_Gpu_drive_c302, _nd_7);
+    r0 = term_clo(FID_Gpu_drive_c348, _nd_7);
     WL_RETN(1);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_drive_c302)
+  WL_CASE(FID_Gpu_drive_c348)
     Term _h_7 = r0;
     Term _x_5 = r1;
     WL_OPEN
@@ -50507,18 +51648,18 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_drive_k303)
+  WL_CASE(FID_Gpu_drive_k349)
     Term _h_8 = r0;
     WL_OPEN
     u64 _nd_9 = heap_alloc(e, cls_fit(1));
     e.mem[_nd_9 + 0] = _h_8;
-    r0 = term_clo(FID_Gpu_drive_c304, _nd_9);
+    r0 = term_clo(FID_Gpu_drive_c350, _nd_9);
     WL_RETN(1);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_drive_c304)
+  WL_CASE(FID_Gpu_drive_c350)
     Term _h_9 = r0;
     Term _x_6 = r1;
     WL_OPEN
@@ -50535,7 +51676,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_drive_k305)
+  WL_CASE(FID_Gpu_drive_k351)
     WL_POPN(4);
     Term _f_25 = STK(0);
     Term _f_26 = STK(1);
@@ -50546,12 +51687,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     u32 _v_1 = 0;
     Term _v_2 = 0;
     Term _o_1[1];
-    if (spin_23(e, _o_1, _h_10, _f_25) == 0) {
+    if (spin_24(e, _o_1, _h_10, _f_25) == 0) {
       return 0;
     }
     _v_2 = _o_1[0];
     Term _o_2[1];
-    if (spin_15(e, _o_2, _v_2) == 0) {
+    if (spin_17(e, _o_2, _v_2) == 0) {
       return 0;
     }
     _v_1 = (u32)_o_2[0];
@@ -50572,18 +51713,18 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_drive_k306)
+  WL_CASE(FID_Gpu_drive_k352)
     Term _h_11 = r0;
     WL_OPEN
     u64 _nd_11 = heap_alloc(e, cls_fit(1));
     e.mem[_nd_11 + 0] = _h_11;
-    r0 = term_clo(FID_Gpu_drive_c307, _nd_11);
+    r0 = term_clo(FID_Gpu_drive_c353, _nd_11);
     WL_RETN(1);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_drive_c307)
+  WL_CASE(FID_Gpu_drive_c353)
     Term _h_12 = r0;
     Term _x_7 = r1;
     WL_OPEN
@@ -50600,18 +51741,18 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_drive_k308)
+  WL_CASE(FID_Gpu_drive_k354)
     Term _h_13 = r0;
     WL_OPEN
     u64 _nd_13 = heap_alloc(e, cls_fit(1));
     e.mem[_nd_13 + 0] = _h_13;
-    r0 = term_clo(FID_Gpu_drive_c309, _nd_13);
+    r0 = term_clo(FID_Gpu_drive_c355, _nd_13);
     WL_RETN(1);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_drive_c309)
+  WL_CASE(FID_Gpu_drive_c355)
     Term _h_14 = r0;
     Term _x_8 = r1;
     WL_OPEN
@@ -50628,18 +51769,18 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_drive_k310)
+  WL_CASE(FID_Gpu_drive_k356)
     Term _h_15 = r0;
     WL_OPEN
     u64 _nd_15 = heap_alloc(e, cls_fit(1));
     e.mem[_nd_15 + 0] = _h_15;
-    r0 = term_clo(FID_Gpu_drive_c311, _nd_15);
+    r0 = term_clo(FID_Gpu_drive_c357, _nd_15);
     WL_RETN(1);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_drive_c311)
+  WL_CASE(FID_Gpu_drive_c357)
     Term _h_16 = r0;
     Term _x_9 = r1;
     WL_OPEN
@@ -50656,7 +51797,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_drive_c312)
+  WL_CASE(FID_Gpu_drive_c358)
     Term _d_2 = r0;
     Term _x_10 = r1;
     WL_OPEN
@@ -50673,18 +51814,18 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_drive_k313)
+  WL_CASE(FID_Gpu_drive_k359)
     Term _h_17 = r0;
     WL_OPEN
     u64 _nd_18 = heap_alloc(e, cls_fit(1));
     e.mem[_nd_18 + 0] = _h_17;
-    r0 = term_clo(FID_Gpu_drive_c314, _nd_18);
+    r0 = term_clo(FID_Gpu_drive_c360, _nd_18);
     WL_RETN(1);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_drive_c314)
+  WL_CASE(FID_Gpu_drive_c360)
     Term _h_18 = r0;
     Term _x_11 = r1;
     WL_OPEN
@@ -50701,7 +51842,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_drive_c315)
+  WL_CASE(FID_Gpu_drive_c361)
     Term _d_3 = r0;
     Term _x_12 = r1;
     WL_OPEN
@@ -50718,18 +51859,18 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_drive_k316)
+  WL_CASE(FID_Gpu_drive_k362)
     Term _h_19 = r0;
     WL_OPEN
     u64 _nd_21 = heap_alloc(e, cls_fit(1));
     e.mem[_nd_21 + 0] = _h_19;
-    r0 = term_clo(FID_Gpu_drive_c317, _nd_21);
+    r0 = term_clo(FID_Gpu_drive_c363, _nd_21);
     WL_RETN(1);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_drive_c317)
+  WL_CASE(FID_Gpu_drive_c363)
     Term _h_20 = r0;
     Term _x_13 = r1;
     WL_OPEN
@@ -50746,48 +51887,48 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_drive_k318)
+  WL_CASE(FID_Gpu_drive_k364)
     Term _h_21 = r0;
     WL_OPEN
     u64 _nd_22 = heap_alloc(e, cls_fit(1));
     e.mem[_nd_22 + 0] = _h_21;
-    r0 = term_clo(FID_Gpu_drive_c319, _nd_22);
+    r0 = term_clo(FID_Gpu_drive_c365, _nd_22);
     WL_RETN(1);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_drive_c319)
+  WL_CASE(FID_Gpu_drive_c365)
     Term _h_22 = r0;
     Term _x_14 = r1;
     WL_OPEN
     if (!DEVICE && !seq && fid_nofk(FID_IO_bind)) {
       u64 _t_37 = task_node(e, FID_IO_bind, WL_CONT, WL_IDX, 0);
       e.mem[_t_37 + 0] = _h_22;
-      e.mem[_t_37 + 1] = term_clo(FID_Gpu_drive_c320, 0);
+      e.mem[_t_37 + 1] = term_clo(FID_Gpu_drive_c366, 0);
       e.mem[_t_37 + 2] = _x_14;
       return term_tsk(FID_IO_bind, _t_37);
     }
     r0 = _h_22;
-    r1 = term_clo(FID_Gpu_drive_c320, 0);
+    r1 = term_clo(FID_Gpu_drive_c366, 0);
     r2 = _x_14;
     WL_JMP(FID_IO_bind);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_drive_c320)
+  WL_CASE(FID_Gpu_drive_c366)
     Term _x_15 = r0;
     WL_OPEN
     u64 _nd_23 = heap_alloc(e, cls_fit(1));
     e.mem[_nd_23 + 0] = _x_15;
-    r0 = term_clo(FID_Gpu_drive_c321, _nd_23);
+    r0 = term_clo(FID_Gpu_drive_c367, _nd_23);
     WL_RETN(1);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_drive_c321)
+  WL_CASE(FID_Gpu_drive_c367)
     Term _x_17 = r0;
     Term _x_16 = r1;
     WL_OPEN
@@ -50807,18 +51948,18 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_drive_k322)
+  WL_CASE(FID_Gpu_drive_k368)
     Term _h_23 = r0;
     WL_OPEN
     u64 _nd_26 = heap_alloc(e, cls_fit(1));
     e.mem[_nd_26 + 0] = _h_23;
-    r0 = term_clo(FID_Gpu_drive_c323, _nd_26);
+    r0 = term_clo(FID_Gpu_drive_c369, _nd_26);
     WL_RETN(1);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_drive_c323)
+  WL_CASE(FID_Gpu_drive_c369)
     Term _h_24 = r0;
     Term _x_18 = r1;
     WL_OPEN
@@ -50835,48 +51976,48 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_drive_k324)
+  WL_CASE(FID_Gpu_drive_k370)
     Term _h_25 = r0;
     WL_OPEN
     u64 _nd_27 = heap_alloc(e, cls_fit(1));
     e.mem[_nd_27 + 0] = _h_25;
-    r0 = term_clo(FID_Gpu_drive_c325, _nd_27);
+    r0 = term_clo(FID_Gpu_drive_c371, _nd_27);
     WL_RETN(1);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_drive_c325)
+  WL_CASE(FID_Gpu_drive_c371)
     Term _h_26 = r0;
     Term _x_19 = r1;
     WL_OPEN
     if (!DEVICE && !seq && fid_nofk(FID_IO_bind)) {
       u64 _t_43 = task_node(e, FID_IO_bind, WL_CONT, WL_IDX, 0);
       e.mem[_t_43 + 0] = _h_26;
-      e.mem[_t_43 + 1] = term_clo(FID_Gpu_drive_c326, 0);
+      e.mem[_t_43 + 1] = term_clo(FID_Gpu_drive_c372, 0);
       e.mem[_t_43 + 2] = _x_19;
       return term_tsk(FID_IO_bind, _t_43);
     }
     r0 = _h_26;
-    r1 = term_clo(FID_Gpu_drive_c326, 0);
+    r1 = term_clo(FID_Gpu_drive_c372, 0);
     r2 = _x_19;
     WL_JMP(FID_IO_bind);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_drive_c326)
+  WL_CASE(FID_Gpu_drive_c372)
     Term _x_20 = r0;
     WL_OPEN
     u64 _nd_28 = heap_alloc(e, cls_fit(1));
     e.mem[_nd_28 + 0] = _x_20;
-    r0 = term_clo(FID_Gpu_drive_c327, _nd_28);
+    r0 = term_clo(FID_Gpu_drive_c373, _nd_28);
     WL_RETN(1);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_drive_c327)
+  WL_CASE(FID_Gpu_drive_c373)
     Term _x_22 = r0;
     Term _x_21 = r1;
     WL_OPEN
@@ -50896,18 +52037,18 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_drive_k328)
+  WL_CASE(FID_Gpu_drive_k374)
     Term _h_27 = r0;
     WL_OPEN
     u64 _nd_31 = heap_alloc(e, cls_fit(1));
     e.mem[_nd_31 + 0] = _h_27;
-    r0 = term_clo(FID_Gpu_drive_c329, _nd_31);
+    r0 = term_clo(FID_Gpu_drive_c375, _nd_31);
     WL_RETN(1);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_drive_c329)
+  WL_CASE(FID_Gpu_drive_c375)
     Term _h_28 = r0;
     Term _x_23 = r1;
     WL_OPEN
@@ -50924,18 +52065,18 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_drive_k330)
+  WL_CASE(FID_Gpu_drive_k376)
     Term _h_29 = r0;
     WL_OPEN
     u64 _nd_37 = heap_alloc(e, cls_fit(1));
     e.mem[_nd_37 + 0] = _h_29;
-    r0 = term_clo(FID_Gpu_drive_c331, _nd_37);
+    r0 = term_clo(FID_Gpu_drive_c377, _nd_37);
     WL_RETN(1);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_drive_c331)
+  WL_CASE(FID_Gpu_drive_c377)
     Term _h_30 = r0;
     Term _x_24 = r1;
     WL_OPEN
@@ -50952,18 +52093,18 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_drive_k332)
+  WL_CASE(FID_Gpu_drive_k378)
     Term _h_31 = r0;
     WL_OPEN
     u64 _nd_43 = heap_alloc(e, cls_fit(1));
     e.mem[_nd_43 + 0] = _h_31;
-    r0 = term_clo(FID_Gpu_drive_c333, _nd_43);
+    r0 = term_clo(FID_Gpu_drive_c379, _nd_43);
     WL_RETN(1);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_drive_c333)
+  WL_CASE(FID_Gpu_drive_c379)
     Term _h_32 = r0;
     Term _x_25 = r1;
     WL_OPEN
@@ -50980,18 +52121,18 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_drive_k334)
+  WL_CASE(FID_Gpu_drive_k380)
     Term _h_33 = r0;
     WL_OPEN
     u64 _nd_49 = heap_alloc(e, cls_fit(1));
     e.mem[_nd_49 + 0] = _h_33;
-    r0 = term_clo(FID_Gpu_drive_c335, _nd_49);
+    r0 = term_clo(FID_Gpu_drive_c381, _nd_49);
     WL_RETN(1);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_drive_c335)
+  WL_CASE(FID_Gpu_drive_c381)
     Term _h_34 = r0;
     Term _x_26 = r1;
     WL_OPEN
@@ -51008,18 +52149,18 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_drive_k336)
+  WL_CASE(FID_Gpu_drive_k382)
     Term _h_35 = r0;
     WL_OPEN
     u64 _nd_50 = heap_alloc(e, cls_fit(1));
     e.mem[_nd_50 + 0] = _h_35;
-    r0 = term_clo(FID_Gpu_drive_c337, _nd_50);
+    r0 = term_clo(FID_Gpu_drive_c383, _nd_50);
     WL_RETN(1);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Gpu_drive_c337)
+  WL_CASE(FID_Gpu_drive_c383)
     Term _h_36 = r0;
     Term _x_27 = r1;
     WL_OPEN
@@ -51064,11 +52205,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       Term _f_2 = e.mem[_sp_1 + 1];
       if (seq) {
         WL_ROOM(1);
-        STK(0) = FID_Telomare_weigh_k339;
+        STK(0) = FID_Telomare_weigh_k385;
         WL_PUSHN(1);
       } else {
-        u64 _t_0 = task_node(e, FID_Telomare_weigh_k339, WL_CONT, WL_IDX, 1);
-        WL_CONT = term_tsk(FID_Telomare_weigh_k339, _t_0);
+        u64 _t_0 = task_node(e, FID_Telomare_weigh_k385, WL_CONT, WL_IDX, 1);
+        WL_CONT = term_tsk(FID_Telomare_weigh_k385, _t_0);
         WL_IDX = 0;
       }
       r0 = _f_2;
@@ -51081,12 +52222,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       if (seq) {
         WL_ROOM(2);
         STK(0) = _f_4;
-        STK(1) = FID_Telomare_weigh_k340;
+        STK(1) = FID_Telomare_weigh_k386;
         WL_PUSHN(2);
       } else {
-        u64 _t_1 = task_node(e, FID_Telomare_weigh_k340, WL_CONT, WL_IDX, 1);
+        u64 _t_1 = task_node(e, FID_Telomare_weigh_k386, WL_CONT, WL_IDX, 1);
         e.mem[_t_1 + 0] = _f_4;
-        WL_CONT = term_tsk(FID_Telomare_weigh_k340, _t_1);
+        WL_CONT = term_tsk(FID_Telomare_weigh_k386, _t_1);
         WL_IDX = 1;
       }
       r0 = _f_3;
@@ -51099,12 +52240,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       if (seq) {
         WL_ROOM(2);
         STK(0) = _f_7;
-        STK(1) = FID_Telomare_weigh_k342;
+        STK(1) = FID_Telomare_weigh_k388;
         WL_PUSHN(2);
       } else {
-        u64 _t_4 = task_node(e, FID_Telomare_weigh_k342, WL_CONT, WL_IDX, 1);
+        u64 _t_4 = task_node(e, FID_Telomare_weigh_k388, WL_CONT, WL_IDX, 1);
         e.mem[_t_4 + 0] = _f_7;
-        WL_CONT = term_tsk(FID_Telomare_weigh_k342, _t_4);
+        WL_CONT = term_tsk(FID_Telomare_weigh_k388, _t_4);
         WL_IDX = 1;
       }
       r0 = _f_6;
@@ -51117,12 +52258,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       if (seq) {
         WL_ROOM(2);
         STK(0) = _f_10;
-        STK(1) = FID_Telomare_weigh_k344;
+        STK(1) = FID_Telomare_weigh_k390;
         WL_PUSHN(2);
       } else {
-        u64 _t_7 = task_node(e, FID_Telomare_weigh_k344, WL_CONT, WL_IDX, 1);
+        u64 _t_7 = task_node(e, FID_Telomare_weigh_k390, WL_CONT, WL_IDX, 1);
         e.mem[_t_7 + 0] = _f_10;
-        WL_CONT = term_tsk(FID_Telomare_weigh_k344, _t_7);
+        WL_CONT = term_tsk(FID_Telomare_weigh_k390, _t_7);
         WL_IDX = 1;
       }
       r0 = _f_9;
@@ -51135,12 +52276,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       if (seq) {
         WL_ROOM(2);
         STK(0) = _f_13;
-        STK(1) = FID_Telomare_weigh_k346;
+        STK(1) = FID_Telomare_weigh_k392;
         WL_PUSHN(2);
       } else {
-        u64 _t_10 = task_node(e, FID_Telomare_weigh_k346, WL_CONT, WL_IDX, 1);
+        u64 _t_10 = task_node(e, FID_Telomare_weigh_k392, WL_CONT, WL_IDX, 1);
         e.mem[_t_10 + 0] = _f_13;
-        WL_CONT = term_tsk(FID_Telomare_weigh_k346, _t_10);
+        WL_CONT = term_tsk(FID_Telomare_weigh_k392, _t_10);
         WL_IDX = 1;
       }
       r0 = _f_12;
@@ -51151,11 +52292,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       Term _f_15 = e.mem[_sp_6 + 0];
       if (seq) {
         WL_ROOM(1);
-        STK(0) = FID_Telomare_weigh_k348;
+        STK(0) = FID_Telomare_weigh_k394;
         WL_PUSHN(1);
       } else {
-        u64 _t_13 = task_node(e, FID_Telomare_weigh_k348, WL_CONT, WL_IDX, 1);
-        WL_CONT = term_tsk(FID_Telomare_weigh_k348, _t_13);
+        u64 _t_13 = task_node(e, FID_Telomare_weigh_k394, WL_CONT, WL_IDX, 1);
+        WL_CONT = term_tsk(FID_Telomare_weigh_k394, _t_13);
         WL_IDX = 0;
       }
       r0 = _f_15;
@@ -51166,11 +52307,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       Term _f_16 = e.mem[_sp_7 + 0];
       if (seq) {
         WL_ROOM(1);
-        STK(0) = FID_Telomare_weigh_k349;
+        STK(0) = FID_Telomare_weigh_k395;
         WL_PUSHN(1);
       } else {
-        u64 _t_14 = task_node(e, FID_Telomare_weigh_k349, WL_CONT, WL_IDX, 1);
-        WL_CONT = term_tsk(FID_Telomare_weigh_k349, _t_14);
+        u64 _t_14 = task_node(e, FID_Telomare_weigh_k395, WL_CONT, WL_IDX, 1);
+        WL_CONT = term_tsk(FID_Telomare_weigh_k395, _t_14);
         WL_IDX = 0;
       }
       r0 = _f_16;
@@ -51182,11 +52323,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       Term _f_18 = e.mem[_sp_8 + 1];
       if (seq) {
         WL_ROOM(1);
-        STK(0) = FID_Telomare_weigh_k350;
+        STK(0) = FID_Telomare_weigh_k396;
         WL_PUSHN(1);
       } else {
-        u64 _t_15 = task_node(e, FID_Telomare_weigh_k350, WL_CONT, WL_IDX, 1);
-        WL_CONT = term_tsk(FID_Telomare_weigh_k350, _t_15);
+        u64 _t_15 = task_node(e, FID_Telomare_weigh_k396, WL_CONT, WL_IDX, 1);
+        WL_CONT = term_tsk(FID_Telomare_weigh_k396, _t_15);
         WL_IDX = 0;
       }
       r0 = _f_18;
@@ -51199,12 +52340,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       if (seq) {
         WL_ROOM(2);
         STK(0) = _f_20;
-        STK(1) = FID_Telomare_weigh_k351;
+        STK(1) = FID_Telomare_weigh_k397;
         WL_PUSHN(2);
       } else {
-        u64 _t_16 = task_node(e, FID_Telomare_weigh_k351, WL_CONT, WL_IDX, 1);
+        u64 _t_16 = task_node(e, FID_Telomare_weigh_k397, WL_CONT, WL_IDX, 1);
         e.mem[_t_16 + 0] = _f_20;
-        WL_CONT = term_tsk(FID_Telomare_weigh_k351, _t_16);
+        WL_CONT = term_tsk(FID_Telomare_weigh_k397, _t_16);
         WL_IDX = 1;
       }
       r0 = _f_19;
@@ -51217,12 +52358,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       if (seq) {
         WL_ROOM(2);
         STK(0) = _f_23;
-        STK(1) = FID_Telomare_weigh_k353;
+        STK(1) = FID_Telomare_weigh_k399;
         WL_PUSHN(2);
       } else {
-        u64 _t_19 = task_node(e, FID_Telomare_weigh_k353, WL_CONT, WL_IDX, 1);
+        u64 _t_19 = task_node(e, FID_Telomare_weigh_k399, WL_CONT, WL_IDX, 1);
         e.mem[_t_19 + 0] = _f_23;
-        WL_CONT = term_tsk(FID_Telomare_weigh_k353, _t_19);
+        WL_CONT = term_tsk(FID_Telomare_weigh_k399, _t_19);
         WL_IDX = 1;
       }
       r0 = _f_22;
@@ -51233,11 +52374,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       Term _f_25 = e.mem[_sp_11 + 0];
       if (seq) {
         WL_ROOM(1);
-        STK(0) = FID_Telomare_weigh_k355;
+        STK(0) = FID_Telomare_weigh_k401;
         WL_PUSHN(1);
       } else {
-        u64 _t_22 = task_node(e, FID_Telomare_weigh_k355, WL_CONT, WL_IDX, 1);
-        WL_CONT = term_tsk(FID_Telomare_weigh_k355, _t_22);
+        u64 _t_22 = task_node(e, FID_Telomare_weigh_k401, WL_CONT, WL_IDX, 1);
+        WL_CONT = term_tsk(FID_Telomare_weigh_k401, _t_22);
         WL_IDX = 0;
       }
       r0 = _f_25;
@@ -51248,11 +52389,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       Term _f_26 = e.mem[_sp_12 + 0];
       if (seq) {
         WL_ROOM(1);
-        STK(0) = FID_Telomare_weigh_k356;
+        STK(0) = FID_Telomare_weigh_k402;
         WL_PUSHN(1);
       } else {
-        u64 _t_23 = task_node(e, FID_Telomare_weigh_k356, WL_CONT, WL_IDX, 1);
-        WL_CONT = term_tsk(FID_Telomare_weigh_k356, _t_23);
+        u64 _t_23 = task_node(e, FID_Telomare_weigh_k402, WL_CONT, WL_IDX, 1);
+        WL_CONT = term_tsk(FID_Telomare_weigh_k402, _t_23);
         WL_IDX = 0;
       }
       r0 = _f_26;
@@ -51263,11 +52404,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       Term _f_27 = e.mem[_sp_13 + 0];
       if (seq) {
         WL_ROOM(1);
-        STK(0) = FID_Telomare_weigh_k357;
+        STK(0) = FID_Telomare_weigh_k403;
         WL_PUSHN(1);
       } else {
-        u64 _t_24 = task_node(e, FID_Telomare_weigh_k357, WL_CONT, WL_IDX, 1);
-        WL_CONT = term_tsk(FID_Telomare_weigh_k357, _t_24);
+        u64 _t_24 = task_node(e, FID_Telomare_weigh_k403, WL_CONT, WL_IDX, 1);
+        WL_CONT = term_tsk(FID_Telomare_weigh_k403, _t_24);
         WL_IDX = 0;
       }
       r0 = _f_27;
@@ -51279,11 +52420,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       Term _f_29 = e.mem[_sp_14 + 1];
       if (seq) {
         WL_ROOM(1);
-        STK(0) = FID_Telomare_weigh_k358;
+        STK(0) = FID_Telomare_weigh_k404;
         WL_PUSHN(1);
       } else {
-        u64 _t_25 = task_node(e, FID_Telomare_weigh_k358, WL_CONT, WL_IDX, 1);
-        WL_CONT = term_tsk(FID_Telomare_weigh_k358, _t_25);
+        u64 _t_25 = task_node(e, FID_Telomare_weigh_k404, WL_CONT, WL_IDX, 1);
+        WL_CONT = term_tsk(FID_Telomare_weigh_k404, _t_25);
         WL_IDX = 0;
       }
       r0 = _f_29;
@@ -51295,11 +52436,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       Term _f_31 = e.mem[_sp_15 + 1];
       if (seq) {
         WL_ROOM(1);
-        STK(0) = FID_Telomare_weigh_k359;
+        STK(0) = FID_Telomare_weigh_k405;
         WL_PUSHN(1);
       } else {
-        u64 _t_26 = task_node(e, FID_Telomare_weigh_k359, WL_CONT, WL_IDX, 1);
-        WL_CONT = term_tsk(FID_Telomare_weigh_k359, _t_26);
+        u64 _t_26 = task_node(e, FID_Telomare_weigh_k405, WL_CONT, WL_IDX, 1);
+        WL_CONT = term_tsk(FID_Telomare_weigh_k405, _t_26);
         WL_IDX = 0;
       }
       r0 = _f_31;
@@ -51312,12 +52453,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       if (seq) {
         WL_ROOM(2);
         STK(0) = _f_33;
-        STK(1) = FID_Telomare_weigh_k360;
+        STK(1) = FID_Telomare_weigh_k406;
         WL_PUSHN(2);
       } else {
-        u64 _t_27 = task_node(e, FID_Telomare_weigh_k360, WL_CONT, WL_IDX, 1);
+        u64 _t_27 = task_node(e, FID_Telomare_weigh_k406, WL_CONT, WL_IDX, 1);
         e.mem[_t_27 + 0] = _f_33;
-        WL_CONT = term_tsk(FID_Telomare_weigh_k360, _t_27);
+        WL_CONT = term_tsk(FID_Telomare_weigh_k406, _t_27);
         WL_IDX = 1;
       }
       r0 = _f_32;
@@ -51330,12 +52471,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       if (seq) {
         WL_ROOM(2);
         STK(0) = _f_36;
-        STK(1) = FID_Telomare_weigh_k362;
+        STK(1) = FID_Telomare_weigh_k408;
         WL_PUSHN(2);
       } else {
-        u64 _t_30 = task_node(e, FID_Telomare_weigh_k362, WL_CONT, WL_IDX, 1);
+        u64 _t_30 = task_node(e, FID_Telomare_weigh_k408, WL_CONT, WL_IDX, 1);
         e.mem[_t_30 + 0] = _f_36;
-        WL_CONT = term_tsk(FID_Telomare_weigh_k362, _t_30);
+        WL_CONT = term_tsk(FID_Telomare_weigh_k408, _t_30);
         WL_IDX = 1;
       }
       r0 = _f_35;
@@ -51347,7 +52488,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_weigh_k339)
+  WL_CASE(FID_Telomare_weigh_k385)
     u32 _h_0 = r0;
     Term _h_1 = r1;
     WL_OPEN
@@ -51362,7 +52503,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_weigh_k340)
+  WL_CASE(FID_Telomare_weigh_k386)
     WL_POPN(1);
     Term _f_5 = STK(0);
     u32 _h_2 = r0;
@@ -51372,13 +52513,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       WL_ROOM(3);
       STK(0) = _h_2;
       STK(1) = _h_3;
-      STK(2) = FID_Telomare_weigh_k341;
+      STK(2) = FID_Telomare_weigh_k387;
       WL_PUSHN(3);
     } else {
-      u64 _t_2 = task_node(e, FID_Telomare_weigh_k341, WL_CONT, WL_IDX, 1);
+      u64 _t_2 = task_node(e, FID_Telomare_weigh_k387, WL_CONT, WL_IDX, 1);
       e.mem[_t_2 + 0] = _h_2;
       e.mem[_t_2 + 1] = _h_3;
-      WL_CONT = term_tsk(FID_Telomare_weigh_k341, _t_2);
+      WL_CONT = term_tsk(FID_Telomare_weigh_k387, _t_2);
       WL_IDX = 2;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Telomare_weigh)) {
@@ -51392,7 +52533,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_weigh_k341)
+  WL_CASE(FID_Telomare_weigh_k387)
     WL_POPN(2);
     u32 _h_6 = STK(0);
     Term _h_7 = STK(1);
@@ -51410,7 +52551,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_weigh_k342)
+  WL_CASE(FID_Telomare_weigh_k388)
     WL_POPN(1);
     Term _f_8 = STK(0);
     u32 _h_8 = r0;
@@ -51420,13 +52561,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       WL_ROOM(3);
       STK(0) = _h_8;
       STK(1) = _h_9;
-      STK(2) = FID_Telomare_weigh_k343;
+      STK(2) = FID_Telomare_weigh_k389;
       WL_PUSHN(3);
     } else {
-      u64 _t_5 = task_node(e, FID_Telomare_weigh_k343, WL_CONT, WL_IDX, 1);
+      u64 _t_5 = task_node(e, FID_Telomare_weigh_k389, WL_CONT, WL_IDX, 1);
       e.mem[_t_5 + 0] = _h_8;
       e.mem[_t_5 + 1] = _h_9;
-      WL_CONT = term_tsk(FID_Telomare_weigh_k343, _t_5);
+      WL_CONT = term_tsk(FID_Telomare_weigh_k389, _t_5);
       WL_IDX = 2;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Telomare_weigh)) {
@@ -51440,7 +52581,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_weigh_k343)
+  WL_CASE(FID_Telomare_weigh_k389)
     WL_POPN(2);
     u32 _h_12 = STK(0);
     Term _h_13 = STK(1);
@@ -51458,7 +52599,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_weigh_k344)
+  WL_CASE(FID_Telomare_weigh_k390)
     WL_POPN(1);
     Term _f_11 = STK(0);
     u32 _h_14 = r0;
@@ -51468,13 +52609,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       WL_ROOM(3);
       STK(0) = _h_14;
       STK(1) = _h_15;
-      STK(2) = FID_Telomare_weigh_k345;
+      STK(2) = FID_Telomare_weigh_k391;
       WL_PUSHN(3);
     } else {
-      u64 _t_8 = task_node(e, FID_Telomare_weigh_k345, WL_CONT, WL_IDX, 1);
+      u64 _t_8 = task_node(e, FID_Telomare_weigh_k391, WL_CONT, WL_IDX, 1);
       e.mem[_t_8 + 0] = _h_14;
       e.mem[_t_8 + 1] = _h_15;
-      WL_CONT = term_tsk(FID_Telomare_weigh_k345, _t_8);
+      WL_CONT = term_tsk(FID_Telomare_weigh_k391, _t_8);
       WL_IDX = 2;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Telomare_weigh)) {
@@ -51488,7 +52629,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_weigh_k345)
+  WL_CASE(FID_Telomare_weigh_k391)
     WL_POPN(2);
     u32 _h_18 = STK(0);
     Term _h_19 = STK(1);
@@ -51506,7 +52647,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_weigh_k346)
+  WL_CASE(FID_Telomare_weigh_k392)
     WL_POPN(1);
     Term _f_14 = STK(0);
     u32 _h_20 = r0;
@@ -51516,13 +52657,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       WL_ROOM(3);
       STK(0) = _h_20;
       STK(1) = _h_21;
-      STK(2) = FID_Telomare_weigh_k347;
+      STK(2) = FID_Telomare_weigh_k393;
       WL_PUSHN(3);
     } else {
-      u64 _t_11 = task_node(e, FID_Telomare_weigh_k347, WL_CONT, WL_IDX, 1);
+      u64 _t_11 = task_node(e, FID_Telomare_weigh_k393, WL_CONT, WL_IDX, 1);
       e.mem[_t_11 + 0] = _h_20;
       e.mem[_t_11 + 1] = _h_21;
-      WL_CONT = term_tsk(FID_Telomare_weigh_k347, _t_11);
+      WL_CONT = term_tsk(FID_Telomare_weigh_k393, _t_11);
       WL_IDX = 2;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Telomare_weigh)) {
@@ -51536,7 +52677,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_weigh_k347)
+  WL_CASE(FID_Telomare_weigh_k393)
     WL_POPN(2);
     u32 _h_24 = STK(0);
     Term _h_25 = STK(1);
@@ -51554,7 +52695,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_weigh_k348)
+  WL_CASE(FID_Telomare_weigh_k394)
     u32 _h_26 = r0;
     Term _h_27 = r1;
     WL_OPEN
@@ -51569,7 +52710,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_weigh_k349)
+  WL_CASE(FID_Telomare_weigh_k395)
     u32 _h_28 = r0;
     Term _h_29 = r1;
     WL_OPEN
@@ -51584,7 +52725,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_weigh_k350)
+  WL_CASE(FID_Telomare_weigh_k396)
     u32 _h_30 = r0;
     Term _h_31 = r1;
     WL_OPEN
@@ -51599,7 +52740,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_weigh_k351)
+  WL_CASE(FID_Telomare_weigh_k397)
     WL_POPN(1);
     Term _f_21 = STK(0);
     u32 _h_32 = r0;
@@ -51609,13 +52750,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       WL_ROOM(3);
       STK(0) = _h_32;
       STK(1) = _h_33;
-      STK(2) = FID_Telomare_weigh_k352;
+      STK(2) = FID_Telomare_weigh_k398;
       WL_PUSHN(3);
     } else {
-      u64 _t_17 = task_node(e, FID_Telomare_weigh_k352, WL_CONT, WL_IDX, 1);
+      u64 _t_17 = task_node(e, FID_Telomare_weigh_k398, WL_CONT, WL_IDX, 1);
       e.mem[_t_17 + 0] = _h_32;
       e.mem[_t_17 + 1] = _h_33;
-      WL_CONT = term_tsk(FID_Telomare_weigh_k352, _t_17);
+      WL_CONT = term_tsk(FID_Telomare_weigh_k398, _t_17);
       WL_IDX = 2;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Telomare_weigh)) {
@@ -51629,7 +52770,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_weigh_k352)
+  WL_CASE(FID_Telomare_weigh_k398)
     WL_POPN(2);
     u32 _h_36 = STK(0);
     Term _h_37 = STK(1);
@@ -51647,7 +52788,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_weigh_k353)
+  WL_CASE(FID_Telomare_weigh_k399)
     WL_POPN(1);
     Term _f_24 = STK(0);
     u32 _h_38 = r0;
@@ -51657,13 +52798,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       WL_ROOM(3);
       STK(0) = _h_38;
       STK(1) = _h_39;
-      STK(2) = FID_Telomare_weigh_k354;
+      STK(2) = FID_Telomare_weigh_k400;
       WL_PUSHN(3);
     } else {
-      u64 _t_20 = task_node(e, FID_Telomare_weigh_k354, WL_CONT, WL_IDX, 1);
+      u64 _t_20 = task_node(e, FID_Telomare_weigh_k400, WL_CONT, WL_IDX, 1);
       e.mem[_t_20 + 0] = _h_38;
       e.mem[_t_20 + 1] = _h_39;
-      WL_CONT = term_tsk(FID_Telomare_weigh_k354, _t_20);
+      WL_CONT = term_tsk(FID_Telomare_weigh_k400, _t_20);
       WL_IDX = 2;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Telomare_weigh)) {
@@ -51677,7 +52818,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_weigh_k354)
+  WL_CASE(FID_Telomare_weigh_k400)
     WL_POPN(2);
     u32 _h_42 = STK(0);
     Term _h_43 = STK(1);
@@ -51695,7 +52836,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_weigh_k355)
+  WL_CASE(FID_Telomare_weigh_k401)
     u32 _h_44 = r0;
     Term _h_45 = r1;
     WL_OPEN
@@ -51710,7 +52851,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_weigh_k356)
+  WL_CASE(FID_Telomare_weigh_k402)
     u32 _h_46 = r0;
     Term _h_47 = r1;
     WL_OPEN
@@ -51725,7 +52866,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_weigh_k357)
+  WL_CASE(FID_Telomare_weigh_k403)
     u32 _h_48 = r0;
     Term _h_49 = r1;
     WL_OPEN
@@ -51740,7 +52881,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_weigh_k358)
+  WL_CASE(FID_Telomare_weigh_k404)
     u32 _h_50 = r0;
     Term _h_51 = r1;
     WL_OPEN
@@ -51757,7 +52898,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_weigh_k359)
+  WL_CASE(FID_Telomare_weigh_k405)
     u32 _h_52 = r0;
     Term _h_53 = r1;
     WL_OPEN
@@ -51774,7 +52915,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_weigh_k360)
+  WL_CASE(FID_Telomare_weigh_k406)
     WL_POPN(1);
     Term _f_34 = STK(0);
     u32 _h_54 = r0;
@@ -51784,13 +52925,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       WL_ROOM(3);
       STK(0) = _h_54;
       STK(1) = _h_55;
-      STK(2) = FID_Telomare_weigh_k361;
+      STK(2) = FID_Telomare_weigh_k407;
       WL_PUSHN(3);
     } else {
-      u64 _t_28 = task_node(e, FID_Telomare_weigh_k361, WL_CONT, WL_IDX, 1);
+      u64 _t_28 = task_node(e, FID_Telomare_weigh_k407, WL_CONT, WL_IDX, 1);
       e.mem[_t_28 + 0] = _h_54;
       e.mem[_t_28 + 1] = _h_55;
-      WL_CONT = term_tsk(FID_Telomare_weigh_k361, _t_28);
+      WL_CONT = term_tsk(FID_Telomare_weigh_k407, _t_28);
       WL_IDX = 2;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Telomare_weigh)) {
@@ -51804,7 +52945,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_weigh_k361)
+  WL_CASE(FID_Telomare_weigh_k407)
     WL_POPN(2);
     u32 _h_58 = STK(0);
     Term _h_59 = STK(1);
@@ -51832,7 +52973,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_weigh_k362)
+  WL_CASE(FID_Telomare_weigh_k408)
     WL_POPN(1);
     Term _f_37 = STK(0);
     u32 _h_60 = r0;
@@ -51842,13 +52983,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       WL_ROOM(3);
       STK(0) = _h_60;
       STK(1) = _h_61;
-      STK(2) = FID_Telomare_weigh_k363;
+      STK(2) = FID_Telomare_weigh_k409;
       WL_PUSHN(3);
     } else {
-      u64 _t_31 = task_node(e, FID_Telomare_weigh_k363, WL_CONT, WL_IDX, 1);
+      u64 _t_31 = task_node(e, FID_Telomare_weigh_k409, WL_CONT, WL_IDX, 1);
       e.mem[_t_31 + 0] = _h_60;
       e.mem[_t_31 + 1] = _h_61;
-      WL_CONT = term_tsk(FID_Telomare_weigh_k363, _t_31);
+      WL_CONT = term_tsk(FID_Telomare_weigh_k409, _t_31);
       WL_IDX = 2;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Telomare_weigh)) {
@@ -51862,7 +53003,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_weigh_k363)
+  WL_CASE(FID_Telomare_weigh_k409)
     WL_POPN(2);
     u32 _h_64 = STK(0);
     Term _h_65 = STK(1);
@@ -51904,12 +53045,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       if (seq) {
         WL_ROOM(2);
         STK(0) = _f_0;
-        STK(1) = FID_Lang_chars_k373;
+        STK(1) = FID_Lang_chars_k419;
         WL_PUSHN(2);
       } else {
-        u64 _t_0 = task_node(e, FID_Lang_chars_k373, WL_CONT, WL_IDX, 1);
+        u64 _t_0 = task_node(e, FID_Lang_chars_k419, WL_CONT, WL_IDX, 1);
         e.mem[_t_0 + 0] = _f_0;
-        WL_CONT = term_tsk(FID_Lang_chars_k373, _t_0);
+        WL_CONT = term_tsk(FID_Lang_chars_k419, _t_0);
         WL_IDX = 1;
       }
       r0 = _f_1;
@@ -51921,7 +53062,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_chars_k373)
+  WL_CASE(FID_Lang_chars_k419)
     WL_POPN(1);
     u32 _f_2 = STK(0);
     Term _h_0 = r0;
@@ -52085,12 +53226,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
               if (seq) {
                 WL_ROOM(2);
                 STK(0) = _o_1;
-                STK(1) = FID_Lang_fuse_k377;
+                STK(1) = FID_Lang_fuse_k423;
                 WL_PUSHN(2);
               } else {
-                u64 _t_0 = task_node(e, FID_Lang_fuse_k377, WL_CONT, WL_IDX, 1);
+                u64 _t_0 = task_node(e, FID_Lang_fuse_k423, WL_CONT, WL_IDX, 1);
                 e.mem[_t_0 + 0] = _o_1;
-                WL_CONT = term_tsk(FID_Lang_fuse_k377, _t_0);
+                WL_CONT = term_tsk(FID_Lang_fuse_k423, _t_0);
                 WL_IDX = 1;
               }
               r0 = _f_9;
@@ -52136,12 +53277,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
               if (seq) {
                 WL_ROOM(2);
                 STK(0) = _o_1;
-                STK(1) = FID_Lang_fuse_k378;
+                STK(1) = FID_Lang_fuse_k424;
                 WL_PUSHN(2);
               } else {
-                u64 _t_1 = task_node(e, FID_Lang_fuse_k378, WL_CONT, WL_IDX, 1);
+                u64 _t_1 = task_node(e, FID_Lang_fuse_k424, WL_CONT, WL_IDX, 1);
                 e.mem[_t_1 + 0] = _o_1;
-                WL_CONT = term_tsk(FID_Lang_fuse_k378, _t_1);
+                WL_CONT = term_tsk(FID_Lang_fuse_k424, _t_1);
                 WL_IDX = 1;
               }
               r0 = term_ctr(CID_Con, _nd_2);
@@ -52192,12 +53333,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
             if (seq) {
               WL_ROOM(2);
               STK(0) = _o_1;
-              STK(1) = FID_Lang_fuse_k379;
+              STK(1) = FID_Lang_fuse_k425;
               WL_PUSHN(2);
             } else {
-              u64 _t_2 = task_node(e, FID_Lang_fuse_k379, WL_CONT, WL_IDX, 1);
+              u64 _t_2 = task_node(e, FID_Lang_fuse_k425, WL_CONT, WL_IDX, 1);
               e.mem[_t_2 + 0] = _o_1;
-              WL_CONT = term_tsk(FID_Lang_fuse_k379, _t_2);
+              WL_CONT = term_tsk(FID_Lang_fuse_k425, _t_2);
               WL_IDX = 1;
             }
             r0 = term_ctr(CID_Con, _nd_16);
@@ -52209,12 +53350,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
           if (seq) {
             WL_ROOM(2);
             STK(0) = _o_1;
-            STK(1) = FID_Lang_fuse_k380;
+            STK(1) = FID_Lang_fuse_k426;
             WL_PUSHN(2);
           } else {
-            u64 _t_3 = task_node(e, FID_Lang_fuse_k380, WL_CONT, WL_IDX, 1);
+            u64 _t_3 = task_node(e, FID_Lang_fuse_k426, WL_CONT, WL_IDX, 1);
             e.mem[_t_3 + 0] = _o_1;
-            WL_CONT = term_tsk(FID_Lang_fuse_k380, _t_3);
+            WL_CONT = term_tsk(FID_Lang_fuse_k426, _t_3);
             WL_IDX = 1;
           }
           r0 = _f_1;
@@ -52292,11 +53433,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
                 spare_free(e, cls_fit(2), _sp_0);
                 if (seq) {
                   WL_ROOM(1);
-                  STK(0) = FID_Lang_fuse_k381;
+                  STK(0) = FID_Lang_fuse_k427;
                   WL_PUSHN(1);
                 } else {
-                  u64 _t_4 = task_node(e, FID_Lang_fuse_k381, WL_CONT, WL_IDX, 1);
-                  WL_CONT = term_tsk(FID_Lang_fuse_k381, _t_4);
+                  u64 _t_4 = task_node(e, FID_Lang_fuse_k427, WL_CONT, WL_IDX, 1);
+                  WL_CONT = term_tsk(FID_Lang_fuse_k427, _t_4);
                   WL_IDX = 0;
                 }
                 r0 = _f_17;
@@ -52341,11 +53482,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
                 spare_free(e, cls_fit(2), _sp_14);
                 if (seq) {
                   WL_ROOM(1);
-                  STK(0) = FID_Lang_fuse_k382;
+                  STK(0) = FID_Lang_fuse_k428;
                   WL_PUSHN(1);
                 } else {
-                  u64 _t_5 = task_node(e, FID_Lang_fuse_k382, WL_CONT, WL_IDX, 1);
-                  WL_CONT = term_tsk(FID_Lang_fuse_k382, _t_5);
+                  u64 _t_5 = task_node(e, FID_Lang_fuse_k428, WL_CONT, WL_IDX, 1);
+                  WL_CONT = term_tsk(FID_Lang_fuse_k428, _t_5);
                   WL_IDX = 0;
                 }
                 r0 = term_ctr(CID_Con, _nd_32);
@@ -52395,11 +53536,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
               spare_free(e, cls_fit(2), _sp_14);
               if (seq) {
                 WL_ROOM(1);
-                STK(0) = FID_Lang_fuse_k383;
+                STK(0) = FID_Lang_fuse_k429;
                 WL_PUSHN(1);
               } else {
-                u64 _t_6 = task_node(e, FID_Lang_fuse_k383, WL_CONT, WL_IDX, 1);
-                WL_CONT = term_tsk(FID_Lang_fuse_k383, _t_6);
+                u64 _t_6 = task_node(e, FID_Lang_fuse_k429, WL_CONT, WL_IDX, 1);
+                WL_CONT = term_tsk(FID_Lang_fuse_k429, _t_6);
                 WL_IDX = 0;
               }
               r0 = term_ctr(CID_Con, _nd_40);
@@ -52410,11 +53551,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
             spare_free(e, cls_fit(2), _sp_0);
             if (seq) {
               WL_ROOM(1);
-              STK(0) = FID_Lang_fuse_k384;
+              STK(0) = FID_Lang_fuse_k430;
               WL_PUSHN(1);
             } else {
-              u64 _t_7 = task_node(e, FID_Lang_fuse_k384, WL_CONT, WL_IDX, 1);
-              WL_CONT = term_tsk(FID_Lang_fuse_k384, _t_7);
+              u64 _t_7 = task_node(e, FID_Lang_fuse_k430, WL_CONT, WL_IDX, 1);
+              WL_CONT = term_tsk(FID_Lang_fuse_k430, _t_7);
               WL_IDX = 0;
             }
             r0 = _f_1;
@@ -52487,10 +53628,10 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
             STK(28) = _109_27;
             STK(29) = _109_28;
             STK(30) = _109_29;
-            STK(31) = FID_Lang_fuse_k385;
+            STK(31) = FID_Lang_fuse_k431;
             WL_PUSHN(32);
           } else {
-            u64 _t_8 = task_node(e, FID_Lang_fuse_k385, WL_CONT, WL_IDX, 1);
+            u64 _t_8 = task_node(e, FID_Lang_fuse_k431, WL_CONT, WL_IDX, 1);
             e.mem[_t_8 + 0] = _108_0;
             e.mem[_t_8 + 1] = _109_0;
             e.mem[_t_8 + 2] = _109_1;
@@ -52522,7 +53663,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
             e.mem[_t_8 + 28] = _109_27;
             e.mem[_t_8 + 29] = _109_28;
             e.mem[_t_8 + 30] = _109_29;
-            WL_CONT = term_tsk(FID_Lang_fuse_k385, _t_8);
+            WL_CONT = term_tsk(FID_Lang_fuse_k431, _t_8);
             WL_IDX = 31;
           }
           r0 = _f_1;
@@ -52598,11 +53739,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
                 spare_free(e, cls_fit(2), _sp_0);
                 if (seq) {
                   WL_ROOM(1);
-                  STK(0) = FID_Lang_fuse_k386;
+                  STK(0) = FID_Lang_fuse_k432;
                   WL_PUSHN(1);
                 } else {
-                  u64 _t_9 = task_node(e, FID_Lang_fuse_k386, WL_CONT, WL_IDX, 1);
-                  WL_CONT = term_tsk(FID_Lang_fuse_k386, _t_9);
+                  u64 _t_9 = task_node(e, FID_Lang_fuse_k432, WL_CONT, WL_IDX, 1);
+                  WL_CONT = term_tsk(FID_Lang_fuse_k432, _t_9);
                   WL_IDX = 0;
                 }
                 r0 = _f_25;
@@ -52647,11 +53788,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
                 spare_free(e, cls_fit(2), _sp_21);
                 if (seq) {
                   WL_ROOM(1);
-                  STK(0) = FID_Lang_fuse_k387;
+                  STK(0) = FID_Lang_fuse_k433;
                   WL_PUSHN(1);
                 } else {
-                  u64 _t_10 = task_node(e, FID_Lang_fuse_k387, WL_CONT, WL_IDX, 1);
-                  WL_CONT = term_tsk(FID_Lang_fuse_k387, _t_10);
+                  u64 _t_10 = task_node(e, FID_Lang_fuse_k433, WL_CONT, WL_IDX, 1);
+                  WL_CONT = term_tsk(FID_Lang_fuse_k433, _t_10);
                   WL_IDX = 0;
                 }
                 r0 = term_ctr(CID_Con, _nd_51);
@@ -52701,11 +53842,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
               spare_free(e, cls_fit(2), _sp_21);
               if (seq) {
                 WL_ROOM(1);
-                STK(0) = FID_Lang_fuse_k388;
+                STK(0) = FID_Lang_fuse_k434;
                 WL_PUSHN(1);
               } else {
-                u64 _t_11 = task_node(e, FID_Lang_fuse_k388, WL_CONT, WL_IDX, 1);
-                WL_CONT = term_tsk(FID_Lang_fuse_k388, _t_11);
+                u64 _t_11 = task_node(e, FID_Lang_fuse_k434, WL_CONT, WL_IDX, 1);
+                WL_CONT = term_tsk(FID_Lang_fuse_k434, _t_11);
                 WL_IDX = 0;
               }
               r0 = term_ctr(CID_Con, _nd_59);
@@ -52716,11 +53857,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
             spare_free(e, cls_fit(2), _sp_0);
             if (seq) {
               WL_ROOM(1);
-              STK(0) = FID_Lang_fuse_k389;
+              STK(0) = FID_Lang_fuse_k435;
               WL_PUSHN(1);
             } else {
-              u64 _t_12 = task_node(e, FID_Lang_fuse_k389, WL_CONT, WL_IDX, 1);
-              WL_CONT = term_tsk(FID_Lang_fuse_k389, _t_12);
+              u64 _t_12 = task_node(e, FID_Lang_fuse_k435, WL_CONT, WL_IDX, 1);
+              WL_CONT = term_tsk(FID_Lang_fuse_k435, _t_12);
               WL_IDX = 0;
             }
             r0 = _f_1;
@@ -52793,10 +53934,10 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
             STK(28) = _238_27;
             STK(29) = _238_28;
             STK(30) = _238_29;
-            STK(31) = FID_Lang_fuse_k390;
+            STK(31) = FID_Lang_fuse_k436;
             WL_PUSHN(32);
           } else {
-            u64 _t_13 = task_node(e, FID_Lang_fuse_k390, WL_CONT, WL_IDX, 1);
+            u64 _t_13 = task_node(e, FID_Lang_fuse_k436, WL_CONT, WL_IDX, 1);
             e.mem[_t_13 + 0] = _237_0;
             e.mem[_t_13 + 1] = _238_0;
             e.mem[_t_13 + 2] = _238_1;
@@ -52828,7 +53969,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
             e.mem[_t_13 + 28] = _238_27;
             e.mem[_t_13 + 29] = _238_28;
             e.mem[_t_13 + 30] = _238_29;
-            WL_CONT = term_tsk(FID_Lang_fuse_k390, _t_13);
+            WL_CONT = term_tsk(FID_Lang_fuse_k436, _t_13);
             WL_IDX = 31;
           }
           r0 = _f_1;
@@ -52906,12 +54047,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
               if (seq) {
                 WL_ROOM(2);
                 STK(0) = _o_18;
-                STK(1) = FID_Lang_fuse_k391;
+                STK(1) = FID_Lang_fuse_k437;
                 WL_PUSHN(2);
               } else {
-                u64 _t_14 = task_node(e, FID_Lang_fuse_k391, WL_CONT, WL_IDX, 1);
+                u64 _t_14 = task_node(e, FID_Lang_fuse_k437, WL_CONT, WL_IDX, 1);
                 e.mem[_t_14 + 0] = _o_18;
-                WL_CONT = term_tsk(FID_Lang_fuse_k391, _t_14);
+                WL_CONT = term_tsk(FID_Lang_fuse_k437, _t_14);
                 WL_IDX = 1;
               }
               r0 = _f_33;
@@ -52960,11 +54101,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
               spare_free(e, cls_fit(2), _sp_28);
               if (seq) {
                 WL_ROOM(1);
-                STK(0) = FID_Lang_fuse_k392;
+                STK(0) = FID_Lang_fuse_k438;
                 WL_PUSHN(1);
               } else {
-                u64 _t_15 = task_node(e, FID_Lang_fuse_k392, WL_CONT, WL_IDX, 1);
-                WL_CONT = term_tsk(FID_Lang_fuse_k392, _t_15);
+                u64 _t_15 = task_node(e, FID_Lang_fuse_k438, WL_CONT, WL_IDX, 1);
+                WL_CONT = term_tsk(FID_Lang_fuse_k438, _t_15);
                 WL_IDX = 0;
               }
               r0 = term_ctr(CID_Con, _nd_77);
@@ -52975,11 +54116,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
             spare_free(e, cls_fit(2), _sp_0);
             if (seq) {
               WL_ROOM(1);
-              STK(0) = FID_Lang_fuse_k393;
+              STK(0) = FID_Lang_fuse_k439;
               WL_PUSHN(1);
             } else {
-              u64 _t_16 = task_node(e, FID_Lang_fuse_k393, WL_CONT, WL_IDX, 1);
-              WL_CONT = term_tsk(FID_Lang_fuse_k393, _t_16);
+              u64 _t_16 = task_node(e, FID_Lang_fuse_k439, WL_CONT, WL_IDX, 1);
+              WL_CONT = term_tsk(FID_Lang_fuse_k439, _t_16);
               WL_IDX = 0;
             }
             r0 = _f_1;
@@ -53056,12 +54197,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
               if (seq) {
                 WL_ROOM(2);
                 STK(0) = _o_21;
-                STK(1) = FID_Lang_fuse_k394;
+                STK(1) = FID_Lang_fuse_k440;
                 WL_PUSHN(2);
               } else {
-                u64 _t_17 = task_node(e, FID_Lang_fuse_k394, WL_CONT, WL_IDX, 1);
+                u64 _t_17 = task_node(e, FID_Lang_fuse_k440, WL_CONT, WL_IDX, 1);
                 e.mem[_t_17 + 0] = _o_21;
-                WL_CONT = term_tsk(FID_Lang_fuse_k394, _t_17);
+                WL_CONT = term_tsk(FID_Lang_fuse_k440, _t_17);
                 WL_IDX = 1;
               }
               r0 = _f_41;
@@ -53110,11 +54251,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
               spare_free(e, cls_fit(2), _sp_35);
               if (seq) {
                 WL_ROOM(1);
-                STK(0) = FID_Lang_fuse_k395;
+                STK(0) = FID_Lang_fuse_k441;
                 WL_PUSHN(1);
               } else {
-                u64 _t_18 = task_node(e, FID_Lang_fuse_k395, WL_CONT, WL_IDX, 1);
-                WL_CONT = term_tsk(FID_Lang_fuse_k395, _t_18);
+                u64 _t_18 = task_node(e, FID_Lang_fuse_k441, WL_CONT, WL_IDX, 1);
+                WL_CONT = term_tsk(FID_Lang_fuse_k441, _t_18);
                 WL_IDX = 0;
               }
               r0 = term_ctr(CID_Con, _nd_88);
@@ -53125,11 +54266,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
             spare_free(e, cls_fit(2), _sp_0);
             if (seq) {
               WL_ROOM(1);
-              STK(0) = FID_Lang_fuse_k396;
+              STK(0) = FID_Lang_fuse_k442;
               WL_PUSHN(1);
             } else {
-              u64 _t_19 = task_node(e, FID_Lang_fuse_k396, WL_CONT, WL_IDX, 1);
-              WL_CONT = term_tsk(FID_Lang_fuse_k396, _t_19);
+              u64 _t_19 = task_node(e, FID_Lang_fuse_k442, WL_CONT, WL_IDX, 1);
+              WL_CONT = term_tsk(FID_Lang_fuse_k442, _t_19);
               WL_IDX = 0;
             }
             r0 = _f_1;
@@ -53202,10 +54343,10 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
             STK(28) = _371_27;
             STK(29) = _371_28;
             STK(30) = _371_29;
-            STK(31) = FID_Lang_fuse_k397;
+            STK(31) = FID_Lang_fuse_k443;
             WL_PUSHN(32);
           } else {
-            u64 _t_20 = task_node(e, FID_Lang_fuse_k397, WL_CONT, WL_IDX, 1);
+            u64 _t_20 = task_node(e, FID_Lang_fuse_k443, WL_CONT, WL_IDX, 1);
             e.mem[_t_20 + 0] = _370_0;
             e.mem[_t_20 + 1] = _371_0;
             e.mem[_t_20 + 2] = _371_1;
@@ -53237,7 +54378,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
             e.mem[_t_20 + 28] = _371_27;
             e.mem[_t_20 + 29] = _371_28;
             e.mem[_t_20 + 30] = _371_29;
-            WL_CONT = term_tsk(FID_Lang_fuse_k397, _t_20);
+            WL_CONT = term_tsk(FID_Lang_fuse_k443, _t_20);
             WL_IDX = 31;
           }
           r0 = _f_1;
@@ -53314,10 +54455,10 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
             STK(28) = _493_27;
             STK(29) = _493_28;
             STK(30) = _493_29;
-            STK(31) = FID_Lang_fuse_k398;
+            STK(31) = FID_Lang_fuse_k444;
             WL_PUSHN(32);
           } else {
-            u64 _t_21 = task_node(e, FID_Lang_fuse_k398, WL_CONT, WL_IDX, 1);
+            u64 _t_21 = task_node(e, FID_Lang_fuse_k444, WL_CONT, WL_IDX, 1);
             e.mem[_t_21 + 0] = _492_0;
             e.mem[_t_21 + 1] = _493_0;
             e.mem[_t_21 + 2] = _493_1;
@@ -53349,7 +54490,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
             e.mem[_t_21 + 28] = _493_27;
             e.mem[_t_21 + 29] = _493_28;
             e.mem[_t_21 + 30] = _493_29;
-            WL_CONT = term_tsk(FID_Lang_fuse_k398, _t_21);
+            WL_CONT = term_tsk(FID_Lang_fuse_k444, _t_21);
             WL_IDX = 31;
           }
           r0 = _f_1;
@@ -53362,13 +54503,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
           WL_ROOM(3);
           STK(0) = _o_0;
           STK(1) = _o_1;
-          STK(2) = FID_Lang_fuse_k399;
+          STK(2) = FID_Lang_fuse_k445;
           WL_PUSHN(3);
         } else {
-          u64 _t_22 = task_node(e, FID_Lang_fuse_k399, WL_CONT, WL_IDX, 1);
+          u64 _t_22 = task_node(e, FID_Lang_fuse_k445, WL_CONT, WL_IDX, 1);
           e.mem[_t_22 + 0] = _o_0;
           e.mem[_t_22 + 1] = _o_1;
-          WL_CONT = term_tsk(FID_Lang_fuse_k399, _t_22);
+          WL_CONT = term_tsk(FID_Lang_fuse_k445, _t_22);
           WL_IDX = 2;
         }
         r0 = _f_1;
@@ -53381,7 +54522,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_fuse_k377)
+  WL_CASE(FID_Lang_fuse_k423)
     WL_POPN(1);
     Term _o_4 = STK(0);
     Term _h_0 = r0;
@@ -53397,7 +54538,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_fuse_k378)
+  WL_CASE(FID_Lang_fuse_k424)
     WL_POPN(1);
     Term _o_5 = STK(0);
     Term _h_1 = r0;
@@ -53455,7 +54596,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_fuse_k379)
+  WL_CASE(FID_Lang_fuse_k425)
     WL_POPN(1);
     Term _o_7 = STK(0);
     Term _h_2 = r0;
@@ -53513,7 +54654,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_fuse_k380)
+  WL_CASE(FID_Lang_fuse_k426)
     WL_POPN(1);
     Term _o_9 = STK(0);
     Term _h_3 = r0;
@@ -53571,7 +54712,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_fuse_k381)
+  WL_CASE(FID_Lang_fuse_k427)
     Term _h_4 = r0;
     WL_OPEN
     u64 _nd_31 = heap_alloc(e, cls_fit(2));
@@ -53583,7 +54724,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_fuse_k382)
+  WL_CASE(FID_Lang_fuse_k428)
     Term _h_5 = r0;
     WL_OPEN
     u64 _nd_33 = heap_alloc(e, cls_fit(2));
@@ -53595,7 +54736,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_fuse_k383)
+  WL_CASE(FID_Lang_fuse_k429)
     Term _h_6 = r0;
     WL_OPEN
     u64 _nd_41 = heap_alloc(e, cls_fit(2));
@@ -53607,7 +54748,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_fuse_k384)
+  WL_CASE(FID_Lang_fuse_k430)
     Term _h_7 = r0;
     WL_OPEN
     u64 _nd_42 = heap_alloc(e, cls_fit(2));
@@ -53619,7 +54760,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_fuse_k385)
+  WL_CASE(FID_Lang_fuse_k431)
     WL_POPN(31);
     u32 _108_1 = STK(0);
     u32 _109_30 = STK(1);
@@ -53707,7 +54848,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_fuse_k386)
+  WL_CASE(FID_Lang_fuse_k432)
     Term _h_9 = r0;
     WL_OPEN
     u64 _nd_50 = heap_alloc(e, cls_fit(2));
@@ -53719,7 +54860,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_fuse_k387)
+  WL_CASE(FID_Lang_fuse_k433)
     Term _h_10 = r0;
     WL_OPEN
     u64 _nd_52 = heap_alloc(e, cls_fit(2));
@@ -53731,7 +54872,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_fuse_k388)
+  WL_CASE(FID_Lang_fuse_k434)
     Term _h_11 = r0;
     WL_OPEN
     u64 _nd_60 = heap_alloc(e, cls_fit(2));
@@ -53743,7 +54884,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_fuse_k389)
+  WL_CASE(FID_Lang_fuse_k435)
     Term _h_12 = r0;
     WL_OPEN
     u64 _nd_61 = heap_alloc(e, cls_fit(2));
@@ -53755,7 +54896,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_fuse_k390)
+  WL_CASE(FID_Lang_fuse_k436)
     WL_POPN(31);
     u32 _237_1 = STK(0);
     u32 _238_30 = STK(1);
@@ -53843,7 +54984,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_fuse_k391)
+  WL_CASE(FID_Lang_fuse_k437)
     WL_POPN(1);
     Term _o_19 = STK(0);
     Term _h_14 = r0;
@@ -53859,7 +55000,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_fuse_k392)
+  WL_CASE(FID_Lang_fuse_k438)
     Term _h_15 = r0;
     WL_OPEN
     u64 _nd_78 = heap_alloc(e, cls_fit(2));
@@ -53871,7 +55012,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_fuse_k393)
+  WL_CASE(FID_Lang_fuse_k439)
     Term _h_16 = r0;
     WL_OPEN
     u64 _nd_79 = heap_alloc(e, cls_fit(2));
@@ -53883,7 +55024,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_fuse_k394)
+  WL_CASE(FID_Lang_fuse_k440)
     WL_POPN(1);
     Term _o_22 = STK(0);
     Term _h_17 = r0;
@@ -53899,7 +55040,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_fuse_k395)
+  WL_CASE(FID_Lang_fuse_k441)
     Term _h_18 = r0;
     WL_OPEN
     u64 _nd_89 = heap_alloc(e, cls_fit(2));
@@ -53911,7 +55052,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_fuse_k396)
+  WL_CASE(FID_Lang_fuse_k442)
     Term _h_19 = r0;
     WL_OPEN
     u64 _nd_90 = heap_alloc(e, cls_fit(2));
@@ -53923,7 +55064,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_fuse_k397)
+  WL_CASE(FID_Lang_fuse_k443)
     WL_POPN(31);
     u32 _370_1 = STK(0);
     u32 _371_30 = STK(1);
@@ -54011,7 +55152,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_fuse_k398)
+  WL_CASE(FID_Lang_fuse_k444)
     WL_POPN(31);
     u32 _492_1 = STK(0);
     u32 _493_30 = STK(1);
@@ -54099,7 +55240,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_fuse_k399)
+  WL_CASE(FID_Lang_fuse_k445)
     WL_POPN(2);
     u32 _o_25 = STK(0);
     Term _o_26 = STK(1);
@@ -54168,12 +55309,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       if (seq) {
         WL_ROOM(2);
         STK(0) = _errs_0;
-        STK(1) = FID_Lang_ref_err_k406;
+        STK(1) = FID_Lang_ref_err_k452;
         WL_PUSHN(2);
       } else {
-        u64 _t_0 = task_node(e, FID_Lang_ref_err_k406, WL_CONT, WL_IDX, 1);
+        u64 _t_0 = task_node(e, FID_Lang_ref_err_k452, WL_CONT, WL_IDX, 1);
         e.mem[_t_0 + 0] = _errs_0;
-        WL_CONT = term_tsk(FID_Lang_ref_err_k406, _t_0);
+        WL_CONT = term_tsk(FID_Lang_ref_err_k452, _t_0);
         WL_IDX = 1;
       }
       if (!DEVICE && !seq && fid_nofk(FID_String_append)) {
@@ -54195,7 +55336,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_ref_err_k406)
+  WL_CASE(FID_Lang_ref_err_k452)
     WL_POPN(1);
     Term _errs_1 = STK(0);
     Term _h_0 = r0;
@@ -54234,14 +55375,14 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         STK(0) = _f_3;
         STK(1) = _f_1;
         STK(2) = _name_0;
-        STK(3) = FID_Lang_lookup_k414;
+        STK(3) = FID_Lang_lookup_k460;
         WL_PUSHN(4);
       } else {
-        u64 _t_0 = task_node(e, FID_Lang_lookup_k414, WL_CONT, WL_IDX, 1);
+        u64 _t_0 = task_node(e, FID_Lang_lookup_k460, WL_CONT, WL_IDX, 1);
         e.mem[_t_0 + 0] = _f_3;
         e.mem[_t_0 + 1] = _f_1;
         e.mem[_t_0 + 2] = _name_0;
-        WL_CONT = term_tsk(FID_Lang_lookup_k414, _t_0);
+        WL_CONT = term_tsk(FID_Lang_lookup_k460, _t_0);
         WL_IDX = 3;
       }
       if (!DEVICE && !seq && fid_nofk(FID_Lang_str_eq)) {
@@ -54258,7 +55399,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_lookup_k414)
+  WL_CASE(FID_Lang_lookup_k460)
     WL_POPN(3);
     Term _f_4 = STK(0);
     Term _f_5 = STK(1);
@@ -54269,13 +55410,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       WL_ROOM(3);
       STK(0) = _f_4;
       STK(1) = _h_0;
-      STK(2) = FID_Lang_lookup_k415;
+      STK(2) = FID_Lang_lookup_k461;
       WL_PUSHN(3);
     } else {
-      u64 _t_2 = task_node(e, FID_Lang_lookup_k415, WL_CONT, WL_IDX, 1);
+      u64 _t_2 = task_node(e, FID_Lang_lookup_k461, WL_CONT, WL_IDX, 1);
       e.mem[_t_2 + 0] = _f_4;
       e.mem[_t_2 + 1] = _h_0;
-      WL_CONT = term_tsk(FID_Lang_lookup_k415, _t_2);
+      WL_CONT = term_tsk(FID_Lang_lookup_k461, _t_2);
       WL_IDX = 2;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Lang_lookup)) {
@@ -54291,7 +55432,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_lookup_k415)
+  WL_CASE(FID_Lang_lookup_k461)
     WL_POPN(2);
     Term _f_6 = STK(0);
     u32 _h_3 = STK(1);
@@ -54334,12 +55475,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       if (seq) {
         WL_ROOM(2);
         STK(0) = _f_1;
-        STK(1) = FID_Lang_to_f_k418;
+        STK(1) = FID_Lang_to_f_k464;
         WL_PUSHN(2);
       } else {
-        u64 _t_0 = task_node(e, FID_Lang_to_f_k418, WL_CONT, WL_IDX, 1);
+        u64 _t_0 = task_node(e, FID_Lang_to_f_k464, WL_CONT, WL_IDX, 1);
         e.mem[_t_0 + 0] = _f_1;
-        WL_CONT = term_tsk(FID_Lang_to_f_k418, _t_0);
+        WL_CONT = term_tsk(FID_Lang_to_f_k464, _t_0);
         WL_IDX = 1;
       }
       r0 = _f_0;
@@ -54354,12 +55495,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       if (seq) {
         WL_ROOM(2);
         STK(0) = _f_4;
-        STK(1) = FID_Lang_to_f_k420;
+        STK(1) = FID_Lang_to_f_k466;
         WL_PUSHN(2);
       } else {
-        u64 _t_3 = task_node(e, FID_Lang_to_f_k420, WL_CONT, WL_IDX, 1);
+        u64 _t_3 = task_node(e, FID_Lang_to_f_k466, WL_CONT, WL_IDX, 1);
         e.mem[_t_3 + 0] = _f_4;
-        WL_CONT = term_tsk(FID_Lang_to_f_k420, _t_3);
+        WL_CONT = term_tsk(FID_Lang_to_f_k466, _t_3);
         WL_IDX = 1;
       }
       r0 = _f_3;
@@ -54376,13 +55517,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         WL_ROOM(3);
         STK(0) = _f_7;
         STK(1) = _f_8;
-        STK(2) = FID_Lang_to_f_k422;
+        STK(2) = FID_Lang_to_f_k468;
         WL_PUSHN(3);
       } else {
-        u64 _t_6 = task_node(e, FID_Lang_to_f_k422, WL_CONT, WL_IDX, 1);
+        u64 _t_6 = task_node(e, FID_Lang_to_f_k468, WL_CONT, WL_IDX, 1);
         e.mem[_t_6 + 0] = _f_7;
         e.mem[_t_6 + 1] = _f_8;
-        WL_CONT = term_tsk(FID_Lang_to_f_k422, _t_6);
+        WL_CONT = term_tsk(FID_Lang_to_f_k468, _t_6);
         WL_IDX = 2;
       }
       r0 = _f_6;
@@ -54395,11 +55536,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       spare_free(e, cls_fit(1), _sp_3);
       if (seq) {
         WL_ROOM(1);
-        STK(0) = FID_Lang_to_f_k425;
+        STK(0) = FID_Lang_to_f_k471;
         WL_PUSHN(1);
       } else {
-        u64 _t_11 = task_node(e, FID_Lang_to_f_k425, WL_CONT, WL_IDX, 1);
-        WL_CONT = term_tsk(FID_Lang_to_f_k425, _t_11);
+        u64 _t_11 = task_node(e, FID_Lang_to_f_k471, WL_CONT, WL_IDX, 1);
+        WL_CONT = term_tsk(FID_Lang_to_f_k471, _t_11);
         WL_IDX = 0;
       }
       r0 = _f_12;
@@ -54414,12 +55555,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       if (seq) {
         WL_ROOM(2);
         STK(0) = _f_14;
-        STK(1) = FID_Lang_to_f_k426;
+        STK(1) = FID_Lang_to_f_k472;
         WL_PUSHN(2);
       } else {
-        u64 _t_12 = task_node(e, FID_Lang_to_f_k426, WL_CONT, WL_IDX, 1);
+        u64 _t_12 = task_node(e, FID_Lang_to_f_k472, WL_CONT, WL_IDX, 1);
         e.mem[_t_12 + 0] = _f_14;
-        WL_CONT = term_tsk(FID_Lang_to_f_k426, _t_12);
+        WL_CONT = term_tsk(FID_Lang_to_f_k472, _t_12);
         WL_IDX = 1;
       }
       r0 = _f_13;
@@ -54434,12 +55575,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       if (seq) {
         WL_ROOM(2);
         STK(0) = _f_18;
-        STK(1) = FID_Lang_to_f_k427;
+        STK(1) = FID_Lang_to_f_k473;
         WL_PUSHN(2);
       } else {
-        u64 _t_13 = task_node(e, FID_Lang_to_f_k427, WL_CONT, WL_IDX, 1);
+        u64 _t_13 = task_node(e, FID_Lang_to_f_k473, WL_CONT, WL_IDX, 1);
         e.mem[_t_13 + 0] = _f_18;
-        WL_CONT = term_tsk(FID_Lang_to_f_k427, _t_13);
+        WL_CONT = term_tsk(FID_Lang_to_f_k473, _t_13);
         WL_IDX = 1;
       }
       r0 = _f_17;
@@ -54475,7 +55616,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_to_f_k418)
+  WL_CASE(FID_Lang_to_f_k464)
     WL_POPN(1);
     Term _f_2 = STK(0);
     Term _h_0 = r0;
@@ -54483,12 +55624,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (seq) {
       WL_ROOM(2);
       STK(0) = _h_0;
-      STK(1) = FID_Lang_to_f_k419;
+      STK(1) = FID_Lang_to_f_k465;
       WL_PUSHN(2);
     } else {
-      u64 _t_1 = task_node(e, FID_Lang_to_f_k419, WL_CONT, WL_IDX, 1);
+      u64 _t_1 = task_node(e, FID_Lang_to_f_k465, WL_CONT, WL_IDX, 1);
       e.mem[_t_1 + 0] = _h_0;
-      WL_CONT = term_tsk(FID_Lang_to_f_k419, _t_1);
+      WL_CONT = term_tsk(FID_Lang_to_f_k465, _t_1);
       WL_IDX = 1;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Lang_to_f)) {
@@ -54502,7 +55643,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_to_f_k419)
+  WL_CASE(FID_Lang_to_f_k465)
     WL_POPN(1);
     Term _h_2 = STK(0);
     Term _h_1 = r0;
@@ -54516,7 +55657,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_to_f_k420)
+  WL_CASE(FID_Lang_to_f_k466)
     WL_POPN(1);
     Term _f_5 = STK(0);
     Term _h_3 = r0;
@@ -54524,12 +55665,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (seq) {
       WL_ROOM(2);
       STK(0) = _h_3;
-      STK(1) = FID_Lang_to_f_k421;
+      STK(1) = FID_Lang_to_f_k467;
       WL_PUSHN(2);
     } else {
-      u64 _t_4 = task_node(e, FID_Lang_to_f_k421, WL_CONT, WL_IDX, 1);
+      u64 _t_4 = task_node(e, FID_Lang_to_f_k467, WL_CONT, WL_IDX, 1);
       e.mem[_t_4 + 0] = _h_3;
-      WL_CONT = term_tsk(FID_Lang_to_f_k421, _t_4);
+      WL_CONT = term_tsk(FID_Lang_to_f_k467, _t_4);
       WL_IDX = 1;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Lang_to_f)) {
@@ -54543,7 +55684,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_to_f_k421)
+  WL_CASE(FID_Lang_to_f_k467)
     WL_POPN(1);
     Term _h_5 = STK(0);
     Term _h_4 = r0;
@@ -54557,7 +55698,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_to_f_k422)
+  WL_CASE(FID_Lang_to_f_k468)
     WL_POPN(2);
     Term _f_9 = STK(0);
     Term _f_10 = STK(1);
@@ -54567,13 +55708,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       WL_ROOM(3);
       STK(0) = _f_10;
       STK(1) = _h_6;
-      STK(2) = FID_Lang_to_f_k423;
+      STK(2) = FID_Lang_to_f_k469;
       WL_PUSHN(3);
     } else {
-      u64 _t_7 = task_node(e, FID_Lang_to_f_k423, WL_CONT, WL_IDX, 1);
+      u64 _t_7 = task_node(e, FID_Lang_to_f_k469, WL_CONT, WL_IDX, 1);
       e.mem[_t_7 + 0] = _f_10;
       e.mem[_t_7 + 1] = _h_6;
-      WL_CONT = term_tsk(FID_Lang_to_f_k423, _t_7);
+      WL_CONT = term_tsk(FID_Lang_to_f_k469, _t_7);
       WL_IDX = 2;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Lang_to_f)) {
@@ -54587,7 +55728,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_to_f_k423)
+  WL_CASE(FID_Lang_to_f_k469)
     WL_POPN(2);
     Term _f_11 = STK(0);
     Term _h_8 = STK(1);
@@ -54597,13 +55738,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       WL_ROOM(3);
       STK(0) = _h_8;
       STK(1) = _h_7;
-      STK(2) = FID_Lang_to_f_k424;
+      STK(2) = FID_Lang_to_f_k470;
       WL_PUSHN(3);
     } else {
-      u64 _t_9 = task_node(e, FID_Lang_to_f_k424, WL_CONT, WL_IDX, 1);
+      u64 _t_9 = task_node(e, FID_Lang_to_f_k470, WL_CONT, WL_IDX, 1);
       e.mem[_t_9 + 0] = _h_8;
       e.mem[_t_9 + 1] = _h_7;
-      WL_CONT = term_tsk(FID_Lang_to_f_k424, _t_9);
+      WL_CONT = term_tsk(FID_Lang_to_f_k470, _t_9);
       WL_IDX = 2;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Lang_to_f)) {
@@ -54617,7 +55758,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_to_f_k424)
+  WL_CASE(FID_Lang_to_f_k470)
     WL_POPN(2);
     Term _h_10 = STK(0);
     Term _h_11 = STK(1);
@@ -54633,7 +55774,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_to_f_k425)
+  WL_CASE(FID_Lang_to_f_k471)
     Term _h_12 = r0;
     WL_OPEN
     u64 _nd_3 = heap_alloc(e, cls_fit(1));
@@ -54644,7 +55785,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_to_f_k426)
+  WL_CASE(FID_Lang_to_f_k472)
     WL_POPN(1);
     Term _f_15 = STK(0);
     Term _h_13 = r0;
@@ -54659,7 +55800,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_to_f_k427)
+  WL_CASE(FID_Lang_to_f_k473)
     WL_POPN(1);
     Term _f_19 = STK(0);
     Term _h_14 = r0;
@@ -54734,11 +55875,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       u32 _20_30 = ((_cfg_0 >> 31) & 1);
       if (seq) {
         WL_ROOM(1);
-        STK(0) = FID_answer_k432;
+        STK(0) = FID_answer_k478;
         WL_PUSHN(1);
       } else {
-        u64 _t_1 = task_node(e, FID_answer_k432, WL_CONT, WL_IDX, 1);
-        WL_CONT = term_tsk(FID_answer_k432, _t_1);
+        u64 _t_1 = task_node(e, FID_answer_k478, WL_CONT, WL_IDX, 1);
+        WL_CONT = term_tsk(FID_answer_k478, _t_1);
         WL_IDX = 0;
       }
       if (!DEVICE && !seq && fid_nofk(FID_eval)) {
@@ -54759,18 +55900,18 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_answer_k432)
+  WL_CASE(FID_answer_k478)
     Term _h_0 = r0;
     WL_OPEN
     u64 _nd_0 = heap_alloc(e, cls_fit(1));
     e.mem[_nd_0 + 0] = _h_0;
-    r0 = term_clo(FID_answer_c433, _nd_0);
+    r0 = term_clo(FID_answer_c479, _nd_0);
     WL_RETN(1);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_answer_c433)
+  WL_CASE(FID_answer_c479)
     Term _h_1 = r0;
     Term _x_0 = r1;
     WL_OPEN
@@ -54792,11 +55933,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     WL_OPEN
     if (seq) {
       WL_ROOM(1);
-      STK(0) = FID_Telomare_plan_k435;
+      STK(0) = FID_Telomare_plan_k481;
       WL_PUSHN(1);
     } else {
-      u64 _t_0 = task_node(e, FID_Telomare_plan_k435, WL_CONT, WL_IDX, 1);
-      WL_CONT = term_tsk(FID_Telomare_plan_k435, _t_0);
+      u64 _t_0 = task_node(e, FID_Telomare_plan_k481, WL_CONT, WL_IDX, 1);
+      WL_CONT = term_tsk(FID_Telomare_plan_k481, _t_0);
       WL_IDX = 0;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Telomare_weigh)) {
@@ -54810,7 +55951,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_plan_k435)
+  WL_CASE(FID_Telomare_plan_k481)
     u32 _h_0 = r0;
     Term _h_1 = r1;
     WL_OPEN
@@ -54846,12 +55987,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       if (seq) {
         WL_ROOM(2);
         STK(0) = _f_2;
-        STK(1) = FID_Telomare_compile_k437;
+        STK(1) = FID_Telomare_compile_k483;
         WL_PUSHN(2);
       } else {
-        u64 _t_0 = task_node(e, FID_Telomare_compile_k437, WL_CONT, WL_IDX, 1);
+        u64 _t_0 = task_node(e, FID_Telomare_compile_k483, WL_CONT, WL_IDX, 1);
         e.mem[_t_0 + 0] = _f_2;
-        WL_CONT = term_tsk(FID_Telomare_compile_k437, _t_0);
+        WL_CONT = term_tsk(FID_Telomare_compile_k483, _t_0);
         WL_IDX = 1;
       }
       r0 = _f_1;
@@ -54875,12 +56016,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       if (seq) {
         WL_ROOM(2);
         STK(0) = _f_5;
-        STK(1) = FID_Telomare_compile_k439;
+        STK(1) = FID_Telomare_compile_k485;
         WL_PUSHN(2);
       } else {
-        u64 _t_3 = task_node(e, FID_Telomare_compile_k439, WL_CONT, WL_IDX, 1);
+        u64 _t_3 = task_node(e, FID_Telomare_compile_k485, WL_CONT, WL_IDX, 1);
         e.mem[_t_3 + 0] = _f_5;
-        WL_CONT = term_tsk(FID_Telomare_compile_k439, _t_3);
+        WL_CONT = term_tsk(FID_Telomare_compile_k485, _t_3);
         WL_IDX = 1;
       }
       r0 = _f_4;
@@ -54894,12 +56035,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       if (seq) {
         WL_ROOM(2);
         STK(0) = _f_8;
-        STK(1) = FID_Telomare_compile_k443;
+        STK(1) = FID_Telomare_compile_k489;
         WL_PUSHN(2);
       } else {
-        u64 _t_10 = task_node(e, FID_Telomare_compile_k443, WL_CONT, WL_IDX, 1);
+        u64 _t_10 = task_node(e, FID_Telomare_compile_k489, WL_CONT, WL_IDX, 1);
         e.mem[_t_10 + 0] = _f_8;
-        WL_CONT = term_tsk(FID_Telomare_compile_k443, _t_10);
+        WL_CONT = term_tsk(FID_Telomare_compile_k489, _t_10);
         WL_IDX = 1;
       }
       r0 = _f_7;
@@ -54913,12 +56054,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       if (seq) {
         WL_ROOM(2);
         STK(0) = _f_11;
-        STK(1) = FID_Telomare_compile_k445;
+        STK(1) = FID_Telomare_compile_k491;
         WL_PUSHN(2);
       } else {
-        u64 _t_16 = task_node(e, FID_Telomare_compile_k445, WL_CONT, WL_IDX, 1);
+        u64 _t_16 = task_node(e, FID_Telomare_compile_k491, WL_CONT, WL_IDX, 1);
         e.mem[_t_16 + 0] = _f_11;
-        WL_CONT = term_tsk(FID_Telomare_compile_k445, _t_16);
+        WL_CONT = term_tsk(FID_Telomare_compile_k491, _t_16);
         WL_IDX = 1;
       }
       r0 = _f_10;
@@ -54930,11 +56071,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       heap_free(e, cls_fit(1), _sp_4);
       if (seq) {
         WL_ROOM(1);
-        STK(0) = FID_Telomare_compile_k447;
+        STK(0) = FID_Telomare_compile_k493;
         WL_PUSHN(1);
       } else {
-        u64 _t_19 = task_node(e, FID_Telomare_compile_k447, WL_CONT, WL_IDX, 1);
-        WL_CONT = term_tsk(FID_Telomare_compile_k447, _t_19);
+        u64 _t_19 = task_node(e, FID_Telomare_compile_k493, WL_CONT, WL_IDX, 1);
+        WL_CONT = term_tsk(FID_Telomare_compile_k493, _t_19);
         WL_IDX = 0;
       }
       r0 = _f_13;
@@ -54946,7 +56087,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_compile_k437)
+  WL_CASE(FID_Telomare_compile_k483)
     WL_POPN(1);
     Term _f_3 = STK(0);
     u32 _h_0 = r0;
@@ -54958,14 +56099,14 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       STK(0) = _h_0;
       STK(1) = _h_1;
       STK(2) = _h_2;
-      STK(3) = FID_Telomare_compile_k438;
+      STK(3) = FID_Telomare_compile_k484;
       WL_PUSHN(4);
     } else {
-      u64 _t_1 = task_node(e, FID_Telomare_compile_k438, WL_CONT, WL_IDX, 1);
+      u64 _t_1 = task_node(e, FID_Telomare_compile_k484, WL_CONT, WL_IDX, 1);
       e.mem[_t_1 + 0] = _h_0;
       e.mem[_t_1 + 1] = _h_1;
       e.mem[_t_1 + 2] = _h_2;
-      WL_CONT = term_tsk(FID_Telomare_compile_k438, _t_1);
+      WL_CONT = term_tsk(FID_Telomare_compile_k484, _t_1);
       WL_IDX = 3;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Telomare_compile)) {
@@ -54979,7 +56120,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_compile_k438)
+  WL_CASE(FID_Telomare_compile_k484)
     WL_POPN(3);
     u32 _h_6 = STK(0);
     Term _h_7 = STK(1);
@@ -55000,7 +56141,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_compile_k439)
+  WL_CASE(FID_Telomare_compile_k485)
     WL_POPN(1);
     Term _f_6 = STK(0);
     u32 _h_9 = r0;
@@ -55012,14 +56153,14 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       STK(0) = _h_9;
       STK(1) = _h_10;
       STK(2) = _h_11;
-      STK(3) = FID_Telomare_compile_k440;
+      STK(3) = FID_Telomare_compile_k486;
       WL_PUSHN(4);
     } else {
-      u64 _t_4 = task_node(e, FID_Telomare_compile_k440, WL_CONT, WL_IDX, 1);
+      u64 _t_4 = task_node(e, FID_Telomare_compile_k486, WL_CONT, WL_IDX, 1);
       e.mem[_t_4 + 0] = _h_9;
       e.mem[_t_4 + 1] = _h_10;
       e.mem[_t_4 + 2] = _h_11;
-      WL_CONT = term_tsk(FID_Telomare_compile_k440, _t_4);
+      WL_CONT = term_tsk(FID_Telomare_compile_k486, _t_4);
       WL_IDX = 3;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Telomare_compile)) {
@@ -55033,7 +56174,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_compile_k440)
+  WL_CASE(FID_Telomare_compile_k486)
     WL_POPN(3);
     u32 _h_15 = STK(0);
     Term _h_16 = STK(1);
@@ -55046,11 +56187,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       if (_h_12 == 0) {
         if (seq) {
           WL_ROOM(1);
-          STK(0) = FID_Telomare_compile_k441;
+          STK(0) = FID_Telomare_compile_k487;
           WL_PUSHN(1);
         } else {
-          u64 _t_6 = task_node(e, FID_Telomare_compile_k441, WL_CONT, WL_IDX, 1);
-          WL_CONT = term_tsk(FID_Telomare_compile_k441, _t_6);
+          u64 _t_6 = task_node(e, FID_Telomare_compile_k487, WL_CONT, WL_IDX, 1);
+          WL_CONT = term_tsk(FID_Telomare_compile_k487, _t_6);
           WL_IDX = 0;
         }
         if (!DEVICE && !seq && fid_nofk(FID_Telomare_cat)) {
@@ -55072,12 +56213,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         if (seq) {
           WL_ROOM(2);
           STK(0) = _h_14;
-          STK(1) = FID_Telomare_compile_k442;
+          STK(1) = FID_Telomare_compile_k488;
           WL_PUSHN(2);
         } else {
-          u64 _t_8 = task_node(e, FID_Telomare_compile_k442, WL_CONT, WL_IDX, 1);
+          u64 _t_8 = task_node(e, FID_Telomare_compile_k488, WL_CONT, WL_IDX, 1);
           e.mem[_t_8 + 0] = _h_14;
-          WL_CONT = term_tsk(FID_Telomare_compile_k442, _t_8);
+          WL_CONT = term_tsk(FID_Telomare_compile_k488, _t_8);
           WL_IDX = 1;
         }
         if (!DEVICE && !seq && fid_nofk(FID_Telomare_cat)) {
@@ -55304,7 +56445,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_compile_k441)
+  WL_CASE(FID_Telomare_compile_k487)
     Term _h_18 = r0;
     WL_OPEN
     r0 = 0;
@@ -55315,7 +56456,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_compile_k442)
+  WL_CASE(FID_Telomare_compile_k488)
     WL_POPN(1);
     Term _h_20 = STK(0);
     Term _h_19 = r0;
@@ -55328,7 +56469,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_compile_k443)
+  WL_CASE(FID_Telomare_compile_k489)
     WL_POPN(1);
     Term _f_9 = STK(0);
     u32 _h_21 = r0;
@@ -55340,14 +56481,14 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       STK(0) = _h_21;
       STK(1) = _h_22;
       STK(2) = _h_23;
-      STK(3) = FID_Telomare_compile_k444;
+      STK(3) = FID_Telomare_compile_k490;
       WL_PUSHN(4);
     } else {
-      u64 _t_11 = task_node(e, FID_Telomare_compile_k444, WL_CONT, WL_IDX, 1);
+      u64 _t_11 = task_node(e, FID_Telomare_compile_k490, WL_CONT, WL_IDX, 1);
       e.mem[_t_11 + 0] = _h_21;
       e.mem[_t_11 + 1] = _h_22;
       e.mem[_t_11 + 2] = _h_23;
-      WL_CONT = term_tsk(FID_Telomare_compile_k444, _t_11);
+      WL_CONT = term_tsk(FID_Telomare_compile_k490, _t_11);
       WL_IDX = 3;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Telomare_compile)) {
@@ -55361,7 +56502,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_compile_k444)
+  WL_CASE(FID_Telomare_compile_k490)
     WL_POPN(3);
     u32 _h_27 = STK(0);
     Term _h_28 = STK(1);
@@ -55382,7 +56523,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_compile_k445)
+  WL_CASE(FID_Telomare_compile_k491)
     WL_POPN(1);
     Term _f_12 = STK(0);
     u32 _h_30 = r0;
@@ -55394,14 +56535,14 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       STK(0) = _h_30;
       STK(1) = _h_31;
       STK(2) = _h_32;
-      STK(3) = FID_Telomare_compile_k446;
+      STK(3) = FID_Telomare_compile_k492;
       WL_PUSHN(4);
     } else {
-      u64 _t_17 = task_node(e, FID_Telomare_compile_k446, WL_CONT, WL_IDX, 1);
+      u64 _t_17 = task_node(e, FID_Telomare_compile_k492, WL_CONT, WL_IDX, 1);
       e.mem[_t_17 + 0] = _h_30;
       e.mem[_t_17 + 1] = _h_31;
       e.mem[_t_17 + 2] = _h_32;
-      WL_CONT = term_tsk(FID_Telomare_compile_k446, _t_17);
+      WL_CONT = term_tsk(FID_Telomare_compile_k492, _t_17);
       WL_IDX = 3;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Telomare_compile)) {
@@ -55415,7 +56556,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_compile_k446)
+  WL_CASE(FID_Telomare_compile_k492)
     WL_POPN(3);
     u32 _h_36 = STK(0);
     Term _h_37 = STK(1);
@@ -55436,7 +56577,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_compile_k447)
+  WL_CASE(FID_Telomare_compile_k493)
     u32 _h_39 = r0;
     Term _h_40 = r1;
     Term _h_41 = r2;
@@ -55470,12 +56611,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       if (seq) {
         WL_ROOM(2);
         STK(0) = _f_0;
-        STK(1) = FID_String_append_k450;
+        STK(1) = FID_String_append_k496;
         WL_PUSHN(2);
       } else {
-        u64 _t_0 = task_node(e, FID_String_append_k450, WL_CONT, WL_IDX, 1);
+        u64 _t_0 = task_node(e, FID_String_append_k496, WL_CONT, WL_IDX, 1);
         e.mem[_t_0 + 0] = _f_0;
-        WL_CONT = term_tsk(FID_String_append_k450, _t_0);
+        WL_CONT = term_tsk(FID_String_append_k496, _t_0);
         WL_IDX = 1;
       }
       r0 = _f_1;
@@ -55489,7 +56630,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_String_append_k450)
+  WL_CASE(FID_String_append_k496)
     WL_POPN(1);
     u32 _f_2 = STK(0);
     Term _h_0 = r0;
@@ -55508,11 +56649,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     WL_OPEN
     if (seq) {
       WL_ROOM(1);
-      STK(0) = FID_Lang_tokens_k453;
+      STK(0) = FID_Lang_tokens_k499;
       WL_PUSHN(1);
     } else {
-      u64 _t_0 = task_node(e, FID_Lang_tokens_k453, WL_CONT, WL_IDX, 1);
-      WL_CONT = term_tsk(FID_Lang_tokens_k453, _t_0);
+      u64 _t_0 = task_node(e, FID_Lang_tokens_k499, WL_CONT, WL_IDX, 1);
+      WL_CONT = term_tsk(FID_Lang_tokens_k499, _t_0);
       WL_IDX = 0;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Lang_chars)) {
@@ -55526,7 +56667,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_tokens_k453)
+  WL_CASE(FID_Lang_tokens_k499)
     Term _h_0 = r0;
     WL_OPEN
     Term _v_0 = 0;
@@ -55754,10 +56895,10 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
           STK(6) = _st_0;
           STK(7) = _env_0;
           STK(8) = _errs_0;
-          STK(9) = FID_Lang_parse_k455;
+          STK(9) = FID_Lang_parse_k501;
           WL_PUSHN(10);
         } else {
-          u64 _t_0 = task_node(e, FID_Lang_parse_k455, WL_CONT, WL_IDX, 1);
+          u64 _t_0 = task_node(e, FID_Lang_parse_k501, WL_CONT, WL_IDX, 1);
           e.mem[_t_0 + 0] = _o_5;
           e.mem[_t_0 + 1] = _f_6;
           e.mem[_t_0 + 2] = _name_0;
@@ -55767,7 +56908,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
           e.mem[_t_0 + 6] = _st_0;
           e.mem[_t_0 + 7] = _env_0;
           e.mem[_t_0 + 8] = _errs_0;
-          WL_CONT = term_tsk(FID_Lang_parse_k455, _t_0);
+          WL_CONT = term_tsk(FID_Lang_parse_k501, _t_0);
           WL_IDX = 9;
         }
         if (!DEVICE && !seq && fid_nofk(FID_Lang_lookup)) {
@@ -56019,10 +57160,10 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
           STK(5) = _st_0;
           STK(6) = _env_0;
           STK(7) = _errs_0;
-          STK(8) = FID_Lang_parse_k458;
+          STK(8) = FID_Lang_parse_k504;
           WL_PUSHN(9);
         } else {
-          u64 _t_7 = task_node(e, FID_Lang_parse_k458, WL_CONT, WL_IDX, 1);
+          u64 _t_7 = task_node(e, FID_Lang_parse_k504, WL_CONT, WL_IDX, 1);
           e.mem[_t_7 + 0] = _f_6;
           e.mem[_t_7 + 1] = _name_0;
           e.mem[_t_7 + 2] = _fr_0;
@@ -56031,7 +57172,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
           e.mem[_t_7 + 5] = _st_0;
           e.mem[_t_7 + 6] = _env_0;
           e.mem[_t_7 + 7] = _errs_0;
-          WL_CONT = term_tsk(FID_Lang_parse_k458, _t_7);
+          WL_CONT = term_tsk(FID_Lang_parse_k504, _t_7);
           WL_IDX = 8;
         }
         if (!DEVICE && !seq && fid_nofk(FID_String_append)) {
@@ -56050,7 +57191,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_parse_k455)
+  WL_CASE(FID_Lang_parse_k501)
     WL_POPN(9);
     Term _o_11 = STK(0);
     Term _f_13 = STK(1);
@@ -56079,10 +57220,10 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       STK(8) = _errs_3;
       STK(9) = _h_0;
       STK(10) = _h_1;
-      STK(11) = FID_Lang_parse_k456;
+      STK(11) = FID_Lang_parse_k502;
       WL_PUSHN(12);
     } else {
-      u64 _t_2 = task_node(e, FID_Lang_parse_k456, WL_CONT, WL_IDX, 1);
+      u64 _t_2 = task_node(e, FID_Lang_parse_k502, WL_CONT, WL_IDX, 1);
       e.mem[_t_2 + 0] = _o_11;
       e.mem[_t_2 + 1] = _f_13;
       e.mem[_t_2 + 2] = _name_2;
@@ -56094,7 +57235,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       e.mem[_t_2 + 8] = _errs_3;
       e.mem[_t_2 + 9] = _h_0;
       e.mem[_t_2 + 10] = _h_1;
-      WL_CONT = term_tsk(FID_Lang_parse_k456, _t_2);
+      WL_CONT = term_tsk(FID_Lang_parse_k502, _t_2);
       WL_IDX = 11;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Lang_lookup)) {
@@ -56110,7 +57251,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_parse_k456)
+  WL_CASE(FID_Lang_parse_k502)
     WL_POPN(11);
     Term _o_12 = STK(0);
     Term _f_14 = STK(1);
@@ -56137,10 +57278,10 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       STK(6) = _env_3;
       STK(7) = _h_4;
       STK(8) = _h_5;
-      STK(9) = FID_Lang_parse_k457;
+      STK(9) = FID_Lang_parse_k503;
       WL_PUSHN(10);
     } else {
-      u64 _t_4 = task_node(e, FID_Lang_parse_k457, WL_CONT, WL_IDX, 1);
+      u64 _t_4 = task_node(e, FID_Lang_parse_k503, WL_CONT, WL_IDX, 1);
       e.mem[_t_4 + 0] = _f_14;
       e.mem[_t_4 + 1] = _name_3;
       e.mem[_t_4 + 2] = _fr_12;
@@ -56150,7 +57291,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       e.mem[_t_4 + 6] = _env_3;
       e.mem[_t_4 + 7] = _h_4;
       e.mem[_t_4 + 8] = _h_5;
-      WL_CONT = term_tsk(FID_Lang_parse_k457, _t_4);
+      WL_CONT = term_tsk(FID_Lang_parse_k503, _t_4);
       WL_IDX = 9;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Lang_ref_err)) {
@@ -56170,7 +57311,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_parse_k457)
+  WL_CASE(FID_Lang_parse_k503)
     WL_POPN(9);
     Term _f_15 = STK(0);
     Term _name_4 = STK(1);
@@ -56224,7 +57365,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_parse_k458)
+  WL_CASE(FID_Lang_parse_k504)
     WL_POPN(8);
     Term _f_21 = STK(0);
     Term _name_5 = STK(1);
@@ -56269,7 +57410,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     WL_OPEN
     WL_SPIN
     if (term_aux(_errs_0) == CID_Nil) {
-      r0 = term_clo(FID_report_c460, 0);
+      r0 = term_clo(FID_report_c506, 0);
       WL_RETN(1);
     } else {
       Term _fb_0[2];
@@ -56280,12 +57421,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       if (seq) {
         WL_ROOM(2);
         STK(0) = _f_0;
-        STK(1) = FID_report_k461;
+        STK(1) = FID_report_k507;
         WL_PUSHN(2);
       } else {
-        u64 _t_1 = task_node(e, FID_report_k461, WL_CONT, WL_IDX, 1);
+        u64 _t_1 = task_node(e, FID_report_k507, WL_CONT, WL_IDX, 1);
         e.mem[_t_1 + 0] = _f_0;
-        WL_CONT = term_tsk(FID_report_k461, _t_1);
+        WL_CONT = term_tsk(FID_report_k507, _t_1);
         WL_IDX = 1;
       }
       r0 = _f_1;
@@ -56297,7 +57438,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_report_c460)
+  WL_CASE(FID_report_c506)
     Term _x_0 = r0;
     WL_OPEN
     if (!DEVICE && !seq && fid_nofk(FID_IO_pure)) {
@@ -56313,7 +57454,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_report_k461)
+  WL_CASE(FID_report_k507)
     WL_POPN(1);
     Term _f_2 = STK(0);
     Term _h_0 = r0;
@@ -56321,13 +57462,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     u64 _nd_0 = heap_alloc(e, cls_fit(2));
     e.mem[_nd_0 + 0] = _f_2;
     e.mem[_nd_0 + 1] = _h_0;
-    r0 = term_clo(FID_report_c462, _nd_0);
+    r0 = term_clo(FID_report_c508, _nd_0);
     WL_RETN(1);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_report_c462)
+  WL_CASE(FID_report_c508)
     Term _f_3 = r0;
     Term _h_1 = r1;
     Term _x_1 = r2;
@@ -56337,29 +57478,29 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (!DEVICE && !seq && fid_nofk(FID_IO_bind)) {
       u64 _t_4 = task_node(e, FID_IO_bind, WL_CONT, WL_IDX, 0);
       e.mem[_t_4 + 0] = _h_1;
-      e.mem[_t_4 + 1] = term_clo(FID_report_c463, _nd_1);
+      e.mem[_t_4 + 1] = term_clo(FID_report_c509, _nd_1);
       e.mem[_t_4 + 2] = _x_1;
       return term_tsk(FID_IO_bind, _t_4);
     }
     r0 = _h_1;
-    r1 = term_clo(FID_report_c463, _nd_1);
+    r1 = term_clo(FID_report_c509, _nd_1);
     r2 = _x_1;
     WL_JMP(FID_IO_bind);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_report_c463)
+  WL_CASE(FID_report_c509)
     Term _f_4 = r0;
     Term _x_2 = r1;
     WL_OPEN
     if (seq) {
       WL_ROOM(1);
-      STK(0) = FID_report_k464;
+      STK(0) = FID_report_k510;
       WL_PUSHN(1);
     } else {
-      u64 _t_2 = task_node(e, FID_report_k464, WL_CONT, WL_IDX, 1);
-      WL_CONT = term_tsk(FID_report_k464, _t_2);
+      u64 _t_2 = task_node(e, FID_report_k510, WL_CONT, WL_IDX, 1);
+      WL_CONT = term_tsk(FID_report_k510, _t_2);
       WL_IDX = 0;
     }
     if (!DEVICE && !seq && fid_nofk(FID_String_append)) {
@@ -56375,7 +57516,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_report_k464)
+  WL_CASE(FID_report_k510)
     Term _h_2 = r0;
     WL_OPEN
     u64 _nd_2 = heap_alloc(e, cls_fit(1));
@@ -56393,12 +57534,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (seq) {
       WL_ROOM(2);
       STK(0) = _env_0;
-      STK(1) = FID_Lang_program_k466;
+      STK(1) = FID_Lang_program_k512;
       WL_PUSHN(2);
     } else {
-      u64 _t_0 = task_node(e, FID_Lang_program_k466, WL_CONT, WL_IDX, 1);
+      u64 _t_0 = task_node(e, FID_Lang_program_k512, WL_CONT, WL_IDX, 1);
       e.mem[_t_0 + 0] = _env_0;
-      WL_CONT = term_tsk(FID_Lang_program_k466, _t_0);
+      WL_CONT = term_tsk(FID_Lang_program_k512, _t_0);
       WL_IDX = 1;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Lang_lookup)) {
@@ -56414,7 +57555,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_program_k466)
+  WL_CASE(FID_Lang_program_k512)
     WL_POPN(1);
     Term _env_1 = STK(0);
     u32 _h_0 = r0;
@@ -56422,7 +57563,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     WL_OPEN
     Term _v_0 = 0;
     Term _o_0[1];
-    if (spin_5(e, _o_0, _h_0, _h_1, _env_1) == 0) {
+    if (spin_8(e, _o_0, _h_0, _h_1, _env_1) == 0) {
       return 0;
     }
     _v_0 = _o_0[0];
@@ -56456,12 +57597,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       if (seq) {
         WL_ROOM(2);
         STK(0) = _f_2;
-        STK(1) = FID_Telomare_of_k468;
+        STK(1) = FID_Telomare_of_k514;
         WL_PUSHN(2);
       } else {
-        u64 _t_0 = task_node(e, FID_Telomare_of_k468, WL_CONT, WL_IDX, 1);
+        u64 _t_0 = task_node(e, FID_Telomare_of_k514, WL_CONT, WL_IDX, 1);
         e.mem[_t_0 + 0] = _f_2;
-        WL_CONT = term_tsk(FID_Telomare_of_k468, _t_0);
+        WL_CONT = term_tsk(FID_Telomare_of_k514, _t_0);
         WL_IDX = 1;
       }
       r0 = _f_1;
@@ -56482,12 +57623,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       if (seq) {
         WL_ROOM(2);
         STK(0) = _f_5;
-        STK(1) = FID_Telomare_of_k470;
+        STK(1) = FID_Telomare_of_k516;
         WL_PUSHN(2);
       } else {
-        u64 _t_3 = task_node(e, FID_Telomare_of_k470, WL_CONT, WL_IDX, 1);
+        u64 _t_3 = task_node(e, FID_Telomare_of_k516, WL_CONT, WL_IDX, 1);
         e.mem[_t_3 + 0] = _f_5;
-        WL_CONT = term_tsk(FID_Telomare_of_k470, _t_3);
+        WL_CONT = term_tsk(FID_Telomare_of_k516, _t_3);
         WL_IDX = 1;
       }
       r0 = _f_4;
@@ -56504,13 +57645,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         WL_ROOM(3);
         STK(0) = _f_8;
         STK(1) = _f_9;
-        STK(2) = FID_Telomare_of_k472;
+        STK(2) = FID_Telomare_of_k518;
         WL_PUSHN(3);
       } else {
-        u64 _t_6 = task_node(e, FID_Telomare_of_k472, WL_CONT, WL_IDX, 1);
+        u64 _t_6 = task_node(e, FID_Telomare_of_k518, WL_CONT, WL_IDX, 1);
         e.mem[_t_6 + 0] = _f_8;
         e.mem[_t_6 + 1] = _f_9;
-        WL_CONT = term_tsk(FID_Telomare_of_k472, _t_6);
+        WL_CONT = term_tsk(FID_Telomare_of_k518, _t_6);
         WL_IDX = 2;
       }
       r0 = _f_7;
@@ -56523,11 +57664,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       spare_free(e, cls_fit(1), _sp_3);
       if (seq) {
         WL_ROOM(1);
-        STK(0) = FID_Telomare_of_k475;
+        STK(0) = FID_Telomare_of_k521;
         WL_PUSHN(1);
       } else {
-        u64 _t_11 = task_node(e, FID_Telomare_of_k475, WL_CONT, WL_IDX, 1);
-        WL_CONT = term_tsk(FID_Telomare_of_k475, _t_11);
+        u64 _t_11 = task_node(e, FID_Telomare_of_k521, WL_CONT, WL_IDX, 1);
+        WL_CONT = term_tsk(FID_Telomare_of_k521, _t_11);
         WL_IDX = 0;
       }
       r0 = _f_13;
@@ -56539,7 +57680,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_of_k468)
+  WL_CASE(FID_Telomare_of_k514)
     WL_POPN(1);
     Term _f_3 = STK(0);
     Term _h_0 = r0;
@@ -56547,12 +57688,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (seq) {
       WL_ROOM(2);
       STK(0) = _h_0;
-      STK(1) = FID_Telomare_of_k469;
+      STK(1) = FID_Telomare_of_k515;
       WL_PUSHN(2);
     } else {
-      u64 _t_1 = task_node(e, FID_Telomare_of_k469, WL_CONT, WL_IDX, 1);
+      u64 _t_1 = task_node(e, FID_Telomare_of_k515, WL_CONT, WL_IDX, 1);
       e.mem[_t_1 + 0] = _h_0;
-      WL_CONT = term_tsk(FID_Telomare_of_k469, _t_1);
+      WL_CONT = term_tsk(FID_Telomare_of_k515, _t_1);
       WL_IDX = 1;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Telomare_of)) {
@@ -56566,7 +57707,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_of_k469)
+  WL_CASE(FID_Telomare_of_k515)
     WL_POPN(1);
     Term _h_2 = STK(0);
     Term _h_1 = r0;
@@ -56580,7 +57721,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_of_k470)
+  WL_CASE(FID_Telomare_of_k516)
     WL_POPN(1);
     Term _f_6 = STK(0);
     Term _h_3 = r0;
@@ -56588,12 +57729,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (seq) {
       WL_ROOM(2);
       STK(0) = _h_3;
-      STK(1) = FID_Telomare_of_k471;
+      STK(1) = FID_Telomare_of_k517;
       WL_PUSHN(2);
     } else {
-      u64 _t_4 = task_node(e, FID_Telomare_of_k471, WL_CONT, WL_IDX, 1);
+      u64 _t_4 = task_node(e, FID_Telomare_of_k517, WL_CONT, WL_IDX, 1);
       e.mem[_t_4 + 0] = _h_3;
-      WL_CONT = term_tsk(FID_Telomare_of_k471, _t_4);
+      WL_CONT = term_tsk(FID_Telomare_of_k517, _t_4);
       WL_IDX = 1;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Telomare_of)) {
@@ -56607,7 +57748,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_of_k471)
+  WL_CASE(FID_Telomare_of_k517)
     WL_POPN(1);
     Term _h_5 = STK(0);
     Term _h_4 = r0;
@@ -56621,7 +57762,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_of_k472)
+  WL_CASE(FID_Telomare_of_k518)
     WL_POPN(2);
     Term _f_10 = STK(0);
     Term _f_11 = STK(1);
@@ -56631,13 +57772,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       WL_ROOM(3);
       STK(0) = _f_11;
       STK(1) = _h_6;
-      STK(2) = FID_Telomare_of_k473;
+      STK(2) = FID_Telomare_of_k519;
       WL_PUSHN(3);
     } else {
-      u64 _t_7 = task_node(e, FID_Telomare_of_k473, WL_CONT, WL_IDX, 1);
+      u64 _t_7 = task_node(e, FID_Telomare_of_k519, WL_CONT, WL_IDX, 1);
       e.mem[_t_7 + 0] = _f_11;
       e.mem[_t_7 + 1] = _h_6;
-      WL_CONT = term_tsk(FID_Telomare_of_k473, _t_7);
+      WL_CONT = term_tsk(FID_Telomare_of_k519, _t_7);
       WL_IDX = 2;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Telomare_of)) {
@@ -56651,7 +57792,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_of_k473)
+  WL_CASE(FID_Telomare_of_k519)
     WL_POPN(2);
     Term _f_12 = STK(0);
     Term _h_8 = STK(1);
@@ -56661,13 +57802,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       WL_ROOM(3);
       STK(0) = _h_8;
       STK(1) = _h_7;
-      STK(2) = FID_Telomare_of_k474;
+      STK(2) = FID_Telomare_of_k520;
       WL_PUSHN(3);
     } else {
-      u64 _t_9 = task_node(e, FID_Telomare_of_k474, WL_CONT, WL_IDX, 1);
+      u64 _t_9 = task_node(e, FID_Telomare_of_k520, WL_CONT, WL_IDX, 1);
       e.mem[_t_9 + 0] = _h_8;
       e.mem[_t_9 + 1] = _h_7;
-      WL_CONT = term_tsk(FID_Telomare_of_k474, _t_9);
+      WL_CONT = term_tsk(FID_Telomare_of_k520, _t_9);
       WL_IDX = 2;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Telomare_of)) {
@@ -56681,7 +57822,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_of_k474)
+  WL_CASE(FID_Telomare_of_k520)
     WL_POPN(2);
     Term _h_10 = STK(0);
     Term _h_11 = STK(1);
@@ -56699,7 +57840,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Telomare_of_k475)
+  WL_CASE(FID_Telomare_of_k521)
     Term _h_12 = r0;
     WL_OPEN
     u64 _nd_4 = heap_alloc(e, cls_fit(1));
@@ -56726,12 +57867,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       if (seq) {
         WL_ROOM(2);
         STK(0) = _f_1;
-        STK(1) = FID_Lang_cat_rev_k487;
+        STK(1) = FID_Lang_cat_rev_k533;
         WL_PUSHN(2);
       } else {
-        u64 _t_0 = task_node(e, FID_Lang_cat_rev_k487, WL_CONT, WL_IDX, 1);
+        u64 _t_0 = task_node(e, FID_Lang_cat_rev_k533, WL_CONT, WL_IDX, 1);
         e.mem[_t_0 + 0] = _f_1;
-        WL_CONT = term_tsk(FID_Lang_cat_rev_k487, _t_0);
+        WL_CONT = term_tsk(FID_Lang_cat_rev_k533, _t_0);
         WL_IDX = 1;
       }
       if (!DEVICE && !seq && fid_nofk(FID_String_append)) {
@@ -56748,7 +57889,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_cat_rev_k487)
+  WL_CASE(FID_Lang_cat_rev_k533)
     WL_POPN(1);
     Term _f_2 = STK(0);
     Term _h_0 = r0;
@@ -56788,11 +57929,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     WL_OPEN
     if (seq) {
       WL_ROOM(1);
-      STK(0) = FID_Lang_parse_text_k496;
+      STK(0) = FID_Lang_parse_text_k542;
       WL_PUSHN(1);
     } else {
-      u64 _t_0 = task_node(e, FID_Lang_parse_text_k496, WL_CONT, WL_IDX, 1);
-      WL_CONT = term_tsk(FID_Lang_parse_text_k496, _t_0);
+      u64 _t_0 = task_node(e, FID_Lang_parse_text_k542, WL_CONT, WL_IDX, 1);
+      WL_CONT = term_tsk(FID_Lang_parse_text_k542, _t_0);
       WL_IDX = 0;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Lang_tokens)) {
@@ -56806,7 +57947,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_Lang_parse_text_k496)
+  WL_CASE(FID_Lang_parse_text_k542)
     Term _h_0 = r0;
     WL_OPEN
     if (!DEVICE && !seq && fid_nofk(FID_Lang_parse)) {
@@ -56849,7 +57990,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       e.mem[_nd_0 + 2] = _io_2;
       e.mem[_nd_0 + 3] = _io_3;
       e.mem[_nd_0 + 4] = _acc_0;
-      r0 = term_clo(FID_slurp_c515, _nd_0);
+      r0 = term_clo(FID_slurp_c561, _nd_0);
       WL_RETN(1);
     } else {
       Term _z_0 = (_n_0 - 1);
@@ -56858,14 +57999,14 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         u64 _nd_3 = heap_alloc(e, cls_fit(2));
         e.mem[_nd_3 + 0] = _io_0;
         e.mem[_nd_3 + 1] = _acc_0;
-        r0 = term_clo(FID_slurp_c519, _nd_3);
+        r0 = term_clo(FID_slurp_c565, _nd_3);
         WL_RETN(1);
       } else {
         if (term_aux(_io_2) == CID_SNil) {
           u64 _nd_7 = heap_alloc(e, cls_fit(2));
           e.mem[_nd_7 + 0] = _io_0;
           e.mem[_nd_7 + 1] = _acc_0;
-          r0 = term_clo(FID_slurp_c523, _nd_7);
+          r0 = term_clo(FID_slurp_c569, _nd_7);
           WL_RETN(1);
         } else {
           Term _fb_0[2];
@@ -56879,7 +58020,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
           e.mem[_nd_11 + 3] = _f_1;
           e.mem[_nd_11 + 4] = _acc_0;
           spare_free(e, cls_fit(2), _sp_0);
-          r0 = term_clo(FID_slurp_c527, _nd_11);
+          r0 = term_clo(FID_slurp_c573, _nd_11);
           WL_RETN(1);
         }
       }
@@ -56888,7 +58029,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_slurp_c515)
+  WL_CASE(FID_slurp_c561)
     Term _io_4 = r0;
     u32 _io_5 = r1;
     Term _io_6 = r2;
@@ -56907,29 +58048,29 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (!DEVICE && !seq && fid_nofk(FID_IO_bind)) {
       u64 _t_3 = task_node(e, FID_IO_bind, WL_CONT, WL_IDX, 0);
       e.mem[_t_3 + 0] = _v_0;
-      e.mem[_t_3 + 1] = term_clo(FID_slurp_c516, _nd_1);
+      e.mem[_t_3 + 1] = term_clo(FID_slurp_c562, _nd_1);
       e.mem[_t_3 + 2] = _x_0;
       return term_tsk(FID_IO_bind, _t_3);
     }
     r0 = _v_0;
-    r1 = term_clo(FID_slurp_c516, _nd_1);
+    r1 = term_clo(FID_slurp_c562, _nd_1);
     r2 = _x_0;
     WL_JMP(FID_IO_bind);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_slurp_c516)
+  WL_CASE(FID_slurp_c562)
     Term _acc_2 = r0;
     Term _x_1 = r1;
     WL_OPEN
     if (seq) {
       WL_ROOM(1);
-      STK(0) = FID_slurp_k517;
+      STK(0) = FID_slurp_k563;
       WL_PUSHN(1);
     } else {
-      u64 _t_0 = task_node(e, FID_slurp_k517, WL_CONT, WL_IDX, 1);
-      WL_CONT = term_tsk(FID_slurp_k517, _t_0);
+      u64 _t_0 = task_node(e, FID_slurp_k563, WL_CONT, WL_IDX, 1);
+      WL_CONT = term_tsk(FID_slurp_k563, _t_0);
       WL_IDX = 0;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Lang_cat_rev)) {
@@ -56945,18 +58086,18 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_slurp_k517)
+  WL_CASE(FID_slurp_k563)
     Term _h_0 = r0;
     WL_OPEN
     u64 _nd_2 = heap_alloc(e, cls_fit(1));
     e.mem[_nd_2 + 0] = _h_0;
-    r0 = term_clo(FID_slurp_c518, _nd_2);
+    r0 = term_clo(FID_slurp_c564, _nd_2);
     WL_RETN(1);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_slurp_c518)
+  WL_CASE(FID_slurp_c564)
     Term _h_1 = r0;
     Term _x_2 = r1;
     WL_OPEN
@@ -56973,7 +58114,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_slurp_c519)
+  WL_CASE(FID_slurp_c565)
     Term _io_8 = r0;
     Term _acc_3 = r1;
     Term _x_3 = r2;
@@ -56985,29 +58126,29 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (!DEVICE && !seq && fid_nofk(FID_IO_bind)) {
       u64 _t_7 = task_node(e, FID_IO_bind, WL_CONT, WL_IDX, 0);
       e.mem[_t_7 + 0] = term_clo(FID_File_close, _nd_4);
-      e.mem[_t_7 + 1] = term_clo(FID_slurp_c520, _nd_5);
+      e.mem[_t_7 + 1] = term_clo(FID_slurp_c566, _nd_5);
       e.mem[_t_7 + 2] = _x_3;
       return term_tsk(FID_IO_bind, _t_7);
     }
     r0 = term_clo(FID_File_close, _nd_4);
-    r1 = term_clo(FID_slurp_c520, _nd_5);
+    r1 = term_clo(FID_slurp_c566, _nd_5);
     r2 = _x_3;
     WL_JMP(FID_IO_bind);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_slurp_c520)
+  WL_CASE(FID_slurp_c566)
     Term _acc_4 = r0;
     Term _x_4 = r1;
     WL_OPEN
     if (seq) {
       WL_ROOM(1);
-      STK(0) = FID_slurp_k521;
+      STK(0) = FID_slurp_k567;
       WL_PUSHN(1);
     } else {
-      u64 _t_4 = task_node(e, FID_slurp_k521, WL_CONT, WL_IDX, 1);
-      WL_CONT = term_tsk(FID_slurp_k521, _t_4);
+      u64 _t_4 = task_node(e, FID_slurp_k567, WL_CONT, WL_IDX, 1);
+      WL_CONT = term_tsk(FID_slurp_k567, _t_4);
       WL_IDX = 0;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Lang_cat_rev)) {
@@ -57023,18 +58164,18 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_slurp_k521)
+  WL_CASE(FID_slurp_k567)
     Term _h_2 = r0;
     WL_OPEN
     u64 _nd_6 = heap_alloc(e, cls_fit(1));
     e.mem[_nd_6 + 0] = _h_2;
-    r0 = term_clo(FID_slurp_c522, _nd_6);
+    r0 = term_clo(FID_slurp_c568, _nd_6);
     WL_RETN(1);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_slurp_c522)
+  WL_CASE(FID_slurp_c568)
     Term _h_3 = r0;
     Term _x_5 = r1;
     WL_OPEN
@@ -57051,7 +58192,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_slurp_c523)
+  WL_CASE(FID_slurp_c569)
     Term _io_9 = r0;
     Term _acc_5 = r1;
     Term _x_6 = r2;
@@ -57063,29 +58204,29 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (!DEVICE && !seq && fid_nofk(FID_IO_bind)) {
       u64 _t_11 = task_node(e, FID_IO_bind, WL_CONT, WL_IDX, 0);
       e.mem[_t_11 + 0] = term_clo(FID_File_close, _nd_8);
-      e.mem[_t_11 + 1] = term_clo(FID_slurp_c524, _nd_9);
+      e.mem[_t_11 + 1] = term_clo(FID_slurp_c570, _nd_9);
       e.mem[_t_11 + 2] = _x_6;
       return term_tsk(FID_IO_bind, _t_11);
     }
     r0 = term_clo(FID_File_close, _nd_8);
-    r1 = term_clo(FID_slurp_c524, _nd_9);
+    r1 = term_clo(FID_slurp_c570, _nd_9);
     r2 = _x_6;
     WL_JMP(FID_IO_bind);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_slurp_c524)
+  WL_CASE(FID_slurp_c570)
     Term _acc_6 = r0;
     Term _x_7 = r1;
     WL_OPEN
     if (seq) {
       WL_ROOM(1);
-      STK(0) = FID_slurp_k525;
+      STK(0) = FID_slurp_k571;
       WL_PUSHN(1);
     } else {
-      u64 _t_8 = task_node(e, FID_slurp_k525, WL_CONT, WL_IDX, 1);
-      WL_CONT = term_tsk(FID_slurp_k525, _t_8);
+      u64 _t_8 = task_node(e, FID_slurp_k571, WL_CONT, WL_IDX, 1);
+      WL_CONT = term_tsk(FID_slurp_k571, _t_8);
       WL_IDX = 0;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Lang_cat_rev)) {
@@ -57101,18 +58242,18 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_slurp_k525)
+  WL_CASE(FID_slurp_k571)
     Term _h_4 = r0;
     WL_OPEN
     u64 _nd_10 = heap_alloc(e, cls_fit(1));
     e.mem[_nd_10 + 0] = _h_4;
-    r0 = term_clo(FID_slurp_c526, _nd_10);
+    r0 = term_clo(FID_slurp_c572, _nd_10);
     WL_RETN(1);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_slurp_c526)
+  WL_CASE(FID_slurp_c572)
     Term _h_5 = r0;
     Term _x_8 = r1;
     WL_OPEN
@@ -57129,7 +58270,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_slurp_c527)
+  WL_CASE(FID_slurp_c573)
     Term _z_1 = r0;
     Term _io_10 = r1;
     u32 _f_2 = r2;
@@ -57148,19 +58289,19 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (!DEVICE && !seq && fid_nofk(FID_IO_bind)) {
       u64 _t_13 = task_node(e, FID_IO_bind, WL_CONT, WL_IDX, 0);
       e.mem[_t_13 + 0] = term_clo(FID_File_read, _nd_12);
-      e.mem[_t_13 + 1] = term_clo(FID_slurp_c528, _nd_13);
+      e.mem[_t_13 + 1] = term_clo(FID_slurp_c574, _nd_13);
       e.mem[_t_13 + 2] = _x_9;
       return term_tsk(FID_IO_bind, _t_13);
     }
     r0 = term_clo(FID_File_read, _nd_12);
-    r1 = term_clo(FID_slurp_c528, _nd_13);
+    r1 = term_clo(FID_slurp_c574, _nd_13);
     r2 = _x_9;
     WL_JMP(FID_IO_bind);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_slurp_c528)
+  WL_CASE(FID_slurp_c574)
     Term _z_2 = r0;
     u32 _f_4 = r1;
     Term _f_5 = r2;
@@ -57219,7 +58360,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_IO_pass_c532)
+  WL_CASE(FID_IO_pass_c578)
     Term _r_3 = r0;
     Term _x_2 = r1;
     WL_OPEN
@@ -57236,7 +58377,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_IO_pass_c533)
+  WL_CASE(FID_IO_pass_c579)
     u32 _r_4 = r0;
     Term _r_5 = r1;
     Term _x_3 = r2;
@@ -57251,7 +58392,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_usage_c537)
+  WL_CASE(FID_usage_c583)
     Term _x_0 = r0;
     WL_OPEN
     u64 _nd_0 = heap_alloc(e, cls_fit(1));
@@ -57259,28 +58400,28 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (!DEVICE && !seq && fid_nofk(FID_IO_bind)) {
       u64 _t_3 = task_node(e, FID_IO_bind, WL_CONT, WL_IDX, 0);
       e.mem[_t_3 + 0] = term_clo(FID_IO_print_err, _nd_0);
-      e.mem[_t_3 + 1] = term_clo(FID_usage_c538, 0);
+      e.mem[_t_3 + 1] = term_clo(FID_usage_c584, 0);
       e.mem[_t_3 + 2] = _x_0;
       return term_tsk(FID_IO_bind, _t_3);
     }
     r0 = term_clo(FID_IO_print_err, _nd_0);
-    r1 = term_clo(FID_usage_c538, 0);
+    r1 = term_clo(FID_usage_c584, 0);
     r2 = _x_0;
     WL_JMP(FID_IO_bind);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_usage_c538)
+  WL_CASE(FID_usage_c584)
     Term _x_1 = r0;
     WL_OPEN
-    r0 = term_clo(FID_usage_c539, 0);
+    r0 = term_clo(FID_usage_c585, 0);
     WL_RETN(1);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_usage_c539)
+  WL_CASE(FID_usage_c585)
     Term _x_2 = r0;
     WL_OPEN
     u64 _nd_1 = heap_alloc(e, cls_fit(1));
@@ -57288,28 +58429,28 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (!DEVICE && !seq && fid_nofk(FID_IO_bind)) {
       u64 _t_2 = task_node(e, FID_IO_bind, WL_CONT, WL_IDX, 0);
       e.mem[_t_2 + 0] = term_clo(FID_IO_print_err, _nd_1);
-      e.mem[_t_2 + 1] = term_clo(FID_usage_c540, 0);
+      e.mem[_t_2 + 1] = term_clo(FID_usage_c586, 0);
       e.mem[_t_2 + 2] = _x_2;
       return term_tsk(FID_IO_bind, _t_2);
     }
     r0 = term_clo(FID_IO_print_err, _nd_1);
-    r1 = term_clo(FID_usage_c540, 0);
+    r1 = term_clo(FID_usage_c586, 0);
     r2 = _x_2;
     WL_JMP(FID_IO_bind);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_usage_c540)
+  WL_CASE(FID_usage_c586)
     Term _x_3 = r0;
     WL_OPEN
-    r0 = term_clo(FID_usage_c541, 0);
+    r0 = term_clo(FID_usage_c587, 0);
     WL_RETN(1);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_usage_c541)
+  WL_CASE(FID_usage_c587)
     Term _x_4 = r0;
     WL_OPEN
     u64 _nd_2 = heap_alloc(e, cls_fit(1));
@@ -57317,28 +58458,28 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (!DEVICE && !seq && fid_nofk(FID_IO_bind)) {
       u64 _t_1 = task_node(e, FID_IO_bind, WL_CONT, WL_IDX, 0);
       e.mem[_t_1 + 0] = term_clo(FID_IO_print_err, _nd_2);
-      e.mem[_t_1 + 1] = term_clo(FID_usage_c542, 0);
+      e.mem[_t_1 + 1] = term_clo(FID_usage_c588, 0);
       e.mem[_t_1 + 2] = _x_4;
       return term_tsk(FID_IO_bind, _t_1);
     }
     r0 = term_clo(FID_IO_print_err, _nd_2);
-    r1 = term_clo(FID_usage_c542, 0);
+    r1 = term_clo(FID_usage_c588, 0);
     r2 = _x_4;
     WL_JMP(FID_IO_bind);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_usage_c542)
+  WL_CASE(FID_usage_c588)
     Term _x_5 = r0;
     WL_OPEN
-    r0 = term_clo(FID_usage_c543, 0);
+    r0 = term_clo(FID_usage_c589, 0);
     WL_RETN(1);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_usage_c543)
+  WL_CASE(FID_usage_c589)
     Term _x_6 = r0;
     WL_OPEN
     u64 _nd_3 = heap_alloc(e, cls_fit(1));
@@ -57346,28 +58487,28 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (!DEVICE && !seq && fid_nofk(FID_IO_bind)) {
       u64 _t_0 = task_node(e, FID_IO_bind, WL_CONT, WL_IDX, 0);
       e.mem[_t_0 + 0] = term_clo(FID_IO_print_err, _nd_3);
-      e.mem[_t_0 + 1] = term_clo(FID_usage_c544, 0);
+      e.mem[_t_0 + 1] = term_clo(FID_usage_c590, 0);
       e.mem[_t_0 + 2] = _x_6;
       return term_tsk(FID_IO_bind, _t_0);
     }
     r0 = term_clo(FID_IO_print_err, _nd_3);
-    r1 = term_clo(FID_usage_c544, 0);
+    r1 = term_clo(FID_usage_c590, 0);
     r2 = _x_6;
     WL_JMP(FID_IO_bind);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_usage_c544)
+  WL_CASE(FID_usage_c590)
     Term _x_7 = r0;
     WL_OPEN
-    r0 = term_clo(FID_usage_c545, 0);
+    r0 = term_clo(FID_usage_c591, 0);
     WL_RETN(1);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_usage_c545)
+  WL_CASE(FID_usage_c591)
     Term _x_8 = r0;
     WL_OPEN
     Term _o_0[1];
@@ -57380,26 +58521,26 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_IO_try_c547)
+  WL_CASE(FID_IO_try_c593)
     Term _act_1 = r0;
     Term _x_10 = r1;
     WL_OPEN
     if (!DEVICE && !seq && fid_nofk(FID_IO_bind)) {
       u64 _t_4 = task_node(e, FID_IO_bind, WL_CONT, WL_IDX, 0);
       e.mem[_t_4 + 0] = _act_1;
-      e.mem[_t_4 + 1] = term_clo(FID_IO_try_c548, 0);
+      e.mem[_t_4 + 1] = term_clo(FID_IO_try_c594, 0);
       e.mem[_t_4 + 2] = _x_10;
       return term_tsk(FID_IO_bind, _t_4);
     }
     r0 = _act_1;
-    r1 = term_clo(FID_IO_try_c548, 0);
+    r1 = term_clo(FID_IO_try_c594, 0);
     r2 = _x_10;
     WL_JMP(FID_IO_bind);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_IO_try_c548)
+  WL_CASE(FID_IO_try_c594)
     Term _x_11 = r0;
     WL_OPEN
     u32 _o_2 = 0;
@@ -57444,17 +58585,17 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (!DEVICE && !seq && fid_nofk(FID_Clo_apply)) {
       u64 _t_3 = task_node(e, FID_Clo_apply, WL_CONT, WL_IDX, 0);
       e.mem[_t_3 + 0] = _m_0;
-      e.mem[_t_3 + 1] = term_clo(FID_IO_bind_c606, _nd_0);
+      e.mem[_t_3 + 1] = term_clo(FID_IO_bind_c652, _nd_0);
       return term_tsk(FID_Clo_apply, _t_3);
     }
     r0 = _m_0;
-    r1 = term_clo(FID_IO_bind_c606, _nd_0);
+    r1 = term_clo(FID_IO_bind_c652, _nd_0);
     WL_JMP(FID_Clo_apply);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_IO_bind_c606)
+  WL_CASE(FID_IO_bind_c652)
     Term _f_1 = r0;
     Term _k_1 = r1;
     Term _x_0 = r2;
@@ -57462,12 +58603,12 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (seq) {
       WL_ROOM(2);
       STK(0) = _k_1;
-      STK(1) = FID_IO_bind_k607;
+      STK(1) = FID_IO_bind_k653;
       WL_PUSHN(2);
     } else {
-      u64 _t_0 = task_node(e, FID_IO_bind_k607, WL_CONT, WL_IDX, 1);
+      u64 _t_0 = task_node(e, FID_IO_bind_k653, WL_CONT, WL_IDX, 1);
       e.mem[_t_0 + 0] = _k_1;
-      WL_CONT = term_tsk(FID_IO_bind_k607, _t_0);
+      WL_CONT = term_tsk(FID_IO_bind_k653, _t_0);
       WL_IDX = 1;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Clo_apply)) {
@@ -57483,7 +58624,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_IO_bind_k607)
+  WL_CASE(FID_IO_bind_k653)
     WL_POPN(1);
     Term _k_2 = STK(0);
     Term _h_0 = r0;
@@ -57503,31 +58644,31 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #if !DEVICE
   WL_CASE(FID_main)
     WL_OPEN
-    r0 = term_clo(FID_main_c609, 0);
+    r0 = term_clo(FID_main_c655, 0);
     WL_RETN(1);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_main_c609)
+  WL_CASE(FID_main_c655)
     Term _x_0 = r0;
     WL_OPEN
     if (!DEVICE && !seq && fid_nofk(FID_IO_bind)) {
       u64 _t_26 = task_node(e, FID_IO_bind, WL_CONT, WL_IDX, 0);
       e.mem[_t_26 + 0] = term_clo(FID_IO_args, 0);
-      e.mem[_t_26 + 1] = term_clo(FID_main_c610, 0);
+      e.mem[_t_26 + 1] = term_clo(FID_main_c656, 0);
       e.mem[_t_26 + 2] = _x_0;
       return term_tsk(FID_IO_bind, _t_26);
     }
     r0 = term_clo(FID_IO_args, 0);
-    r1 = term_clo(FID_main_c610, 0);
+    r1 = term_clo(FID_main_c656, 0);
     r2 = _x_0;
     WL_JMP(FID_IO_bind);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_main_c610)
+  WL_CASE(FID_main_c656)
     Term _x_1 = r0;
     WL_OPEN
     if (term_aux(_x_1) == CID_Nil) {
@@ -57573,7 +58714,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         e.mem[_nd_0 + 3] = _f_3;
         spare_free(e, cls_fit(2), _sp_1);
         spare_free(e, cls_fit(2), _sp_0);
-        r0 = term_clo(FID_main_c611, _nd_0);
+        r0 = term_clo(FID_main_c657, _nd_0);
         WL_RETN(1);
       }
     }
@@ -57581,7 +58722,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_main_c611)
+  WL_CASE(FID_main_c657)
     u32 _v_3 = r0;
     u32 _v_4 = r1;
     u32 _f_4 = r2;
@@ -57606,19 +58747,19 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (!DEVICE && !seq && fid_nofk(FID_IO_bind)) {
       u64 _t_25 = task_node(e, FID_IO_bind, WL_CONT, WL_IDX, 0);
       e.mem[_t_25 + 0] = _v_5;
-      e.mem[_t_25 + 1] = term_clo(FID_main_c612, _nd_3);
+      e.mem[_t_25 + 1] = term_clo(FID_main_c658, _nd_3);
       e.mem[_t_25 + 2] = _x_2;
       return term_tsk(FID_IO_bind, _t_25);
     }
     r0 = _v_5;
-    r1 = term_clo(FID_main_c612, _nd_3);
+    r1 = term_clo(FID_main_c658, _nd_3);
     r2 = _x_2;
     WL_JMP(FID_IO_bind);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_main_c612)
+  WL_CASE(FID_main_c658)
     u32 _v_6 = r0;
     u32 _v_7 = r1;
     Term _x_3 = r2;
@@ -57627,13 +58768,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     e.mem[_nd_4 + 0] = _v_6;
     e.mem[_nd_4 + 1] = _v_7;
     e.mem[_nd_4 + 2] = _x_3;
-    r0 = term_clo(FID_main_c613, _nd_4);
+    r0 = term_clo(FID_main_c659, _nd_4);
     WL_RETN(1);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_main_c613)
+  WL_CASE(FID_main_c659)
     u32 _v_8 = r0;
     u32 _v_9 = r1;
     Term _x_5 = r2;
@@ -57648,19 +58789,19 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (!DEVICE && !seq && fid_nofk(FID_IO_bind)) {
       u64 _t_24 = task_node(e, FID_IO_bind, WL_CONT, WL_IDX, 0);
       e.mem[_t_24 + 0] = term_clo(FID_File_read, _nd_5);
-      e.mem[_t_24 + 1] = term_clo(FID_main_c614, _nd_6);
+      e.mem[_t_24 + 1] = term_clo(FID_main_c660, _nd_6);
       e.mem[_t_24 + 2] = _x_4;
       return term_tsk(FID_IO_bind, _t_24);
     }
     r0 = term_clo(FID_File_read, _nd_5);
-    r1 = term_clo(FID_main_c614, _nd_6);
+    r1 = term_clo(FID_main_c660, _nd_6);
     r2 = _x_4;
     WL_JMP(FID_IO_bind);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_main_c614)
+  WL_CASE(FID_main_c660)
     u32 _v_10 = r0;
     u32 _v_11 = r1;
     Term _x_6 = r2;
@@ -57694,13 +58835,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       WL_ROOM(3);
       STK(0) = _v_10;
       STK(1) = _v_11;
-      STK(2) = FID_main_k615;
+      STK(2) = FID_main_k661;
       WL_PUSHN(3);
     } else {
-      u64 _t_0 = task_node(e, FID_main_k615, WL_CONT, WL_IDX, 1);
+      u64 _t_0 = task_node(e, FID_main_k661, WL_CONT, WL_IDX, 1);
       e.mem[_t_0 + 0] = _v_10;
       e.mem[_t_0 + 1] = _v_11;
-      WL_CONT = term_tsk(FID_main_k615, _t_0);
+      WL_CONT = term_tsk(FID_main_k661, _t_0);
       WL_IDX = 2;
     }
     if (!DEVICE && !seq && fid_nofk(FID_slurp)) {
@@ -57724,7 +58865,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_main_k615)
+  WL_CASE(FID_main_k661)
     WL_POPN(2);
     u32 _v_12 = STK(0);
     u32 _v_13 = STK(1);
@@ -57734,13 +58875,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     e.mem[_nd_7 + 0] = _v_12;
     e.mem[_nd_7 + 1] = _v_13;
     e.mem[_nd_7 + 2] = _h_0;
-    r0 = term_clo(FID_main_c616, _nd_7);
+    r0 = term_clo(FID_main_c662, _nd_7);
     WL_RETN(1);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_main_c616)
+  WL_CASE(FID_main_c662)
     u32 _v_14 = r0;
     u32 _v_15 = r1;
     Term _h_1 = r2;
@@ -57752,19 +58893,19 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (!DEVICE && !seq && fid_nofk(FID_IO_bind)) {
       u64 _t_23 = task_node(e, FID_IO_bind, WL_CONT, WL_IDX, 0);
       e.mem[_t_23 + 0] = _h_1;
-      e.mem[_t_23 + 1] = term_clo(FID_main_c617, _nd_8);
+      e.mem[_t_23 + 1] = term_clo(FID_main_c663, _nd_8);
       e.mem[_t_23 + 2] = _x_7;
       return term_tsk(FID_IO_bind, _t_23);
     }
     r0 = _h_1;
-    r1 = term_clo(FID_main_c617, _nd_8);
+    r1 = term_clo(FID_main_c663, _nd_8);
     r2 = _x_7;
     WL_JMP(FID_IO_bind);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_main_c617)
+  WL_CASE(FID_main_c663)
     u32 _v_16 = r0;
     u32 _v_17 = r1;
     Term _x_8 = r2;
@@ -57774,14 +58915,14 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       STK(0) = _v_16;
       STK(1) = _v_17;
       STK(2) = _x_8;
-      STK(3) = FID_main_k618;
+      STK(3) = FID_main_k664;
       WL_PUSHN(4);
     } else {
-      u64 _t_2 = task_node(e, FID_main_k618, WL_CONT, WL_IDX, 1);
+      u64 _t_2 = task_node(e, FID_main_k664, WL_CONT, WL_IDX, 1);
       e.mem[_t_2 + 0] = _v_16;
       e.mem[_t_2 + 1] = _v_17;
       e.mem[_t_2 + 2] = _x_8;
-      WL_CONT = term_tsk(FID_main_k618, _t_2);
+      WL_CONT = term_tsk(FID_main_k664, _t_2);
       WL_IDX = 3;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Lang_parse_text)) {
@@ -57795,7 +58936,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_main_k618)
+  WL_CASE(FID_main_k664)
     WL_POPN(3);
     u32 _v_18 = STK(0);
     u32 _v_19 = STK(1);
@@ -57811,14 +58952,14 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
         STK(0) = _v_18;
         STK(1) = _v_19;
         STK(2) = _cfg_0;
-        STK(3) = FID_main_k619;
+        STK(3) = FID_main_k665;
         WL_PUSHN(4);
       } else {
-        u64 _t_4 = task_node(e, FID_main_k619, WL_CONT, WL_IDX, 1);
+        u64 _t_4 = task_node(e, FID_main_k665, WL_CONT, WL_IDX, 1);
         e.mem[_t_4 + 0] = _v_18;
         e.mem[_t_4 + 1] = _v_19;
         e.mem[_t_4 + 2] = _cfg_0;
-        WL_CONT = term_tsk(FID_main_k619, _t_4);
+        WL_CONT = term_tsk(FID_main_k665, _t_4);
         WL_IDX = 3;
       }
       if (!DEVICE && !seq && fid_nofk(FID_Lang_program)) {
@@ -57840,11 +58981,11 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       e.mem[_nd_15 + 1] = rfc_seal(e, _f_19);
       if (seq) {
         WL_ROOM(1);
-        STK(0) = FID_main_k630;
+        STK(0) = FID_main_k676;
         WL_PUSHN(1);
       } else {
-        u64 _t_20 = task_node(e, FID_main_k630, WL_CONT, WL_IDX, 1);
-        WL_CONT = term_tsk(FID_main_k630, _t_20);
+        u64 _t_20 = task_node(e, FID_main_k676, WL_CONT, WL_IDX, 1);
+        WL_CONT = term_tsk(FID_main_k676, _t_20);
         WL_IDX = 0;
       }
       if (!DEVICE && !seq && fid_nofk(FID_report)) {
@@ -57859,7 +59000,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_main_k619)
+  WL_CASE(FID_main_k665)
     WL_POPN(3);
     u32 _v_20 = STK(0);
     u32 _v_21 = STK(1);
@@ -57871,14 +59012,14 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       STK(0) = _v_20;
       STK(1) = _v_21;
       STK(2) = _cfg_1;
-      STK(3) = FID_main_k620;
+      STK(3) = FID_main_k666;
       WL_PUSHN(4);
     } else {
-      u64 _t_6 = task_node(e, FID_main_k620, WL_CONT, WL_IDX, 1);
+      u64 _t_6 = task_node(e, FID_main_k666, WL_CONT, WL_IDX, 1);
       e.mem[_t_6 + 0] = _v_20;
       e.mem[_t_6 + 1] = _v_21;
       e.mem[_t_6 + 2] = _cfg_1;
-      WL_CONT = term_tsk(FID_main_k620, _t_6);
+      WL_CONT = term_tsk(FID_main_k666, _t_6);
       WL_IDX = 3;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Telomare_of)) {
@@ -57892,7 +59033,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_main_k620)
+  WL_CASE(FID_main_k666)
     WL_POPN(3);
     u32 _v_22 = STK(0);
     u32 _v_23 = STK(1);
@@ -57904,14 +59045,14 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       STK(0) = _v_22;
       STK(1) = _v_23;
       STK(2) = _cfg_2;
-      STK(3) = FID_main_k621;
+      STK(3) = FID_main_k667;
       WL_PUSHN(4);
     } else {
-      u64 _t_8 = task_node(e, FID_main_k621, WL_CONT, WL_IDX, 1);
+      u64 _t_8 = task_node(e, FID_main_k667, WL_CONT, WL_IDX, 1);
       e.mem[_t_8 + 0] = _v_22;
       e.mem[_t_8 + 1] = _v_23;
       e.mem[_t_8 + 2] = _cfg_2;
-      WL_CONT = term_tsk(FID_main_k621, _t_8);
+      WL_CONT = term_tsk(FID_main_k667, _t_8);
       WL_IDX = 3;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Telomare_compile)) {
@@ -57925,7 +59066,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_main_k621)
+  WL_CASE(FID_main_k667)
     WL_POPN(3);
     u32 _v_24 = STK(0);
     u32 _v_25 = STK(1);
@@ -57946,15 +59087,15 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       STK(1) = _v_25;
       STK(2) = _cfg_3;
       STK(3) = _v_26;
-      STK(4) = FID_main_k622;
+      STK(4) = FID_main_k668;
       WL_PUSHN(5);
     } else {
-      u64 _t_10 = task_node(e, FID_main_k622, WL_CONT, WL_IDX, 1);
+      u64 _t_10 = task_node(e, FID_main_k668, WL_CONT, WL_IDX, 1);
       e.mem[_t_10 + 0] = _v_24;
       e.mem[_t_10 + 1] = _v_25;
       e.mem[_t_10 + 2] = _cfg_3;
       e.mem[_t_10 + 3] = _v_26;
-      WL_CONT = term_tsk(FID_main_k622, _t_10);
+      WL_CONT = term_tsk(FID_main_k668, _t_10);
       WL_IDX = 4;
     }
     if (!DEVICE && !seq && fid_nofk(FID_Telomare_plan)) {
@@ -57968,7 +59109,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_main_k622)
+  WL_CASE(FID_main_k668)
     WL_POPN(4);
     u32 _v_27 = STK(0);
     u32 _v_28 = STK(1);
@@ -57982,13 +59123,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     e.mem[_nd_9 + 2] = _cfg_4;
     e.mem[_nd_9 + 3] = _v_29;
     e.mem[_nd_9 + 4] = _pl_0;
-    r0 = term_clo(FID_main_c623, _nd_9);
+    r0 = term_clo(FID_main_c669, _nd_9);
     WL_RETN(1);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_main_c623)
+  WL_CASE(FID_main_c669)
     u32 _v_30 = r0;
     u32 _v_31 = r1;
     Term _cfg_5 = r2;
@@ -58008,19 +59149,19 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (!DEVICE && !seq && fid_nofk(FID_IO_bind)) {
       u64 _t_19 = task_node(e, FID_IO_bind, WL_CONT, WL_IDX, 0);
       e.mem[_t_19 + 0] = term_clo(FID_File_open, _nd_10);
-      e.mem[_t_19 + 1] = term_clo(FID_main_c624, _nd_11);
+      e.mem[_t_19 + 1] = term_clo(FID_main_c670, _nd_11);
       e.mem[_t_19 + 2] = _x_10;
       return term_tsk(FID_IO_bind, _t_19);
     }
     r0 = term_clo(FID_File_open, _nd_10);
-    r1 = term_clo(FID_main_c624, _nd_11);
+    r1 = term_clo(FID_main_c670, _nd_11);
     r2 = _x_10;
     WL_JMP(FID_IO_bind);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_main_c624)
+  WL_CASE(FID_main_c670)
     u32 _v_33 = r0;
     u32 _v_34 = r1;
     Term _cfg_6 = r2;
@@ -58061,10 +59202,10 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       STK(5) = _o_8;
       STK(6) = _o_9;
       STK(7) = _o_10;
-      STK(8) = FID_main_k625;
+      STK(8) = FID_main_k671;
       WL_PUSHN(9);
     } else {
-      u64 _t_12 = task_node(e, FID_main_k625, WL_CONT, WL_IDX, 1);
+      u64 _t_12 = task_node(e, FID_main_k671, WL_CONT, WL_IDX, 1);
       e.mem[_t_12 + 0] = _v_33;
       e.mem[_t_12 + 1] = _v_34;
       e.mem[_t_12 + 2] = _cfg_6;
@@ -58073,7 +59214,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       e.mem[_t_12 + 5] = _o_8;
       e.mem[_t_12 + 6] = _o_9;
       e.mem[_t_12 + 7] = _o_10;
-      WL_CONT = term_tsk(FID_main_k625, _t_12);
+      WL_CONT = term_tsk(FID_main_k671, _t_12);
       WL_IDX = 8;
     }
     if (!DEVICE && !seq && fid_nofk(FID_answer)) {
@@ -58097,7 +59238,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_main_k625)
+  WL_CASE(FID_main_k671)
     WL_POPN(8);
     u32 _v_36 = STK(0);
     u32 _v_37 = STK(1);
@@ -58119,13 +59260,13 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     e.mem[_nd_12 + 6] = _o_12;
     e.mem[_nd_12 + 7] = _o_13;
     e.mem[_nd_12 + 8] = _h_9;
-    r0 = term_clo(FID_main_c626, _nd_12);
+    r0 = term_clo(FID_main_c672, _nd_12);
     WL_RETN(1);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_main_c626)
+  WL_CASE(FID_main_c672)
     u32 _v_39 = r0;
     u32 _v_40 = r1;
     Term _cfg_8 = r2;
@@ -58149,19 +59290,19 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
     if (!DEVICE && !seq && fid_nofk(FID_IO_bind)) {
       u64 _t_18 = task_node(e, FID_IO_bind, WL_CONT, WL_IDX, 0);
       e.mem[_t_18 + 0] = _h_10;
-      e.mem[_t_18 + 1] = term_clo(FID_main_c627, _nd_13);
+      e.mem[_t_18 + 1] = term_clo(FID_main_c673, _nd_13);
       e.mem[_t_18 + 2] = _x_12;
       return term_tsk(FID_IO_bind, _t_18);
     }
     r0 = _h_10;
-    r1 = term_clo(FID_main_c627, _nd_13);
+    r1 = term_clo(FID_main_c673, _nd_13);
     r2 = _x_12;
     WL_JMP(FID_IO_bind);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_main_c627)
+  WL_CASE(FID_main_c673)
     u32 _v_42 = r0;
     u32 _v_43 = r1;
     Term _cfg_9 = r2;
@@ -58230,7 +59371,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
       term_sink(e, _pl_5);
       if (term_aux(_x_13) == CID____Spec_Atom) {
         term_sink(e, _cfg_9);
-        r0 = term_clo(FID_main_c628, 0);
+        r0 = term_clo(FID_main_c674, 0);
         WL_RETN(1);
       } else {
         Term _fb_2[2];
@@ -58244,14 +59385,14 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
           STK(0) = _v_42;
           STK(1) = _v_43;
           STK(2) = _cfg_9;
-          STK(3) = FID_main_k629;
+          STK(3) = FID_main_k675;
           WL_PUSHN(4);
         } else {
-          u64 _t_16 = task_node(e, FID_main_k629, WL_CONT, WL_IDX, 1);
+          u64 _t_16 = task_node(e, FID_main_k675, WL_CONT, WL_IDX, 1);
           e.mem[_t_16 + 0] = _v_42;
           e.mem[_t_16 + 1] = _v_43;
           e.mem[_t_16 + 2] = _cfg_9;
-          WL_CONT = term_tsk(FID_main_k629, _t_16);
+          WL_CONT = term_tsk(FID_main_k675, _t_16);
           WL_IDX = 3;
         }
         if (!DEVICE && !seq && fid_nofk(FID_out)) {
@@ -58273,7 +59414,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_main_c628)
+  WL_CASE(FID_main_c674)
     Term _x_14 = r0;
     WL_OPEN
     if (!DEVICE && !seq && fid_nofk(FID_IO_pure)) {
@@ -58289,7 +59430,7 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_main_k629)
+  WL_CASE(FID_main_k675)
     WL_POPN(3);
     u32 _v_49 = STK(0);
     u32 _v_50 = STK(1);
@@ -58305,46 +59446,46 @@ static Term work_loop(Env e, DEV Term* sp, Term t, u32 seq) {
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_main_k630)
+  WL_CASE(FID_main_k676)
     Term _h_12 = r0;
     WL_OPEN
     u64 _nd_16 = heap_alloc(e, cls_fit(1));
     e.mem[_nd_16 + 0] = _h_12;
-    r0 = term_clo(FID_main_c631, _nd_16);
+    r0 = term_clo(FID_main_c677, _nd_16);
     WL_RETN(1);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_main_c631)
+  WL_CASE(FID_main_c677)
     Term _h_13 = r0;
     Term _x_15 = r1;
     WL_OPEN
     if (!DEVICE && !seq && fid_nofk(FID_IO_bind)) {
       u64 _t_22 = task_node(e, FID_IO_bind, WL_CONT, WL_IDX, 0);
       e.mem[_t_22 + 0] = _h_13;
-      e.mem[_t_22 + 1] = term_clo(FID_main_c632, 0);
+      e.mem[_t_22 + 1] = term_clo(FID_main_c678, 0);
       e.mem[_t_22 + 2] = _x_15;
       return term_tsk(FID_IO_bind, _t_22);
     }
     r0 = _h_13;
-    r1 = term_clo(FID_main_c632, 0);
+    r1 = term_clo(FID_main_c678, 0);
     r2 = _x_15;
     WL_JMP(FID_IO_bind);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_main_c632)
+  WL_CASE(FID_main_c678)
     Term _x_16 = r0;
     WL_OPEN
-    r0 = term_clo(FID_main_c633, 0);
+    r0 = term_clo(FID_main_c679, 0);
     WL_RETN(1);
   }}
 #endif
 
 #if !DEVICE
-  WL_CASE(FID_main_c633)
+  WL_CASE(FID_main_c679)
     Term _x_17 = r0;
     WL_OPEN
     Term _o_21[1];
@@ -60335,6 +61476,10 @@ static void __attribute__((constructor)) io_print_use(void) {
 // build or to run. On this machine's AMD card Mesa's rusticl serves it
 // (RUSTICL_ENABLE=radeonsi is set here if unset); on an NVIDIA machine the
 // driver's own OpenCL does.
+//
+// Environment: TELOMARE_GPU_VERBOSE=1 prints what happens and how long it
+// takes; TELOMARE_GPU_ROOM=n (tests only) gives each lane n cells a half
+// at most, so that lanes collect often and run out of room.
 
 #include <dlfcn.h>
 #include <stdint.h>
@@ -60631,6 +61776,7 @@ static int tg_init(void) {
     char name[256] = {0};
     cl.GetDeviceInfo(dev, CL_DEVICE_NAME, sizeof name - 1, name, NULL);
     fprintf(stderr, "gpu: %s\n", name);
+    fprintf(stderr, "gpu: %zu MB, %zu MB a buffer, %zu KB local\n", tg_global >> 20, tg_maxalloc >> 20, tg_local >> 10);
   }
   tg_state = 1;
   return 1;
@@ -60897,6 +62043,12 @@ static void tg_count(Src* s, uint32_t root, uint32_t* refs, V64* stk) {
   }
 }
 
+// a reference to cell i: out cells are counted one by one (each is
+// reached: pack kept no others), input cells by a walk when first reached
+static void tg_ref(Src* s, uint32_t i, uint32_t* refs, V64* stk) {
+  if (i > s->nin) refs[i]++; else tg_count(s, i, refs, stk);
+}
+
 static double tg_ms(void) {
   struct timespec t;
   clock_gettime(CLOCK_MONOTONIC, &t);
@@ -60943,14 +62095,18 @@ Term gpu_run_run(Env e, Term* f, IoWork* w) {
     uint32_t N = 64; while (N < nj) N <<= 1;
     // room: K cells a half for each lane: each of L and R holds at most a
     // quarter of the card's memory (and what one buffer may hold), and a
-    // lane gets between 1024 and 1<<16 cells a half
+    // lane gets between 1024 and 1<<22 cells a half
     size_t cap = (tg_global ? tg_global : ((size_t)1 << 30)) / 4 / 4;
     if (tg_maxalloc && cap > tg_maxalloc / 4) cap = tg_maxalloc / 4;
     if (cap > ((size_t)1 << 28)) cap = (size_t)1 << 28;
     cap = cap / 2;
     uint32_t K = (uint32_t)(cap / N);
-    if (K > (1u << 16)) K = 1u << 16;
+    if (K > (1u << 22)) K = 1u << 22;
     if (K < 1024) goto bail;
+    if (getenv("TELOMARE_GPU_ROOM")) {  // for tests: less room, more collections
+      uint32_t r = (uint32_t)atoi(getenv("TELOMARE_GPU_ROOM"));
+      if (r >= 64 && r < K) K = r;
+    }
     uint32_t SL = 256;  // stack frames a lane
     size_t ncell = (size_t)nin + 1 + (size_t)2 * K * N;
     if (ncell >= 0x7FFFFFFFu) goto bail;
@@ -61065,11 +62221,33 @@ Term gpu_run_run(Env e, Term* f, IoWork* w) {
     uint32_t* refs = io_mem(calloc(nc, 4));
     Term* made = io_mem(malloc(nc * 8));
     for (size_t i = 0; i < nc; i++) made[i] = TERM_HOLE;
-    for (size_t x = 0; x < nj; x++) tg_count(&s, st[3 * N + x], refs, &stk);
+    double tb0 = tg_ms();
+    for (size_t k = 0; k < tot; k++) {
+      if (OL[k]) tg_ref(&s, OL[k], refs, &stk);
+      if (OR[k]) tg_ref(&s, OR[k], refs, &stk);
+    }
+    for (size_t x = 0; x < nj; x++) if (st[3 * N + x]) tg_ref(&s, st[3 * N + x], refs, &stk);
+    double tb1 = tg_ms();
+    // out cells last first: pack copied a lane's cells breadth first, so a
+    // cell's children are after it, but for a shared child reached first
+    // from elsewhere (then it is built by a walk)
+    for (size_t k = tot; k-- > 0;) {
+      uint32_t i = nin + 1 + (uint32_t)k, l = OL[k], r = OR[k];
+      if (made[i] != TERM_HOLE) continue;
+      if ((l && made[l] == TERM_HOLE) || (r && made[r] == TERM_HOLE)) {
+        tg_build(&s, i, refs, made, &stk);
+        continue;
+      }
+      Term t = io_node(e, CID____Spec_Pair, l ? made[l] : term_pak(CID____Spec_Atom, 0),
+        r ? made[r] : term_pak(CID____Spec_Atom, 0));
+      if (refs[i] > 1) t = rfc_wrap(e, t, refs[i]);
+      made[i] = t;
+    }
     Term out = nil;
     Term* ans = io_mem(malloc(nj * 8));
     for (size_t x = 0; x < nj; x++) ans[x] = tg_build(&s, st[3 * N + x], refs, made, &stk);
     for (size_t x = nj; x-- > 0;) out = io_node(e, CID_Con, ans[x], out);
+    if (tg_verbose) fprintf(stderr, "gpu: build: alloc %.1f, count %.1f, nodes %.1f ms\n", tb0 - t3, tb1 - tb0, tg_ms() - tb1);
     free(ans); free(refs); free(made); free(OL); free(OR); free(st);
     free(C.a); free(P.a); free(L.a); free(R.a); free(J.a); free(stk.a);
     term_drop(e, jobs);
