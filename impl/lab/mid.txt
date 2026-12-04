@@ -1,0 +1,152 @@
+type Tok is Data:
+  TId{+s: String}
+  TKw{+k: U32}
+  TNum{+n: Nat}
+  TSym{+x: U32}
+  TStr{+s: String}
+  TDef{+s: String}
+  TOpen{+k: U32}
+  TClose{}
+  TComma{}
+  TTimes{+n: Nat}
+  TPow{+n: Nat}
+
+# the words of the language: 1 same, 2 drop, 3 left, 4 right, 5 if, 6 twice
+def kw(s: String) -> U32:
+  match s:
+    case "same":
+      1
+    case "drop":
+      2
+    case "left":
+      3
+    case "right":
+      4
+    case "if":
+      5
+    case "twice":
+      6
+    case _:
+      0
+
+def word(k: U32, s: String) -> Tok:
+  match k:
+    case 0:
+      TId{s}
+    case k:
+      TKw{k}
+
+# what the lexer is in the middle of (names and strings held reversed)
+type LSt is Data:
+  LNone{}
+  LId{+s: String}
+  LNum{+n: Nat}
+  LCom{}
+  LStr{+s: String}
+
+def name_tok(+s: String) -> Tok:
+  word(kw(s), s)
+
+def flush(st: LSt, acc: List<&2, Tok>) -> List<&2, Tok>:
+  match st:
+    case LNone{}:
+      acc
+    case LId{s}:
+      name_tok(String.reverse(s)) <> acc
+    case LNum{n}:
+      TNum{n} <> acc
+    case LCom{}:
+      acc
+    case LStr{s}:
+      TStr{String.reverse(s)} <> acc
+
+def digit(x: U32) -> Nat:
+  U32.to_nat((x - 48 : U32))
+
+# tokens, last first
+def lex(cs: List<&2, Ch>, st: LSt, acc: List<&2, Tok>) -> List<&2, Tok>:
+  match cs st:
+    case Nil{} st:
+      flush(st, acc)
+    case Con{Ch{6, x}, t} LCom{}:
+      lex(t, LNone{}, acc)
+    case Con{Ch{k, x}, t} LCom{}:
+      lex(t, LCom{}, acc)
+    case Con{Ch{k, 34}, t} LStr{s}:
+      lex(t, LNone{}, TStr{String.reverse(s)} <> acc)
+    case Con{Ch{k, x}, t} LStr{s}:
+      lex(t, LStr{SCon{Chr{x}, s}}, acc)
+    case Con{Ch{3, x}, t} LId{s}:
+      lex(t, LId{SCon{Chr{x}, s}}, acc)
+    case Con{Ch{2, x}, t} LId{s}:
+      lex(t, LId{SCon{Chr{x}, s}}, acc)
+    case Con{Ch{2, x}, t} LNum{n}:
+      lex(t, LNum{Nat.add(Nat.mul(n, 10n), digit(x))}, acc)
+    case Con{Ch{3, x}, t} st:
+      lex(t, LId{SCon{Chr{x}, SNil{}}}, flush(st, acc))
+    case Con{Ch{2, x}, t} st:
+      lex(t, LNum{digit(x)}, flush(st, acc))
+    case Con{Ch{5, x}, t} st:
+      lex(t, LNone{}, flush(st, acc))
+    case Con{Ch{6, x}, t} st:
+      lex(t, LNone{}, flush(st, acc))
+    case Con{Ch{k, 35}, t} st:
+      lex(t, LCom{}, flush(st, acc))
+    case Con{Ch{k, 34}, t} st:
+      lex(t, LStr{SNil{}}, flush(st, acc))
+    case Con{Ch{k, x}, t} st:
+      lex(t, LNone{}, TSym{x} <> flush(st, acc))
+
+# One token and the one after it (b), seen together: `name =`, `if(`,
+# `twice(`, `* n`, `^ n` are one thing each. Gives the token for a and
+# whether b went into it (1) or not (0).
+type Fu is Data:
+  Fu{+t: Tok, +ate: U32}
+
+def fuse2(a: Tok, b: Tok) -> Fu:
+  match a b:
+    case TId{s} TSym{61}:
+      Fu{TDef{s}, 1}
+    case TKw{5} TSym{40}:
+      Fu{TOpen{2}, 1}
+    case TKw{6} TSym{40}:
+      Fu{TOpen{3}, 1}
+    case TSym{42} TNum{n}:
+      Fu{TTimes{n}, 1}
+    case TSym{94} TNum{n}:
+      Fu{TPow{n}, 1}
+    case a b:
+      Fu{a, 0}
+
+# a token on its own
+def fuse1(a: Tok) -> Tok:
+  match a:
+    case TSym{40}:
+      TOpen{1}
+    case TSym{91}:
+      TOpen{4}
+    case TSym{41}:
+      TClose{}
+    case TSym{93}:
+      TClose{}
+    case TSym{44}:
+      TComma{}
+    case a:
+      a
+
+# ts is last first; nx is the token after the one in hand (already out)
+def fuse_put(f: Fu, nx: Tok, acc: List<&2, Tok>) -> List<&2, Tok>:
+  match f:
+    case Fu{t, 0}:
+      fuse1(t) <> fuse1(nx) <> acc
+    case Fu{t, k}:
+      t <> acc
+
+# from the last token to the first; `hold` is the token after the one read,
+# not yet put out
+def fuse(ts: List<&2, Tok>, hold: Tok, acc: List<&2, Tok>) -> List<&2, Tok>:
+  match ts:
+    case Nil{}:
+      fuse1(hold) <> acc
+    case Con{a, r}:
+      fuse_step(r, fuse2(a, hold), hold, acc)

@@ -1,0 +1,6 @@
+# sum: shows the running total of the numbers it is given
+# a state is (total, 0): a pair, so the session goes on
+step  = if(left, (left left, (right, 0)), same)   # (a, b) -> (a - 1, b + 1) while a is not 0
+add   = step ^ 32 ; right                          # (a, b) -> a + b, for a below 2^32
+total = (left, right left) add                     # (input, (total, 0)) -> input + total
+main  = if(same, (total, (total, 0)), (0, (0, 0)))

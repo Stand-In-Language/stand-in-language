@@ -1,0 +1,5 @@
+# a loop whose test is computed, not a walk: count down while n is not 0,
+# the test written the long way round (it builds a pair, then looks at it)
+isnt0 = (same, same) left
+step = if(left isnt0, (left left, (right, 0)), same)
+main = ((1000000, 0) step ^ 40 right, 0)
