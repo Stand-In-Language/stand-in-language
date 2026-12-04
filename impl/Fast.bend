@@ -597,3 +597,334 @@ def one_sem(p, d):
   Equal.trans(S.D, T.one(p, d), T.exec(T.code(T.compile(p)), d, False{}),
     T.sem(p, d, S.Atom{}), go_ok(T.code(T.compile(p)), d),
     comp_ok(p, d, S.Atom{}))
+
+# Every core
+# ----------
+# `pexec` answers what `exec` answers, whatever the plan says.
+
+law pair_ok:
+  for +p: T.Code
+  for +a: T.Plan
+  for +x: S.D
+  for +q: T.Code
+  for +b: T.Plan
+  for +y: S.D
+  for +ep: {T.pexec(p, a, x, False{}) == T.exec(p, x, False{}) : S.D}
+  for +eq: {T.pexec(q, b, y, False{}) == T.exec(q, y, False{}) : S.D}
+  {S.Pair{T.pexec(p, a, x, False{}), T.pexec(q, b, y, False{})}
+    == S.Pair{T.exec(p, x, False{}), T.exec(q, y, False{})} : S.D}
+
+def pair_ok(p, a, x, q, b, y, ep, eq):
+  %ep : {S.Pair{T.pexec(p, a, x, False{}), T.pexec(q, b, y, False{})}
+    == S.Pair{_, T.exec(q, y, False{})} : S.D}
+  %eq : {S.Pair{T.pexec(p, a, x, False{}), T.pexec(q, b, y, False{})}
+    == S.Pair{T.pexec(p, a, x, False{}), _} : S.D}
+  {==}
+
+law pexec_ok:
+  for +f: T.Code
+  for +m: T.Plan
+  for +d: S.D
+  for +c: Bool
+  {T.pexec(f, m, d, c) == T.exec(f, d, c) : S.D}
+
+def pexec_ok(f, m, d, c):
+  match f m:
+    case T.Zap{} T.PRun{}:
+      {==}
+    case T.Zap{} T.PWalk1{a}:
+      {==}
+    case T.Zap{} T.PWalk2{a, b}:
+      {==}
+    case T.Zap{} T.PFork{a, b}:
+      {==}
+    case T.Get{p} T.PRun{}:
+      {==}
+    case T.Get{p} T.PWalk1{a}:
+      {==}
+    case T.Get{p} T.PWalk2{a, b}:
+      {==}
+    case T.Get{p} T.PFork{a, b}:
+      {==}
+    case T.On{p, x} T.PRun{}:
+      {==}
+    case T.On{p, x} T.PWalk1{a}:
+      pexec_ok(x, a, T.get(p, d), False{})
+    case T.On{p, x} T.PWalk2{a, b}:
+      {==}
+    case T.On{p, x} T.PFork{a, b}:
+      {==}
+    case T.Seq{p, q} T.PRun{}:
+      {==}
+    case T.Seq{p, q} T.PWalk1{a}:
+      {==}
+    case T.Seq{p, q} T.PWalk2{a, b}:
+      %pexec_ok(p, a, d, False{}) :
+        {T.pexec(q, b, T.pexec(p, a, d, False{}), False{})
+        == T.exec(q, _, False{}) : S.D}
+      pexec_ok(q, b, T.pexec(p, a, d, False{}), False{})
+    case T.Seq{p, q} T.PFork{a, b}:
+      {==}
+    case T.Dup{p, q} T.PRun{}:
+      {==}
+    case T.Dup{p, q} T.PWalk1{a}:
+      {==}
+    case T.Dup{p, q} T.PWalk2{a, b}:
+      %pexec_ok(p, a, d, False{}) :
+        {S.Pair{T.pexec(p, a, d, False{}), T.pexec(q, b, d, False{})}
+        == S.Pair{_, T.exec(q, d, False{})} : S.D}
+      %pexec_ok(q, b, d, False{}) :
+        {S.Pair{T.pexec(p, a, d, False{}), T.pexec(q, b, d, False{})}
+        == S.Pair{T.pexec(p, a, d, False{}), _} : S.D}
+      {==}
+    case T.Dup{p, q} T.PFork{a, b}:
+      %pexec_ok(p, a, d, False{}) :
+        {S.Pair{T.pexec(p, a, d, False{}), T.pexec(q, b, d, False{})}
+        == S.Pair{_, T.exec(q, d, False{})} : S.D}
+      %pexec_ok(q, b, d, False{}) :
+        {S.Pair{T.pexec(p, a, d, False{}), T.pexec(q, b, d, False{})}
+        == S.Pair{T.pexec(p, a, d, False{}), _} : S.D}
+      {==}
+    case T.Par{p, q} T.PRun{}:
+      match d:
+        case S.Atom{}:
+          {==}
+        case S.Pair{x, y}:
+          {==}
+    case T.Par{p, q} T.PWalk1{a}:
+      match d:
+        case S.Atom{}:
+          {==}
+        case S.Pair{x, y}:
+          {==}
+    case T.Par{p, q} T.PWalk2{a, b}:
+      match d:
+        case S.Atom{}:
+          pair_ok(p, a, S.Atom{}, q, b, S.Atom{},
+            pexec_ok(p, a, S.Atom{}, False{}), pexec_ok(q, b, S.Atom{}, False{}))
+        case S.Pair{x, y}:
+          pair_ok(p, a, x, q, b, y,
+            pexec_ok(p, a, x, False{}), pexec_ok(q, b, y, False{}))
+    case T.Par{p, q} T.PFork{a, b}:
+      match d:
+        case S.Atom{}:
+          pair_ok(p, a, S.Atom{}, q, b, S.Atom{},
+            pexec_ok(p, a, S.Atom{}, False{}), pexec_ok(q, b, S.Atom{}, False{}))
+        case S.Pair{x, y}:
+          pair_ok(p, a, x, q, b, y,
+            pexec_ok(p, a, x, False{}), pexec_ok(q, b, y, False{}))
+    case T.Swp{p, q} T.PRun{}:
+      match d:
+        case S.Atom{}:
+          {==}
+        case S.Pair{x, y}:
+          {==}
+    case T.Swp{p, q} T.PWalk1{a}:
+      match d:
+        case S.Atom{}:
+          {==}
+        case S.Pair{x, y}:
+          {==}
+    case T.Swp{p, q} T.PWalk2{a, b}:
+      match d:
+        case S.Atom{}:
+          pair_ok(p, a, S.Atom{}, q, b, S.Atom{},
+            pexec_ok(p, a, S.Atom{}, False{}), pexec_ok(q, b, S.Atom{}, False{}))
+        case S.Pair{x, y}:
+          pair_ok(p, a, y, q, b, x,
+            pexec_ok(p, a, y, False{}), pexec_ok(q, b, x, False{}))
+    case T.Swp{p, q} T.PFork{a, b}:
+      match d:
+        case S.Atom{}:
+          pair_ok(p, a, S.Atom{}, q, b, S.Atom{},
+            pexec_ok(p, a, S.Atom{}, False{}), pexec_ok(q, b, S.Atom{}, False{}))
+        case S.Pair{x, y}:
+          pair_ok(p, a, y, q, b, x,
+            pexec_ok(p, a, y, False{}), pexec_ok(q, b, x, False{}))
+    case T.KR{p} T.PRun{}:
+      {==}
+    case T.KR{p} T.PWalk1{a}:
+      %pexec_ok(p, a, d, False{}) :
+        {S.Pair{T.pexec(p, a, d, False{}), S.Atom{}}
+        == S.Pair{_, S.Atom{}} : S.D}
+      {==}
+    case T.KR{p} T.PWalk2{a, b}:
+      {==}
+    case T.KR{p} T.PFork{a, b}:
+      {==}
+    case T.KL{q} T.PRun{}:
+      {==}
+    case T.KL{q} T.PWalk1{a}:
+      %pexec_ok(q, a, d, False{}) :
+        {S.Pair{S.Atom{}, T.pexec(q, a, d, False{})}
+        == S.Pair{S.Atom{}, _} : S.D}
+      {==}
+    case T.KL{q} T.PWalk2{a, b}:
+      {==}
+    case T.KL{q} T.PFork{a, b}:
+      {==}
+    case T.Sel{t, b} T.PRun{}:
+      {==}
+    case T.Sel{t, b} T.PWalk1{a}:
+      pexec_ok(b, a, d, T.isp(t, d))
+    case T.Sel{t, b} T.PWalk2{a, e}:
+      {==}
+    case T.Sel{t, b} T.PFork{a, e}:
+      {==}
+    case T.Tst{t, b} T.PRun{}:
+      {==}
+    case T.Tst{t, b} T.PWalk1{a}:
+      pexec_ok(b, a, d, T.pairq(T.exec(t, d, False{})))
+    case T.Tst{t, b} T.PWalk2{a, e}:
+      {==}
+    case T.Tst{t, b} T.PFork{a, e}:
+      {==}
+    case T.Alt{p, q} T.PRun{}:
+      match c:
+        case True{}:
+          {==}
+        case False{}:
+          {==}
+    case T.Alt{p, q} T.PWalk1{a}:
+      match c:
+        case True{}:
+          {==}
+        case False{}:
+          {==}
+    case T.Alt{p, q} T.PWalk2{a, b}:
+      match c:
+        case True{}:
+          pexec_ok(p, a, d, False{})
+        case False{}:
+          pexec_ok(q, b, d, False{})
+    case T.Alt{p, q} T.PFork{a, b}:
+      match c:
+        case True{}:
+          {==}
+        case False{}:
+          {==}
+    case T.Opt{p} T.PRun{}:
+      match c:
+        case True{}:
+          {==}
+        case False{}:
+          {==}
+    case T.Opt{p} T.PWalk1{a}:
+      match c:
+        case True{}:
+          pexec_ok(p, a, d, False{})
+        case False{}:
+          {==}
+    case T.Opt{p} T.PWalk2{a, b}:
+      match c:
+        case True{}:
+          {==}
+        case False{}:
+          {==}
+    case T.Opt{p} T.PFork{a, b}:
+      match c:
+        case True{}:
+          {==}
+        case False{}:
+          {==}
+    case T.Opn{q} T.PRun{}:
+      match c:
+        case True{}:
+          {==}
+        case False{}:
+          {==}
+    case T.Opn{q} T.PWalk1{a}:
+      match c:
+        case True{}:
+          {==}
+        case False{}:
+          pexec_ok(q, a, d, False{})
+    case T.Opn{q} T.PWalk2{a, b}:
+      match c:
+        case True{}:
+          {==}
+        case False{}:
+          {==}
+    case T.Opn{q} T.PFork{a, b}:
+      match c:
+        case True{}:
+          {==}
+        case False{}:
+          {==}
+    case T.Rep{p} T.PRun{}:
+      {==}
+    case T.Rep{p} T.PWalk1{a}:
+      %pexec_ok(p, a, d, False{}) :
+        {T.pexec(p, a, T.pexec(p, a, d, False{}), False{})
+        == T.exec(p, _, False{}) : S.D}
+      pexec_ok(p, a, T.pexec(p, a, d, False{}), False{})
+    case T.Rep{p} T.PWalk2{a, b}:
+      {==}
+    case T.Rep{p} T.PFork{a, b}:
+      {==}
+    case T.TwW{t, o} T.PRun{}:
+      {==}
+    case T.TwW{t, o} T.PWalk1{a}:
+      {==}
+    case T.TwW{t, o} T.PWalk2{a, b}:
+      {==}
+    case T.TwW{t, o} T.PFork{a, b}:
+      {==}
+    case T.TwU{t, o} T.PRun{}:
+      {==}
+    case T.TwU{t, o} T.PWalk1{a}:
+      {==}
+    case T.TwU{t, o} T.PWalk2{a, b}:
+      {==}
+    case T.TwU{t, o} T.PFork{a, b}:
+      {==}
+
+law done2_ok:
+  for +r: S.D
+  for +m: T.Plan
+  {T.done2(r, m) == r : S.D}
+
+def done2_ok(r, m):
+  match m:
+    case T.PRun{}:
+      {==}
+    case T.PWalk1{a}:
+      {==}
+    case T.PWalk2{a, b}:
+      {==}
+    case T.PFork{a, b}:
+      {==}
+
+law pgo_ok:
+  for +k: T.Code
+  for +d: S.D
+  {T.pgo(k, d) == T.exec(k, d, False{}) : S.D}
+
+def pgo_ok(k, d):
+  Equal.trans(S.D, T.pgo(k, d),
+    T.done(T.pexec(k, T.plan(k), d, False{}), k), T.exec(k, d, False{}),
+    done2_ok(T.done(T.pexec(k, T.plan(k), d, False{}), k), T.plan(k)),
+    Equal.trans(S.D, T.done(T.pexec(k, T.plan(k), d, False{}), k),
+      T.pexec(k, T.plan(k), d, False{}), T.exec(k, d, False{}),
+      done_ok(T.pexec(k, T.plan(k), d, False{}), k),
+      pexec_ok(k, T.plan(k), d, False{})))
+
+law many_sem:
+  for +p: T.Program
+  for +d: S.D
+  {T.many(p, d) == T.sem(p, d, S.Atom{}) : S.D}
+
+def many_sem(p, d):
+  Equal.trans(S.D, T.many(p, d), T.exec(T.code(T.compile(p)), d, False{}),
+    T.sem(p, d, S.Atom{}), pgo_ok(T.code(T.compile(p)), d),
+    comp_ok(p, d, S.Atom{}))
+
+law gpu_sem:
+  for +p: T.Program
+  for +d: S.D
+  {T.gpu(p, d) == T.sem(p, d, S.Atom{}) : S.D}
+
+def gpu_sem(p, d):
+  Equal.trans(S.D, T.gpu(p, d), T.exec(T.code(T.compile(p)), d, False{}),
+    T.sem(p, d, S.Atom{}), pgo_ok(T.code(T.compile(p)), d),
+    comp_ok(p, d, S.Atom{}))

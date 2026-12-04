@@ -89,7 +89,10 @@ law many:
   {T.many(p, d) == S.out(T.run(p, d)) : S.D}
 
 def many(p, d):
-  one(p, d)
+  Equal.trans(S.D, T.many(p, d), T.sem(p, d, S.Atom{}), S.out(T.run(p, d)),
+    X.many_sem(p, d),
+    Equal.sym(S.D, S.out(T.run(p, d)), T.sem(p, d, S.Atom{}),
+      B.out_sem(p, d, S.Atom{})))
 
 def L.many(p, d):
   many(p, d)
@@ -100,7 +103,10 @@ law gpu:
   {T.gpu(p, d) == S.out(T.run(p, d)) : S.D}
 
 def gpu(p, d):
-  one(p, d)
+  Equal.trans(S.D, T.gpu(p, d), T.sem(p, d, S.Atom{}), S.out(T.run(p, d)),
+    X.gpu_sem(p, d),
+    Equal.sym(S.D, S.out(T.run(p, d)), T.sem(p, d, S.Atom{}),
+      B.out_sem(p, d, S.Atom{})))
 
 def L.gpu(p, d):
   gpu(p, d)

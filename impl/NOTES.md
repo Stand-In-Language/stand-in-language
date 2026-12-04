@@ -7,8 +7,8 @@ Resume file. Read this first after a cut. Keep it current.
 - [x] impl/Telomare.bend v0: Program, run, time, space, of; one=many=gpu=plain `sem` (slow, correct)
 - [x] PROOF.bend — `bend PROOF.bend --verdict` prints ALL PROOFS CHECK (all nine laws, v0)
 - [x] one core fast: compile + exec in Telomare.bend, proved in Fast.bend (verdict OK)
-- [ ] every core
-- [ ] GPU
+- [x] every core: pexec + plan in Telomare.bend, proved (Fast.bend pexec_ok, many_sem); verdict OK
+- [~] GPU: T.gpu = pgo!(..) (the forking evaluator under `!`), proved (gpu_sem). Not yet: OpenCL attempt/decision, GPU.md
 - [ ] language front end + command + impl/build.sh
 - [ ] impl/GUIDE.md, impl/MEASURED.md, impl/GPU.md, impl/NEEDS.md
 
@@ -158,8 +158,30 @@ Machine:
 - lab/tb.sh NAME builds bench_NAME from lab/NAME.bend and compares
   answers with v0; lab/Telomare.v0.bend is the old file.
 
+## Milestone 3 (every core + gpu def, proved)
+
+- Telomare.bend: Plan (PRun/PWalk1/PWalk2/PFork), weigh (one pass: weight
+  in U32 capped at 65536, and the plan), pexec(code, plan, d, c): forks
+  with a parallel let only at Par/Swp/Dup whose halves both weigh >=
+  4096; everything under a PRun runs in `exec` (no parallel let).
+  many = pgo(code(compile p), d); gpu = pgo!(...).
+- Found: a fork costs ~6 us (4M forks = 25 s); a forking def run
+  without forks is ~1.7x slower than exec; Nat arithmetic is unary
+  (use U32); never recompute the plan per node.
+- lab numbers one -> many (ms): map 12 10: 284 -> 43; map 10 12: 71 ->
+  12; map 14 6: 81 -> 32; map 16 2: 48 -> 63 (program as big as the
+  data: compile + plan dominate); sequential jobs: same as one.
+- lab/pf/par4.txt is the text that went into Telomare.bend; lab/F3.bend
+  the lab twin (tb.sh F3 many).
+
 ## Next
 
-Every core: pexec (exec with parallel lets at Par/Swp/Dup), proved equal
-to exec; then gpu = pexec under `!`; then front end, build.sh, GUIDE,
-MEASURED, GPU.md.
+Front end (syntax, parser, session command) in Bend + impl/build.sh +
+GUIDE.md; then MEASURED.md; GPU.md and the OpenCL question; then more
+speed if time is left (see Ideas).
+
+## Ideas not done
+
+- general (non-path) tests in early-exit loops; Then-reassociation;
+  constant folding of closed pieces; T.run with sized data (S.size at
+  every leaf is slow, but T.run is the counted reference, not a chip).
