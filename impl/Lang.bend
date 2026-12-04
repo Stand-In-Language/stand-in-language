@@ -46,9 +46,41 @@ def chars(s: String) -> List<&2, Ch>:
 
 type Tok is Data:
   TId{+s: String}
+  TKw{+k: U32}
   TNum{+n: Nat}
   TSym{+x: U32}
   TStr{+s: String}
+  TDef{+s: String}
+  TOpen{+k: U32}
+  TClose{}
+  TComma{}
+  TTimes{+n: Nat}
+  TPow{+n: Nat}
+
+# the words of the language: 1 same, 2 drop, 3 left, 4 right, 5 if, 6 twice
+def kw(s: String) -> U32:
+  match s:
+    case "same":
+      1
+    case "drop":
+      2
+    case "left":
+      3
+    case "right":
+      4
+    case "if":
+      5
+    case "twice":
+      6
+    case _:
+      0
+
+def word(k: U32, s: String) -> Tok:
+  match k:
+    case 0:
+      TId{s}
+    case k:
+      TKw{k}
 
 # what the lexer is in the middle of (names and strings held reversed)
 type LSt is Data:
@@ -58,12 +90,15 @@ type LSt is Data:
   LCom{}
   LStr{+s: String}
 
+def name_tok(+s: String) -> Tok:
+  word(kw(s), s)
+
 def flush(st: LSt, acc: List<&2, Tok>) -> List<&2, Tok>:
   match st:
     case LNone{}:
       acc
     case LId{s}:
-      TId{String.reverse(s)} <> acc
+      name_tok(String.reverse(s)) <> acc
     case LNum{n}:
       TNum{n} <> acc
     case LCom{}:
@@ -108,6 +143,42 @@ def lex(cs: List<&2, Ch>, st: LSt, acc: List<&2, Tok>) -> List<&2, Tok>:
     case Con{Ch{k, x}, t} st:
       lex(t, LNone{}, TSym{x} <> flush(st, acc))
 
+# a token on its own
+def fuse1(a: Tok) -> Tok:
+  match a:
+    case TSym{40}:
+      TOpen{1}
+    case TSym{91}:
+      TOpen{4}
+    case TSym{41}:
+      TClose{}
+    case TSym{93}:
+      TClose{}
+    case TSym{44}:
+      TComma{}
+    case a:
+      a
+
+# `name =`, `if(`, `twice(`, `* n` and `^ n` are one token each; `;` is none
+def fuse(ts: List<&2, Tok>) -> List<&2, Tok>:
+  match ts:
+    case Nil{}:
+      []
+    case Con{TId{s}, Con{TSym{61}, r}}:
+      TDef{s} <> fuse(r)
+    case Con{TKw{5}, Con{TSym{40}, r}}:
+      TOpen{2} <> fuse(r)
+    case Con{TKw{6}, Con{TSym{40}, r}}:
+      TOpen{3} <> fuse(r)
+    case Con{TSym{42}, Con{TNum{n}, r}}:
+      TTimes{n} <> fuse(r)
+    case Con{TSym{94}, Con{TNum{n}, r}}:
+      TPow{n} <> fuse(r)
+    case Con{TSym{59}, r}:
+      fuse(r)
+    case Con{a, r}:
+      fuse1(a) <> fuse(r)
+
 def rev_toks(xs: List<&2, Tok>, acc: List<&2, Tok>) -> List<&2, Tok>:
   match xs:
     case Nil{}:
@@ -116,7 +187,7 @@ def rev_toks(xs: List<&2, Tok>, acc: List<&2, Tok>) -> List<&2, Tok>:
       rev_toks(t, h <> acc)
 
 def tokens(s: String) -> List<&2, Tok>:
-  rev_toks(lex(chars(s), LNone{}, []), [])
+  fuse(rev_toks(lex(chars(s), LNone{}, []), []))
 
 # Expressions
 # -----------
@@ -309,9 +380,38 @@ def open_err(st: List<&2, Fr>, errs: List<&2, String>) -> List<&2, String>:
     case Con{f, r}:
       "a bracket is not closed" <> errs
 
+def kw_e(k: U32) -> E:
+  match k:
+    case 1:
+      ESame{}
+    case 2:
+      EDrop{}
+    case 3:
+      ELeft{}
+    case 4:
+      ERight{}
+    case _:
+      ESame{}
+
+def kw_err(k: U32, errs: List<&2, String>) -> List<&2, String>:
+  match k:
+    case 1:
+      errs
+    case 2:
+      errs
+    case 3:
+      errs
+    case 4:
+      errs
+    case _:
+      "if and twice take brackets: if(test, then, else), twice(f)" <> errs
+
 # what parsing gives: the definitions, last first, and what was wrong
 type Parsed is Data:
   Parsed{+env: List<&2, Def>, +errs: List<&2, String>}
+
+def end_def(+name: String, +fr: Fr, env: List<&2, Def>) -> List<&2, Def>:
+  Def{name, close(Fr{1, [], args_of(fr)})} <> env
 
 # name: the definition being read; fr: its innermost open bracket; st: the
 # brackets around that one
@@ -319,22 +419,13 @@ def parse(ts: List<&2, Tok>, +name: String, +fr: Fr, +st: List<&2, Fr>,
   +env: List<&2, Def>, +errs: List<&2, String>) -> Parsed:
   match ts st:
     case Nil{} st:
-      Parsed{Def{name, close(Fr{1, [], args_of(fr)})} <> env, open_err(st, errs)}
-    case Con{TId{s}, Con{TSym{61}, r}} st:
-      parse(r, s, Fr{0, [], []}, [],
-        Def{name, close(Fr{1, [], args_of(fr)})} <> env, open_err(st, errs))
-    case Con{TId{"if"}, Con{TSym{40}, r}} st:
-      parse(r, name, Fr{2, [], []}, fr <> st, env, errs)
-    case Con{TId{"twice"}, Con{TSym{40}, r}} st:
-      parse(r, name, Fr{3, [], []}, fr <> st, env, errs)
-    case Con{TId{"same"}, r} st:
-      parse(r, name, push(fr, ESame{}), st, env, errs)
-    case Con{TId{"drop"}, r} st:
-      parse(r, name, push(fr, EDrop{}), st, env, errs)
-    case Con{TId{"left"}, r} st:
-      parse(r, name, push(fr, ELeft{}), st, env, errs)
-    case Con{TId{"right"}, r} st:
-      parse(r, name, push(fr, ERight{}), st, env, errs)
+      Parsed{end_def(name, fr, env), open_err(st, errs)}
+    case Con{TDef{s}, r} st:
+      parse(r, s, Fr{0, [], []}, [], end_def(name, fr, env), open_err(st, errs))
+    case Con{TOpen{k}, r} st:
+      parse(r, name, Fr{k, [], []}, fr <> st, env, errs)
+    case Con{TKw{+k}, r} st:
+      parse(r, name, push(fr, kw_e(k)), st, env, kw_err(k, errs))
     case Con{TId{+s}, r} st:
       parse(r, name, push(fr, ref_e(lookup(env, s))), st, env,
         ref_err(lookup(env, s), s, errs))
@@ -342,25 +433,15 @@ def parse(ts: List<&2, Tok>, +name: String, +fr: Fr, +st: List<&2, Fr>,
       parse(r, name, push(fr, ENum{n}), st, env, errs)
     case Con{TStr{s}, r} st:
       parse(r, name, push(fr, EStr{s}), st, env, errs)
-    case Con{TSym{40}, r} st:
-      parse(r, name, Fr{1, [], []}, fr <> st, env, errs)
-    case Con{TSym{91}, r} st:
-      parse(r, name, Fr{4, [], []}, fr <> st, env, errs)
-    case Con{TSym{44}, r} st:
+    case Con{TComma{}, r} st:
       parse(r, name, comma(fr), st, env, errs)
-    case Con{TSym{59}, r} st:
-      parse(r, name, fr, st, env, errs)
-    case Con{TSym{41}, r} Con{up, rest}:
+    case Con{TClose{}, r} Con{up, rest}:
       parse(r, name, push(up, close(fr)), rest, env, close_err(fr, errs))
-    case Con{TSym{93}, r} Con{up, rest}:
-      parse(r, name, push(up, close(fr)), rest, env, close_err(fr, errs))
-    case Con{TSym{41}, r} Nil{}:
-      parse(r, name, fr, [], env, "a ) with no ( before it" <> errs)
-    case Con{TSym{93}, r} Nil{}:
-      parse(r, name, fr, [], env, "a ] with no [ before it" <> errs)
-    case Con{TSym{42}, Con{TNum{n}, r}} st:
+    case Con{TClose{}, r} Nil{}:
+      parse(r, name, fr, [], env, "a bracket closed that was not opened" <> errs)
+    case Con{TTimes{n}, r} st:
       parse(r, name, times(fr, n), st, env, errs)
-    case Con{TSym{94}, Con{TNum{n}, r}} st:
+    case Con{TPow{n}, r} st:
       parse(r, name, pow(fr, n), st, env, errs)
     case Con{TSym{x}, r} st:
       parse(r, name, fr, st, env,
