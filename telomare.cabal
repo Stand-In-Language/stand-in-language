@@ -51,6 +51,7 @@ library
                      , Telomare.Size.IR
                      , Telomare.Util
   build-depends:       base
+                     , array
                      , binary
                      , bytestring
                      , containers

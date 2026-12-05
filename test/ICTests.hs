@@ -596,18 +596,23 @@ main = do
                      <> "main = \\input -> let p : validPlayer = left input\n"
                      <> "                 in (concat [concat [\"a\", \"b\"], (d2c p succ 0, 0)], 0)")
         ]
-    , testGroup "programs --ic refuses"
+      -- the refusal and the post-sizing derivations below are this
+      -- suite's heaviest tests (each holds gigabytes while it runs): they
+      -- run one at a time, the refusal after the derivations, so together
+      -- they need no more memory than the heaviest one (CI's runner has
+      -- 16 GB, and with all of them at once the suite went past it)
+    , after AllFinish "/post-sizing guidance/" $ testGroup "programs --ic refuses"
         -- fact: each list item becomes a Church numeral inside foldr
         -- (times (d2c a) b), a chain whose levels grow with n, which the
         -- faithful certificate cannot cover ('inferEALFaithful'); after
         -- sizing, a function carried inside pair data of unknown depth is
         -- refused as code vs data. Master at 1cfcb3de refused it too, at
         -- once; since the variable budget the refusal takes about 2
-        -- minutes and 6 GB, where it used to run out of memory
+        -- minutes and 2 GB live (5.5 GB resident)
         [ driverRefuses "code vs data" ("b = \\x -> if x then \"1\" else \"0\"\n"
             <> "main = \\input -> (concat [ b (numEqual (dFactorial 5) 120) ], 0)")
         ]
-    , testGroup "post-sizing guidance derived from the unsized certificate"
+    , sequentialTestGroup "post-sizing guidance derived from the unsized certificate" AllFinish
         [ derivedAgrees "main = \\input -> (d2c 2 (\\x -> (x,0)) 0, 0)"
         , derivedAgrees "main = \\input -> (map (\\x -> (x,0)) [1,2], 0)"
         , derivedAgrees "main = \\input -> (d2c 1 (\\x -> d2c 1 succ x) 0, 0)"

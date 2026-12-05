@@ -4,7 +4,7 @@
 # checked in because the ekapkgs package set has no top-level cabal2nix,
 # so `callCabal2nix` cannot run at evaluation time. nix/telomare.nix
 # replaces `src` with the flake's source.
-{ mkDerivation, aeson, base, binary, bytestring, containers
+{ mkDerivation, aeson, array, base, binary, bytestring, containers
 , cryptonite, data-fix, deepseq, Diff, directory, dlist, filepath
 , free, genvalidity, haskeline, hspec, lens, lib, lsp, lsp-types
 , megaparsec, memory, mtl, optparse-applicative, pretty-show
@@ -19,8 +19,8 @@ mkDerivation {
   isLibrary = true;
   isExecutable = true;
   libraryHaskellDepends = [
-    base binary bytestring containers cryptonite data-fix deepseq dlist
-    filepath free genvalidity lens megaparsec memory mtl
+    array base binary bytestring containers cryptonite data-fix deepseq
+    dlist filepath free genvalidity lens megaparsec memory mtl
     recursion-schemes transformers utf8-string validity
   ];
   executableHaskellDepends = [

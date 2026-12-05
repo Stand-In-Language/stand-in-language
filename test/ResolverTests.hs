@@ -370,6 +370,11 @@ unitTests = testGroup "Unit tests"
   , testCase "test tictactoe.tel without sizing" $ do
       res <- tictactoeUnsized
       res @?= fullRunTicTacToeString
+  -- Player 1 picks Player 2's square, is refused, and must move again: the
+  -- turn does not pass, so the game goes on as the full run above.
+  , testCase "test tictactoe.tel keeps the turn on a taken square" $ do
+      res <- tictactoeUnsizedWith ["1", "1", "9", "2", "8", "3"]
+      res @?= takenSquareTicTacToeString
   , testCase "test recursive imports are not re-exported" $ do
       res <- try (runMain_ aux222 "Main") :: IO (Either SomeException String)
       case res of
@@ -430,15 +435,24 @@ tictactoe = do
 -- |The same game, on the runtime that skips sizing. Cheap, because skipping
 -- sizing is the point of it.
 tictactoeUnsized :: IO String
-tictactoeUnsized = do
+tictactoeUnsized = tictactoeUnsizedWith ["1", "9", "2", "8", "3"]
+
+tictactoeUnsizedWith :: [String] -> IO String
+tictactoeUnsizedWith moves = do
   telStr <- Strict.readFile "tictactoe.tel"
   modules <- modulesWithPrelude "tictactoe" telStr
   case Fast.compileFast modules "tictactoe" of
     Left err -> pure $ "failed to compile without sizing:\n" <> err
     Right prog ->
-      case snd (Fast.runFastWithInput Nothing ["1", "9", "2", "8", "3"] prog) of
+      case snd (Fast.runFastWithInput Nothing moves prog) of
         Left e           -> pure $ "run failed: " <> show e
         Right transcript -> pure transcript
+
+-- |The full run with a refused move after the second board.
+takenSquareTicTacToeString :: String
+takenSquareTicTacToeString = init . unlines $
+  take 14 fullRun <> ["please choose unoccupied space"] <> drop 14 fullRun
+  where fullRun = lines fullRunTicTacToeString
 
 fullRunTicTacToeString :: String
 fullRunTicTacToeString = init . unlines $
