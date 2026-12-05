@@ -1,7 +1,10 @@
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE LambdaCase       #-}
-{-# LANGUAGE PatternSynonyms  #-}
-{-# LANGUAGE TupleSections    #-}
+{-# LANGUAGE BangPatterns        #-}
+{-# LANGUAGE FlexibleContexts    #-}
+{-# LANGUAGE LambdaCase          #-}
+{-# LANGUAGE PatternSynonyms     #-}
+{-# LANGUAGE RankNTypes          #-}
+{-# LANGUAGE ScopedTypeVariables #-}
+{-# LANGUAGE TupleSections       #-}
 
 -- | Elementary Affine Logic annotation inference for 'Term3'.
 --
@@ -81,13 +84,15 @@ import Control.Comonad.Cofree (Cofree ((:<)))
 import Control.Monad (filterM, foldM, forM, forM_, unless, void, when,
                       zipWithM_)
 import Control.Monad.Except
+import Control.Monad.ST (ST, runST)
 import Control.Monad.State.Strict (State)
 import qualified Control.Monad.State.Strict as State
 import Crypto.Hash (Digest, SHA256, hash)
+import Data.Array.ST (STUArray, freeze, newArray, readArray, writeArray)
+import Data.Array.Unboxed (UArray, listArray, (!))
 import Data.Bifunctor (first, second)
 import qualified Data.ByteString as BS
 import Data.Fix (Fix)
-import Data.Graph (SCC (..), stronglyConnComp)
 import qualified Data.Graph as Graph
 import Data.IntMap.Strict (IntMap)
 import qualified Data.IntMap.Strict as IntMap
@@ -101,6 +106,7 @@ import Data.Ord (comparing)
 import Data.Ratio (denominator, numerator)
 import Data.Set (Set)
 import qualified Data.Set as Set
+import Data.STRef (modifySTRef', newSTRef, readSTRef)
 import qualified Data.Tree as Tree
 import Telomare.Error (Blame (..), EALError (..), pattern Blame, renderEALError)
 import Telomare.IR.Base (AbortOrigin, AbortableF (..), BasicExprF (..),
@@ -1503,14 +1509,70 @@ data EqR = EqR
   }
 
 resolveEqs :: EALM [EqR]
-resolveEqs = do
+resolveEqs = eqsList <$> snapshotEqs
+
+-- | The equations resolved against the union-find as it is now, every
+-- root in flat unboxed arrays: equation i's summands are
+-- @vars[start[i] .. start[i+1])@ and its total @totals[i]@; its blame
+-- stays in the equation it came from. A pass makes each 'EqR' as it
+-- reaches it and drops it after: the resolved system as a list of
+-- 'EqR's, and 'cycleStep''s filtered copy of it, were most of what a
+-- presolve round kept alive on a big system.
+data Eqs = Eqs
+  { eqsStart  :: !(UArray Int Int)
+  , eqsVars   :: !(UArray Int Int)
+  , eqsTotals :: !(UArray Int Int)
+  , eqsMade   :: [SumEq]
+  }
+
+-- a read-only resolution: no path compression, so a resolution writes
+-- nothing
+snapshotEqs :: EALM Eqs
+snapshotEqs = do
   parents <- State.gets esParents
-  -- a read-only resolution: no path compression, so a pass over every
-  -- equation writes nothing
+  sumEqs <- State.gets esSumEqs
   let root i = maybe i root (Map.lookup i parents)
-      res (SumEq lhs rhs blame) =
-        EqR (fmap (root . unBVar) lhs) (root (unBVar rhs)) blame
-  State.gets (fmap res . esSumEqs)
+      n = length sumEqs
+      m = foldl' (\k s -> k + length (seLhs s)) 0 sumEqs
+  pure $! runST $ do
+    start <- newArray (0, n) 0 :: ST s (STUArray s Int Int)
+    vars <- newArray (0, max 0 (m - 1)) 0 :: ST s (STUArray s Int Int)
+    totals <- newArray (0, max 0 (n - 1)) 0 :: ST s (STUArray s Int Int)
+    let go !i !k [] = writeArray start i k
+        go !i !k (SumEq lhs rhs _ : rest) = do
+          writeArray start i k
+          writeArray totals i (root (unBVar rhs))
+          k' <- foldM (\j (BVar v) -> writeArray vars j (root v) >> pure (j + 1)) k lhs
+          go (i + 1) k' rest
+    go 0 0 sumEqs
+    Eqs <$> freeze start <*> freeze vars <*> freeze totals <*> pure sumEqs
+
+-- | Equation i, as 'EqR': made whole, so nothing kept from it (a blame's
+-- text names its summands) keeps the arrays alive.
+eqAt :: Eqs -> Int -> SumEq -> EqR
+eqAt (Eqs start vars totals _) i s =
+  let from = start ! i
+      summands j acc
+        | j < from = acc
+        | otherwise = let !v = vars ! j in summands (j - 1) (v : acc)
+      !lhs = summands (start ! (i + 1) - 1) []
+      !total = totals ! i
+  in EqR lhs total (seBlame s)
+
+eqsList :: Eqs -> [EqR]
+eqsList eqs = zipWith (eqAt eqs) [0 ..] (eqsMade eqs)
+
+-- | 'foldM' over the resolved equations, each made as it is reached.
+foldEqsM :: Monad m => (a -> EqR -> m a) -> a -> Eqs -> m a
+foldEqsM f z0 eqs = go z0 0 (eqsMade eqs) where
+  go acc !_ []      = pure acc
+  go acc i (s : ss) = f acc (eqAt eqs i s) >>= \acc' -> go acc' (i + 1) ss
+
+-- | A strict left fold over the resolved equations.
+foldEqs' :: (a -> EqR -> a) -> a -> Eqs -> a
+foldEqs' f z0 eqs = go z0 0 (eqsMade eqs) where
+  go !acc !_ []      = acc
+  go !acc i (s : ss) = go (f acc (eqAt eqs i s)) (i + 1) ss
 
 -- | Solve the box constraints exactly: every sum equation holds, every
 -- unboxed class is zero, every boxed class meets its lower bound, and all
@@ -1580,7 +1642,7 @@ presolve = do
   -- delays that consequence to the next round (the merge itself counts
   -- as a change). A round without change saw no merge, so it saw every
   -- root fresh and the fixpoint is genuine.
-  eqs <- resolveEqs
+  eqs <- snapshotEqs
   changed <- or <$> sequence
     [zeroStep eqs, equalityStep eqs, cycleStep eqs, boundStep eqs]
   when changed presolve
@@ -1604,8 +1666,8 @@ errorBodies = \case
 
 -- | Zeros propagate: an unboxed total has unboxed summands; a total whose
 -- summands are all unboxed (none, in particular) is unboxed.
-zeroStep :: [EqR] -> EALM Bool
-zeroStep = foldM step False where
+zeroStep :: Eqs -> EALM Bool
+zeroStep = foldEqsM step False where
   step acc (EqR lhs rhs blame) = do
     rhsZero <- isForcedZero <$> classInfo rhs
     lhsZero <- mapM (fmap isForcedZero . classInfo) lhs
@@ -1622,8 +1684,8 @@ zeroStep = foldM step False where
     pure (acc || c1 || c2)
 
 -- | A total with exactly one boxable summand equals it: merge the classes.
-equalityStep :: [EqR] -> EALM Bool
-equalityStep = foldM step False where
+equalityStep :: Eqs -> EALM Bool
+equalityStep = foldEqsM step False where
   step acc (EqR lhs rhs _) = do
     rhs' <- findB (BVar rhs)
     lhs' <- mapM (findB . BVar) lhs
@@ -1637,28 +1699,33 @@ equalityStep = foldM step False where
 -- every equation whose total is on a cycle: with one summand on the same
 -- cycle the other summands are zero; with two or more the total itself
 -- is zero.
-cycleStep :: [EqR] -> EALM Bool
+cycleStep :: Eqs -> EALM Bool
 cycleStep eqs = do
   classes <- State.gets esClasses
   let zero r = maybe False isForcedZero (Map.lookup r classes)
-      live = [ EqR (filter (not . zero) lhs) rhs b
-             | EqR lhs rhs b <- eqs, not (zero rhs) ]
-      edges = IntMap.fromListWith (<>) [ (l, [eqRhs e]) | e <- live, l <- eqLhs e ]
-      nodes = IntSet.toAscList . IntSet.fromList $ concatMap (\e -> eqRhs e : eqLhs e) live
-      cyclic = [ ms | CyclicSCC ms <-
-                   stronglyConnComp [ (n, n, IntMap.findWithDefault [] n edges)
-                                    | n <- nodes ] ]
+      -- the live part of each equation, made as a pass reaches it
+      liveOf (EqR lhs rhs b)
+        | zero rhs = Nothing
+        | otherwise = Just (EqR (filter (not . zero) lhs) rhs b)
+      forLive :: Monad m => (a -> EqR -> m a) -> a -> m a
+      forLive f z = foldEqsM (\a e -> maybe (pure a) (f a) (liveOf e)) z eqs
+      cyclic = cyclicComponents forLive
       sccOf = IntMap.fromList [ (m, i) | (i, ms) <- zip [0 :: Int ..] cyclic, m <- ms ]
       -- what a cycle's blame names: its members, and the equations
       -- touching it, gathered in one pass over the equations. Read only
       -- when an error is rendered, but made here, so a blame neither
       -- searches every equation nor holds on to them all
       membersOf = IntMap.fromList (zip [0 ..] cyclic)
-      touchingOf = IntMap.map reverse $ IntMap.fromListWith (<>)
-        [ (i, [(eqLhs e, eqRhs e, take 24 (let Blame _ s = eqBlame e in s))])
-        | e <- live
-        , i <- IntSet.toList . IntSet.fromList $
-                 mapMaybe (`IntMap.lookup` sccOf) (eqRhs e : eqLhs e) ]
+      touchingOf = IntMap.map reverse $ foldEqs'
+        (\m e0 -> case liveOf e0 of
+           Nothing -> m
+           Just e -> foldl'
+             (\m' i -> IntMap.insertWith (<>) i
+                 [(eqLhs e, eqRhs e, take 24 (let Blame _ s = eqBlame e in s))] m')
+             m
+             (IntSet.toList . IntSet.fromList $
+                mapMaybe (`IntMap.lookup` sccOf) (eqRhs e : eqLhs e)))
+        IntMap.empty eqs
       cycleNoteOf i = " [cycle " <> show (IntMap.findWithDefault [] i membersOf)
         <> " through " <> show (IntMap.findWithDefault [] i touchingOf) <> "]"
   c1 <- foldM (\acc ms -> case ms of
@@ -1668,7 +1735,7 @@ cycleStep eqs = do
   -- built now, not when a blame is read: unbuilt, it would keep this
   -- round's equations alive in every blame made from them
   unless (null cyclic) $ touchingOf `seq` pure ()
-  c2 <- foldM (\acc (EqR lhs rhs blame) -> case IntMap.lookup rhs sccOf of
+  c2 <- forLive (\acc (EqR lhs rhs blame) -> case IntMap.lookup rhs sccOf of
           Nothing -> pure acc
           Just i ->
             let (members, others) = partition (\l -> IntMap.lookup l sccOf == Just i) lhs
@@ -1682,7 +1749,7 @@ cycleStep eqs = do
               _twoOrMore -> (acc ||) <$> constrainB (BVar rhs)
                 (ForcedZero (derivedBlame
                   ("total equal to two of its own summands" <> cycleNote) blame)))
-          False live
+          False
   pure (c1 || c2)
   where
     unionBChanged a b = do
@@ -1690,10 +1757,129 @@ cycleStep eqs = do
       rb <- findB (BVar b)
       if ra == rb then pure False else unionB (BVar a) (BVar b) >> pure True
 
+-- | The cycles of the graph with an edge from every summand to its total:
+-- the components 'stronglyConnComp' reports as 'CyclicSCC' when given
+-- every node in ascending order, each with its totals in reverse order of
+-- occurrence. Same components, in the same order, members in the same
+-- order (so the merges 'cycleStep' makes pick the same roots), but built
+-- over unboxed arrays: the boxed graph, its transpose and its key table
+-- were the largest thing alive while certifying a big system, and a
+-- presolve round builds them anew.
+--
+-- 'scc' is a depth-first forest of the graph, rooted in the reverse
+-- postorder of a depth-first forest of the transpose; each tree, read in
+-- preorder, is a component. A component of one node is a cycle only
+-- through an edge to itself.
+--
+-- The equations come as a fold (see 'Eqs'), each pass making them anew.
+cyclicComponents :: (forall m a. Monad m => (a -> EqR -> m a) -> a -> m a)
+                 -> [[Int]]
+cyclicComponents forLive
+  | n == 0 = []
+  | otherwise = fmap (fmap (nodeAt !)) (runST cycles)
+  where
+    nodeSet = runST $ forLive
+      (\s e -> pure $! foldl' (flip IntSet.insert) (IntSet.insert (eqRhs e) s) (eqLhs e))
+      IntSet.empty
+    n = IntSet.size nodeSet
+    -- vertex v is the v-th smallest node, as in 'graphFromEdges'
+    nodeAt :: UArray Int Int
+    nodeAt = listArray (0, n - 1) (IntSet.toAscList nodeSet)
+    vertexOf k = go 0 (n - 1) where
+      go lo hi
+        | lo > hi = error "cyclicComponents: a node outside the system"
+        | otherwise =
+            let mid = (lo + hi) `div` 2
+            in case compare (nodeAt ! mid) k of
+                 EQ -> mid
+                 LT -> go (mid + 1) hi
+                 GT -> go lo (mid - 1)
+    -- a vertex's edges are the slice [off ! v, off ! (v + 1)) of tgt
+    (gOff, gTgt) = adjacency $ \f -> forLive (\() e ->
+      let w = vertexOf (eqRhs e) in forM_ (eqLhs e) $ \l -> f (vertexOf l) w) ()
+    -- the transpose as 'transposeG' builds it, from g's edges in order
+    (tOff, tTgt) = adjacency $ \f -> forM_ [0 .. n - 1] $ \v ->
+      forM_ [gOff ! v .. gOff ! (v + 1) - 1] $ \i -> f (gTgt ! i) v
+    -- the edges given, each source's targets in reverse order, as
+    -- 'accumArray' (flip (:)) leaves them
+    adjacency :: (forall s. (Int -> Int -> ST s ()) -> ST s ())
+              -> (UArray Int Int, UArray Int Int)
+    adjacency edges = runST $ do
+      deg <- newArray (0, n) 0 :: ST s (STUArray s Int Int)
+      edges $ \v _ -> readArray deg v >>= writeArray deg v . (+ 1)
+      off <- newArray (0, n) 0 :: ST s (STUArray s Int Int)
+      end <- newArray (0, n) 0 :: ST s (STUArray s Int Int)
+      let sums v acc = do
+            writeArray off v acc
+            unless (v == n) $ do
+              d <- readArray deg v
+              writeArray end v (acc + d)
+              sums (v + 1) (acc + d)
+      sums 0 0
+      m <- readArray off n
+      tgt <- newArray (0, max 0 (m - 1)) 0 :: ST s (STUArray s Int Int)
+      edges $ \v w -> do
+        i <- subtract 1 <$> readArray end v
+        writeArray end v i
+        writeArray tgt i w
+      (,) <$> freeze off <*> freeze tgt
+    cycles :: forall s. ST s [[Int]]
+    cycles = do
+      seen <- newArray (0, n - 1) False :: ST s (STUArray s Int Bool)
+      stackV <- newArray (0, n - 1) 0 :: ST s (STUArray s Int Int)
+      stackI <- newArray (0, n - 1) 0 :: ST s (STUArray s Int Int)
+      post <- newArray (0, n - 1) 0 :: ST s (STUArray s Int Int)
+      postN <- newSTRef (0 :: Int)
+      -- depth first from r, children in adjacency order, as 'dfs':
+      -- @pre@ on reaching a vertex, @leave@ on finishing it
+      let walk :: UArray Int Int -> UArray Int Int -> (Int -> ST s ())
+               -> (Int -> ST s ()) -> Int -> ST s ()
+          walk off tgt pre leave r = do
+            writeArray seen r True
+            pre r
+            writeArray stackV 0 r
+            writeArray stackI 0 (off ! r)
+            let loop sp = unless (sp < 0) $ do
+                  v <- readArray stackV sp
+                  i <- readArray stackI sp
+                  if i < off ! (v + 1)
+                    then do
+                      writeArray stackI sp (i + 1)
+                      let w = tgt ! i
+                      s <- readArray seen w
+                      if s then loop sp else do
+                        writeArray seen w True
+                        pre w
+                        writeArray stackV (sp + 1) w
+                        writeArray stackI (sp + 1) (off ! w)
+                        loop (sp + 1)
+                    else leave v >> loop (sp - 1)
+            loop 0
+      forM_ [0 .. n - 1] $ \r -> do
+        s <- readArray seen r
+        unless s $ walk tOff tTgt (const (pure ())) (\v -> do
+          k <- readSTRef postN
+          writeArray post k v
+          modifySTRef' postN (+ 1)) r
+      forM_ [0 .. n - 1] $ \v -> writeArray seen v False
+      found <- newSTRef []
+      forM_ [n - 1, n - 2 .. 0] $ \k -> do
+        r <- readArray post k
+        s <- readArray seen r
+        unless s $ do
+          members <- newSTRef []
+          walk gOff gTgt (\v -> modifySTRef' members (v :)) (const (pure ())) r
+          ms <- reverse <$> readSTRef members
+          let selfEdge = r `elem` [ gTgt ! i | i <- [gOff ! r .. gOff ! (r + 1) - 1] ]
+          case ms of
+            [_] | not selfEdge -> pure ()
+            _cycle             -> modifySTRef' found (ms :)
+      reverse <$> readSTRef found
+
 -- | Lower bounds add up: a total is at least the sum of its summands'
 -- lower bounds.
-boundStep :: [EqR] -> EALM Bool
-boundStep = foldM step False where
+boundStep :: Eqs -> EALM Bool
+boundStep = foldEqsM step False where
   step acc (EqR lhs rhs blame) = do
     s <- sum <$> mapM (fmap getLowerBound . classInfo) lhs
     if s > 0
@@ -1705,10 +1891,13 @@ boundStep = foldM step False where
 
 -- | A linear row over the substituted variables @y_r = x_r - lb r@:
 -- @sum coef*y (= | <=) const@, with the equations it was derived from.
+--
+-- Strict but for 'rowFrom' (read only to blame): a substituted row made
+-- lazily kept every row it was made from alive until something read it.
 data Row = Row
-  { rowCoefs :: IntMap Rational
-  , rowConst :: Rational
-  , rowIsEq  :: Bool
+  { rowCoefs :: !(IntMap Rational)
+  , rowConst :: !Rational
+  , rowIsEq  :: !Bool
   , rowFrom  :: [EqR]
   }
 
@@ -1716,10 +1905,10 @@ data Row = Row
 -- coefs*y) / k)@, where the max only matters for a variable whose row
 -- was already an inequality.
 data Elim = Elim
-  { elVar   :: Int
-  , elCoefs :: IntMap Rational
-  , elConst :: Rational
-  , elK     :: Rational
+  { elVar   :: !Int
+  , elCoefs :: !(IntMap Rational)
+  , elConst :: !Rational
+  , elK     :: !Rational
   }
 
 -- | Solve the live equations over naturals with the given lower bounds.
@@ -1784,7 +1973,7 @@ eliminate eligible rows0 = passes rows0 (occurrences rows0) [] where
           , any (\i -> maybe False rowIsEq (IntMap.lookup i rows)) (IntSet.toList is) ]
     in if null candidates
       then (rows, elims)
-      else let (rows', occ', elims') = foldl step (rows, occ, elims) (fmap fst candidates)
+      else let (rows', occ', elims') = foldl' step (rows, occ, elims) (fmap fst candidates)
            in passes rows' occ' elims'
   step (rows, occ, elims) v =
     let is = IntSet.toList (IntMap.findWithDefault IntSet.empty v occ)
@@ -1805,17 +1994,23 @@ eliminate eligible rows0 = passes rows0 (occurrences rows0) [] where
                 let f = a / k
                     coefs' = IntMap.filter (/= 0) $ IntMap.unionWith (+)
                       (IntMap.delete v (rowCoefs rj)) (IntMap.map (negate . (f *)) rest)
+                    -- the derivations, taken out of their rows first: an
+                    -- unread append of the rows' fields would keep both
+                    -- rows, coefficients and all, alive
+                    !fromJ = rowFrom rj
+                    !fromR = rowFrom r
                     rj' = rj { rowCoefs = coefs', rowConst = rowConst rj - f * c
-                             , rowFrom = rowFrom rj <> rowFrom r }
+                             , rowFrom = fromJ <> fromR }
                     gone = IntMap.keys (IntMap.difference (rowCoefs rj) coefs')
                     new = IntMap.keys (IntMap.difference coefs' (rowCoefs rj))
-                    oc' = foldr (IntMap.insertWith IntSet.union `flip` IntSet.singleton j)
+                    !oc' = foldr (IntMap.insertWith IntSet.union `flip` IntSet.singleton j)
                             (foldr (IntMap.adjust (IntSet.delete j)) oc gone) new
-                in (IntMap.insert j rj' rs, oc')
+                    !rs' = IntMap.insert j rj' rs
+                in (rs', oc')
               _unchanged -> (rs, oc)
-            (rows1, occ1) = foldl substitute (rows, occ) (filter (/= i) is)
-            rows2 = IntMap.insert i pivotRow rows1
-            occ2 = IntMap.delete v occ1
+            (rows1, occ1) = foldl' substitute (rows, occ) (filter (/= i) is)
+            !rows2 = IntMap.insert i pivotRow rows1
+            !occ2 = IntMap.delete v occ1
         in (rows2, occ2, Elim v rest c k : elims)
 
 -- | Values of the residual system's variables from a two-phase exact
