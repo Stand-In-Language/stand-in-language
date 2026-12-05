@@ -100,7 +100,7 @@ main = \input -> case input of
                                          , " wins!"
                                          ]
                              else "the game is a tie"
-           nextPlayer = not playerIn
+           nextPlayer = if validPlace then not playerIn else playerIn
            output = if showBoard
                        then concat [ (drawBoard newBoard)
                                    , "Player "
