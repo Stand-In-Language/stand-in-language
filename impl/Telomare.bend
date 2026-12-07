@@ -36,24 +36,39 @@ type Program is Data:
   Br{+p: Program, +q: Program}
   Twice{+p: Program}
 
+# A form among its definitions, as a program: each call is the definition
+# it calls, written out there. (So a program is as big as its function is
+# with every call written out; impl/Link.bend runs a function of the floor
+# without writing them out, and answers the same.)
+def flat(+defs: List<&2, S.Form>, f: S.Form) -> Program:
+  match defs f:
+    case ds S.Same{}:
+      Same{}
+    case ds S.Drop{}:
+      Drop{}
+    case ds S.Both{p, q}:
+      Both{flat(ds, p), flat(ds, q)}
+    case ds S.Left{}:
+      Left{}
+    case ds S.Right{}:
+      Right{}
+    case ds S.Then{p, q}:
+      Then{flat(ds, p), flat(ds, q)}
+    case ds S.If{t, p, q}:
+      If{flat(ds, t), Br{flat(ds, p), flat(ds, q)}}
+    case ds S.Twice{p}:
+      Twice{flat(ds, p)}
+    case Nil{} S.Call{n}:
+      Drop{}
+    case Con{g, rest} S.Call{0n}:
+      flat(rest, g)
+    case Con{g, rest} S.Call{1n+k}:
+      flat(rest, S.Call{k})
+
 def of(f: S.F) -> Program:
   match f:
-    case S.Same{}:
-      Same{}
-    case S.Drop{}:
-      Drop{}
-    case S.Both{p, q}:
-      Both{of(p), of(q)}
-    case S.Left{}:
-      Left{}
-    case S.Right{}:
-      Right{}
-    case S.Then{p, q}:
-      Then{of(p), of(q)}
-    case S.If{t, p, q}:
-      If{of(t), Br{of(p), of(q)}}
-    case S.Twice{p}:
-      Twice{of(p)}
+    case S.F{defs, body}:
+      flat(defs, body)
 
 # What a program answers: d is the datum, c the condition.
 def sem(+f: Program, +d: S.D, c: S.D) -> S.D:

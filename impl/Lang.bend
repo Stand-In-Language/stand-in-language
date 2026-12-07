@@ -1,7 +1,7 @@
 # The Telomare language: its text, read into the floor (Spec.bend's F), and
 # the notation of data on the lines of a session. impl/GUIDE.md is the guide.
 #
-#   text --chars--> classes --lex--> tokens --parse--> E --to_f--> S.F
+#   text --chars--> classes --lex--> tokens --parse--> E --to_f--> S.Form (a body with no definitions: S.F{[], body})
 #
 # Everything here is plain structural recursion: no fuel, nothing unsafe.
 import Base
@@ -453,21 +453,21 @@ def parse_text(s: String) -> Parsed:
 # Into the floor
 # --------------
 
-def f_num(n: Nat) -> S.F:
+def f_num(n: Nat) -> S.Form:
   match n:
     case 0n:
       S.Drop{}
     case 1n+p:
       S.Both{f_num(p), S.Drop{}}
 
-def f_str(s: String) -> S.F:
+def f_str(s: String) -> S.Form:
   match s:
     case SNil{}:
       S.Drop{}
     case SCon{Chr{x}, t}:
       S.Both{f_num(U32.to_nat(x)), f_str(t)}
 
-def f_pow(+f: S.F, k: Nat) -> S.F:
+def f_pow(+f: S.Form, k: Nat) -> S.Form:
   match k:
     case 0n:
       f
@@ -476,10 +476,10 @@ def f_pow(+f: S.F, k: Nat) -> S.F:
 
 type MF is Data:
   NoF{}
-  SoF{+f: S.F}
+  SoF{+f: S.Form}
 
 # one more binary digit of a count: double what there is, and add one
-def f_step(acc: MF, bit: U32, f: S.F) -> MF:
+def f_step(acc: MF, bit: U32, f: S.Form) -> MF:
   match acc bit:
     case NoF{} 0:
       NoF{}
@@ -490,7 +490,7 @@ def f_step(acc: MF, bit: U32, f: S.F) -> MF:
     case SoF{a} _:
       SoF{S.Then{S.Twice{a}, f}}
 
-def f_bits(+i: Nat, +n: U32, +f: S.F, acc: MF) -> MF:
+def f_bits(+i: Nat, +n: U32, +f: S.Form, acc: MF) -> MF:
   match i:
     case 0n:
       acc
@@ -498,7 +498,7 @@ def f_bits(+i: Nat, +n: U32, +f: S.F, acc: MF) -> MF:
       +sh = (n >> z : U32)
       f_bits(z, n, f, f_step(acc, (sh .&. 1 : U32), f))
 
-def f_done(m: MF) -> S.F:
+def f_done(m: MF) -> S.Form:
   match m:
     case NoF{}:
       S.Same{}
@@ -506,10 +506,10 @@ def f_done(m: MF) -> S.F:
       f
 
 # f, n times in a row: doublings and thens, by the binary digits of n
-def f_times(f: S.F, n: Nat) -> S.F:
+def f_times(f: S.Form, n: Nat) -> S.Form:
   f_done(f_bits(32n, U32.from_nat(n), f, NoF{}))
 
-def to_f(e: E) -> S.F:
+def to_f(e: E) -> S.Form:
   match e:
     case ESame{}:
       S.Same{}
@@ -547,7 +547,7 @@ def main_of(found: ME, env: List<&2, Def>) -> E:
       e
 
 def program(+env: List<&2, Def>) -> S.F:
-  to_f(main_of(lookup(env, "main"), env))
+  S.F{[], to_f(main_of(lookup(env, "main"), env))}
 
 # Data
 # ----

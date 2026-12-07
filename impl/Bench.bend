@@ -5,7 +5,7 @@ import ../Spec.bend as S
 import ./Telomare.bend as T
 import ./Gpu.bend as G
 
-def tw(n: Nat, f: S.F) -> S.F:
+def tw(n: Nat, f: S.Form) -> S.Form:
   match n:
     case 0n:
       f
@@ -47,11 +47,11 @@ def dig(+k: Nat, d: S.D) -> U32:
           +y = dig(p, b)
           ((x * 31 : U32) + (y * 17 : U32) + 1 : U32)
 
-def inc() -> S.F:
+def inc() -> S.Form:
   S.Both{S.Same{}, S.Drop{}}
 
 # (a, b) -> (a - 1, b + 1) while a is a pair
-def addstep() -> S.F:
+def addstep() -> S.Form:
   S.If{S.Left{},
     S.Both{S.Then{S.Left{}, S.Left{}}, S.Both{S.Right{}, S.Drop{}}},
     S.Same{}}
@@ -63,14 +63,14 @@ def full(+k: Nat, +leaf: S.D) -> S.D:
     case 1n+p:
       S.Pair{full(p, leaf), full(p, leaf)}
 
-def mapt(+k: Nat, +w: S.F) -> S.F:
+def mapt(+k: Nat, +w: S.Form) -> S.Form:
   match k:
     case 0n:
       w
     case 1n+p:
       S.Both{S.Then{S.Left{}, mapt(p, w)}, S.Then{S.Right{}, mapt(p, w)}}
 
-def dupt(+k: Nat, +w: S.F) -> S.F:
+def dupt(+k: Nat, +w: S.Form) -> S.Form:
   match k:
     case 0n:
       w
@@ -86,7 +86,7 @@ def fullc(+k: Nat, +m: Nat) -> S.D:
       S.Pair{fullc(p, m), fullc(p, m)}
 
 type Job is Data:
-  Job{+f: S.F, +d: S.D}
+  Job{+f: S.Form, +d: S.D}
 
 def job(name: String, +k: Nat, +m: Nat) -> Job:
   match name:
@@ -139,7 +139,7 @@ def timed(chip: String, j: Job) -> IO(Unit):
   Job{f, d} = j
   do IO<Unit>:
     t0 : Nat <- IO.now()
-    +p : T.Program = T.of(f)
+    +p : T.Program = T.of(S.F{[], f})
     +r : S.D = exec(chip, p, d)
     IO.print_err(kind(r))
     +t1 : Nat <- IO.now()
@@ -150,7 +150,7 @@ def timed(chip: String, j: Job) -> IO(Unit):
 # the bounds of a job: the size of its input, T.time and T.space at that size
 def bound(j: Job) -> IO(Unit):
   Job{f, d} = j
-  +p : T.Program = T.of(f)
+  +p : T.Program = T.of(S.F{[], f})
   +n : Nat = S.size(d)
   IO.print("size " ++ Nat.show(n) ++ " time " ++ Nat.show(T.time(p, n)) ++ " space " ++ Nat.show(T.space(p, n)))
 
@@ -159,7 +159,7 @@ def timed_cl(j: Job) -> IO(Unit):
   Job{f, d} = j
   do IO<Unit>:
     t0 : Nat <- IO.now()
-    +co : T.Code = T.code(T.compile(T.of(f)))
+    +co : T.Code = T.code(T.compile(T.of(S.F{[], f})))
     +pl : T.Plan = T.plan(co)
     +r : S.D <- G.drive(co, pl, d, False{})
     IO.print_err(kind(r))
@@ -189,7 +189,7 @@ def run_all(+chip: String, js: List<&2, Job>, acc: U32) -> U32:
     case Nil{}:
       acc
     case Con{Job{f, d}, r}:
-      run_all(chip, r, (acc + lspine(exec(chip, T.of(f), d), 0) : U32))
+      run_all(chip, r, (acc + lspine(exec(chip, T.of(S.F{[], f}), d), 0) : U32))
 
 # the same job many times over, each on its own data: for jobs too
 # short for a clock that counts milliseconds
