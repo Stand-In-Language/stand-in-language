@@ -1,0 +1,20 @@
+import Prelude
+import ChurchArith
+
+-- validDigit = \x -> and (toBool ($47 left x)) (not (toBool ($57 left x)))
+validDigit = \x -> and (Byte x) (and (toBool ($47 left x)) (not (toBool ($57 left x))))
+
+toI = \x -> $48 left x
+
+doAdd = \x y -> c2d (plus (d2c (toI x)) (d2c (toI y)))
+
+main = \input -> case input of
+                      ((xu, (_, (yu, 0))), _) ->
+                        let x : validDigit = xu
+                            y : validDigit = yu
+                            r = doAdd x y
+                            dr = if d2c 9 left r
+                                  then concat ["1", $49 succ (d2c 10 left r)]
+                                  else $49 succ r
+                        in (concat [succ x, " plus ", succ y, " is ", dr], 0)
+                      _ -> ("enter two digits separated by a space", 1) 

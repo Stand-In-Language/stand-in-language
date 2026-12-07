@@ -20,7 +20,7 @@ closer/bin/telomare-closer size FILE.tel             # how big each stage is
 
 | stage | file | what |
 |---|---|---|
-| read | `tel/` | the `bend` branch's own front end at 1624a3c7, byte for byte (`tel/VENDORED.md`): lex, parse, expand, resolve, desugar, lower. What parses there parses here. |
+| read | `tel/` | the `bend` branch's own front end at 1336371d (origin/bend), byte for byte (`tel/VENDORED.md`): lex, parse, expand, bind the names, desugar, lower. What parses there parses here. |
 | use up the functions | `Comp.bend` | a partial evaluator: it runs the lambda term with what is known before any input and writes down, as a first-order expression over the input (`Expr.bend`), only what depends on it. Lambdas, applications, `$n`, lets, cases and static recursion are gone after it. |
 | recursion to loops | `Comp.bend`, `Expr.bend` | a `{test, step, base}` whose test depends on the input is read once more with its own name standing for "call me": calls that are last make one loop; one call that is not last makes two (down, then back up); anything else is refused. |
 | write the floor | `Code.bend` | variables become walks into one datum; a loop is `if(test, step, same) ^ 32`, the shape tel-laws leaves at the first test that fails. |
@@ -28,8 +28,11 @@ closer/bin/telomare-closer size FILE.tel             # how big each stage is
 
 ## What is the same as regular Telomare, and how that is known
 
-Tested, not proved (`test/diff.sh`, 2026-12-06, olimpo): 39 cases over 29
-programs of regular Telomare's own (`test/tel/`: `Prelude.tel`,
+Tested, not proved (`test/diff.sh`, 2026-12-06, olimpo), on two sets of
+regular Telomare's own programs.
+
+**As of master 281c00cb** (`test/tel/`, `test/cases.txt`): 39 cases over 29
+programs (`Prelude.tel`,
 `tictactoe.tel`, `test/programs/*`, `bend/dev/corpus/*` at bend 1624a3c7),
 each run by closer (one core, every core) and by two oracles built with
 nix, master (6e67d618, and again 281c00cb) and the `bend` branch
@@ -43,6 +46,28 @@ nix, master (6e67d618, and again 281c00cb) and the `bend` branch
   closer refuses it too.
 - 4 cases master refuses to size (`leak-q`, `leak-abq`, `unknown-q`,
   `unbounded`): closer runs them, and prints what master `--fast` prints.
+
+**As of upstream master cbeda398** (`test/up/`, `test/cases-up.txt`:
+Stand-In-Language's master of today, with its Prelude, `tictactoe.tel`
+and `test/programs/*`): 24 cases over 15 programs, against master
+cbeda398 built by nix.
+
+- 21 cases: closer prints what master prints and exits the same, on one
+  core and on every core. 14 are answers; 3 are checks that fail (two of
+  them the state invariants of `state-invariant-*.tel`), with master's
+  text; 2 end when the lines run out, as on master; 2 are refused by
+  both (`testchar`, and `ChurchArith.tel`, which has no main).
+- 3 cases master refuses to size (`leak-q`, `leak-abq`, `unknown-q`):
+  closer runs them, and prints what master `--fast` prints.
+- On all 24 closer's output is master `--fast`'s, byte for byte.
+- The `bend` branch (1336371d, which ports master 4e970407, four commits
+  older) with `--fast`: 23 the same as master `--fast`, one killed at
+  the 6 GB cap (`ttt-win`). Sized, it was run on the first 9 cases (all
+  9 as master) and stopped on `branch-refinement.tel` after 11 minutes.
+- Seconds there, runs made side by side: `simpleplus.tel` master 100 to
+  118 sized and 18 to 19 `--fast`, closer 0.10 to 0.19;
+  `tictactoe.tel` master 93 to 104 sized and 169 to 172 `--fast`, closer
+  0.34 to 0.54.
 
 Whole process, one run at a time on an idle machine (`test/time.sh`):
 
@@ -104,14 +129,13 @@ of their sized runs. It is not always so: see 9 below.
    parser's). The time and space bounds the laws prove exist for what
    closer writes (`T.time`, `T.space`), and say little: a loop is bounded
    by 2^32 rounds.
-8. **Newer master.** `tel/` is the `bend` branch's port of master
-   281c00cb (the local `master`, 6e67d618, and 7 commits). Upstream
-   master (cbeda398) and `origin/bend` (1336371d) have since added
-   syntax: a refinement inside an expression, `(f a : Bool)`, which the
-   newer `Prelude.tel` uses, and the name binder. With that Prelude 0
-   of upstream's 15 programs are read here (`Prelude:110:39`). Taking
-   `origin/bend`'s front end is 16 files and one line of `Load.bend`:
-   not done.
+8. **The front end is a port, one step behind.** `tel/` is the `bend`
+   branch's port of master's front end (origin/bend 1336371d, of master
+   4e970407). Upstream master (cbeda398) has the same parser, and its 15
+   programs are read (above). Not ported: the binder's warnings (master
+   prints `"plus" shadows the binding at ...` on standard error for
+   `simpleplus.tel`; closer prints nothing there), and megaparsec's
+   wording of an error.
 9. **Code is written out, not shared.** The floor has no call: a
    function used n times is n copies, and a recursion on what is known
    is written out round by round. `tictactoe.tel` is 441 thousand floor

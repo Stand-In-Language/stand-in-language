@@ -4,6 +4,7 @@ import ./tel/Syntax.bend as S
 import ./tel/Parse.bend as P
 import ./tel/Expand.bend as E
 import ./tel/Resolve.bend as Rs
+import ./tel/Bind.bend as Bd
 import ./tel/Desugar.bend as D
 import ./tel/Lower.bend as Lw
 import ./tel/Term.bend as T
@@ -209,7 +210,7 @@ def term.of(m: Mods, +entry: String) -> Result<&2, &2, String, T.Term2()>:
     case Mods{+mods, errs}:
       match errs:
         case Nil{}:
-          resolved(Rs.main(mods, entry))
+          resolved(Bd.main(mods, entry))
         case Con{e, rest}:
           Fail{lines(e <> rest)}
 

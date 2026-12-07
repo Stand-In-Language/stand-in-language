@@ -11,11 +11,15 @@
 #
 # Light runs go on every core at once; the oracles' sized runs take up to
 # minutes and gigabytes each, so they go HEAVY at a time (default 3), each
-# under a memory cap (TL_MEM, default 6G).
+# under a memory cap (TL_MEM, default 6G). SIZED names the oracles to run
+# sized (default "master bend"); one left out shows "-".
 set -uo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 closer="${CLOSER:-$here/../bin/telomare-closer}"
 out="${1:-$(mktemp -d)}"; mkdir -p "$out"
+# the corpus: TEL (a directory of .tel files, default tel/) and CASES (default cases.txt);
+# closer/test/up and cases-up.txt are upstream master's own programs (cbeda398)
+tel="${TEL:-$here/tel}"; cases="${CASES:-$here/cases.txt}"
 : "${MASTER:?path to master's telomare}" "${BEND:?path to the bend branch's telomare}"
 lim() { t="$1"; shift
   if [ -S "${XDG_RUNTIME_DIR:-/run/user/$UID}/systemd/private" ] && command -v systemd-run >/dev/null 2>&1; then
@@ -24,7 +28,7 @@ lim() { t="$1"; shift
 one() { # name program input engine
   name="$1"; prog="$2"; input="$3"; eng="$4"; d="$out/$name.$eng"
   [ -n "${KEEP:-}" ] && [ -f "$d/rc" ] && return 0   # KEEP=1: a run already in OUT is not run again
-  mkdir -p "$d"; cp "$here"/tel/*.tel "$d/"; cd "$d"
+  mkdir -p "$d"; cp "$tel"/*.tel "$d/"; cd "$d"
   case "$eng" in
     closer-one)  cmd=("$closer" one "$prog") ;;
     closer-many) cmd=("$closer" many "$prog") ;;
@@ -37,11 +41,11 @@ one() { # name program input engine
   printf '%b' "$input" | lim "${TIMEOUT:-600}" "${cmd[@]}" > stdout 2> stderr; echo $? > rc
   echo $(( ($(date +%s%N) - s) / 1000000 )) > secs
 }
-export -f one lim; export here closer out MASTER BEND
-grep -v '^#' "$here/cases.txt" > "$out/cases"
+export -f one lim; export here closer out MASTER BEND tel
+grep -v "^#" "$cases" > "$out/cases"
 gen() { while IFS=$'\t' read -r name prog input; do for e in "$@"; do printf '%s\0%s\0%s\0%s\0' "$name" "$prog" "$input" "$e"; done; done < "$out/cases"; }
 gen closer-one closer-many master-fast bend-fast | xargs -0 -n 4 -P "$(nproc)" bash -c 'one "$@"' _
-gen master bend | xargs -0 -n 4 -P "${HEAVY:-3}" bash -c 'one "$@"' _
+gen ${SIZED:-master bend} | xargs -0 -n 4 -P "${HEAVY:-3}" bash -c 'one "$@"' _
 # the table: master's own outcome, then each engine against master
 kind() { d="$1"
   if [ "$(cat "$d/rc")" = 124 ]; then echo TIMEOUT
@@ -49,7 +53,7 @@ kind() { d="$1"
   elif [ "$(cat "$d/rc")" != 0 ]; then echo REFUSES
   else echo answers; fi; }
 ms() { t=$(cat "$1/secs" 2>/dev/null); t=${t:-0}; printf '%d.%03d' $((t / 1000)) $((t % 1000)); }
-same() { cmp -s "$1/stdout" "$2/stdout" && [ "$(cat "$1/rc")" = "$(cat "$2/rc")" ] && echo same || echo DIFFERS; }
+same() { [ -f "$1/rc" ] || { echo "-"; return; }; cmp -s "$1/stdout" "$2/stdout" && [ "$(cat "$1/rc")" = "$(cat "$2/rc")" ] && echo same || echo DIFFERS; }
 printf '%-18s %-9s %-9s %-9s %-9s %-9s %-11s %-11s  %s\n' case master master-f bend bend-f closer-1 closer-many "closer v ok" "seconds: master, master-fast, bend, bend-fast, closer"
 while IFS=$'\t' read -r name prog input; do
   m="$out/$name.master"; mk=$(kind "$m")

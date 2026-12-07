@@ -41,6 +41,7 @@ type Frame is Data:
           +args: List<&2, S.Parsed()>, +after: List<&2, Lx.Tok>}
   FParen{+loc: L.Loc}
   FPair{+loc: L.Loc, +a: S.Parsed()}
+  FAnn{+loc: L.Loc, +e: S.Parsed()}
   FRec1{+loc: L.Loc}
   FRec2{+loc: L.Loc, +t: S.Parsed()}
   FRec3{+loc: L.Loc, +t: S.Parsed(), +r: S.Parsed()}
@@ -583,10 +584,24 @@ def paren.got(+toks: List<&2, Lx.Tok>, stack: List<&2, Frame>, loc: L.Loc, a: S.
   match t:
     case Lx.Tok{Lx.KSym{44}, at, ws, nl}:
       PS{next(toks), FPair{loc, a} <> stack, Want{GLong{False{}}}}
+    case Lx.Tok{Lx.KSym{58}, at, ws, nl}:
+      PS{next(toks), FAnn{loc, a} <> stack, Want{GLong{False{}}}}
     case Lx.Tok{Lx.KSym{41}, at, ws, nl}:
       got.term(next(toks), stack, a)
     case _:
-      bad(toks, stack, "\",\" or \")\"")
+      bad(toks, stack, "\",\", \":\" or \")\"")
+
+# `(e : T)` (parseAnnotatedExpr): a refinement check on e, as a let's
+# `v : T = e` is, spanning from the `(` to where the space after the `)`
+# stops (captureSourceSpan around parens).
+def ann.close(+toks: List<&2, Lx.Tok>, stack: List<&2, Frame>, +loc: L.Loc, e: S.Parsed(),
+              tc: S.Parsed(), ok: Bool) -> PS:
+  match ok:
+    case True{}:
+      got.term(next(toks), stack,
+               S.SCheck{span.end(loc, tok.ws(peek(next(toks)))), L.KRefine{}, tc, e})
+    case False{}:
+      bad(toks, stack, "\")\"")
 
 def list.got(+toks: List<&2, Lx.Tok>, stack: List<&2, Frame>, loc: L.Loc,
              xs: List<&2, S.Parsed()>, t: Lx.Tok) -> PS:
@@ -701,6 +716,8 @@ def got(+file: String, fr: Frame, v: Val, +toks: List<&2, Lx.Tok>, stack: List<&
       paren.got(toks, stack, loc, as.term(v), peek(toks))
     case FPair{loc, a}:
       close(41, toks, stack, S.SPair{loc, a, as.term(v)})
+    case FAnn{loc, e}:
+      ann.close(toks, stack, loc, e, as.term(v), is.sym(41, peek(toks)))
     case FRec1{loc}:
       sep.sym(44, toks, FRec2{loc, as.term(v)}, stack)
     case FRec2{loc, t}:
@@ -807,20 +824,25 @@ def item.def(r: Result<&2, &1, PErr, Val & List<&2, Lx.Tok>>) -> Step:
       (v, toks) = vt
       SItem{S.IDef{as.def(v)}, toks}
 
-def import.qual(+file: String, loc: L.Loc, name: L.Name, toks: List<&2, Lx.Tok>) -> Step:
+def import.qual(+file: String, +loc: L.Loc, name: L.Name, toks: List<&2, Lx.Tok>) -> Step:
   match toks:
-    case Con{Lx.Tok{Lx.KKw{"as"}, at, ws, nl}, Con{Lx.Tok{Lx.KId{q}, +qat, qws, qnl}, rest}}:
-      SItem{S.IImport{S.Import{loc, name, Some{L.Name{L.at(file, qat), q}}}}, rest}
+    case Con{Lx.Tok{Lx.KKw{"as"}, at, ws, nl}, Con{Lx.Tok{Lx.KId{q}, +qat, qws, qnl}, +rest}}:
+      SItem{S.IImport{S.Import{span.end(loc, tok.ws(peek(rest))), name, Some{L.Name{L.at(file, qat), q}}}}, rest}
     case _:
       SErr{unexpected(peek(toks), "\"as\" and a qualifier")}
 
-# `import M` or `import qualified M as Q`.
-def import.parse(+file: String, loc: L.Loc, toks: List<&2, Lx.Tok>) -> Step:
+# `import M` or `import qualified M as Q`. The import's span is master's
+# (captureSourceSpan): to the next item after `import M` (its module name is
+# followed by every space, newline and comment), to where the same-line space
+# after the qualifier stops after `import qualified M as Q`. The name binder
+# warns at it (a later import shadowing an earlier one), and the language
+# server gives that warning this range.
+def import.parse(+file: String, +loc: L.Loc, toks: List<&2, Lx.Tok>) -> Step:
   match toks:
     case Con{Lx.Tok{Lx.KKw{"qualified"}, at, ws, nl}, Con{Lx.Tok{Lx.KId{m}, +mat, mws, mnl}, rest}}:
       import.qual(file, loc, L.Name{L.at(file, mat), m}, rest)
-    case Con{Lx.Tok{Lx.KId{m}, +mat, mws, mnl}, rest}:
-      SItem{S.IImport{S.Import{loc, L.Name{L.at(file, mat), m}, None{}}}, rest}
+    case Con{Lx.Tok{Lx.KId{m}, +mat, mws, mnl}, +rest}:
+      SItem{S.IImport{S.Import{span.end(loc, tok.pos(peek(rest))), L.Name{L.at(file, mat), m}, None{}}}, rest}
     case _:
       SErr{unexpected(peek(toks), "module name")}
 
