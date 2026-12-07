@@ -1,0 +1,35 @@
+== section 1 (one core)
+up 20 0: bound [size 0 time 5242902 space 2097174] one 35 ms
+up 22 0: bound [size 0 time 20971544 space 8388632] one 132 ms
+down 22 1000000: bound [size 1000000 time 18777242 space 2000027] one 27 ms
+dup 16 0: bound [size 1001 time 67240934 space 197787646] one 61 ms
+add 22 2000000: bound [size 2000001 time 54331682 space 31165856] one 110 ms
+pong 22 100: bound [size 101 time 50331884 space 25166158] one 231 ms
+== section 5 (spin: many vs cl)
+spin 10 12: one 245 many 31 cl 34
+spin 10 16: one 3663 many 463 cl 462
+spin 12 10: one 235 many 42 cl 38
+spin 12 12: one 942 many 125 cl 121
+spin 12 14: one 3651 many 458 cl 270
+spin 12 16: one 14683 many 1672 cl 693
+spin 13 12: one - many 231 cl 170
+spin 14 10: one - many 136 cl 153
+spin 14 12: one - many 463 cl 206
+spin 14 14: one - many 1735 cl 357
+spin 16 8: one - many 197 cl 222
+spin 16 10: one - many 532 cl 395
+spin 16 12: one - many 1826 cl 541
+map 10 12: many 14 cl 18
+map 12 12: many 56 cl 52
+map 14 6: many 44 cl 53
+dup 12 12: many 58 cl 51
+lazy 12 12: many 8 cl 13
+up 22 0: many 133 cl 132
+== the command (whole process, s)
+examples/pingpong.tel 20 one: 14.516 s
+examples/pingpong.tel 20 many: 1.653 s
+examples/pingpong.tel 20 gpu: 0.744 s
+lab/gpu/cmd/wide.tel 20000 one: 7.505 s
+lab/gpu/cmd/wide.tel 20000 many: 2.292 s
+lab/gpu/cmd/wide.tel 20000 gpu: 2.339 s
+done
