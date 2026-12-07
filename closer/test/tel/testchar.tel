@@ -1,0 +1,23 @@
+isEven = \n -> { \i -> left i
+               , \recur i -> recur (left (left i), not (right i))
+               , \i -> right i
+               } (n, 1)
+
+validAscii = \x -> not (toBool ($127 left x))
+
+main = \input -> let userInput = left input
+                     firstChar = left userInput
+                     -- limInput = min 128 firstChar
+                     limInput : validAscii = firstChar
+                     oldState = right input
+
+                     output = concat ["ascii value of first char is "
+                                     , if isEven limInput then "even" else "odd"
+                                     -- , " --"
+                                     -- , (limInput, 0)
+                                     -- , "--"
+                                     -- , if left limInput then "there's something there" else "oh no, nothing!"
+                                     ]
+                 in if not (toBool input)
+                    then ("enter a character", 1)
+                    else (output, 0)

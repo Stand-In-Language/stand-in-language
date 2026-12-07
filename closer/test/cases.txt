@@ -1,0 +1,40 @@
+# name	program	input lines (printf %b)
+notinput	notinput.tel	
+simpleplus-34	simpleplus.tel	3 4\n
+simpleplus-99	simpleplus.tel	9 9\n
+simpleplus-00	simpleplus.tel	0 0\n
+simpleplus-bad	simpleplus.tel	ab\n
+ttt-win	tictactoe.tel	5\n1\n9\n3\n7\n2\n8\n
+ttt-tie	tictactoe.tel	1\n2\n3\n5\n4\n6\n8\n7\n9\n
+ttt-taken	tictactoe.tel	5\n5\nx\n1\nq\n
+ttt-quit	tictactoe.tel	q\n
+branch-q	branch-refinement.tel	q\n
+branch-5q	branch-refinement.tel	5\nq\n
+branch-xq	branch-refinement.tel	x\n7\nq\n
+leak-q	branch-refinement-leak.tel	q\n
+leak-abq	branch-refinement-leak.tel	ab\nq\n
+unknown-q	unknown-check-branch.tel	q\nq\n
+anticorrelated	anticorrelated-check.tel	
+correlated	correlated-check.tel	
+mislabeled	mislabeled-size.tel	
+overbudget-bang	over-budget-recursion.tel	!\n
+overbudget-space	over-budget-recursion.tel	 \n
+unbounded	unbounded-input-recursion.tel	abc\n
+testchar	testchar.tel	a\n
+eal-refused	eal-refused.tel	
+arith	arith.tel	
+casea	casea.tel	
+casei	casei.tel	
+cases	cases.tel	
+ctall	ctall.tel	
+ctign	ctign.tel	
+ctprop	ctprop.tel	
+ctstr	ctstr.tel	
+fact	fact.tel	
+natarith	natarith.tel	
+natudt	natudt.tel	
+nonex	nonex.tel	
+patlam	patlam.tel	
+qual	qual.tel	
+ratarith	ratarith.tel	
+rat	rat.tel	

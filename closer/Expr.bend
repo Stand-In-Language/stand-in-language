@@ -88,6 +88,8 @@ def tail(e: E) -> Bool:
       Bool.pick(Bool, is.call(x), none(call.arg(x)) && is.var(body, id), none(x) && tail(body))
     case EIf{c, +t, +f}:
       none(c) && (tail(t) || none(t)) && (tail(f) || none(f))
+    case ECall{arg}:
+      none(arg)
     case _:
       False{}
 
@@ -112,6 +114,8 @@ def tailize(e: E) -> E:
       Bool.pick(E, is.call(x), EPair{one(), call.arg(x)}, ELet{id, x, tailize(body)})
     case EIf{c, t, f}:
       EIf{c, tailize(t), tailize(f)}
+    case ECall{arg}:
+      EPair{one(), arg}
     case other:
       EPair{EZero{}, other}
 

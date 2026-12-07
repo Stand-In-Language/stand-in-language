@@ -1,0 +1,3 @@
+import Prelude
+import Ratio
+main = \input -> (if dEqual (left (rPlus (fromRational 1 2) (fromRational 1 2))) 1 then "ok" else "bad", 0)
