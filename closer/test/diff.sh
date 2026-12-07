@@ -22,7 +22,9 @@ lim() { t="$1"; shift
     timeout "$t" systemd-run --user --scope -q -p MemoryMax="${TL_MEM:-6G}" -p MemorySwapMax=0 -- "$@"
   else timeout "$t" "$@"; fi; }
 one() { # name program input engine
-  name="$1"; prog="$2"; input="$3"; eng="$4"; d="$out/$name.$eng"; mkdir -p "$d"; cp "$here"/tel/*.tel "$d/"; cd "$d"
+  name="$1"; prog="$2"; input="$3"; eng="$4"; d="$out/$name.$eng"
+  [ -n "${KEEP:-}" ] && [ -f "$d/rc" ] && return 0   # KEEP=1: a run already in OUT is not run again
+  mkdir -p "$d"; cp "$here"/tel/*.tel "$d/"; cd "$d"
   case "$eng" in
     closer-one)  cmd=("$closer" one "$prog") ;;
     closer-many) cmd=("$closer" many "$prog") ;;
@@ -57,7 +59,7 @@ while IFS=$'\t' read -r name prog input; do
   note=""
   if [ "$mk" != answers ]; then
     fk=$(kind "$out/$name.master-fast")
-    if [ "$fk" = answers ]; then note="v master-fast: $(same "$out/$name.closer-one" "$out/$name.master-fast")"; else note="master-fast $fk"; fi
+    if [ "$fk" = answers ]; then note="v master-fast: $(cmp -s "$out/$name.closer-one/stdout" "$out/$name.master-fast/stdout" && echo same-text || echo DIFFERS)"; else note="master-fast $fk"; fi
   fi
   printf '%-18s %-9s %-9s %-9s %-9s %-9s %-11s %-11s  %s %s %s %s %s\n' "$name" "$mk" "$mf" "$b" "$bf" "$c1" "$cm" "$note" \
     "$(ms "$m")" "$(ms "$out/$name.master-fast")" "$(ms "$out/$name.bend")" "$(ms "$out/$name.bend-fast")" "$(ms "$out/$name.closer-one")"

@@ -1,4 +1,5 @@
 import Base
+import ./tel/Loc.bend as L
 
 # The first-order expression closer writes a program down as, between
 # regular Telomare's lambda term (Comp.bend reads it) and the floor
@@ -12,6 +13,10 @@ import Base
 #                             pair, the state becomes step (of id); answers
 #                             the state it stops at. At most 2^K rounds
 #                             (Code.bend).
+#   EAbort{o, v}              the run of this iteration ends here, with v for
+#                             what failed and o for where (a refinement
+#                             check that fails, an `abort`, a case no
+#                             pattern matches). Only ever a Let's value.
 #   ECall{arg}                only while a recursion's step is read: "call
 #                             me on arg". build (below) leaves none.
 type E is Data:
@@ -24,6 +29,7 @@ type E is Data:
   ELet{+id: Nat, +x: E, +body: E}
   ELoop{+id: Nat, +init: E, +test: E, +step: E}
   ECall{+arg: E}
+  EAbort{+o: L.Origin, +v: E}
 
 def is.var(e: E, +id: Nat) -> Bool:
   match e:
@@ -62,6 +68,28 @@ def calls(e: E) -> Nat:
       1n+calls(arg)
     case _:
       0n
+
+# May it end the run?
+def ab(e: E) -> Bool:
+  match e:
+    case EPair{a, b}:
+      ab(a) || ab(b)
+    case ELeft{x}:
+      ab(x)
+    case ERight{x}:
+      ab(x)
+    case EIf{c, t, f}:
+      ab(c) || ab(t) || ab(f)
+    case ELet{id, x, body}:
+      ab(x) || ab(body)
+    case ELoop{id, init, test, step}:
+      ab(init) || ab(test) || ab(step)
+    case ECall{arg}:
+      ab(arg)
+    case EAbort{o, v}:
+      True{}
+    case _:
+      False{}
 
 def none(e: E) -> Bool:
   Nat.is_eq(calls(e), 0n)
@@ -211,6 +239,8 @@ def show(e: E) -> String:
       "(loop x" ++ Nat.show(id) ++ " from " ++ show(init) ++ " while " ++ show(test) ++ " do " ++ show(step) ++ ")"
     case ECall{arg}:
       "CALL " ++ show(arg)
+    case EAbort{o, v}:
+      "(ABORT" ++ L.origin.suffix(o) ++ " " ++ show(v) ++ ")"
 
 def size(e: E) -> Nat:
   match e:
@@ -228,5 +258,7 @@ def size(e: E) -> Nat:
       1n+Nat.add(size(init), Nat.add(size(test), size(step)))
     case ECall{arg}:
       1n+size(arg)
+    case EAbort{o, v}:
+      1n+size(v)
     case _:
       1n

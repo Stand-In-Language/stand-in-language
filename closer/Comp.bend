@@ -18,7 +18,9 @@ import ./Expr.bend as X
 #   if c then a else b    chosen here where c is known; an If where it is not
 #   {t, r, b}             unrolled here while its test is known; where the
 #                         test depends on the input, a loop (below)
-#   x : check             the value of x (the check is not run: README)
+#   x : check             x, and where the check's answer is 0 the run of
+#                         this iteration ends there (Expr.bend's EAbort);
+#                         `abort` and a case no pattern matches likewise
 #
 # A recursion {t, r, b} whose test depends on the input is read once more,
 # with its own name standing for "call me": the calls it makes say what
@@ -103,8 +105,11 @@ type K is Data:
   KLoopT{+lp: Lp}
   KLoopR{+lp: Lp, +test: X.E}
   KLoopB{+lp: Lp, +test: X.E, +step: X.E}
-  KMain{}
-  KFinal{}
+  KChkV{+env: List<&2, V>, +tc: T.T<Nat>, +o: L.Origin}
+  KChkF{+v: V, +o: L.Origin}
+  KChk{+v: V, +o: L.Origin}
+  KMain{+loops: Bool}
+  KFinal{+loops: Bool}
 
 type M is Data:
   MRun{+job: Job, +ks: List<&2, K>, +st: St}
@@ -291,7 +296,7 @@ def eval(t: T.T<Nat>, +env: List<&2, V>, ks: List<&2, K>, st: St) -> M:
     case T.TLam{loc, k, name, body}:
       MRet{VClo{env, body}, ks, st}
     case T.TCheck{loc, kind, tc, c}:
-      MRun{JEval{env, c}, ks, st}
+      MRun{JEval{env, c}, KChkV{env, tc, L.Origin{kind, loc}} <> ks, st}
     case T.TIte{loc, i, th, e}:
       MRun{JEval{env, i}, KIf{env, th, e} <> ks, st}
     case T.TLeft{loc, x}:
@@ -435,6 +440,42 @@ def emit(e: X.E, ks: List<&2, K>, st: St) -> M:
     case St{+next, blk}:
       MRet{VE{X.EVar{next}}, ks, St{1n+next, B{next, e} <> blk}}
 
+# What a failed check says failed: the value, or 0 for a function.
+def said(ok: Bool, v: V) -> X.E:
+  match ok:
+    case True{}:
+      reify(v)
+    case False{}:
+      X.EZero{}
+
+# A check's binding: nothing reads its variable, it is there to end the run.
+def emit.chk(e: X.E, v: V, ks: List<&2, K>, st: St) -> M:
+  match st:
+    case St{+next, blk}:
+      MRet{v, ks, St{1n+next, B{next, e} <> blk}}
+
+def chk.if(ok: Bool, r: V, +v: V, +o: L.Origin, ks: List<&2, K>, st: St) -> M:
+  match ok:
+    case False{}:
+      MFail{"a refinement check answers a function"}
+    case True{}:
+      emit.chk(X.EIf{reify(r), X.EZero{}, X.EAbort{o, said(data.like(v), v)}}, v, ks, st)
+
+# A check's test has answered r for the value v: v where r is a pair; the
+# end of the run where it is 0 (now, or when the program runs).
+def checked(r: V, +v: V, +o: L.Origin, ks: List<&2, K>, st: St) -> M:
+  match r:
+    case VZero{}:
+      emit.chk(X.EAbort{o, said(data.like(v), v)}, v, ks, st)
+    case VPair{a, b}:
+      MRet{v, ks, st}
+    case VE{e}:
+      emit.chk(X.EIf{e, X.EZero{}, X.EAbort{o, said(data.like(v), v)}}, v, ks, st)
+    case VIf{+c, +t, +e}:
+      chk.if(data.like(t) && data.like(e), VIf{c, t, e}, v, o, ks, st)
+    case _:
+      MFail{"a refinement check answers a function"}
+
 def cond.if(ok: Bool, +c: X.E, t: V, e: V, jt: Job, je: Job, ks: List<&2, K>, st: St) -> M:
   match ok:
     case False{}:
@@ -458,25 +499,101 @@ def cond(v: V, jt: Job, je: Job, ks: List<&2, K>, st: St) -> M:
     case _:
       MFail{"an if on a function"}
 
+def only.if(may: Bool, then: Bool, c: X.E, e: X.E) -> X.E:
+  match may:
+    case False{}:
+      e
+    case True{}:
+      match then:
+        case True{}:
+          X.EIf{c, e, X.EZero{}}
+        case False{}:
+          X.EIf{c, X.EZero{}, e}
+
+# A branch's block, to be written outside its If: a binding that may end
+# the run does so only where its branch is the one taken.
+def hoist(blk: List<&2, B>, +then: Bool, +c: X.E) -> List<&2, B>:
+  match blk:
+    case Nil{}:
+      []
+    case Con{b, rest}:
+      match b:
+        case B{id, +e}:
+          B{id, only.if(X.ab(e), then, c, e)} <> hoist(rest, then, c)
+
 # Both ways read: one If where both answer data; else the two blocks go
 # into the one being written (what they compute is computed either way,
-# which changes no answer: nothing here can fail), and the value is one of
-# two.
+# which changes no answer: but for a check, which stays under its test),
+# and the value is one of two.
 def merge(data: Bool, +c: X.E, +vt: V, +ve: V, +bt: List<&2, B>, +be: List<&2, B>, +outer: List<&2, B>, +next: Nat, ks: List<&2, K>) -> M:
   match data:
     case True{}:
       MRet{VE{X.EVar{next}}, ks, St{1n+next, B{next, X.EIf{c, close(bt, reify(vt)), close(be, reify(ve))}} <> outer}}
     case False{}:
-      MRet{VIf{c, vt, ve}, ks, St{next, List.append(&2, B, be, List.append(&2, B, bt, outer))}}
+      MRet{VIf{c, vt, ve}, ks, St{next, List.append(&2, B, hoist(be, False{}, c), List.append(&2, B, hoist(bt, True{}, c), outer))}}
 
-def tested(st: St, tv: V, +rec: Rec, +x: V, +outer: List<&2, B>, ks: List<&2, K>) -> M:
+# The bottom of what is left to do says how the program is being read:
+# with long counted recursions as loops, or with every one written out.
+def loops.on(ks: List<&2, K>) -> Bool:
+  match ks:
+    case Nil{}:
+      False{}
+    case Con{k, rest}:
+      match k:
+        case KMain{g}:
+          g
+        case KFinal{g}:
+          g
+        case _:
+          loops.on(rest)
+
+def is.zero(v: V) -> Bool:
+  match v:
+    case VZero{}:
+      True{}
+    case _:
+      False{}
+
+def is.num(v: V) -> Bool:
+  match v:
+    case VZero{}:
+      True{}
+    case VPair{a, b}:
+      is.zero(b) && is.num(a)
+    case _:
+      False{}
+
+# A number known now, and at least n.
+def big(n: Nat, v: V) -> Bool:
+  match n:
+    case 0n:
+      is.num(v)
+    case 1n+k:
+      match v:
+        case VPair{a, b}:
+          is.zero(b) && big(k, a)
+        case _:
+          False{}
+
+# A recursion's test holds, now. It is written out one more round; but
+# one that counts down a number known now, of 16 or more, is read as a
+# loop over that number instead (the number is forgotten, on purpose):
+# written out, `Num 255` is 255 tests deep at every place it is checked.
+def held(long: Bool, +rec: Rec, +x: V, +bt: List<&2, B>, +outer: List<&2, B>, +next: Nat, ks: List<&2, K>) -> M:
+  match long:
+    case False{}:
+      MRun{JApps{rec.r(rec), [VRec{rec}, x]}, ks, St{next, List.append(&2, B, bt, outer)}}
+    case True{}:
+      MRun{JApp{rec.b(rec), VE{X.EVar{1n+next}}}, KProbe{rec, VE{X.EVar{next}}, B{next, reify(x)} <> outer, 0n} <> ks, St{1n+1n+next, []}}
+
+def tested(st: St, tv: V, +rec: Rec, +x: V, +outer: List<&2, B>, +ks: List<&2, K>) -> M:
   match st:
     case St{+next, +bt}:
       match tv:
         case VZero{}:
           MRun{JApp{rec.b(rec), x}, ks, St{next, List.append(&2, B, bt, outer)}}
         case VPair{a, b}:
-          MRun{JApps{rec.r(rec), [VRec{rec}, x]}, ks, St{next, List.append(&2, B, bt, outer)}}
+          held(big(16n, x) && loops.on(ks), rec, x, bt, outer, next, ks)
         case VE{e}:
           MRun{JApp{rec.b(rec), VE{X.EVar{next}}}, KProbe{rec, x, outer, 0n} <> ks, St{1n+next, []}}
         case VIf{c, t, e}:
@@ -606,9 +723,15 @@ def ret(+v: V, ks: List<&2, K>, st: St) -> M:
           loop.stepped(data.like(v), v, lp, test, rest, st)
         case KLoopB{lp, test, step}:
           loop.based(data.like(v), v, lp, test, step, rest, st)
-        case KMain{}:
-          apply(v, VE{X.EVar{0n}}, [KFinal{}], st)
-        case KFinal{}:
+        case KChkV{env, tc, o}:
+          MRun{JEval{env, tc}, KChkF{v, o} <> rest, st}
+        case KChkF{cv, o}:
+          apply(v, cv, KChk{cv, o} <> rest, st)
+        case KChk{cv, o}:
+          checked(v, cv, o, rest, st)
+        case KMain{g}:
+          apply(v, VE{X.EVar{0n}}, [KFinal{g}], st)
+        case KFinal{g}:
           final(data.like(v), v, st)
 
 def run(fuel: Nat, m: M) -> M:
@@ -641,6 +764,18 @@ def answer(m: M) -> Result<&2, &2, String, X.E>:
     case _:
       Fail{"the reader stopped half way"}
 
+def read(+loops: Bool, t: T.T<Nat>) -> M:
+  run(U32.to_nat(2000000000), MRun{JEval{[], t}, [KMain{loops}], St{1n, []}})
+
+# Read with long counted recursions as loops; where that is refused (such
+# a recursion hands functions round), with every one written out.
+def again(m: M, t: T.T<Nat>) -> Result<&2, &2, String, X.E>:
+  match m:
+    case MDone{e}:
+      Done{e}
+    case _:
+      answer(read(False{}, t))
+
 # main's term as an expression over variable 0, main's input; or why not.
-def expr(t: T.T<Nat>) -> Result<&2, &2, String, X.E>:
-  answer(run(U32.to_nat(2000000000), MRun{JEval{[], t}, [KMain{}], St{1n, []}}))
+def expr(+t: T.T<Nat>) -> Result<&2, &2, String, X.E>:
+  again(read(True{}, t), t)

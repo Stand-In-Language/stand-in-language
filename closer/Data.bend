@@ -1,5 +1,8 @@
 import Base
 import ../Spec.bend as S
+import ./tel/Loc.bend as L
+import ./tel/Core.bend as Co
+import ./tel/Show.bend as Sh
 
 # Data as regular Telomare writes it, and the floor as tel-laws writes it.
 
@@ -125,3 +128,66 @@ def text(f: S.F, +k: Nat) -> String:
 
 def floor.text(f: S.F) -> String:
   "main = " ++ text(f, 0n) ++ "\n"
+
+# The end of a run (the bend branch's Session.bend: abort.text, and under
+# it check.message, abort.message, value.render; master's describeAbort)
+# -----------------------------------------------------------------------
+
+def to.co(d: S.D) -> Co.D:
+  match d:
+    case S.Atom{}:
+      Co.DZero{}
+    case S.Pair{a, b}:
+      Co.DPair{to.co(a), to.co(b)}
+
+def value.string(+v: S.D, s: Maybe<&2, String>) -> String:
+  match s:
+    case Some{t}:
+      Sh.string(t)
+    case None{}:
+      Co.show.data(to.co(v))
+
+# A value a check failed on: a number, a text, or as Haskell shows it.
+def value.render(+v: S.D, i: Maybe<&2, U32>) -> String:
+  match i:
+    case Some{n}:
+      U32.show(n)
+    case None{}:
+      value.string(v, to.string(v))
+
+def user.abort(+v: S.D, m: Maybe<&2, String>) -> String:
+  match m:
+    case Some{t}:
+      "user abort: " ++ t
+    case None{}:
+      "user abort invalid data: " ++ Co.show.data(to.co(v))
+
+def message(k: L.AbortKind, +v: S.D) -> String:
+  match k:
+    case L.KRefine{}:
+      "check failed on " ++ value.render(v, to.u32(v))
+    case _:
+      user.abort(v, to.string(v))
+
+# What an abort says: what failed, and where it was written.
+def abort.text(+o: L.Origin, v: S.D) -> String:
+  message(L.Origin.kind(o), v) ++ L.origin.suffix(o)
+
+# How deep a number is.
+def count(d: S.D) -> Nat:
+  match d:
+    case S.Atom{}:
+      0n
+    case S.Pair{n, z}:
+      1n+count(n)
+
+def origin(sites: List<&2, L.Origin>, n: Nat) -> L.Origin:
+  match sites:
+    case Nil{}:
+      L.unknown.origin()
+    case Con{o, rest}:
+      match n:
+        case 0n:
+          o
+        case 1n+k:
+          origin(rest, k)
