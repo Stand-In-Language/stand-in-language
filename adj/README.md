@@ -16,7 +16,8 @@ the real commands), done for tel-laws and the two regular Telomares:
 - **Core**: regular Telomare's runnable core, `closer/tel/Core.bend`'s
   `V` (Zero, Pair, Env, SetEnv, Defer, Gate, Left, Right, Abort), with its
   reference machine, `closer/tel/Reference.bend`. Both files are the
-  `bend` branch's own, byte for byte (1624a3c7); they port master's
+  `bend` branch's own, byte for byte (the same at 1624a3c7 and at
+  origin/bend 1336371d); they port master's
   `IR.Core` and `Eval.Reference`. An object is a term, read as a
   function's body: it runs with its Env bound to the input. It **answers**
   w on d when the machine, given steps enough, ends with w (`C.Ans`); it
@@ -84,7 +85,8 @@ of the tree, all at once: 8 of 8 refused.
 ## What is measured (`adj/test/run.sh`)
 
 `MASTER=... BEND=... bash adj/test/run.sh 1 300 40`, every case at once
-(2026-12-06, olimpo; master 6e67d618 and bend 1624a3c7, built by nix).
+(2026-12-06, olimpo; master 6e67d618 and bend 1624a3c7, built by nix;
+closer run again on the 300 with the front end of 1336371d: 300).
 `adj/Surface.bend` writes a floor function in regular Telomare's syntax
 (one definition a form; `Twice{p}` is `\x -> p (p x)`), with a main that
 shows 1 where the program, on a datum, answers what `S.mean` says. 300

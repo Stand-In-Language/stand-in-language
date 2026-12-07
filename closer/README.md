@@ -64,10 +64,10 @@ cbeda398 built by nix.
   older) with `--fast`: 23 the same as master `--fast`, one killed at
   the 6 GB cap (`ttt-win`). Sized, it was run on the first 9 cases (all
   9 as master) and stopped on `branch-refinement.tel` after 11 minutes.
-- Seconds there, runs made side by side: `simpleplus.tel` master 100 to
-  118 sized and 18 to 19 `--fast`, closer 0.10 to 0.19;
-  `tictactoe.tel` master 93 to 104 sized and 169 to 172 `--fast`, closer
-  0.34 to 0.54.
+- Seconds there, whole process, one run at a time on an idle machine
+  (closer best of 5, master once): `simpleplus.tel`, `3 4`: master 92.1
+  sized and 3.87 `--fast`, closer 0.048; `tictactoe.tel`, a game of 7
+  moves: master 91.7 sized and 23.2 `--fast`, closer 0.222.
 
 Whole process, one run at a time on an idle machine (`test/time.sh`):
 
