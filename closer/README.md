@@ -136,14 +136,35 @@ of their sized runs. It is not always so: see 9 below.
    prints `"plus" shadows the binding at ...` on standard error for
    `simpleplus.tel`; closer prints nothing there), and megaparsec's
    wording of an error.
-9. **Code is written out, not shared.** The floor has no call: a
-   function used n times is n copies, and a recursion on what is known
-   is written out round by round. `tictactoe.tel` is 441 thousand floor
-   forms. `fftb.tel` (eight 16-point transforms, the GPU work's job) is
-   106 million: closer did not answer in 300 s, where master `--fast
-   --fuel 0` took 135 s (2026-12-04). Regular Telomare shares code
-   through functions as values; the floor would need a ninth form (a
-   call, or a `let`) for it, and that is the laws' owner's to add.
+9. **Code is shared through the floor's call form (this branch).** On
+   the branch before this one the floor had no call: a function used n
+   times was n copies, `tictactoe.tel` was 441 thousand floor forms and
+   `fftb.tel` (eight 16-point transforms, the GPU work's job) 106
+   million, with no answer in 300 s. Here `Spec.bend` has a ninth form,
+   `Call{n}`, on the owner's word (2026-12-06), and the nine laws are
+   proved again. A function of the program that is given all its
+   arguments, and is big enough, is read once and called. Measured again
+   2026-12-07 on this branch at 476954c (olimpo, one run at a time):
+
+   | program | floor forms before | now | functions | closer, whole process |
+   |---|---|---|---|---|
+   | `fftb.tel` | 106 million | 334 481 | 103 | 17.4 s (best of 3; master `--fast --fuel 0`: 135.4 s on 12-04); the reference's 272 characters, byte for byte |
+   | `simpleplus.tel`, `3 4` | 121 107 | 13 934 | 9 | 0.023 s (was 0.036) |
+   | `tictactoe.tel`, 7 moves | 441 473 | 308 859 | 53 | 0.150 s (was 0.127) |
+   | `arith.tel` | 335 572 | 336 795 | 13 | 0.758 s (was 0.149: slower) |
+   | `fact.tel` | 111 229 | 113 236 | 5 | 0.116 s (was 0.085) |
+   | `ratarith.tel` | 50 549 | 51 103 | 2 | 0.059 s (was 0.056) |
+   | `natarith.tel` | 20 909 | 20 104 | 2 | 0.023 s (was 0.027) |
+
+   So against the faster of the two oracles' `--fast` runs closer is now
+   13 to 146 times faster on the six (it was 23 to 172), and 7.8 times
+   faster than master on `fftb.tel`, which it could not run. `many`
+   gains nothing on `fftb.tel` (17.5 s). The 63 cases print what they
+   printed (run again 2026-12-07: 39 of 39 and 24 of 24). Every `.tel`
+   file of upstream master's tree (cbeda398, 19 files) is read: 16 are
+   programs and compile to the floor; `Prelude.tel` and `ChurchArith.tel`
+   have no main and `testchar.tel` names what is not defined, and master
+   says the same of the three.
 Nothing here is proved. What is proved of the floor closer writes to is in
 `PROOF.bend` (the nine laws) and in `adj/` (what the floor means in
 regular Telomare's core).

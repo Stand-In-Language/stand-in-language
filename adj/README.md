@@ -10,9 +10,12 @@ the real commands), done for tel-laws and the two regular Telomares:
 ## The words (`Cat.bend`)
 
 - **Laws**: tel-laws' floor, `Spec.bend`'s `F`: Same, Drop, Both, Left,
-  Right, Then, If, Twice. An object is a floor function. It means
-  `S.mean(f, _)`, a total function on data. This is the language the nine
-  laws of `LAWS.bend` are said of.
+  Right, Then, If, Twice, and on this branch a ninth form, Call (a body
+  together with the definitions it may call; a definition calls only
+  older ones). An object is a floor function. It means `S.mean(f, _)`, a
+  total function on data. This is the language the nine laws of
+  `LAWS.bend` are said of. G keeps a definition as a function kept as a
+  value, written once.
 - **Core**: regular Telomare's runnable core, `closer/tel/Core.bend`'s
   `V` (Zero, Pair, Env, SetEnv, Defer, Gate, Left, Right, Abort), with its
   reference machine, `closer/tel/Reference.bend`. Both files are the
@@ -39,11 +42,13 @@ binary by the measurements at the end.
 `adj/LAWS.bend` states 22 laws; `adj/PROOF.bend` proves each. `bash
 adj/check.sh` checks every module with `--verdict`, all at once: 7 of 7
 ALL PROOFS CHECK, about 1 s each (2026-12-06, olimpo, bend 2.0.39). `bash
-adj/mutants.sh`: 8 mutants (G's If with its branches swapped; Twice run
+adj/mutants.sh`: 10 mutants (G's If with its branches swapped; Twice run
 once; the machine's left of a pair giving the right half; a step count one
 short; bot made a term that answers; F reading Right for Left; a law left
-open; a law that every core term is G of something), each in its own copy
-of the tree, all at once: 8 of 8 refused.
+open; a law that every core term is G of something; G's Call keeping the
+first definition in sight; G's call of nothing answering the input),
+each in its own copy of the tree, all at once: 10 of 10 refused (run
+again 2026-12-07 at 476954c, with the 7 modules).
 
 | level | laws | says | module |
 |---|---|---|---|
