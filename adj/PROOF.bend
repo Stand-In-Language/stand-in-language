@@ -27,8 +27,8 @@ def A.c.id(x, d, w, a):
 def A.c.comp(x, y, z, f, g, d, w, a):
   g(d, w, f(d, w, a))
 
-def A.sim(f, d, ks, c, m):
-  Q.sim(f, d, ks, c, m)
+def A.sim(ds, f, d, ks, c, m):
+  Q.sim(ds, f, d, ks, c, m)
 
 def A.square(f, d):
   Q.square(f, d)
@@ -45,8 +45,8 @@ def A.G.map(p, q, h, d, w, a):
 def A.G.reflect(p, q, h, d):
   F.G.reflect(p, q, h, d)
 
-def A.back.G(f):
-  B.back.G(f)
+def A.Back.G(f):
+  B.Back.G(f)
 
 def A.G.inj(p, q, e):
   B.G.inj(p, q, e)

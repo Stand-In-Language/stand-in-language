@@ -33,7 +33,7 @@ def bot() -> Co.V:
   Co.VLeft{Co.VGate{}}
 
 # bot answers nothing: no run of it, of any length, ends with a value.
-def bot.none(n: Nat, -d: S.D, -w: Co.V, -c: R.Cost, h: {R.run.go(n, F.at(bot(), d)) == R.SDone{w, c} : R.St}) -> Empty:
+def bot.none(n: Nat, -d: S.D, -w: Co.V, -c: R.Cost, h: {R.run.go(n, C.at(bot(), d)) == R.SDone{w, c} : R.St}) -> Empty:
   match n:
     case 0n:
       %h : F.Not.done(_)
@@ -61,7 +61,7 @@ def bot.least(-y: Co.V, -d: S.D, -w: Co.V, a: C.Ans(bot(), d, w)) -> C.Ans(y, d,
   Empty.absurd(C.Ans(y, d, w), none.at(d, w, a))
 
 # No floor function's image is below bot.
-def no.counit(+f: S.F, h: C.Le.c(C.g(f), bot())) -> Empty:
+def no.counit(+f: S.F, h: C.Le.c(C.G(f), bot())) -> Empty:
   none.at(S.Atom{}, C.emb(S.mean(f, S.Atom{})), h(S.Atom{}, C.emb(S.mean(f, S.Atom{})), F.does(f, S.Atom{})))
 
 def Is.atom(d: S.D) -> Type:
@@ -72,7 +72,7 @@ def Is.atom(d: S.D) -> Type:
       Empty
 
 # No floor function means both what Same means and what Drop means.
-def no.unit(-f: S.F, h1: C.Le.l(f, S.Same{}), h2: C.Le.l(f, S.Drop{})) -> Empty:
+def no.unit(-f: S.F, h1: C.Le.l(f, S.F{[], S.Same{}}), h2: C.Le.l(f, S.F{[], S.Drop{}})) -> Empty:
   %Equal.trans(S.D, S.Atom{}, S.mean(f, S.Pair{S.Atom{}, S.Atom{}}), S.Pair{S.Atom{}, S.Atom{}},
     Equal.sym(S.D, S.mean(f, S.Pair{S.Atom{}, S.Atom{}}), S.Atom{}, h2(S.Pair{S.Atom{}, S.Atom{}})),
     h1(S.Pair{S.Atom{}, S.Atom{}})) : Is.atom(_)

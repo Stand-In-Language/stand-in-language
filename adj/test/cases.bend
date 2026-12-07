@@ -6,10 +6,10 @@ import ./Gen.bend as G
 # cases RUN COUNT [DEPTH]: COUNT random floor functions, each at one random
 # datum, as programs in regular Telomare's syntax that show 1 where the
 # program answers what the floor says it means (Surface.bend). A case
-# whose answer is over 300 pairs, or whose function is over 400 forms, is
+# whose answer is over 300 pairs, or whose function (its definitions counted) is over 400 forms, is
 # left out and said so. Each case starts at a line `## case I`.
 
-def forms(f: S.F) -> Nat:
+def forms(f: S.Form) -> Nat:
   match f:
     case S.Both{p, q}:
       1n+Nat.add(forms(p), forms(q))
@@ -22,6 +22,18 @@ def forms(f: S.F) -> Nat:
     case _:
       1n
 
+def forms.all(ds: List<&2, S.Form>) -> Nat:
+  match ds:
+    case Nil{}:
+      0n
+    case Con{h, rest}:
+      Nat.add(forms(h), forms.all(rest))
+
+def size(f: S.F) -> Nat:
+  match f:
+    case S.F{ds, body}:
+      Nat.add(forms(body), forms.all(ds))
+
 def text(ok: Bool, +i: Nat, +f: S.F, +d: S.D) -> String:
   match ok:
     case True{}:
@@ -30,11 +42,11 @@ def text(ok: Bool, +i: Nat, +f: S.F, +d: S.D) -> String:
       "## skip " ++ Nat.show(i) ++ "\n"
 
 def one(+i: Nat, +f: S.F, +d: S.D) -> String:
-  text(Nat.is_le(S.size(S.mean(f, d)), 300n) && Nat.is_le(forms(f), 400n), i, f, d)
+  text(Nat.is_le(S.size(S.mean(f, d)), 300n) && Nat.is_le(size(f), 400n), i, f, d)
 
 def case.at(+run: U32, +i: Nat, +depth: Nat) -> String:
-  +g = G.gen(depth, G.seed(run, U32.from_nat(i)))
-  one(i, G.gf.f(g), G.gd.d(G.data(3n, G.gf.s(g))))
+  +g = G.book(depth, G.seed(run, U32.from_nat(i)))
+  one(i, G.gb.f(g), G.gd.d(G.data(3n, G.gb.s(g))))
 
 def loop(left: Nat, +i: Nat, +run: U32, +depth: Nat) -> IO(Unit):
   match left:

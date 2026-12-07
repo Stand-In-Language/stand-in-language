@@ -219,9 +219,32 @@ def wrapr(u: Bool, r: S.Form) -> S.Form:
 def enter() -> S.Form:
   S.Both{S.Both{S.Drop{}, S.Left{}}, S.Right{}}
 
+# Is there an n-th function among count?
+def has(count: Nat, n: Nat) -> Bool:
+  match count:
+    case 0n:
+      False{}
+    case 1n+m:
+      match n:
+        case 0n:
+          True{}
+        case 1n+k:
+          has(m, k)
+
+# A call, its argument's value in front of the scope: the function's
+# result; (0, 0) where there is no such function.
+def call(there: Bool, fn: Nat) -> S.Form:
+  match there:
+    case True{}:
+      S.Then{S.Left{}, S.Call{fn}}
+    case False{}:
+      ok(S.Drop{})
+
 # A part as a result (u false), or as a change of a scope whose newest
-# variable holds a result (u true); p says whether the part is pure.
-def res(e: X.E, p: Bool, u: Bool, +scope: List<&2, Nat>) -> S.Form:
+# variable holds a result (u true); p says whether the part is pure (where
+# it is not said to be, the part is written the long way, which is right
+# for any part); count is how many functions it can call.
+def res(e: X.E, p: Bool, u: Bool, +count: Nat, +scope: List<&2, Nat>) -> S.Form:
   match e p u:
     case X.EVar{+id} True{} True{}:
       Bool.pick(S.Form, front(scope, id), S.Same{}, tr(ok(var(depth(scope, id)))))
@@ -229,53 +252,62 @@ def res(e: X.E, p: Bool, u: Bool, +scope: List<&2, Nat>) -> S.Form:
       ok(val(e, False{}, scope))
     case e True{} True{}:
       tr(ok(val(e, False{}, scope)))
+    case X.EVar{id} False{} u:
+      wrapr(u, ok(var(depth(scope, id))))
     case X.EPair{+a, +b} False{} u:
-      wrapr(u, bnd(pure(a), res(a, pure(a), False{}, scope), bnd(pure(b), under.r(pure(b), res(b, pure(b), False{}, scope)), ok(S.Both{S.Then{S.Right{}, S.Left{}}, S.Left{}}))))
+      wrapr(u, bnd(pure(a), res(a, pure(a), False{}, count, scope), bnd(pure(b), under.r(pure(b), res(b, pure(b), False{}, count, scope)), ok(S.Both{S.Then{S.Right{}, S.Left{}}, S.Left{}}))))
     case X.ELeft{+x} False{} u:
-      wrapr(u, bnd(pure(x), res(x, pure(x), False{}, scope), ok(S.Then{S.Left{}, S.Left{}})))
+      wrapr(u, bnd(pure(x), res(x, pure(x), False{}, count, scope), ok(S.Then{S.Left{}, S.Left{}})))
     case X.ERight{+x} False{} u:
-      wrapr(u, bnd(pure(x), res(x, pure(x), False{}, scope), ok(S.Then{S.Left{}, S.Right{}})))
+      wrapr(u, bnd(pure(x), res(x, pure(x), False{}, count, scope), ok(S.Then{S.Left{}, S.Right{}})))
     case X.EIf{+c, +t, +f} False{} False{}:
-      bnd(pure(c), res(c, pure(c), False{}, scope), S.If{S.Left{}, under(res(t, pure(t), False{}, scope)), under(res(f, pure(f), False{}, scope))})
+      bnd(pure(c), res(c, pure(c), False{}, count, scope), S.If{S.Left{}, under(res(t, pure(t), False{}, count, scope)), under(res(f, pure(f), False{}, count, scope))})
     case X.EIf{+c, +t, +f} False{} True{}:
       Bool.pick(S.Form, pure(c),
         S.If{S.If{ended(), S.Drop{}, S.Then{view(), val(c, False{}, scope)}},
-          S.Both{S.Then{view(), res(t, pure(t), False{}, scope)}, S.Right{}},
-          res(f, pure(f), True{}, scope)},
-        tr(bnd(pure(c), res(c, pure(c), False{}, scope), S.If{S.Left{}, under(res(t, pure(t), False{}, scope)), under(res(f, pure(f), False{}, scope))})))
+          S.Both{S.Then{view(), res(t, pure(t), False{}, count, scope)}, S.Right{}},
+          res(f, pure(f), True{}, count, scope)},
+        tr(bnd(pure(c), res(c, pure(c), False{}, count, scope), S.If{S.Left{}, under(res(t, pure(t), False{}, count, scope)), under(res(f, pure(f), False{}, count, scope))})))
     case X.ELet{id, +x, +body} False{} u:
-      wrapr(u, bnd(pure(x), res(x, pure(x), False{}, scope), res(body, pure(body), False{}, id <> scope)))
+      wrapr(u, bnd(pure(x), res(x, pure(x), False{}, count, scope), res(body, pure(body), False{}, count, id <> scope)))
     case X.ETwice{+t} False{} False{}:
-      S.Then{enter(), S.Then{S.Twice{res(t, pure(t), True{}, scope)}, S.Left{}}}
+      S.Then{enter(), S.Then{S.Twice{res(t, pure(t), True{}, count, scope)}, S.Left{}}}
     case X.ETwice{+t} False{} True{}:
-      S.Twice{res(t, pure(t), True{}, scope)}
+      S.Twice{res(t, pure(t), True{}, count, scope)}
     case X.EApp{fn, +arg} False{} u:
-      wrapr(u, bnd(pure(arg), res(arg, pure(arg), False{}, scope), S.Then{S.Left{}, S.Call{fn}}))
+      wrapr(u, bnd(pure(arg), res(arg, pure(arg), False{}, count, scope), call(has(count, fn), fn)))
     case X.EAbort{n, +v} False{} u:
-      wrapr(u, bnd(pure(v), res(v, pure(v), False{}, scope), S.Both{num(n), S.Left{}}))
+      wrapr(u, bnd(pure(v), res(v, pure(v), False{}, count, scope), S.Both{num(n), S.Left{}}))
     case other False{} u:
       wrapr(u, ok(S.Drop{}))
 
 # A function's body, or the program's: called on a datum, which is its one
-# variable; it answers a result.
-def entry(+par: Nat, +body: X.E) -> S.Form:
-  S.Then{S.Both{S.Same{}, S.Drop{}}, res(body, pure(body), False{}, [par])}
+# variable; it answers a result. count is how many functions it can call.
+def entry(+par: Nat, +body: X.E, +count: Nat) -> S.Form:
+  S.Then{S.Both{S.Same{}, S.Drop{}}, res(body, pure(body), False{}, count, [par])}
+
+def count(fns: List<&2, X.Fn>) -> Nat:
+  match fns:
+    case Nil{}:
+      0n
+    case Con{fn, rest}:
+      1n+count(rest)
 
 def defs(fns: List<&2, X.Fn>) -> List<&2, S.Form>:
   match fns:
     case Nil{}:
       []
-    case Con{fn, rest}:
+    case Con{fn, +rest}:
       match fn:
         case X.Fn{par, body}:
-          entry(par, body) <> defs(rest)
+          entry(par, body, count(rest)) <> defs(rest)
 
 # The program, as a function of the floor: on main's input it answers a
 # result.
 def floor(p: X.Prog) -> S.F:
   match p:
-    case X.Prog{fns, main, sites}:
-      S.F{defs(fns), entry(0n, main)}
+    case X.Prog{+fns, main, sites}:
+      S.F{defs(fns), entry(0n, main, count(fns))}
 
 def forms(f: S.Form) -> Nat:
   match f:

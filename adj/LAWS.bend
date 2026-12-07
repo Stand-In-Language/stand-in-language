@@ -62,18 +62,19 @@ law c.comp:
 # left to do, C.fuel(f, d, m) steps later is about to hand what f means on
 # d to ks, with m steps left; and has counted C.cost.
 law sim:
-  for f: S.F
+  for +ds: List<&2, S.Form>
+  for f: S.Form
   for +d: S.D
   for +ks: List<&2, R.K>
   for +c: R.Cost
   for +m: Nat
-  {R.run.go(C.fuel(f, d, m), C.ev(f, d, ks, c)) == R.run.go(m, C.rt(S.mean(f, d), ks, C.cost(f, d, c))) : R.St}
+  {R.run.go(C.fuel(ds, f, d, m), C.ev(ds, f, d, ks, c)) == R.run.go(m, C.rt(S.form(ds, f, d), ks, C.cost(ds, f, d, c))) : R.St}
 
 # A whole run of G(f) on d ends, with what the floor says f means on d.
 law square:
   for f: S.F
   for +d: S.D
-  {R.run.go(C.fuel(f, d, 1n), F.at(C.g(f), d)) == R.SDone{C.emb(S.mean(f, d)), C.cost(f, d, R.cost.none())} : R.St}
+  {R.run.go(C.Fuel(f, d, 1n), C.at(C.G(f), d)) == R.SDone{C.emb(S.mean(f, d)), C.Cost(f, d, R.cost.none())} : R.St}
 
 # 2. G is a functor, and an embedding
 # -----------------------------------
@@ -105,14 +106,14 @@ law G.map:
   for h: C.Le.l(p, q)
   for +d: S.D
   for -w: Co.V
-  for a: C.Ans(C.g(p), d, w)
-  C.Ans(C.g(q), d, w)
+  for a: C.Ans(C.G(p), d, w)
+  C.Ans(C.G(q), d, w)
 
 # G brings the order back.
 law G.reflect:
   for +p: S.F
   for +q: S.F
-  for h: C.Le.c(C.g(p), C.g(q))
+  for h: C.Le.c(C.G(p), C.G(q))
   for +d: S.D
   {S.mean(p, d) == S.mean(q, d) : S.D}
 
@@ -120,15 +121,15 @@ law G.reflect:
 # ---------------
 
 # F after G is the identity, on the nose.
-law back.G:
+law Back.G:
   for f: S.F
-  {B.back(C.g(f)) == Some{f} : Maybe<&2, S.F>}
+  {B.Back(C.G(f)) == Some{f} : Maybe<&2, S.F>}
 
 # G is one to one on how a function is written.
 law G.inj:
   for +p: S.F
   for +q: S.F
-  for e: {C.g(p) == C.g(q) : Co.V}
+  for e: {C.G(p) == C.G(q) : Co.V}
   {p == q : S.F}
 
 # 4. The adjunction on G's image: F -| G and G -| F, and the triangles
@@ -137,42 +138,42 @@ law G.inj:
 law FG.l:
   for +p: S.F
   for +f: S.F
-  for h: C.Le.l(B.got(B.back(C.g(p))), f)
+  for h: C.Le.l(B.got(B.Back(C.G(p))), f)
   for +d: S.D
   for -w: Co.V
-  for a: C.Ans(C.g(p), d, w)
-  C.Ans(C.g(f), d, w)
+  for a: C.Ans(C.G(p), d, w)
+  C.Ans(C.G(f), d, w)
 
 law FG.r:
   for +p: S.F
   for +f: S.F
-  for h: C.Le.c(C.g(p), C.g(f))
+  for h: C.Le.c(C.G(p), C.G(f))
   for +d: S.D
-  {S.mean(B.got(B.back(C.g(p))), d) == S.mean(f, d) : S.D}
+  {S.mean(B.got(B.Back(C.G(p))), d) == S.mean(f, d) : S.D}
 
 law GF.l:
   for +f: S.F
   for +p: S.F
-  for h: C.Le.c(C.g(f), C.g(p))
+  for h: C.Le.c(C.G(f), C.G(p))
   for +d: S.D
-  {S.mean(f, d) == S.mean(B.got(B.back(C.g(p))), d) : S.D}
+  {S.mean(f, d) == S.mean(B.got(B.Back(C.G(p))), d) : S.D}
 
 law GF.r:
   for +f: S.F
   for +p: S.F
-  for h: C.Le.l(f, B.got(B.back(C.g(p))))
+  for h: C.Le.l(f, B.got(B.Back(C.G(p))))
   for +d: S.D
   for -w: Co.V
-  for a: C.Ans(C.g(f), d, w)
-  C.Ans(C.g(p), d, w)
+  for a: C.Ans(C.G(f), d, w)
+  C.Ans(C.G(p), d, w)
 
 law tri.G:
   for +f: S.F
-  {C.g(B.got(B.back(C.g(f)))) == C.g(f) : Co.V}
+  {C.G(B.got(B.Back(C.G(f)))) == C.G(f) : Co.V}
 
 law tri.F:
   for +f: S.F
-  {B.back(C.g(B.got(B.back(C.g(f))))) == B.back(C.g(f)) : Maybe<&2, S.F>}
+  {B.Back(C.G(B.got(B.Back(C.G(f))))) == B.Back(C.G(f)) : Maybe<&2, S.F>}
 
 # 5. No adjunction with the whole of Core
 # ---------------------------------------
@@ -183,7 +184,7 @@ law bot.none:
   for -d: S.D
   for -w: Co.V
   for -c: R.Cost
-  for h: {R.run.go(n, F.at(N.bot(), d)) == R.SDone{w, c} : R.St}
+  for h: {R.run.go(n, C.at(N.bot(), d)) == R.SDone{w, c} : R.St}
   Empty
 
 # It is below every term.
@@ -197,13 +198,13 @@ law bot.least:
 # No right adjoint: its counit at bot would put some G(f) below bot.
 law no.counit:
   for +f: S.F
-  for h: C.Le.c(C.g(f), N.bot())
+  for h: C.Le.c(C.G(f), N.bot())
   Empty
 
 # No left adjoint: bot is below G(Same) and G(Drop) (bot.least), so its
 # image would be below Same and below Drop.
 law no.unit:
   for -f: S.F
-  for h1: C.Le.l(f, S.Same{})
-  for h2: C.Le.l(f, S.Drop{})
+  for h1: C.Le.l(f, S.F{[], S.Same{}})
+  for h2: C.Le.l(f, S.F{[], S.Drop{}})
   Empty

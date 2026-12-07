@@ -1,9 +1,9 @@
 import Base
 import ../../Spec.bend as S
 
-# Floor functions and data made from a seed, for the measured squares
-# (cases.bend, back.bend). A linear congruential generator; nothing of the
-# hidden judge's programs is here.
+# Floor functions (a body and the definitions it calls) and data made
+# from a seed, for the measured squares (cases.bend, back.bend). A linear
+# congruential generator; nothing of the hidden judge's programs is here.
 
 def step(s: U32) -> U32:
   (s * 1664525 + 1013904223 : U32)
@@ -12,11 +12,11 @@ def step(s: U32) -> U32:
 def below(s: U32, n: U32) -> U32:
   U32.mod(U32.shrn(s, 16n), n)
 
-# A floor function, the seed after it, and how deep its Twices nest.
+# A form, the seed after it, and how deep its Twices nest.
 type GF is Data:
-  GF{+f: S.F, +s: U32, +tw: Nat}
+  GF{+f: S.Form, +s: U32, +tw: Nat}
 
-def gf.f(g: GF) -> S.F:
+def gf.f(g: GF) -> S.Form:
   match g:
     case GF{f, s, tw}:
       f
@@ -31,7 +31,9 @@ def gf.tw(g: GF) -> Nat:
     case GF{f, s, tw}:
       tw
 
-def leaf(k: U32) -> S.F:
+# A leaf: one of the four forms with no part, or a call of one of the
+# first three definitions in sight (where there is none, it means 0).
+def leaf(k: U32) -> S.Form:
   match k:
     case 0:
       S.Same{}
@@ -39,8 +41,14 @@ def leaf(k: U32) -> S.F:
       S.Drop{}
     case 2:
       S.Left{}
-    case _:
+    case 3:
       S.Right{}
+    case 4:
+      S.Call{0n}
+    case 5:
+      S.Call{1n}
+    case _:
+      S.Call{2n}
 
 # Twice, no more than two deep (three would square a datum 256 times).
 def twice(ok: Bool, +a: GF, +b: GF, +s: U32) -> GF:
@@ -66,17 +74,84 @@ def build(k: U32, +a: GF, +b: GF, +c: GF) -> GF:
     case 5:
       twice(Nat.is_lt(gf.tw(a), 2n), a, b, gf.s(c))
     case _:
-      GF{leaf(below(gf.s(c), 4)), gf.s(c), 0n}
+      GF{leaf(below(gf.s(c), 7)), gf.s(c), 0n}
 
 def gen(fuel: Nat, +s: U32) -> GF:
   match fuel:
     case 0n:
-      GF{leaf(below(s, 4)), step(s), 0n}
+      GF{leaf(below(s, 7)), step(s), 0n}
     case 1n++k:
       +a = gen(k, step(s))
       +b = gen(k, gf.s(a))
       +c = gen(k, gf.s(b))
       build(below(s, 8), a, b, c)
+
+# A definition has no Twice of its own (a Twice of a call of a Twice,
+# three deep, would square a datum 256 times).
+def strip(f: S.Form) -> S.Form:
+  match f:
+    case S.Both{p, q}:
+      S.Both{strip(p), strip(q)}
+    case S.Then{p, q}:
+      S.Then{strip(p), strip(q)}
+    case S.If{t, p, q}:
+      S.If{strip(t), strip(p), strip(q)}
+    case S.Twice{p}:
+      strip(p)
+    case other:
+      other
+
+type GDs is Data:
+  GDs{+ds: List<&2, S.Form>, +s: U32}
+
+def gds.ds(g: GDs) -> List<&2, S.Form>:
+  match g:
+    case GDs{ds, s}:
+      ds
+
+def gds.s(g: GDs) -> U32:
+  match g:
+    case GDs{ds, s}:
+      s
+
+def gdefs(n: Nat, +s: U32) -> GDs:
+  match n:
+    case 0n:
+      GDs{[], s}
+    case 1n+k:
+      +g = gen(2n, step(s))
+      +r = gdefs(k, gf.s(g))
+      GDs{strip(gf.f(g)) <> gds.ds(r), gds.s(r)}
+
+def few(k: U32) -> Nat:
+  match k:
+    case 0:
+      0n
+    case 1:
+      1n
+    case 2:
+      2n
+    case _:
+      3n
+
+# A floor function: up to three definitions, and a body.
+type GB is Data:
+  GB{+f: S.F, +s: U32}
+
+def gb.f(g: GB) -> S.F:
+  match g:
+    case GB{f, s}:
+      f
+
+def gb.s(g: GB) -> U32:
+  match g:
+    case GB{f, s}:
+      s
+
+def book(+depth: Nat, +s: U32) -> GB:
+  +r = gdefs(few(below(s, 4)), step(s))
+  +g = gen(depth, gds.s(r))
+  GB{S.F{gds.ds(r), gf.f(g)}, gf.s(g)}
 
 type GD is Data:
   GD{+d: S.D, +s: U32}

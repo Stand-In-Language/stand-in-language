@@ -119,31 +119,27 @@ def det(n: Nat, s: R.St, m: Nat, -w: Co.V, -c: R.Cost, -w2: Co.V, -c2: R.Cost,
             case 1n+j:
               det(f, R.ret(v, ks, cv), j, w, c, w2, c2, h1, h2)
 
-# The machine about to run x on d.
-def at(x: Co.V, d: S.D) -> R.St:
-  R.SEval{x, Some{C.emb(d)}, [], R.cost.none()}
-
 # What G(f) answers on d is what f means on d, and nothing else.
-def only(+f: S.F, +d: S.D, -w: Co.V, a: C.Ans(C.g(f), d, w)) -> {w == C.emb(S.mean(f, d)) : Co.V}:
+def only(+f: S.F, +d: S.D, -w: Co.V, a: C.Ans(C.G(f), d, w)) -> {w == C.emb(S.mean(f, d)) : Co.V}:
   (n, r) = a
   (c, h) = r
-  det(n, at(C.g(f), d), C.fuel(f, d, 1n), w, c, C.emb(S.mean(f, d)), C.cost(f, d, R.cost.none()), h, Q.square(f, d))
+  det(n, C.at(C.G(f), d), C.Fuel(f, d, 1n), w, c, C.emb(S.mean(f, d)), C.Cost(f, d, R.cost.none()), h, Q.square(f, d))
 
 # G(f) does answer on d.
-def does(+f: S.F, +d: S.D) -> C.Ans(C.g(f), d, C.emb(S.mean(f, d))):
-  (C.fuel(f, d, 1n), (C.cost(f, d, R.cost.none()), Q.square(f, d)))
+def does(+f: S.F, +d: S.D) -> C.Ans(C.G(f), d, C.emb(S.mean(f, d))):
+  (C.Fuel(f, d, 1n), (C.Cost(f, d, R.cost.none()), Q.square(f, d)))
 
 # G keeps the order: where q means what p means, G(q) answers what G(p)
 # answers.
-def G.map(+p: S.F, +q: S.F, h: C.Le.l(p, q), +d: S.D, -w: Co.V, a: C.Ans(C.g(p), d, w)) -> C.Ans(C.g(q), d, w):
-  %Equal.sym(Co.V, w, C.emb(S.mean(p, d)), only(p, d, w, a)) : C.Ans(C.g(q), d, _)
-  %Equal.sym(S.D, S.mean(p, d), S.mean(q, d), h(d)) : C.Ans(C.g(q), d, C.emb(_))
+def G.map(+p: S.F, +q: S.F, h: C.Le.l(p, q), +d: S.D, -w: Co.V, a: C.Ans(C.G(p), d, w)) -> C.Ans(C.G(q), d, w):
+  %Equal.sym(Co.V, w, C.emb(S.mean(p, d)), only(p, d, w, a)) : C.Ans(C.G(q), d, _)
+  %Equal.sym(S.D, S.mean(p, d), S.mean(q, d), h(d)) : C.Ans(C.G(q), d, C.emb(_))
   does(q, d)
 
-def reflect.at(+p: S.F, +q: S.F, +d: S.D, a: C.Ans(C.g(q), d, C.emb(S.mean(p, d)))) -> {S.mean(p, d) == S.mean(q, d) : S.D}:
+def reflect.at(+p: S.F, +q: S.F, +d: S.D, a: C.Ans(C.G(q), d, C.emb(S.mean(p, d)))) -> {S.mean(p, d) == S.mean(q, d) : S.D}:
   emb.inj(S.mean(p, d), S.mean(q, d), only(q, d, C.emb(S.mean(p, d)), a))
 
 # G brings the order back: where G(q) answers what G(p) answers, q means
 # what p means.
-def G.reflect(+p: S.F, +q: S.F, h: C.Le.c(C.g(p), C.g(q)), +d: S.D) -> {S.mean(p, d) == S.mean(q, d) : S.D}:
+def G.reflect(+p: S.F, +q: S.F, h: C.Le.c(C.G(p), C.G(q)), +d: S.D) -> {S.mean(p, d) == S.mean(q, d) : S.D}:
   reflect.at(p, q, d, h(d, C.emb(S.mean(p, d)), does(p, d)))

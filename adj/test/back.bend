@@ -11,7 +11,7 @@ import ./Gen.bend as G
 # one G writes, F must say None. Prints how many were read back and right,
 # how many refused, and how many WRONG (read back, and not G of what was
 # read): the last is to be 0. Proved is only that F reads back G(f) itself
-# (Back.bend's back.G).
+# (Back.bend's Back.G).
 
 def eq(a: Co.V, b: Co.V) -> Bool:
   match a b:
@@ -79,15 +79,15 @@ def count(t: Tally, m: Maybe<&2, S.F>, +same: Bool, +x: Co.V) -> Tally:
         case None{}:
           Tally{r, 1n+n, w, Bool.pick(Nat, same, 1n+s, s)}
         case Some{f}:
-          Bool.pick(Tally, eq(C.g(f), x), Tally{1n+r, n, w, Bool.pick(Nat, same, 1n+s, s)}, Tally{r, n, 1n+w, s})
+          Bool.pick(Tally, eq(C.G(f), x), Tally{1n+r, n, w, Bool.pick(Nat, same, 1n+s, s)}, Tally{r, n, 1n+w, s})
 
 def try(+x: Co.V, +y: Co.V, t: Tally) -> Tally:
-  count(t, B.back(y), eq(x, y), y)
+  count(t, B.Back(y), eq(x, y), y)
 
 def case.at(+run: U32, +i: Nat, t: Tally) -> Tally:
-  +g = G.gen(3n, G.seed(run, U32.from_nat(i)))
-  +x = C.g(G.gf.f(g))
-  try(x, mut(x, G.gf.s(g)), t)
+  +g = G.book(3n, G.seed(run, U32.from_nat(i)))
+  +x = C.G(G.gb.f(g))
+  try(x, mut(x, G.gb.s(g)), t)
 
 def loop(left: Nat, +i: Nat, +run: U32, t: Tally) -> Tally:
   match left:
