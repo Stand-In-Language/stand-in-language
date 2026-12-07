@@ -24,13 +24,6 @@ def app0(x: S.D, -body: Co.V, -ks: List<&2, R.K>, -c: R.Cost) -> {R.apply(Co.VDe
     case S.Pair{a, b}:
       {==}
 
-def app1(x: S.D, -body: Co.V, -ks: List<&2, R.K>, -c: R.Cost) -> {R.apply(Co.VDefer{1, body}, C.emb(x), ks, c) == R.SEval{body, Some{C.emb(x)}, ks, R.step(c)} : R.St}:
-  match x:
-    case S.Atom{}:
-      {==}
-    case S.Pair{a, b}:
-      {==}
-
 # Left and Right: three steps, the last a projection of the input.
 def left.case(d: S.D, -ks: List<&2, R.K>, -c: R.Cost, -m: Nat) -> {R.run.go(1n+1n+1n+m, C.ev(S.Left{}, d, ks, c)) == R.run.go(m, C.rt(S.left(d), ks, R.step(R.step(c)))) : R.St}:
   match d:
@@ -105,19 +98,27 @@ def sim(f: S.F, +d: S.D, +ks: List<&2, R.K>, +c: R.Cost, +m: Nat) -> {R.run.go(C
           sim(q, d, ks, R.step(R.step(C.cost(t, d, c))), m)))
     case S.Twice{+p}:
       Equal.trans(R.St,
-        R.run.go(C.fuel(p, d, 1n+1n+C.fuel(p, S.mean(p, d), m)), C.ev(p, d, R.KPairB{Co.VDefer{1, C.g(p)}} <> R.KSetEnv{} <> ks, R.step(c))),
-        R.run.go(C.fuel(p, S.mean(p, d), m), R.apply(Co.VDefer{1, C.g(p)}, C.emb(S.mean(p, d)), ks, R.built(R.step(C.cost(p, d, R.step(c)))))),
-        R.run.go(m, C.rt(S.mean(p, S.mean(p, d)), ks, C.cost(p, S.mean(p, d), R.step(R.built(R.step(C.cost(p, d, R.step(c)))))))),
-        sim(p, d, R.KPairB{Co.VDefer{1, C.g(p)}} <> R.KSetEnv{} <> ks, R.step(c), 1n+1n+C.fuel(p, S.mean(p, d), m)),
+        R.run.go(C.fuel(p, d, 1n+1n+C.fuel(p, S.mean(p, d), m)), R.apply(Co.VDefer{0, C.g(p)}, C.emb(d), R.KPairB{Co.VDefer{0, C.g(p)}} <> R.KSetEnv{} <> ks, C.tw.pre(c))),
+        R.run.go(C.fuel(p, d, 1n+1n+C.fuel(p, S.mean(p, d), m)), C.ev(p, d, R.KPairB{Co.VDefer{0, C.g(p)}} <> R.KSetEnv{} <> ks, R.step(C.tw.pre(c)))),
+        R.run.go(m, C.rt(S.mean(p, S.mean(p, d)), ks, C.cost(p, S.mean(p, d), R.step(R.built(R.step(C.cost(p, d, R.step(C.tw.pre(c))))))))),
+        Equal.cong(R.St, R.St, s => R.run.go(C.fuel(p, d, 1n+1n+C.fuel(p, S.mean(p, d), m)), s),
+          R.apply(Co.VDefer{0, C.g(p)}, C.emb(d), R.KPairB{Co.VDefer{0, C.g(p)}} <> R.KSetEnv{} <> ks, C.tw.pre(c)),
+          C.ev(p, d, R.KPairB{Co.VDefer{0, C.g(p)}} <> R.KSetEnv{} <> ks, R.step(C.tw.pre(c))),
+          app0(d, C.g(p), R.KPairB{Co.VDefer{0, C.g(p)}} <> R.KSetEnv{} <> ks, C.tw.pre(c))),
         Equal.trans(R.St,
-          R.run.go(C.fuel(p, S.mean(p, d), m), R.apply(Co.VDefer{1, C.g(p)}, C.emb(S.mean(p, d)), ks, R.built(R.step(C.cost(p, d, R.step(c)))))),
-          R.run.go(C.fuel(p, S.mean(p, d), m), C.ev(p, S.mean(p, d), ks, R.step(R.built(R.step(C.cost(p, d, R.step(c))))))),
-          R.run.go(m, C.rt(S.mean(p, S.mean(p, d)), ks, C.cost(p, S.mean(p, d), R.step(R.built(R.step(C.cost(p, d, R.step(c)))))))),
-          Equal.cong(R.St, R.St, s => R.run.go(C.fuel(p, S.mean(p, d), m), s),
-            R.apply(Co.VDefer{1, C.g(p)}, C.emb(S.mean(p, d)), ks, R.built(R.step(C.cost(p, d, R.step(c))))),
-            C.ev(p, S.mean(p, d), ks, R.step(R.built(R.step(C.cost(p, d, R.step(c)))))),
-            app1(S.mean(p, d), C.g(p), ks, R.built(R.step(C.cost(p, d, R.step(c)))))),
-          sim(p, S.mean(p, d), ks, R.step(R.built(R.step(C.cost(p, d, R.step(c))))), m)))
+          R.run.go(C.fuel(p, d, 1n+1n+C.fuel(p, S.mean(p, d), m)), C.ev(p, d, R.KPairB{Co.VDefer{0, C.g(p)}} <> R.KSetEnv{} <> ks, R.step(C.tw.pre(c)))),
+          R.run.go(C.fuel(p, S.mean(p, d), m), R.apply(Co.VDefer{0, C.g(p)}, C.emb(S.mean(p, d)), ks, R.built(R.step(C.cost(p, d, R.step(C.tw.pre(c))))))),
+          R.run.go(m, C.rt(S.mean(p, S.mean(p, d)), ks, C.cost(p, S.mean(p, d), R.step(R.built(R.step(C.cost(p, d, R.step(C.tw.pre(c))))))))),
+          sim(p, d, R.KPairB{Co.VDefer{0, C.g(p)}} <> R.KSetEnv{} <> ks, R.step(C.tw.pre(c)), 1n+1n+C.fuel(p, S.mean(p, d), m)),
+          Equal.trans(R.St,
+            R.run.go(C.fuel(p, S.mean(p, d), m), R.apply(Co.VDefer{0, C.g(p)}, C.emb(S.mean(p, d)), ks, R.built(R.step(C.cost(p, d, R.step(C.tw.pre(c))))))),
+            R.run.go(C.fuel(p, S.mean(p, d), m), C.ev(p, S.mean(p, d), ks, R.step(R.built(R.step(C.cost(p, d, R.step(C.tw.pre(c)))))))),
+            R.run.go(m, C.rt(S.mean(p, S.mean(p, d)), ks, C.cost(p, S.mean(p, d), R.step(R.built(R.step(C.cost(p, d, R.step(C.tw.pre(c))))))))),
+            Equal.cong(R.St, R.St, s => R.run.go(C.fuel(p, S.mean(p, d), m), s),
+              R.apply(Co.VDefer{0, C.g(p)}, C.emb(S.mean(p, d)), ks, R.built(R.step(C.cost(p, d, R.step(C.tw.pre(c)))))),
+              C.ev(p, S.mean(p, d), ks, R.step(R.built(R.step(C.cost(p, d, R.step(C.tw.pre(c))))))),
+              app0(S.mean(p, d), C.g(p), ks, R.built(R.step(C.cost(p, d, R.step(C.tw.pre(c))))))),
+            sim(p, S.mean(p, d), ks, R.step(R.built(R.step(C.cost(p, d, R.step(C.tw.pre(c)))))), m))))
 
 # The square: a whole run of G(f) on d ends with what f means on d. One
 # more step than sim's, to end.
