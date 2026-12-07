@@ -191,3 +191,9 @@ def origin(sites: List<&2, L.Origin>, n: Nat) -> L.Origin:
           o
         case 1n+k:
           origin(rest, k)
+
+# A program with checks, for tel-laws' own command: its result unwrapped,
+# a run that ended early showing "aborted" (the reason needs closer).
+def floor.checked(f: S.F) -> String:
+  "# this program has checks: prog answers (0, answer), or (where, what) where one fails\n"
+    ++ "prog = " ++ text(f, 0n) ++ "\nmain = prog if(left, (\"aborted\", 0), right)\n"

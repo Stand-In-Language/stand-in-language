@@ -154,7 +154,7 @@ def floor.note(p: Cd.Prog) -> String:
         case False{}:
           D.floor.text(f)
         case True{}:
-          "# this program has checks: it answers (0, answer), or (where, what) where one fails\n" ++ D.floor.text(f)
+          D.floor.checked(f)
 
 def sizes(+t: Tm.T<Nat>, +e: X.E) -> String:
   +f = Cd.floor(e)
