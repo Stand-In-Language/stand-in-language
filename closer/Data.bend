@@ -61,7 +61,7 @@ def to.string(d: S.D) -> Maybe<&2, String>:
 # -----------------------------------------------
 
 # The number a constant is, if it is one: 0 is Drop, n + 1 is Both{n, Drop}.
-def const(f: S.F) -> Maybe<&2, U32>:
+def const(f: S.Form) -> Maybe<&2, U32>:
   match f:
     case S.Drop{}:
       Some{0}
@@ -84,7 +84,7 @@ def num.text(m: Maybe<&2, U32>) -> String:
     case None{}:
       "?"
 
-def is.row(f: S.F) -> Bool:
+def is.row(f: S.Form) -> Bool:
   match f:
     case S.Then{p, q}:
       True{}
@@ -106,8 +106,10 @@ def pow(k: Nat, row: Bool, s: String) -> String:
     case 1n+j:
       wrap(row, s) ++ " ^ " ++ Nat.show(1n+j)
 
-# A piece of a row, doubled k times: a row inside it takes brackets.
-def text(f: S.F, +k: Nat) -> String:
+# A piece of a row, doubled k times: a row inside it takes brackets. A
+# call is the name of its definition: base is how many are older than
+# the piece's own.
+def text(f: S.Form, +k: Nat, +base: Nat) -> String:
   match f:
     case S.Same{}:
       pow(k, False{}, "same")
@@ -118,16 +120,35 @@ def text(f: S.F, +k: Nat) -> String:
     case S.Right{}:
       pow(k, False{}, "right")
     case S.Both{+p, +q}:
-      pow(k, False{}, Bool.pick(String, is.some(const(S.Both{p, q})), num.text(const(S.Both{p, q})), "(" ++ text(p, 0n) ++ ", " ++ text(q, 0n) ++ ")"))
+      pow(k, False{}, Bool.pick(String, is.some(const(S.Both{p, q})), num.text(const(S.Both{p, q})), "(" ++ text(p, 0n, base) ++ ", " ++ text(q, 0n, base) ++ ")"))
     case S.Then{+p, q}:
-      pow(k, True{}, wrap(is.row(p), text(p, 0n)) ++ " " ++ text(q, 0n))
+      pow(k, True{}, wrap(is.row(p), text(p, 0n, base)) ++ " " ++ text(q, 0n, base))
     case S.If{t, p, q}:
-      pow(k, False{}, "if(" ++ text(t, 0n) ++ ", " ++ text(p, 0n) ++ ", " ++ text(q, 0n) ++ ")")
+      pow(k, False{}, "if(" ++ text(t, 0n, base) ++ ", " ++ text(p, 0n, base) ++ ", " ++ text(q, 0n, base) ++ ")")
     case S.Twice{p}:
-      text(p, 1n+k)
+      text(p, 1n+k, base)
+    case S.Call{n}:
+      pow(k, False{}, "f" ++ Nat.show(Nat.sub(Nat.sub(base, 1n), n)))
 
+# The definitions, the oldest first: count is how many there are from
+# this one down.
+def defs.text(ds: List<&2, S.Form>, +count: Nat) -> String:
+  match ds:
+    case Nil{}:
+      ""
+    case Con{d, rest}:
+      defs.text(rest, Nat.sub(count, 1n)) ++ "f" ++ Nat.show(Nat.sub(count, 1n)) ++ " = " ++ text(d, 0n, Nat.sub(count, 1n)) ++ "\n"
+
+# A function of the floor closer wrote, for tel-laws' own command: each
+# definition by name, then the program, which answers a result ((0,
+# answer), or (where, what) where the run ends early), then main, which
+# takes the answer out, or shows "aborted" (the reason needs closer).
+# That command writes a name out wherever it is used.
 def floor.text(f: S.F) -> String:
-  "main = " ++ text(f, 0n) ++ "\n"
+  match f:
+    case S.F{+defs, body}:
+      defs.text(defs, List.length(&2, S.Form, defs))
+        ++ "prog = " ++ text(body, 0n, List.length(&2, S.Form, defs)) ++ "\nmain = prog if(left, (\"aborted\", 0), right)\n"
 
 # The end of a run (the bend branch's Session.bend: abort.text, and under
 # it check.message, abort.message, value.render; master's describeAbort)
@@ -192,8 +213,3 @@ def origin(sites: List<&2, L.Origin>, n: Nat) -> L.Origin:
         case 1n+k:
           origin(rest, k)
 
-# A program with checks, for tel-laws' own command: its result unwrapped,
-# a run that ended early showing "aborted" (the reason needs closer).
-def floor.checked(f: S.F) -> String:
-  "# this program has checks: prog answers (0, answer), or (where, what) where one fails\n"
-    ++ "prog = " ++ text(f, 0n) ++ "\nmain = prog if(left, (\"aborted\", 0), right)\n"

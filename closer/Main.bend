@@ -2,19 +2,20 @@
 # the master and bend branches), run by tel-laws.
 #
 #   telomare-closer [one|many|gpu] FILE.tel      run it as a session
-#   telomare-closer expr FILE.tel                show the expression it is read as
+#   telomare-closer expr FILE.tel                show the program it is read as
 #   telomare-closer floor FILE.tel               show it in tel-laws' own text
 #   telomare-closer size FILE.tel                how big each stage is
 #
-# The file is read by the bend branch's own front end (closer/tel/), turned
-# into the floor (Comp.bend, Code.bend), and run by the functions the laws
-# name: T.one, T.many, T.gpu's code (impl/Telomare.bend). The session is
-# master's, which is LAWS.bend's with text for lines: main is called on 0;
-# an answer (text, state) is printed, and while the state is not 0 main is
-# called on (the next line, state).
+# The file is read by the bend branch's own front end (closer/tel/), read
+# to a first-order program (Comp.bend), written as a function of the floor
+# (Code.bend), linked (impl/Link.bend: each function once, a call a jump)
+# and run. The session is master's, which is LAWS.bend's with text for
+# lines: main is called on 0; an answer (text, state) is printed, and while
+# the state is not 0 main is called on (the next line, state).
 import Base
 import ../Spec.bend as S
 import ../impl/Telomare.bend as T
+import ../impl/Link.bend as Lk
 import ./tel/Term.bend as Tm
 import ./tel/Loc.bend as L
 import ./tel/Text.bend as Tx
@@ -55,23 +56,43 @@ def cfg.of(args: List<String>, cfg: Cfg) -> Cfg:
     case Con{a, r}:
       cfg.of(r, set(cfg, a))
 
-# gpu: T.gpu's code is T.many's (T.pgo); the command's OpenCL route is
-# impl/bin/telomare's alone (its C reads constructor numbers that are
-# named by where impl/Main.bend sits). `floor` prints a program that
-# command runs on the GPU.
-def eval(chip: U32, +co: T.Code, +pl: T.Plan, +d: S.D) -> IO(S.D):
-  match chip:
-    case 1:
-      IO.pure(S.D, T.go(co, d))
-    case _:
-      IO.pure(S.D, T.pgo2(co, pl, d))
+# What runs. A program with functions: linked code (one core: where it
+# forks is not chosen yet). A program with none is one piece with no call:
+# tel-laws' own code and plan, on one core or on every core.
+type Run is Data:
+  RLinked{+l: Lk.Linked}
+  RFlat{+co: T.Code, +pl: T.Plan}
+
+def runner.flat(+co: T.Code) -> Run:
+  RFlat{co, T.plan(co)}
+
+def runner(f: S.F) -> Run:
+  match f:
+    case S.F{defs, body}:
+      match defs:
+        case Nil{}:
+          runner.flat(T.code(T.compile(T.of(S.F{[], body}))))
+        case Con{d, rest}:
+          RLinked{Lk.link(S.F{Con{d, rest}, body})}
+
+def eval(+r: Run, chip: U32, +d: S.D) -> S.D:
+  match r:
+    case RLinked{l}:
+      Lk.go(l, d)
+    case RFlat{+co, +pl}:
+      match chip:
+        case 1:
+          T.go(co, d)
+        case _:
+          T.pgo2(co, pl, d)
 
 # What a call answered: an answer, or the end of the run (a check failed).
 type Out is Data:
   OAns{+a: S.D}
   OEnd{+text: String}
 
-def settled(a: S.D, +sites: List<&2, L.Origin>) -> Out:
+# The program answers a result (Code.bend): (0, answer), or (where, what).
+def settle(a: S.D, +sites: List<&2, L.Origin>) -> Out:
   match a:
     case S.Atom{}:
       OAns{S.Atom{}}
@@ -81,14 +102,6 @@ def settled(a: S.D, +sites: List<&2, L.Origin>) -> Out:
           OAns{x}
         case S.Pair{n, z}:
           OEnd{"runtime error:\nAborted, " ++ D.abort.text(D.origin(sites, D.count(n)), x)}
-
-# A program with checks answers a result (Code.bend).
-def settle(traps: Bool, a: S.D, sites: List<&2, L.Origin>) -> Out:
-  match traps:
-    case False{}:
-      OAns{a}
-    case True{}:
-      settled(a, sites)
 
 # Where a session is: an answer in hand, or a line.
 type Ph is Type:
@@ -102,7 +115,7 @@ def shown(m: Maybe<&2, String>) -> String:
     case None{}:
       "error converting display value"
 
-def loop(n: Nat, ph: Ph, +chip: U32, +co: T.Code, +pl: T.Plan, +traps: Bool, +sites: List<&2, L.Origin>) -> IO(Unit):
+def loop(n: Nat, ph: Ph, +chip: U32, +r: Run, +sites: List<&2, L.Origin>) -> IO(Unit):
   match n:
     case 0n:
       IO.die(Unit, 1, "telomare: too many iterations")
@@ -124,43 +137,55 @@ def loop(n: Nat, ph: Ph, +chip: U32, +co: T.Code, +pl: T.Plan, +traps: Bool, +si
                       do IO<Unit>:
                         IO.print(shown(D.to.string(show)))
                         l : Tx.Line <- Tx.read_line(i)
-                        loop(z, PLine{S.Pair{x, y}, l}, chip, co, pl, traps, sites)
+                        loop(z, PLine{S.Pair{x, y}, l}, chip, r, sites)
         case PLine{st, l}:
           match l:
             case Tx.Line{i, g}:
               match g:
                 case Tx.GLine{text}:
-                  do IO<Unit>:
-                    a : S.D <- eval(chip, co, pl, S.Pair{D.of.string(text), st})
-                    loop(z, PAns{i, settle(traps, a, sites)}, chip, co, pl, traps, sites)
+                  loop(z, PAns{i, settle(eval(r, chip, S.Pair{D.of.string(text), st}), sites)}, chip, r, sites)
                 case Tx.GEnd{}:
                   IO.die(Unit, 1, "telomare: <stdin>: hGetLine: end of file")
                 case Tx.GErr{msg}:
                   IO.die(Unit, 1, "telomare: <stdin>: hGetLine: " ++ msg)
 
-def session(+chip: U32, p: Cd.Prog) -> IO(Unit):
-  match p:
-    case Cd.Prog{f, +traps, +sites}:
-      +co : T.Code = T.code(T.compile(T.of(f)))
-      +pl : T.Plan = T.plan(co)
-      do IO<Unit>:
-        a : S.D <- eval(chip, co, pl, S.Atom{})
-        loop(U32.to_nat(4000000000), PAns{Tx.Closed{}, settle(traps, a, sites)}, chip, co, pl, traps, sites)
+def session(+chip: U32, +r: Run, +sites: List<&2, L.Origin>) -> IO(Unit):
+  loop(U32.to_nat(4000000000), PAns{Tx.Closed{}, settle(eval(r, chip, S.Atom{}), sites)}, chip, r, sites)
 
-def floor.note(p: Cd.Prog) -> String:
-  match p:
-    case Cd.Prog{f, traps, sites}:
-      match traps:
-        case False{}:
-          D.floor.text(f)
-        case True{}:
-          D.floor.checked(f)
+def fns.size(fns: List<&2, X.Fn>) -> Nat:
+  match fns:
+    case Nil{}:
+      0n
+    case Con{fn, rest}:
+      match fn:
+        case X.Fn{par, body}:
+          Nat.add(X.size(body), fns.size(rest))
 
-def sizes(+t: Tm.T<Nat>, +e: X.E) -> String:
-  +f = Cd.floor(e)
-  "term " ++ Nat.show(Ts.size(t)) ++ "\nexpression " ++ Nat.show(X.size(e))
-    ++ "\nexpression, live " ++ Nat.show(X.size(Cd.du.e(Cd.live(e))))
-    ++ "\nfloor forms " ++ Nat.show(Cd.forms(f)) ++ "\n"
+def fns.show(fns: List<&2, X.Fn>, +count: Nat) -> String:
+  match fns:
+    case Nil{}:
+      ""
+    case Con{fn, rest}:
+      match fn:
+        case X.Fn{par, body}:
+          fns.show(rest, Nat.sub(count, 1n)) ++ "function " ++ Nat.show(Nat.sub(count, 1n)) ++ " of x" ++ Nat.show(par)
+            ++ " (its calls count back from itself: f0 is the one before it):\n  " ++ X.show(body) ++ "\n"
+
+def prog.show(p: X.Prog) -> String:
+  match p:
+    case X.Prog{+fns, main, sites}:
+      fns.show(fns, List.length(&2, X.Fn, fns)) ++ "main of x0:\n  " ++ X.show(main) ++ "\n"
+
+def sizes.of(+t: Tm.T<Nat>, fns: Nat, exprs: Nat, f: S.F) -> String:
+  match f:
+    case S.F{defs, body}:
+      "term " ++ Nat.show(Ts.size(t)) ++ "\nfunctions " ++ Nat.show(fns) ++ "\nexpressions " ++ Nat.show(exprs)
+        ++ "\nfloor forms " ++ Nat.show(Nat.add(Cd.forms.all(defs), Cd.forms(body))) ++ "\n"
+
+def sizes(+t: Tm.T<Nat>, +p: X.Prog) -> String:
+  match p:
+    case X.Prog{+fns, +main, sites}:
+      sizes.of(t, List.length(&2, X.Fn, fns), Nat.add(fns.size(fns), X.size(main)), Cd.floor(X.Prog{fns, main, []}))
 
 def refuse(why: String) -> IO(Unit):
   do IO<Unit>:
@@ -168,20 +193,25 @@ def refuse(why: String) -> IO(Unit):
     IO.print_err("  " ++ why)
     IO.exit(1)
 
-def with(r: Result<&2, &2, String, X.E>, what: U32, +chip: U32, +t: Tm.T<Nat>) -> IO(Unit):
+def sites.of(p: X.Prog) -> List<&2, L.Origin>:
+  match p:
+    case X.Prog{fns, main, sites}:
+      sites
+
+def with(r: Result<&2, &2, String, X.Prog>, what: U32, +chip: U32, +t: Tm.T<Nat>) -> IO(Unit):
   match r:
     case Fail{why}:
       refuse(why)
-    case Done{+e}:
+    case Done{+p}:
       match what:
         case 1:
-          IO.print(X.show(Cd.du.e(Cd.live(e))))
+          IO.write(prog.show(p))
         case 2:
-          IO.write(floor.note(Cd.prog(e)))
+          IO.write(D.floor.text(Cd.floor(p)))
         case 3:
-          IO.write(sizes(t, e))
+          IO.write(sizes(t, p))
         case _:
-          session(chip, Cd.prog(e))
+          session(chip, runner(Cd.floor(p)), sites.of(p))
 
 def compiled(r: Result<&2, &2, String, Tm.T<Nat>>, cfg: Cfg) -> IO(Unit):
   match r:
@@ -207,7 +237,7 @@ def usage() -> IO(Unit):
   do IO<Unit>:
     IO.print_err("usage: telomare-closer [one|many|gpu] [expr|floor|size] FILE.tel")
     IO.print_err("  runs a program in regular Telomare syntax as a session, on tel-laws")
-    IO.print_err("  one: one core (default)   many: every core   gpu: the GPU")
+    IO.print_err("  one: one core (default)   many, gpu: every core, where the program has no functions")
     IO.print_err("  expr, floor, size: show what the program is read as, and run nothing")
     IO.exit(2)
 
