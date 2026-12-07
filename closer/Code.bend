@@ -170,6 +170,31 @@ def bind(r: S.Form, k: S.Form) -> S.Form:
 def under(f: S.Form) -> S.Form:
   S.Then{S.Right{}, f}
 
+# under, of a result: a pure part's stays the shape ok(v).
+def under.r(p: Bool, r: S.Form) -> S.Form:
+  match p:
+    case False{}:
+      under(r)
+    case True{}:
+      match r:
+        case S.Both{z, v}:
+          S.Both{z, under(v)}
+        case other:
+          under(other)
+
+# The same where r is known to be a pure part's result, ok(v): its value
+# goes in front with no test.
+def bnd(p: Bool, r: S.Form, k: S.Form) -> S.Form:
+  match p:
+    case False{}:
+      bind(r, k)
+    case True{}:
+      match r:
+        case S.Both{z, v}:
+          S.Then{S.Both{v, S.Same{}}, k}
+        case other:
+          bind(other, k)
+
 # Where the newest variable holds a result (inside a doubling that can end
 # the run): has it ended; and the scope with the result's value there.
 def ended() -> S.Form:
@@ -205,29 +230,29 @@ def res(e: X.E, p: Bool, u: Bool, +scope: List<&2, Nat>) -> S.Form:
     case e True{} True{}:
       tr(ok(val(e, False{}, scope)))
     case X.EPair{+a, +b} False{} u:
-      wrapr(u, bind(res(a, pure(a), False{}, scope), bind(under(res(b, pure(b), False{}, scope)), ok(S.Both{S.Then{S.Right{}, S.Left{}}, S.Left{}}))))
+      wrapr(u, bnd(pure(a), res(a, pure(a), False{}, scope), bnd(pure(b), under.r(pure(b), res(b, pure(b), False{}, scope)), ok(S.Both{S.Then{S.Right{}, S.Left{}}, S.Left{}}))))
     case X.ELeft{+x} False{} u:
-      wrapr(u, bind(res(x, pure(x), False{}, scope), ok(S.Then{S.Left{}, S.Left{}})))
+      wrapr(u, bnd(pure(x), res(x, pure(x), False{}, scope), ok(S.Then{S.Left{}, S.Left{}})))
     case X.ERight{+x} False{} u:
-      wrapr(u, bind(res(x, pure(x), False{}, scope), ok(S.Then{S.Left{}, S.Right{}})))
+      wrapr(u, bnd(pure(x), res(x, pure(x), False{}, scope), ok(S.Then{S.Left{}, S.Right{}})))
     case X.EIf{+c, +t, +f} False{} False{}:
-      bind(res(c, pure(c), False{}, scope), S.If{S.Left{}, under(res(t, pure(t), False{}, scope)), under(res(f, pure(f), False{}, scope))})
+      bnd(pure(c), res(c, pure(c), False{}, scope), S.If{S.Left{}, under(res(t, pure(t), False{}, scope)), under(res(f, pure(f), False{}, scope))})
     case X.EIf{+c, +t, +f} False{} True{}:
       Bool.pick(S.Form, pure(c),
         S.If{S.If{ended(), S.Drop{}, S.Then{view(), val(c, False{}, scope)}},
           S.Both{S.Then{view(), res(t, pure(t), False{}, scope)}, S.Right{}},
           res(f, pure(f), True{}, scope)},
-        tr(bind(res(c, pure(c), False{}, scope), S.If{S.Left{}, under(res(t, pure(t), False{}, scope)), under(res(f, pure(f), False{}, scope))})))
+        tr(bnd(pure(c), res(c, pure(c), False{}, scope), S.If{S.Left{}, under(res(t, pure(t), False{}, scope)), under(res(f, pure(f), False{}, scope))})))
     case X.ELet{id, +x, +body} False{} u:
-      wrapr(u, bind(res(x, pure(x), False{}, scope), res(body, pure(body), False{}, id <> scope)))
+      wrapr(u, bnd(pure(x), res(x, pure(x), False{}, scope), res(body, pure(body), False{}, id <> scope)))
     case X.ETwice{+t} False{} False{}:
       S.Then{enter(), S.Then{S.Twice{res(t, pure(t), True{}, scope)}, S.Left{}}}
     case X.ETwice{+t} False{} True{}:
       S.Twice{res(t, pure(t), True{}, scope)}
     case X.EApp{fn, +arg} False{} u:
-      wrapr(u, bind(res(arg, pure(arg), False{}, scope), S.Then{S.Left{}, S.Call{fn}}))
+      wrapr(u, bnd(pure(arg), res(arg, pure(arg), False{}, scope), S.Then{S.Left{}, S.Call{fn}}))
     case X.EAbort{n, +v} False{} u:
-      wrapr(u, bind(res(v, pure(v), False{}, scope), S.Both{num(n), S.Left{}}))
+      wrapr(u, bnd(pure(v), res(v, pure(v), False{}, scope), S.Both{num(n), S.Left{}}))
     case other False{} u:
       wrapr(u, ok(S.Drop{}))
 
