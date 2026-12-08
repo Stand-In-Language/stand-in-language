@@ -1,0 +1,6 @@
+import Prelude
+
+-- a check on the input that nothing looks at
+main = \input -> let x : NonZero = left input
+                     p = (x, "ok")
+                 in (right p, 0)

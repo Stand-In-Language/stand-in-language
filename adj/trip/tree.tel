@@ -1,0 +1,6 @@
+import Prelude
+
+-- the line's characters, sorted: quicksort calls itself twice, a tree
+main = \input -> if not (toBool input)
+                 then ("a word?", 1)
+                 else (quicksort (left input), 0)

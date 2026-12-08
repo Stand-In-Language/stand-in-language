@@ -129,3 +129,28 @@ answer: the same 16 again, 8 at a time with 1500 s each, all showed 1
   with p twice, and was exponential in how deep Twice nests. Written as a
   function applied it is linear. The floor's own text has no such thing:
   a name is its definition written again.
+
+## A program's way through the tiers, printed (`Trip.bend`)
+
+Added 2026-12-08, for the telomare-laws deck's animations (the slides on
+the tiers of the functor): `trip` prints, a part at a time, what each tier
+makes of one program. It computes and prints; it proves nothing, and its
+texts are the ones the deck shows.
+
+```
+bend adj/Trip.bend -o adj/bin/trip
+adj/bin/trip tiers FILE.tel [LINE]   # the .tel; the front end's lambda term; Comp.bend's
+                                     # expression (or why it refuses); Code.bend's floor
+                                     # function; G of it; the reference machine on G(f) and
+                                     # S.mean(f, d); F(G(f)); T.one, T.many, T.gpu
+adj/bin/trip upto FILE.tel           # the same as far as G's term: nothing run
+adj/bin/trip outside FILE.tel        # core terms G did not write, and what F says of each
+adj/bin/trip bot                     # bot: the machine on it, and F
+```
+
+The datum is the session's call on LINE (default `hi`) with state 0; `-`
+is the first call, on 0. `adj/trip/` holds the small programs the deck
+runs (`swap.tel`, `three.tel`, `check.tel`, and two closer refuses,
+`tree.tel` and `carry.tel`); the deck's `tiers/run.sh` runs them, with
+`closer/test/tel/unbounded-input-recursion.tel`, `arith.tel` and
+`simpleplus.tel`, against closer before the call form and master.
