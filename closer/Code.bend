@@ -91,7 +91,7 @@ def pure(e: X.E) -> Bool:
     case X.ERight{x}:
       pure(x)
     case X.EIf{c, t, f}:
-      pure(c) && pure(t) && pure(f)
+      pure(c) && (pure(t) && pure(f))
     case X.ELet{id, x, body}:
       pure(x) && pure(body)
     case X.ETwice{t}:
@@ -293,14 +293,17 @@ def count(fns: List<&2, X.Fn>) -> Nat:
     case Con{fn, rest}:
       1n+count(rest)
 
+def one(fn: X.Fn, +count: Nat) -> S.Form:
+  match fn:
+    case X.Fn{par, body}:
+      entry(par, body, count)
+
 def defs(fns: List<&2, X.Fn>) -> List<&2, S.Form>:
   match fns:
     case Nil{}:
       []
     case Con{fn, +rest}:
-      match fn:
-        case X.Fn{par, body}:
-          entry(par, body, count(rest)) <> defs(rest)
+      one(fn, count(rest)) <> defs(rest)
 
 # The program, as a function of the floor: on main's input it answers a
 # result.
