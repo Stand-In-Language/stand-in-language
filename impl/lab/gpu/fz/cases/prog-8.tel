@@ -1,0 +1,2 @@
+f = [(if((twice(3), twice(right)), 0, ((same, same) (left same))) ^ 0), 0]
+main = if(same, (left f, 1), (0, 1))

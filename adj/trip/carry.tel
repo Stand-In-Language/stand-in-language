@@ -1,0 +1,10 @@
+import Prelude
+
+-- a loop that carries a function the input chose
+loop = { \s -> left s
+       , \recur s -> recur (left (left s), right s)
+       , \s -> right s
+       }
+
+main = \input -> let f = if right (left input) then not else id
+                 in (if loop (left input, f) 1 then "yes" else "no", 0)

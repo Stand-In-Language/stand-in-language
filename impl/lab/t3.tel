@@ -1,0 +1,4 @@
+# a function applied to each line: the number of the line, halved
+step = if(left left, (left left left, (right, 0)), (0, right))   # (n, h) -> (n - 2, h + 1) while n >= 2
+half = (same, 0) step ^ 20 right
+main = if(same, (left half, 1), ("ready", 1))

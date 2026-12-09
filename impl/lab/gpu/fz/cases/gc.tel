@@ -1,0 +1,3 @@
+pong = if(left, (left left, (right, 0)), (right, left))
+f = pong ^ 10
+main = if(same, (left f, 1), (0, 1))

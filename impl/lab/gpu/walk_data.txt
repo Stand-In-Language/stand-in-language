@@ -1,0 +1,59 @@
+// is t a node that more than one place holds? (a sealed term's redirect
+// cell holds its count)
+static inline int tg_shared(Env e, Term t) {
+  return term_rfc(t) && (e.mem[term_loc(t)] & RFC_CNT) > 1;
+}
+
+// Data, read: each pair a cell (a shared pair once), 0 the atom. A work
+// stack (term, stage) and a stack of the cells made.
+static uint32_t tg_data(Env e, Term t, V32* L, V32* R, Memo* seen, V64* stk, V32* vals) {
+  stk->n = 0; vals->n = 0;
+  v64_push(stk, t); v64_push(stk, 0);
+  while (stk->n) {
+    Term u = stk->a[stk->n - 2];
+    uint64_t stage = stk->a[stk->n - 1];
+    if (term_tag(u) != TAG_CTR || term_aux(u) != CID____Spec_Pair) {
+      stk->n -= 2; v32_push(vals, 0); continue;
+    }
+    int sh = tg_shared(e, u), fresh;
+    if (stage == 0) {
+      if (sh) {
+        uint32_t* slot = memo_at(seen, term_peek(e.mem, u) + 1, &fresh);
+        if (!fresh) { stk->n -= 2; v32_push(vals, *slot); continue; }
+        *slot = 0;
+      }
+      stk->a[stk->n - 1] = 1;
+      v64_push(stk, FIELD(e, u, 1)); v64_push(stk, 0);
+      v64_push(stk, FIELD(e, u, 0)); v64_push(stk, 0);
+      continue;
+    }
+    stk->n -= 2;
+    uint32_t b = vals->a[--vals->n], a = vals->a[--vals->n];
+    uint32_t id = (uint32_t)L->n;
+    v32_push(L, a); v32_push(R, b);
+    if (sh) *memo_at(seen, term_peek(e.mem, u) + 1, &fresh) = id;
+    v32_push(vals, id);
+  }
+  return vals->a[0];
+}
+
+// Paths, read: the steps, 32 to a word; the same path once
+static uint32_t tg_path(Env e, Term p, V32* P, Memo* paths) {
+  uint32_t at = (uint32_t)P->n, n = 0;
+  v32_push(P, 0);
+  for (Term q = p; term_tag(q) == TAG_CTR; q = FIELD(e, q, 0)) {
+    if ((n & 31) == 0) v32_push(P, 0);
+    if (term_aux(q) == CID_Telomare_PR) P->a[at + 1 + (n >> 5)] |= 1u << (n & 31);
+    n++;
+  }
+  P->a[at] = n;
+  uint64_t h = 1469598103934665603ull;
+  for (size_t i = at; i < P->n; i++) h = (h ^ P->a[i]) * 1099511628211ull;
+  h |= 1ull << 63;
+  int fresh;
+  uint32_t* slot = memo_at(paths, h, &fresh);
+  if (fresh) { *slot = at; return at; }
+  uint32_t old = *slot, len = (uint32_t)(P->n - at);
+  if (memcmp(P->a + old, P->a + at, len * 4) == 0) { P->n = at; return old; }
+  return at;
+}

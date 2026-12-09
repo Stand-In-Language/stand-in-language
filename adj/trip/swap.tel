@@ -1,0 +1,2 @@
+-- the two halves of the input, swapped
+main = \input -> ((right input, left input), 0)

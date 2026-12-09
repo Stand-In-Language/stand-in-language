@@ -1,0 +1,2 @@
+f = 3
+main = if(same, (left f, 1), (0, 1))

@@ -1,0 +1,53 @@
+## The OpenCL route (second implementer) — DONE
+
+The command's `gpu` mode reaches this machine's card (RX 580) and would
+reach an NVIDIA card the same way: OpenCL, loaded with dlopen at run time
+(no link flag, no header: impl/gpu.c declares what it uses). T.gpu (the
+law's) is unchanged: T.pgo!, pure Bend, proved, never run on a GPU.
+Docs: impl/GPU.md (both routes, NVIDIA commands), MEASURED.md s5 (numbers,
+stated size), GUIDE s2/s9 (when to pick gpu), example impl/examples/pingpong.tel.
+
+- impl/Gpu.bend: G.drive(code, plan, d, c) runs as T.pexec, and where
+  T.pexec would fork it collects the whole tree of forks below (collect,
+  mirroring pexec), flattens its leaves into jobs (T.Code, datum, cond)
+  and calls the effect Gpu.run(jobs) -> IO(answers | []). [] = no GPU,
+  or a lane ran out of room: then the tree runs on the cores (cpu =
+  T.pexec).
+- Offload rule G.wide (lazy chain wide1/wide2/wide3): >= 2048 leaves AND
+  est work >= 2^28 (G.est: forms, loops x2 per level, capped 2^30) AND
+  jobs' input size (as trees, capped walk `sz`) < work/64. Calibrated:
+  spin 10 16 (1024 jobs) lost on the GPU (675 vs 420); spin 12 12 (2^27)
+  lost (init); lab/gpu/cmd/wide.tel (82M answer cells) lost 4.7 s vs 2.2.
+  All three now stay on the cores.
+- impl/gpu.c (808 lines C, the only foreign code): OpenCL kernel = an
+  interpreter of T.exec over T.Code, one lane per job, per-lane arenas
+  (interleaved), Cheney GC per lane, explicit stack (256 frames),
+  fuel-limited launches resumed until done; pack + emit kernels compact
+  answers; host hash-conses code, shares input data, builds answer terms
+  with rfc counts (linear count pass + reverse build, walk for shared).
+  LOCAL_CODE variant copies code+paths to local memory when they fit.
+  Memory: L and R each <= min(global/4, maxalloc, 2^28 cells); K = cells a
+  half per lane in [1024, 2^22], else bail. Env: TELOMARE_GPU_VERBOSE=1
+  (phases), TELOMARE_GPU_ROOM=n (tests: small lanes).
+- Ownership guard: drive's catch-all goes through `cpu` (a def) so
+  T.exec/T.pexec stay borrowing. Check after any change:
+  `bend Main.bend -o lab/gpu/own/main.c; bash lab/own.sh lab/gpu/own/main.c`
+  -> Telomare_exec peek=18 take=2, Telomare_pexec peek=34 take=6. (OK at end.)
+- impl/Main.bend: answer is IO; chip 3 (gpu) -> G.drive. bench: `cl` chip.
+- Measured: lab/gpu/measure.sh -> lab/gpu/measure-1.txt (MEASURED s1, s5).
+- Tests: lab/gpu/fz/mk.sh builds telomare-all (G.wide True, drive's
+  catch-all offloaded too, CID names re-mangled for the lab path, drive's
+  c made +c: see quirk); lab/gpu/fz/fuzz.sh SEED COUNT. Seeds 1-8 (2194),
+  11-13 with TELOMARE_GPU_ROOM=200 (897), 21 (100): 3191 cases, 0 fail,
+  all answered on the GPU. lab/cmd/fuzz.sh 31 200 (production one/many/
+  gpu): 600 ok, 0 fail.
+- BEND QUIRK: in the lab copy, drive with borrowed `c: Bool` whose
+  catch-all did `offload(True{}, JLeaf{Job{f, d, c}}, f, m, d, c)` compiled
+  without complaint but never performed the Gpu.run effect (answers still
+  right, from the cores). With `+c` it works. Production never puts a
+  borrowed binder into a job and passes it on (fork has +c); the GPU is
+  seen to run in production (bench cl, pingpong.tel with VERBOSE).
+- Not done: answer build on the host costs ~30 ns a cell (alloc + count +
+  io_node, memory-bound); a GPU-side post-order pack would cut it. Trees
+  with big inputs are kept on the cores instead.
+

@@ -1,0 +1,4 @@
+`gpu` runs the wide parts of the work on the GPU through OpenCL: on this
+machine's AMD card, and on an NVIDIA card through its driver (see
+impl/GPU.md). The rest of the work, and all of it on a machine without
+OpenCL, runs on the cores as `many` does. The answers are the same.

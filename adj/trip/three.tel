@@ -1,0 +1,4 @@
+import Prelude
+
+-- the Prelude's not, used three times
+main = \input -> (not (not (not (left input))), 0)

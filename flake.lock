@@ -1,96 +1,43 @@
 {
   "nodes": {
-    "corepkgs": {
+    "bend": {
       "inputs": {
-        "nix-lib": "nix-lib",
-        "systems": "systems",
-        "treefmt-nix": "treefmt-nix"
+        "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1792419031,
-        "narHash": "sha256-0Sti/dZglsdb0DNvYLDVhFaqfVkxphOfpNmR1qLDgVs=",
-        "owner": "ekala-project",
-        "repo": "corepkgs",
-        "rev": "41da2d72c27b10a5bccd135f7c07df4f994060ef",
+        "lastModified": 1793708264,
+        "narHash": "sha256-nc1M5EKRw6k9xgIsHgsnjkSw/PjU7iD3mdr3OVC/yuI=",
+        "owner": "bendlang",
+        "repo": "bend",
+        "rev": "0ba4e5ec0d3c9e93d653883b9184488468040001",
         "type": "github"
       },
       "original": {
-        "owner": "ekala-project",
-        "repo": "corepkgs",
+        "owner": "bendlang",
+        "repo": "bend",
+        "rev": "0ba4e5ec0d3c9e93d653883b9184488468040001",
         "type": "github"
       }
     },
-    "haskell-pkgs": {
-      "flake": false,
+    "nixpkgs": {
       "locked": {
-        "lastModified": 1790794721,
-        "narHash": "sha256-u2Koo/5gCYPi2wY7RIGO96WtdNB7yIKM6/PqE3qdCvg=",
-        "owner": "ekala-project",
-        "repo": "haskell-pkgs",
-        "rev": "31cac3eac23e40bf973b2d4cf69efde5bbf31147",
+        "lastModified": 1796087880,
+        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
         "type": "github"
       },
       "original": {
-        "owner": "ekala-project",
-        "repo": "haskell-pkgs",
-        "type": "github"
-      }
-    },
-    "nix-lib": {
-      "locked": {
-        "lastModified": 1787401631,
-        "narHash": "sha256-Qko+hdbdmfUT+wSTlcc7TOAMHGhyMI9sdRlKzcyzDqk=",
-        "owner": "ekala-project",
-        "repo": "nix-lib",
-        "rev": "a52fa865318d189e15ecc37ed1d26815309e4e4e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "ekala-project",
-        "repo": "nix-lib",
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
         "type": "github"
       }
     },
     "root": {
       "inputs": {
-        "corepkgs": "corepkgs",
-        "haskell-pkgs": "haskell-pkgs"
-      }
-    },
-    "systems": {
-      "locked": {
-        "lastModified": 1681028828,
-        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
-        "owner": "nix-systems",
-        "repo": "default",
-        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-systems",
-        "repo": "default",
-        "type": "github"
-      }
-    },
-    "treefmt-nix": {
-      "inputs": {
-        "nixpkgs": [
-          "corepkgs",
-          "nix-lib"
-        ]
-      },
-      "locked": {
-        "lastModified": 1786901030,
-        "narHash": "sha256-WSFCsDSE5ffgD2MqzkM2CYjeFiKhRF/dJUN8uedb6YE=",
-        "owner": "numtide",
-        "repo": "treefmt-nix",
-        "rev": "27b3b12a8e6375f28ebe122f07d230ca5459bbfa",
-        "type": "github"
-      },
-      "original": {
-        "owner": "numtide",
-        "repo": "treefmt-nix",
-        "type": "github"
+        "bend": "bend"
       }
     }
   },

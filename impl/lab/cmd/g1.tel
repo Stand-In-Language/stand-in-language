@@ -1,0 +1,11 @@
+# GUIDE section 8 pieces
+inc   = (same, 0)
+dec   = left
+swap  = (right, left)
+step  = if(left, (left left, (right, 0)), same)
+add   = step ^ 32 ; right
+mul_step = if(left left,
+              ((left left left, left right), right left add ; (right right, 0)) ,
+              same)
+f = (left, right) add
+main = if(same, (left f, 1), (0, 1))

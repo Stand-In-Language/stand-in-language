@@ -1,0 +1,257 @@
+# Every core
+# ==========
+# `pexec` is `exec` with a parallel let at a fork (Par, Swp, Dup) whose two
+# halves are both heavy. A fork costs microseconds, so the rest runs in
+# `exec`, which has no parallel let and so runs as a plain loop.
+#
+# weight: forms a piece may go through, counted on the code (a doubling
+# doubles it), capped so it stays a small number.
+
+def wsum(a: U32, b: U32) -> U32:
+  U32.min(65536, (a + b : U32))
+
+def wdbl(a: U32) -> U32:
+  U32.min(65536, (a * 2 : U32))
+
+def weight(c: Code) -> U32:
+  match c:
+    case Zap{}:
+      1
+    case Get{p}:
+      1
+    case On{p, x}:
+      wsum(1, weight(x))
+    case Seq{p, q}:
+      wsum(weight(p), weight(q))
+    case Dup{p, q}:
+      wsum(1, wsum(weight(p), weight(q)))
+    case Par{p, q}:
+      wsum(1, wsum(weight(p), weight(q)))
+    case Swp{p, q}:
+      wsum(1, wsum(weight(p), weight(q)))
+    case KR{p}:
+      wsum(1, weight(p))
+    case KL{q}:
+      wsum(1, weight(q))
+    case Sel{t, b}:
+      wsum(1, weight(b))
+    case Tst{t, b}:
+      wsum(weight(t), weight(b))
+    case Alt{p, q}:
+      U32.max(weight(p), weight(q))
+    case Opt{p}:
+      weight(p)
+    case Opn{q}:
+      weight(q)
+    case Rep{p}:
+      wdbl(weight(p))
+    case TwW{t, o}:
+      wdbl(weight(o))
+    case TwU{t, o}:
+      wdbl(weight(o))
+
+# heavy: worth a core of its own (the bound is measured: impl/MEASURED.md)
+def heavy(c: Code) -> Bool:
+  U32.is_le(1024, weight(c))
+
+# Run: nothing forks in here. Walk: something below forks. Fork: this does.
+type Mode is Data:
+  Run{}
+  Walk{}
+  Fork{}
+
+def low(m: Mode) -> Mode:
+  match m:
+    case Run{}:
+      Run{}
+    case Walk{}:
+      Walk{}
+    case Fork{}:
+      Walk{}
+
+def join(a: Mode, b: Mode) -> Mode:
+  match a:
+    case Run{}:
+      low(b)
+    case Walk{}:
+      Walk{}
+    case Fork{}:
+      Walk{}
+
+def fork2(hp: Bool, hq: Bool, m: Mode) -> Mode:
+  match hp hq:
+    case True{} True{}:
+      Fork{}
+    case True{} False{}:
+      m
+    case False{} True{}:
+      m
+    case False{} False{}:
+      m
+
+def mode(c: Code) -> Mode:
+  match c:
+    case Zap{}:
+      Run{}
+    case Get{p}:
+      Run{}
+    case On{p, x}:
+      low(mode(x))
+    case Seq{p, q}:
+      join(mode(p), mode(q))
+    case Dup{+p, +q}:
+      fork2(heavy(p), heavy(q), join(mode(p), mode(q)))
+    case Par{+p, +q}:
+      fork2(heavy(p), heavy(q), join(mode(p), mode(q)))
+    case Swp{+p, +q}:
+      fork2(heavy(p), heavy(q), join(mode(p), mode(q)))
+    case KR{p}:
+      low(mode(p))
+    case KL{q}:
+      low(mode(q))
+    case Sel{t, b}:
+      low(mode(b))
+    case Tst{t, b}:
+      low(mode(b))
+    case Alt{p, q}:
+      join(mode(p), mode(q))
+    case Opt{p}:
+      low(mode(p))
+    case Opn{q}:
+      low(mode(q))
+    case Rep{p}:
+      low(mode(p))
+    case TwW{t, o}:
+      Run{}
+    case TwU{t, o}:
+      Run{}
+
+def pexec(+f: Code, m: Mode, +d: S.D, c: Bool) -> S.D:
+  match f m:
+    case Zap{} _:
+      S.Atom{}
+    case Get{p} _:
+      get(p, d)
+    case On{p, x} Run{}:
+      exec(x, get(p, d), False{})
+    case On{p, x} _:
+      pexec(x, mode(x), get(p, d), False{})
+    case Seq{p, q} Run{}:
+      exec(q, exec(p, d, False{}), False{})
+    case Seq{p, q} _:
+      pexec(q, mode(q), pexec(p, mode(p), d, False{}), False{})
+    case Dup{p, q} Run{}:
+      S.Pair{exec(p, d, False{}), exec(q, d, False{})}
+    case Dup{p, q} Walk{}:
+      S.Pair{pexec(p, mode(p), d, False{}), pexec(q, mode(q), d, False{})}
+    case Dup{p, q} Fork{}:
+      u v = pexec(p, mode(p), d, False{}) pexec(q, mode(q), d, False{})
+      S.Pair{u, v}
+    case Par{p, q} Run{}:
+      match d:
+        case S.Atom{}:
+          S.Pair{exec(p, S.Atom{}, False{}), exec(q, S.Atom{}, False{})}
+        case S.Pair{a, b}:
+          S.Pair{exec(p, a, False{}), exec(q, b, False{})}
+    case Par{p, q} Walk{}:
+      match d:
+        case S.Atom{}:
+          S.Pair{pexec(p, mode(p), S.Atom{}, False{}),
+            pexec(q, mode(q), S.Atom{}, False{})}
+        case S.Pair{a, b}:
+          S.Pair{pexec(p, mode(p), a, False{}), pexec(q, mode(q), b, False{})}
+    case Par{p, q} Fork{}:
+      match d:
+        case S.Atom{}:
+          u v = pexec(p, mode(p), S.Atom{}, False{}) pexec(q, mode(q), S.Atom{}, False{})
+          S.Pair{u, v}
+        case S.Pair{a, b}:
+          u v = pexec(p, mode(p), a, False{}) pexec(q, mode(q), b, False{})
+          S.Pair{u, v}
+    case Swp{p, q} Run{}:
+      match d:
+        case S.Atom{}:
+          S.Pair{exec(p, S.Atom{}, False{}), exec(q, S.Atom{}, False{})}
+        case S.Pair{a, b}:
+          S.Pair{exec(p, b, False{}), exec(q, a, False{})}
+    case Swp{p, q} Walk{}:
+      match d:
+        case S.Atom{}:
+          S.Pair{pexec(p, mode(p), S.Atom{}, False{}),
+            pexec(q, mode(q), S.Atom{}, False{})}
+        case S.Pair{a, b}:
+          S.Pair{pexec(p, mode(p), b, False{}), pexec(q, mode(q), a, False{})}
+    case Swp{p, q} Fork{}:
+      match d:
+        case S.Atom{}:
+          u v = pexec(p, mode(p), S.Atom{}, False{}) pexec(q, mode(q), S.Atom{}, False{})
+          S.Pair{u, v}
+        case S.Pair{a, b}:
+          u v = pexec(p, mode(p), b, False{}) pexec(q, mode(q), a, False{})
+          S.Pair{u, v}
+    case KR{p} Run{}:
+      S.Pair{exec(p, d, False{}), S.Atom{}}
+    case KR{p} _:
+      S.Pair{pexec(p, mode(p), d, False{}), S.Atom{}}
+    case KL{q} Run{}:
+      S.Pair{S.Atom{}, exec(q, d, False{})}
+    case KL{q} _:
+      S.Pair{S.Atom{}, pexec(q, mode(q), d, False{})}
+    case Sel{t, b} Run{}:
+      exec(b, d, isp(t, d))
+    case Sel{t, b} _:
+      pexec(b, mode(b), d, isp(t, d))
+    case Tst{t, b} Run{}:
+      exec(b, d, pairq(exec(t, d, False{})))
+    case Tst{t, b} _:
+      pexec(b, mode(b), d, pairq(exec(t, d, False{})))
+    case Alt{p, q} Run{}:
+      match c:
+        case True{}:
+          exec(p, d, False{})
+        case False{}:
+          exec(q, d, False{})
+    case Alt{p, q} _:
+      match c:
+        case True{}:
+          pexec(p, mode(p), d, False{})
+        case False{}:
+          pexec(q, mode(q), d, False{})
+    case Opt{p} Run{}:
+      match c:
+        case True{}:
+          exec(p, d, False{})
+        case False{}:
+          d
+    case Opt{p} _:
+      match c:
+        case True{}:
+          pexec(p, mode(p), d, False{})
+        case False{}:
+          d
+    case Opn{q} Run{}:
+      match c:
+        case True{}:
+          d
+        case False{}:
+          exec(q, d, False{})
+    case Opn{q} _:
+      match c:
+        case True{}:
+          d
+        case False{}:
+          pexec(q, mode(q), d, False{})
+    case Rep{p} Run{}:
+      exec(p, exec(p, d, False{}), False{})
+    case Rep{p} _:
+      pexec(p, mode(p), pexec(p, mode(p), d, False{}), False{})
+    case TwW{t, o} _:
+      +d1 = exec(o, d, True{})
+      exec(o, d1, isp(t, d1))
+    case TwU{t, o} _:
+      +d1 = exec(o, d, False{})
+      exec(o, d1, isp(t, d1))
+
+def pgo(+c: Code, +d: S.D) -> S.D:
+  done(pexec(c, mode(c), d, False{}), c)
+

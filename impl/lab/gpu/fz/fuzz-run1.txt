@@ -1,0 +1,7 @@
+seed 2: ok 300 fail 0 (GPU answered in 300)
+seed 3: ok 300 fail 0 (GPU answered in 300)
+seed 4: ok 299 fail 0 (GPU answered in 299)
+seed 5: ok 299 fail 0 (GPU answered in 299)
+seed 6: ok 299 fail 0 (GPU answered in 299)
+seed 7: ok 299 fail 0 (GPU answered in 299)
+seed 8: ok 299 fail 0 (GPU answered in 299)

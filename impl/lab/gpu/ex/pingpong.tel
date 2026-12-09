@@ -1,0 +1,20 @@
+# pingpong: a tree of 4096 counters, each moved back and forth 2^16 times
+# (independent heavy loops on small data: the work gpu is for)
+pong = if(left, (left left, (right, 0)), (right, left))  # (a, b) -> (a - 1, b + 1); (0, b) -> (b, 0)
+loop = pong ^ 16
+t0 = loop
+t1 = (left t0, right t0)
+t2 = (left t1, right t1)
+t3 = (left t2, right t2)
+t4 = (left t3, right t3)
+t5 = (left t4, right t4)
+t6 = (left t5, right t5)
+t7 = (left t6, right t6)
+t8 = (left t7, right t7)
+t9 = (left t8, right t8)
+t10 = (left t9, right t9)
+t11 = (left t10, right t10)
+t12 = (left t11, right t11)
+tree = (same, 0) ; (same, same) * 12                   # n -> a full tree of 4096 leaves (n, 0)
+first = left left left left left left left left left left left left
+main = if(same, (left (tree ; t12 ; first), 0), (0, 1))

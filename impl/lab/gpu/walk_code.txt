@@ -1,0 +1,47 @@
+// Code, read: 3 words a node, and the same node (by its op and fields)
+// written once, so that lanes running the same code read the same words.
+// Returns the root's index, or -1 for a term that is not a T.Code.
+static int64_t tg_code(Env e, Term t, V32* C, V32* P, Memo* seen, Memo* cons,
+    Memo* paths, V64* stk, V32* vals) {
+  stk->n = 0; vals->n = 0;
+  v64_push(stk, t); v64_push(stk, 0);
+  while (stk->n) {
+    Term u = stk->a[stk->n - 2];
+    uint64_t stage = stk->a[stk->n - 1];
+    int px, op = tg_op(term_aux(u), &px), fresh;
+    if (op < 0) return -1;
+    int nf = term_tag(u) == TAG_CTR ? tg_nfields(op) : 0;
+    int sh = nf > 0 && tg_shared(e, u);
+    if (stage == 0) {
+      if (sh) {
+        uint32_t* slot = memo_at(seen, term_peek(e.mem, u) + 1, &fresh);
+        if (!fresh) { stk->n -= 2; v32_push(vals, *slot); continue; }
+        *slot = 0;
+      }
+      stk->a[stk->n - 1] = 1;
+      for (int i = nf - 1; i >= 0; i--) {
+        if (i == 0 && px) continue;  // a path: read below
+        v64_push(stk, FIELD(e, u, i)); v64_push(stk, 0);
+      }
+      continue;
+    }
+    stk->n -= 2;
+    uint32_t x = 0, y = 0;
+    if (nf == 2 && px) { y = vals->a[--vals->n]; x = tg_path(e, FIELD(e, u, 0), P, paths); }
+    else if (nf == 2) { y = vals->a[--vals->n]; x = vals->a[--vals->n]; }
+    else if (nf == 1 && px) { x = tg_path(e, FIELD(e, u, 0), P, paths); }
+    else if (nf == 1) { x = y = vals->a[--vals->n]; }
+    if (x >= (1u << 29) || y >= (1u << 29)) return -1;
+    uint64_t key = (1ull << 63) | (uint64_t)op | (uint64_t)x << 5 | (uint64_t)y << 34;
+    uint32_t* slot = memo_at(cons, key, &fresh);
+    if (fresh) {
+      *slot = (uint32_t)(C->n / 3);
+      v32_push(C, (uint32_t)op); v32_push(C, x); v32_push(C, y);
+    }
+    uint32_t id = *slot;
+    if (sh) *memo_at(seen, term_peek(e.mem, u) + 1, &fresh) = id;
+    v32_push(vals, id);
+  }
+  return vals->a[0];
+}
+

@@ -1,0 +1,11 @@
+def run_args(args: List<String>) -> IO(Unit):
+  match args:
+    case Con{self, Con{seed, Con{count, rest}}}:
+      cases(nat_of(count), (U32.from_nat(nat_of(seed)) .|. 1 : U32))
+    case _:
+      IO.print("usage: fuzz SEED COUNT")
+
+def main() -> IO(Unit):
+  do IO<Unit>:
+    args : List<String> <- IO.args()
+    run_args(args)

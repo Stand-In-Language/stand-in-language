@@ -1,0 +1,23 @@
+import Prelude
+
+validDigit = \x -> and (toBool ($47 left x)) (not (toBool ($57 left x)))
+
+validInput = \x -> and (validDigit (left x))
+                       (and (validDigit (left (right (right x))))
+                            (not (toBool ($3 right x))))
+
+toI = \x -> $48 left x
+
+doAdd = \x y -> c2Byte (plus (d2c (toI x)) (d2c (toI y)))
+
+main = \input -> case input of
+                      (s, _) ->
+                        let inString : validInput = s
+                            x = left inString
+                            y = left (right (right inString))
+                            r = doAdd x y
+                            dr = if d2c 9 left r
+                                  then concat ["1", $49 succByte (d2c 10 left r)]
+                                  else $49 succByte r
+                        in (concat [succByte x, " plus ", succByte y, " is ", dr], 0)
+                      _ -> ("enter two digits separated by a space", 1) 

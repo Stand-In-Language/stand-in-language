@@ -1,0 +1,59 @@
+Unit.arms : ∀x0 : <Unit> -> *(.Q2) =
+  λ{.Unit: <()>; λ{}}
+
+Unit : *(.Q2) =
+  Σx0 : <Unit> -> (Unit.arms x0)
+
+Empty.arms : ∀x0 : <> -> *(.Q2) =
+  λ{}
+
+Empty : *(.Q2) =
+  Σx0 : <> -> (Empty.arms x0)
+
+Empty.efq : ∀x0 : Empty -> <> =
+  λ{(,): λ{}}
+
+No : ∀x0 : Bool -> *(.Q1) =
+  λ{(,): λ{.False: λ{(): Unit; λ{}}; λ{.True: λ{(): Empty; λ{}}; λ{}}}}
+
+ft : ∀x0 : {(.False, ()) == (.True, ()) : Bool} -> Empty =
+  λx0 => %x0 : x1, x2 => (No x1); (.Unit, ())
+
+le_zero : ∀x0 : Nat -> {(Nat.is_le (.Zero, ()) x0) == (.True, ()) : Bool} =
+  λ{(,): λ{.Zero: λ{(): {==}; λ{}}; λ{.Succ: λ{(,): λx0 => λ{(): {==}; λ{}}}; λ{}}}}
+
+le_refl : ∀x0 : Nat -> {(Nat.is_le x0 x0) == (.True, ()) : Bool} =
+  λ{(,): λ{.Zero: λ{(): {==}; λ{}}; λ{.Succ: λ{(,): λx0 => λ{(): (le_refl x0); λ{}}}; λ{}}}}
+
+Empty.absurd : ∀-x0 : *(.Q1) -> ∀x1 : Empty -> x0 =
+  λ-x0 => λ{(,): λ{}}
+
+le_trans : ∀x0 : Nat -> ∀x1 : Nat -> ∀x2 : Nat -> ∀x3 : {(Nat.is_le x0 x1) == (.True, ()) : Bool} -> ∀x4 : {(Nat.is_le x1 x2) == (.True, ()) : Bool} -> {(Nat.is_le x0 x2) == (.True, ()) : Bool} =
+  λ{(,): λ{.Zero: λ{(): λx0 => λx1 => λx2 => λx3 => (le_zero x1); λ{}}; λ{.Succ: λ{(,): λx0 => λ{(): λ{(,): λ{.Zero: λ{(): λx1 => λx2 => λx3 => (Empty.absurd -{(Nat.is_le (.Succ, (x0, ())) x1) == (.True, ()) : Bool} (ft x2)); λ{}}; λ{.Succ: λ{(,): λx1 => λ{(): λ{(,): λ{.Zero: λ{(): λx2 => λx3 => (Empty.absurd -{(Nat.is_le (.Succ, (x0, ())) (.Zero, ())) == (.True, ()) : Bool} (ft x3)); λ{}}; λ{.Succ: λ{(,): λx2 => λ{(): λx3 => λx4 => (le_trans x0 x1 x2 x3 x4); λ{}}}; λ{}}}}; λ{}}}; λ{}}}}; λ{}}}; λ{}}}}
+
+Cmp.is_le : ∀x0 : Cmp -> Bool =
+  λ{(,): λ{.GT: λ{(): (.False, ()); λ{}}; λx0 => λx1 => (.True, ())}}
+
+Nat.cmp : ∀x0 : Nat -> ∀x1 : Nat -> Cmp =
+  λ{(,): λ{.Zero: λ{(): λ{(,): λ{.Zero: λ{(): (.EQ, ()); λ{}}; λ{.Succ: λ{(,): λx0 => λ{(): (.LT, ()); λ{}}}; λ{}}}}; λ{}}; λ{.Succ: λ{(,): λx0 => λ{(): λ{(,): λ{.Zero: λ{(): (.GT, ()); λ{}}; λ{.Succ: λ{(,): λx1 => λ{(): (Nat.cmp x0 x1); λ{}}}; λ{}}}}; λ{}}}; λ{}}}}
+
+Nat.is_le : ∀x0 : Nat -> ∀x1 : Nat -> Bool =
+  λx0 => λx1 => (Cmp.is_le (Nat.cmp x0 x1))
+
+Cmp.arms : ∀x0 : <LT, EQ, GT> -> *(.Q2) =
+  λ{.LT: <()>; λ{.EQ: <()>; λ{.GT: <()>; λ{}}}}
+
+Cmp : *(.Q2) =
+  Σx0 : <LT, EQ, GT> -> (Cmp.arms x0)
+
+Nat.arms : ∀x0 : <Zero, Succ> -> *(.Q2) =
+  λ{.Zero: <()>; λ{.Succ: Σx0 : Nat -> <()>; λ{}}}
+
+Nat : *(.Q2) =
+  Σx0 : <Zero, Succ> -> (Nat.arms x0)
+
+Bool.arms : ∀x0 : <False, True> -> *(.Q2) =
+  λ{.False: <()>; λ{.True: <()>; λ{}}}
+
+Bool : *(.Q2) =
+  Σx0 : <False, True> -> (Bool.arms x0)

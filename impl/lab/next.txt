@@ -1,0 +1,21 @@
+## Next
+
+Everything README asks for is delivered and the gate passes (milestone 6).
+
+ON NOW (milestone 7, optional, in lab/ until proved): tighter grow.
+Problem: grow doubles per round for a step that rebuilds a pair, so
+T.time/T.space overflow native Nat (2^48) for loops like add: the judge
+cannot compute the bound there.
+Design: lin(f) = Lin{mask, gain} | NoLin. Lin means
+size(out) <= msize(mask, d) + gain, mask = which parts of the input are
+read (MNone | MAll | MNode{l, r}). Both{p, q} is Lin when the masks are
+disjoint (gain 1 + gp + gq, mask union); Then{path, q} nests q's mask
+under the path (pth(p) = PYes{path}); Then{p, q} else: mask of p, gains
+add; Br: max; Twice: gain doubled. grow(f, n) = gr(f, lin(f), n):
+Lin -> gain + n, NoLin -> the old structural rule. Needs new grow_mono
+and out_grow in Bounds.bend (plus lin_ok, pth_ok, disj_sum, msize_le);
+the rest of Bounds.bend uses grow only through those two.
+Then: steps without the double call at Twice (steps does not depend on
+n), cells with one call at Twice, so bounds compute in O(k) for ^k.
+Files: lab/T7.bend, lab/Bounds7.bend. If cut: the gate is green without
+them; nothing in impl/ depends on lab/.

@@ -1,0 +1,12 @@
+gpu: AMD Radeon RX 580 Series (radeonsi, polaris10, ACO, DRM 3.64, 6.18.64)
+gpu: 8192 MB, 2047 MB a buffer, 64 KB local
+gpu: init 96.1 ms
+gpu: walk 0.0 ms, upload 5.2 ms
+gpu: 1 jobs, 64 lanes, 2097152 cells a half, code 141+5 words (local)
+gpu: build: alloc 0.0, count 0.0, nodes 0.0 ms
+gpu: 1 jobs, 0 input cells, 2 answer cells; read 5.3 ms, run 1.2 ms (1 launches), out 0.6 ms, build 0.0 ms
+gpu: init 0.0 ms
+gpu: walk 0.0 ms, upload 0.6 ms
+gpu: 1 jobs, 64 lanes, 2097152 cells a half, code 141+5 words (local)
+gpu: build: alloc 0.0, count 0.0, nodes 0.0 ms
+gpu: 1 jobs, 11 input cells, 22 answer cells; read 0.6 ms, run 0.3 ms (1 launches), out 0.6 ms, build 0.0 ms

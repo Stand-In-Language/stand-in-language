@@ -1,0 +1,145 @@
+# tictactoe: the game of telomare's tictactoe.tel (master and bend
+# branches), with the same board, prompts and answers, line for line.
+#
+#   impl/bin/telomare text impl/examples/tictactoe.tel
+#
+# A move is one digit 1-9, the square to take; q quits. A taken square is
+# refused and the same player moves again (master and bend passed the turn).
+#
+# The state is (player, board). player is 0 or 1 and is shown as player + 1;
+# it puts down the piece player + 1. So Player 2 starts and plays O (2),
+# Player 1 plays X (1). board is the list of the nine squares, left to right
+# and top to bottom, each 0 (empty), 1 (X) or 2 (O).
+
+not = if(same, 0, 1)
+inc = (same, 0)                                 # n -> n + 1
+
+# ---- lists
+
+mv   = if(left, (left right, (left left, right)), same) ^ 16   # (xs, ys) -> (0, reverse xs ++ ys)
+onto = mv right                                                 # (xs, ys) -> reverse xs ++ ys
+app  = ((left, 0) onto, right) onto                             # (xs, ys) -> xs ++ ys
+catl = if(left, (left right, (left left, right) app), same) ^ 8 # (strings, reversed; text so far)
+cat  = (same, 0) onto (same, 0) catl right                      # [s1, ..., sn] -> s1 ++ ... ++ sn
+
+# ---- a board's squares
+
+s0 = left
+s1 = right left
+s2 = (right * 2) left
+s3 = (right * 3) left
+s4 = (right * 4) left
+s5 = (right * 5) left
+s6 = (right * 6) left
+s7 = (right * 7) left
+s8 = (right * 8) left
+
+is1 = if(same, if(left, 0, 1), 0)               # the square is X
+is2 = if(left, if(left left, 0, 1), 0)          # the square is O
+
+# ---- drawing: board -> text
+
+# square i: X, O, or the digit i + 1
+d0 = s0 if(same, if(left, 79, 88), 49)
+d1 = s1 if(same, if(left, 79, 88), 50)
+d2 = s2 if(same, if(left, 79, 88), 51)
+d3 = s3 if(same, if(left, 79, 88), 52)
+d4 = s4 if(same, if(left, 79, 88), 53)
+d5 = s5 if(same, if(left, 79, 88), 54)
+d6 = s6 if(same, if(left, 79, 88), 55)
+d7 = s7 if(same, if(left, 79, 88), 56)
+d8 = s8 if(same, if(left, 79, 88), 57)
+
+# 124 |   10 new line   45 -   43 +
+draw = [ d0, 124, d1, 124, d2, 10,
+         45, 43, 45, 43, 45, 10,
+         d3, 124, d4, 124, d5, 10,
+         45, 43, 45, 43, 45, 10,
+         d6, 124, d7, 124, d8, 10 ]
+
+# (player, board) -> the board and whose turn it is
+turn = [ right draw,
+             "Player ", [left (inc * 49)], "'s turn", [10],
+             "please input number of square: " ] cat
+
+# ---- who won: board -> 0, 1 or 2
+
+# [a, b, c] -> 1 if all three are X, 2 if all are O, else 0
+o3   = if(left is2, if(right left is2, if(right right left is2, 2, 0), 0), 0)
+line = if(left is1, if(right left is1, if(right right left is1, 1, o3), o3), o3)
+
+w0 = [s0, s1, s2] line
+w1 = [s3, s4, s5] line
+w2 = [s6, s7, s8] line
+w3 = [s0, s3, s6] line
+w4 = [s1, s4, s7] line
+w5 = [s2, s5, s8] line
+w6 = [s0, s4, s8] line
+w7 = [s2, s4, s6] line
+
+# as tictactoe.tel's foldr: a later line's winner comes first
+win  = if(w7, w7, if(w6, w6, if(w5, w5, if(w4, w4,
+       if(w3, w3, if(w2, w2, if(w1, w1, w0)))))))
+full = if(s0, if(s1, if(s2, if(s3, if(s4, if(s5, if(s6, if(s7, if(s8, 1, 0), 0), 0), 0), 0), 0), 0), 0), 0)
+
+# ---- reading a line
+
+ch     = left left                              # the line's first character
+isnum  = if(left, if(left right, 0, if(ch (left * 48), if(ch (left * 57), 0, 1), 0)), 0)    # one of 1-9
+isquit = if(left, if(left right, 0, if(ch (left * 112), if(ch (left * 113), 0, 1), 0)), 0)  # q
+
+# ---- a move
+
+# (line, (player, board)) -> (square, (player, board)), the square 0-8
+square = (ch (left * 49), right)
+
+# on (square, (player, board)): is it square i
+at0 = left not
+at1 = left is1
+at2 = left (left * 1) is1
+at3 = left (left * 2) is1
+at4 = left (left * 3) is1
+at5 = left (left * 4) is1
+at6 = left (left * 5) is1
+at7 = left (left * 6) is1
+at8 = left (left * 7) is1
+
+occ   = (left, right right) (if(left, (left left, right right), same) ^ 4) right left   # the square's piece
+free  = occ not
+piece = right left inc
+
+# square i of the new board: the player's piece if it is the free square taken
+n0 = if(at0, if(free, piece, right right s0), right right s0)
+n1 = if(at1, if(free, piece, right right s1), right right s1)
+n2 = if(at2, if(free, piece, right right s2), right right s2)
+n3 = if(at3, if(free, piece, right right s3), right right s3)
+n4 = if(at4, if(free, piece, right right s4), right right s4)
+n5 = if(at5, if(free, piece, right right s5), right right s5)
+n6 = if(at6, if(free, piece, right right s6), right right s6)
+n7 = if(at7, if(free, piece, right right s7), right right s7)
+n8 = if(at8, if(free, piece, right right s8), right right s8)
+
+# (square, (player, board)) -> (free, (player, (board, (winner, full))))
+placed = (free, (right left, [n0, n1, n2, n3, n4, n5, n6, n7, n8]))
+judged = (left, (right left, (right right, right right (win, full))))
+
+# on (free, (player, (board, (winner, full))))
+ok     = left
+won    = right right right left
+filled = right right right right
+goes   = if(won, 0, if(filled, 0, 1))
+after  = (right left not, right right left)     # the other player, the new board
+stay   = (right left, right right left)         # the same player, the same board
+ended  = if(won, [ "Player ", [won (inc * 48)], " wins!" ] cat, "the game is a tie")
+says   = if(ok, if(goes, after turn, ended), "please choose unoccupied space")
+answer = (says, if(ok, if(goes, after, 0), stay))   # a taken square keeps the turn
+
+play = square placed judged answer
+
+# ---- the session
+
+first = (1, [0, 0, 0, 0, 0, 0, 0, 0, 0])        # Player 2 to move, the empty board
+start = (first turn, first)
+step  = if(isquit, (0, 0), if(isnum, play, ("please enter a number 1-9", right)))
+
+main = if(same, step, start)

@@ -1,0 +1,22 @@
+# the command's GPU (Gpu.bend): code and plan made first, as the command does
+def timed_cl(j: Job) -> IO(Unit):
+  Job{f, d} = j
+  do IO<Unit>:
+    t0 : Nat <- IO.now()
+    +co : T.Code = T.code(T.compile(T.of(f)))
+    +pl : T.Plan = T.plan(co)
+    +r : S.D <- G.drive(co, pl, d, False{})
+    IO.print_err(kind(r))
+    +t1 : Nat <- IO.now()
+    IO.print(show(r))
+    t2 : Nat <- IO.now()
+    IO.print_err("ms " ++ Nat.show(Nat.sub(t1, t0)) ++ " show " ++ Nat.show(Nat.sub(t2, t1)))
+
+def pick(chip: String, j: Job) -> IO(Unit):
+  match chip:
+    case "bound":
+      bound(j)
+    case "cl":
+      timed_cl(j)
+    case c:
+      timed(c, j)
